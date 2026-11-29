@@ -7,6 +7,18 @@ use crate::error::{CoreError, Result};
 use crate::Channel;
 
 pub const STATE_FILE: &str = "installed.json";
+pub const LOCK_FILE: &str = "installed.lock";
+
+pub struct Held {
+    _file: fs::File,
+}
+
+pub fn hold(root: &Path) -> Result<Held> {
+    fs::create_dir_all(root)?;
+    let file = fs::OpenOptions::new().create(true).truncate(false).write(true).open(root.join(LOCK_FILE))?;
+    file.lock()?;
+    Ok(Held { _file: file })
+}
 
 #[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
 pub struct InstalledVersion {

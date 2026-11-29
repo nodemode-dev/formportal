@@ -180,14 +180,22 @@ pub fn set(root: &Path, choice: Choice) -> Result<Access> {
 }
 
 pub fn gate(root: &Path, action: &str) -> Result<()> {
+    refuse_unless_allowed(root, action, "installing, updating, rolling back or removing apps", "installs, updates, rolls back or removes an app")
+}
+
+pub fn gate_sending(root: &Path, action: &str) -> Result<()> {
+    refuse_unless_allowed(root, action, "sharing or publishing files and adding folders", "shares or publishes files or adds a folder")
+}
+
+fn refuse_unless_allowed(root: &Path, action: &str, blocked_from: &str, asks_before: &str) -> Result<()> {
     let access = read(root);
     let broken = if access.seal_broken { format!(" {BROKEN}") } else { String::new() };
     match access.outside_agents {
         Choice::Allowed => Ok(()),
-        Choice::Blocked => Err(CoreError::Policy(format!("{action} was refused: outside agents are blocked from installing, updating, rolling back or removing apps. The person can change that in the FormPortal window, Preferences, Apps, Outside agents"))),
+        Choice::Blocked => Err(CoreError::Policy(format!("{action} was refused: outside agents are blocked from {blocked_from}. The person can change that in the FormPortal window, Preferences, Apps, Outside agents"))),
         Choice::Ask => {
             let unsealed = if access.seal == "unavailable" && access.stored == Choice::Allowed { " The system keychain is not available, so outside agents are asked as if the saved choice were Ask." } else { "" };
-            Err(CoreError::Policy(format!("{action} was refused: FormPortal asks before an outside agent installs, updates, rolls back or removes an app, and only its window can answer. Ask the person to do it in the FormPortal window, or to allow outside agents there in Preferences, Apps, Outside agents.{broken}{unsealed}")))
+            Err(CoreError::Policy(format!("{action} was refused: FormPortal asks before an outside agent {asks_before}, and only its window can answer. Ask the person to do it in the FormPortal window, or to allow outside agents there in Preferences, Apps, Outside agents.{broken}{unsealed}")))
         }
     }
 }

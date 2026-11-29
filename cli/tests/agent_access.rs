@@ -90,6 +90,42 @@ fn a_package_file_from_the_command_line_follows_the_choice() {
     let _ = std::fs::remove_dir_all(&root);
 }
 
+fn call_with(id: u64, name: &str, arguments: serde_json::Value) -> serde_json::Value {
+    serde_json::json!({ "jsonrpc": "2.0", "id": id, "method": "tools/call", "params": { "name": name, "arguments": arguments } })
+}
+
+#[test]
+fn sharing_publishing_and_adding_a_folder_follow_the_choice() {
+    let root = scratch("send-ask");
+    let folder = root.join("projects");
+    std::fs::create_dir_all(&folder).unwrap();
+    let file = folder.join("cut.txt");
+    let (f, p) = (folder.to_string_lossy().into_owned(), file.to_string_lossy().into_owned());
+    let replies = mcp(&root, &[
+        call_with(1, "publish", serde_json::json!({ "file": p })),
+        call_with(2, "share", serde_json::json!({ "folder": f, "invite": ["someone"] })),
+        call_with(3, "folders", serde_json::json!({ "action": "add", "path": f })),
+        call_with(4, "folders", serde_json::json!({})),
+    ]);
+    assert_eq!(replies.len(), 4);
+    for (reply, action) in replies.iter().zip(["publish", "share", "folders"]) {
+        let text = reply["result"]["content"][0]["text"].as_str().unwrap();
+        assert_eq!(reply["result"]["isError"], serde_json::json!(true), "{reply}");
+        assert!(text.starts_with(&format!("{action} was refused")), "{text}");
+        assert!(text.contains("shares or publishes files or adds a folder"), "{text}");
+    }
+    assert_eq!(replies[3]["result"]["structuredContent"]["folders"], serde_json::json!([]), "{}", replies[3]);
+    for args in [vec!["publish".to_string(), p.clone()], vec!["publish".to_string(), p.clone(), "--unpublish".to_string()], vec!["share".to_string(), f.clone()], vec!["share-send".to_string(), f.clone()], vec!["folder-add".to_string(), f.clone()], vec!["folders".to_string(), "--action".to_string(), "add".to_string(), "--path".to_string(), f.clone()]] {
+        let text = refused(&cli(&root).args(&args).output().unwrap());
+        assert!(text.contains("only its window can answer"), "{args:?}: {text}");
+    }
+    std::fs::write(root.join("agent-access.json"), UNSEALED_BLOCKED).unwrap();
+    let blocked = refused(&cli(&root).args(["folder-add"]).arg(&folder).output().unwrap());
+    assert!(blocked.contains("outside agents are blocked from sharing or publishing files and adding folders"), "{blocked}");
+    assert!(!root.join("files.json").exists() || !std::fs::read_to_string(root.join("files.json")).unwrap().contains("projects"), "a refused folder was added");
+    let _ = std::fs::remove_dir_all(&root);
+}
+
 #[cfg(feature = "seal-stand-in")]
 static STAND_IN: std::sync::Mutex<()> = std::sync::Mutex::new(());
 

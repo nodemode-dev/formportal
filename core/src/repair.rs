@@ -127,6 +127,7 @@ impl Portal {
                                     self.install_with(&product, channel, &record.current.version, &artifact, agents.as_ref(), &mut |have, total| progress(&product, channel, have, total)).map(|_| ())
                                 }
                                 None => {
+                                    let _held = crate::state::hold(self.root())?;
                                     let mut s = self.state()?;
                                     if let Some(i) = s.position(&product, channel) {
                                         s.installs.remove(i);
@@ -139,6 +140,7 @@ impl Portal {
                     }
                 }
                 "previous" => {
+                    let _held = crate::state::hold(self.root())?;
                     let mut s = self.state()?;
                     let (product, channel) = (f.product.clone().unwrap_or_default(), f.channel.unwrap_or(Channel::Stable));
                     if let Some(i) = s.position(&product, channel) {
