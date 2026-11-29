@@ -158,6 +158,12 @@ fn main() -> ExitCode {
             return ExitCode::FAILURE;
         }
     }
+    if cmd == "publish" || mcp::sends(&cmd, &args) {
+        if let Err(e) = formportal_core::access::gate_sending(ctx.portal.root(), &cmd) {
+            eprintln!("{e}");
+            return ExitCode::FAILURE;
+        }
+    }
     let mut last = u64::MAX;
     let mut progress = |have: u64, total: u64| {
         let step = (have * 100).checked_div(total).unwrap_or(0);

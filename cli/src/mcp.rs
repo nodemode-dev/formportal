@@ -99,7 +99,7 @@ fn tools() -> Value {
           "inputSchema": { "type": "object", "properties": {} },
           "annotations": { "readOnlyHint": true, "openWorldHint": true } },
         { "name": "share", "title": "Share a folder",
-          "description": "Shares one of the person's Files folders as a private repository in their own GitHub account, sends its files (unchanged files are skipped, files over 100 MB are listed as skipped) and invites the GitHub users named. Again on a shared folder, it sends what changed. Puts their files on GitHub and invites people: confirm first.",
+          "description": "Shares one of the person's Files folders as a private repository in their own GitHub account, sends its files (unchanged files are skipped, files over 100 MB are listed as skipped) and invites the GitHub users named. Again on a shared folder, it sends what changed. Puts their files on GitHub and invites people, so it is refused unless the person has allowed outside agents in the FormPortal window.",
           "inputSchema": { "type": "object", "properties": { "folder": { "type": "string", "description": "A folder from the files tool, full path." }, "invite": { "type": "array", "items": { "type": "string" }, "description": "GitHub logins to invite." } }, "required": ["folder"] },
           "annotations": { "readOnlyHint": false, "destructiveHint": false, "idempotentHint": true, "openWorldHint": true } },
         { "name": "share_accept", "title": "Accept a shared library",
@@ -111,7 +111,7 @@ fn tools() -> Value {
           "inputSchema": { "type": "object", "properties": { "repo": { "type": "string" } }, "required": ["repo"] },
           "annotations": { "readOnlyHint": false, "destructiveHint": true, "idempotentHint": true, "openWorldHint": true } },
         { "name": "publish", "title": "Public link",
-          "description": "Gives a file a public link that anyone can open, by storing it in the public repository formportal-public in the person's GitHub account; with unpublish true, removes it. Makes the file public: confirm first.",
+          "description": "Gives a file from one of the person's Files folders a public link that anyone can open, by storing it in the public repository formportal-public in the person's GitHub account; with unpublish true, removes it. Making a file public is refused unless the person has allowed outside agents in the FormPortal window.",
           "inputSchema": { "type": "object", "properties": { "file": { "type": "string" }, "unpublish": { "type": "boolean" } }, "required": ["file"] },
           "annotations": { "readOnlyHint": false, "destructiveHint": false, "idempotentHint": true, "openWorldHint": true } },
         { "name": "policy", "title": "Organisation policy",
@@ -123,7 +123,7 @@ fn tools() -> Value {
           "inputSchema": { "type": "object", "properties": { "query": { "type": "string" }, "limit": { "type": "integer", "description": "At most this many files (default 200)." } } },
           "annotations": { "readOnlyHint": false, "destructiveHint": false, "idempotentHint": true, "openWorldHint": false } },
         { "name": "folders", "title": "Projects folders",
-          "description": "Lists the folders FormPortal looks in; with action add and a path (the suggested folder if none), adds one (create true makes it), keep_versions on by default; with action remove, stops listing one without touching its files. Changing them is the person's choice: confirm first.",
+          "description": "Lists the folders FormPortal looks in; with action add and a path (the suggested folder if none), adds one (create true makes it), keep_versions on by default, refused unless the person has allowed outside agents in the FormPortal window; with action remove, stops listing one without touching its files. Changing them is the person's choice: confirm first.",
           "inputSchema": { "type": "object", "properties": { "action": { "type": "string", "enum": ["list", "add", "remove"] }, "path": { "type": "string" }, "keep_versions": { "type": "boolean" }, "create": { "type": "boolean" } } },
           "annotations": { "readOnlyHint": false, "destructiveHint": false, "idempotentHint": true, "openWorldHint": false } },
         { "name": "open_file", "title": "Open a project in its app",
@@ -215,10 +215,22 @@ fn without_unsigned(args: &Value) -> Value {
 
 pub const GATED: [&str; 4] = ["install", "update", "rollback", "remove"];
 
+pub fn sends(name: &str, args: &Value) -> bool {
+    match name {
+        "share" | "folder-add" => true,
+        "publish" => args.get("unpublish").and_then(Value::as_bool) != Some(true),
+        "folders" => args.get("action").and_then(Value::as_str) == Some("add"),
+        _ => false,
+    }
+}
+
 fn call(ctx: &Ctx, name: &str, args: &Value) -> Result<Value, String> {
     let args = &without_unsigned(args);
     if GATED.contains(&name) {
         formportal_core::access::gate(ctx.portal.root(), name).map_err(|e| e.to_string())?;
+    }
+    if sends(name, args) {
+        formportal_core::access::gate_sending(ctx.portal.root(), name).map_err(|e| e.to_string())?;
     }
     let out = match name {
         "status" => ops::status(ctx),
