@@ -158,6 +158,12 @@ fn main() -> ExitCode {
             return ExitCode::FAILURE;
         }
     }
+    if mcp::EXTENSION_GATED.contains(&cmd.as_str()) {
+        if let Err(e) = formportal_core::access::gate_extensions(ctx.portal.root(), &cmd) {
+            eprintln!("{e}");
+            return ExitCode::FAILURE;
+        }
+    }
     if cmd == "publish" || mcp::sends(&cmd, &args) {
         if let Err(e) = formportal_core::access::gate_sending(ctx.portal.root(), &cmd) {
             eprintln!("{e}");

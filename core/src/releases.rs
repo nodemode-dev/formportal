@@ -12,7 +12,8 @@ use sha2::{Digest, Sha256};
 use crate::download::check_url;
 use crate::error::Result;
 use crate::github;
-use crate::{plain_name, version_newer, AgentAsset, Arch, Artifact, ArtifactKind, Catalog, Channel, Os, Portal, Product, Release, ReleaseAgents};
+use crate::signature::verify;
+use crate::{plain_name, version_newer, AgentAsset, Arch, Artifact, ArtifactKind, Catalog, Channel, HeldBack, Os, Portal, Product, Release, ReleaseAgents};
 
 pub const RELEASES_ENV: &str = "FORMPORTAL_RELEASES";
 pub const RELEASES_FILE: &str = "releases.json";
@@ -26,6 +27,10 @@ const GITHUB: &str = "https://github.com/";
 const RECHECK: u64 = 15 * 60;
 const RETRY: u64 = 60;
 const MANIFEST: &str = "form-app.json";
+pub const SUMS: &str = "SHA256SUMS.txt";
+pub const SUMS_SIGNATURE: &str = "SHA256SUMS.txt.sig";
+pub const NOT_SIGNED: &str = "missing";
+pub const NOT_TRUSTED: &str = "untrusted";
 const LIMIT: u64 = 4 * 1024 * 1024;
 
 #[derive(Debug, Clone, Default, Serialize, Deserialize)]
@@ -37,6 +42,12 @@ struct Seen {
     release: Option<Release>,
     #[serde(default, skip_serializing_if = "Vec::is_empty")]
     names: Vec<String>,
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    sums: Option<String>,
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    sums_signature: Option<String>,
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    held_back: Option<HeldBack>,
 }
 
 #[derive(Debug, Clone, Default, Serialize, Deserialize)]
@@ -50,8 +61,16 @@ struct Kept {
     yanks: Vec<(String, String)>,
 }
 
+struct Found {
+    release: Release,
+    names: Vec<String>,
+    sums: String,
+    signature: String,
+}
+
 enum Outcome {
-    Found(Box<Release>, Vec<String>),
+    Found(Box<Found>),
+    Held(HeldBack),
     Refused,
     Failed,
 }
@@ -244,47 +263,61 @@ fn yanked(origin: &str) -> Option<BTreeSet<(String, String)>> {
     Some(out)
 }
 
-fn read_release(product: &Product, path: &str, manifest: &[u8], modified: Option<String>, yanks: &BTreeSet<(String, String)>) -> Outcome {
-    let mut failed = false;
-    match assemble(product, path, manifest, modified, yanks, &mut failed) {
-        Some((release, names)) => Outcome::Found(Box::new(release), names),
-        None if failed => Outcome::Failed,
-        None => Outcome::Refused,
-    }
+fn held(version: &str, signature: &str) -> HeldBack {
+    let why = if signature == NOT_SIGNED {
+        "its GitHub release has only its own SHA256SUMS.txt, with no signature by the catalogue key or a publisher key the catalogue lists, so FormPortal does not install it"
+    } else {
+        "the signature on its GitHub release's SHA256SUMS.txt does not match the catalogue key or a publisher key the catalogue lists, so FormPortal does not install it"
+    };
+    HeldBack { version: version.to_string(), signature: signature.to_string(), why: why.to_string() }
 }
 
-fn assemble(product: &Product, path: &str, manifest: &[u8], modified: Option<String>, yanks: &BTreeSet<(String, String)>, failed: &mut bool) -> Option<(Release, Vec<String>)> {
-    let app: Value = serde_json::from_slice(manifest).ok()?;
+pub fn keys_for(product: &Product, catalogue_keys: &[String], listed: bool) -> Vec<String> {
+    let listed_keys = product.publisher_keys.iter().filter(|_| listed).map(|k| k.trim().to_string()).filter(|k| !k.is_empty());
+    catalogue_keys.iter().cloned().chain(listed_keys).collect()
+}
+
+fn assemble(product: &Product, path: &str, manifest: &[u8], modified: Option<String>, yanks: &BTreeSet<(String, String)>, keys: &[String]) -> Outcome {
+    let Ok(app) = serde_json::from_slice::<Value>(manifest) else { return Outcome::Refused };
     let text = |k: &str| app.get(k).and_then(Value::as_str).map(str::to_string);
-    if text("format").as_deref() != Some("form-app") || !text("repository")?.eq_ignore_ascii_case(path) {
-        return None;
+    if text("format").as_deref() != Some("form-app") || !text("repository").is_some_and(|r| r.eq_ignore_ascii_case(path)) {
+        return Outcome::Refused;
     }
-    let version = text("version")?;
+    let Some(version) = text("version") else { return Outcome::Refused };
     let tag = text("tag").unwrap_or_else(|| format!("v{version}"));
     if !plain_version(&version) || tag != format!("v{version}") {
-        return None;
+        return Outcome::Refused;
     }
     let names: BTreeSet<String> = [Some(product.id.clone()), text("app"), text("id")].into_iter().flatten().map(|n| n.to_ascii_lowercase()).collect();
     if names.iter().any(|n| yanks.contains(&(n.clone(), version.clone()))) {
-        return None;
+        return Outcome::Refused;
     }
     let web = github::web();
     let download = |file: &str| format!("{web}/{path}/releases/download/{tag}/{file}");
-    let sums = match get(&download("SHA256SUMS.txt")) {
+    let body = match get(&download(SUMS)) {
         Fetched::Body { body, .. } => body,
-        Fetched::Missing => return None,
-        Fetched::Failed => {
-            *failed = true;
-            return None;
-        }
+        Fetched::Missing => return Outcome::Refused,
+        Fetched::Failed => return Outcome::Failed,
     };
-    let sums = parse_sums(&String::from_utf8_lossy(&sums));
+    let Ok(text_sums) = String::from_utf8(body) else { return Outcome::Refused };
+    let sums = parse_sums(&text_sums);
     if sums.get(MANIFEST).map(String::as_str) != Some(sha256(manifest).as_str()) {
-        return None;
+        return Outcome::Refused;
     }
     let previous = product.channels.get(&Channel::Stable);
     let minimum = |os: Os| previous.and_then(|r| r.artifacts.iter().find(|a| a.platform == os)).map(|a| a.minimum_os.clone()).unwrap_or_default();
     let wanted: Vec<(&String, &String, String)> = sums.iter().filter(|(file, _)| !classify(file).is_empty()).map(|(file, digest)| (file, digest, download(file))).collect();
+    if wanted.is_empty() {
+        return Outcome::Refused;
+    }
+    let signature = match get(&download(SUMS_SIGNATURE)) {
+        Fetched::Body { body, .. } => String::from_utf8_lossy(&body).trim().to_string(),
+        Fetched::Missing => return Outcome::Held(held(&version, NOT_SIGNED)),
+        Fetched::Failed => return Outcome::Failed,
+    };
+    if verify(text_sums.as_bytes(), &signature, keys).is_err() {
+        return Outcome::Held(held(&version, NOT_TRUSTED));
+    }
     let sizes: Vec<u64> = std::thread::scope(|scope| {
         let handles: Vec<_> = wanted.iter().map(|(_, _, url)| scope.spawn(move || size_of(url))).collect();
         handles.into_iter().map(|h| h.join().unwrap_or(0)).collect()
@@ -297,7 +330,7 @@ fn assemble(product: &Product, path: &str, manifest: &[u8], modified: Option<Str
         }
     }
     if artifacts.is_empty() {
-        return None;
+        return Outcome::Refused;
     }
     let skills = sums.iter().find(|(f, _)| f.ends_with(&format!("-skills-v{version}.zip"))).map(|(file, digest)| {
         let url = download(file);
@@ -318,11 +351,17 @@ fn assemble(product: &Product, path: &str, manifest: &[u8], modified: Option<Str
         agents: Some(agents),
         origin: Some(ORIGIN_GITHUB.to_string()),
     };
-    Some((release, names.into_iter().collect()))
+    Outcome::Found(Box::new(Found { release, names: names.into_iter().collect(), sums: text_sums, signature }))
 }
 
-fn sound(path: &str, seen: &Seen, yanks: &BTreeSet<(String, String)>) -> bool {
-    let Some(release) = &seen.release else { return true };
+fn sound(path: &str, seen: &Seen, yanks: &BTreeSet<(String, String)>, keys: &[String]) -> bool {
+    let Some(release) = &seen.release else { return seen.held_back.as_ref().is_none_or(|h| plain_version(&h.version)) };
+    let (Some(sums), Some(signature)) = (&seen.sums, &seen.sums_signature) else { return false };
+    if verify(sums.as_bytes(), signature, keys).is_err() {
+        return false;
+    }
+    let listed = parse_sums(sums);
+    let summed = |file: &str, digest: &str| listed.get(file).map(String::as_str) == Some(digest);
     let prefix = format!("{}/{path}/releases/download/v{}/", github::web(), release.version);
     let under = |url: &str, file: &str| url.strip_prefix(&prefix) == Some(file) && plain_name(file);
     let assets = release.agents.iter().flat_map(|a| [a.manifest.as_ref(), a.skills.as_ref()]).flatten();
@@ -331,20 +370,20 @@ fn sound(path: &str, seen: &Seen, yanks: &BTreeSet<(String, String)>) -> bool {
         && release.origin.as_deref() == Some(ORIGIN_GITHUB)
         && release.history.is_empty()
         && !release.artifacts.is_empty()
-        && release.artifacts.iter().all(|a| under(&a.url, &a.file) && a.sha256.len() == 64)
-        && assets.into_iter().all(|a| under(&a.url, &a.file))
+        && release.artifacts.iter().all(|a| under(&a.url, &a.file) && summed(&a.file, &a.sha256))
+        && assets.into_iter().all(|a| under(&a.url, &a.file) && summed(&a.file, &a.sha256))
         && !seen.names.iter().any(|n| yanks.contains(&(n.clone(), release.version.clone())))
 }
 
-fn retry(seen: Option<&Seen>, path: &str, yanks: &BTreeSet<(String, String)>, at: u64) -> Seen {
-    match seen.filter(|s| sound(path, s, yanks)) {
+fn retry(seen: Option<&Seen>, path: &str, yanks: &BTreeSet<(String, String)>, keys: &[String], at: u64) -> Seen {
+    match seen.filter(|s| sound(path, s, yanks, keys)) {
         Some(seen) => Seen { checked: at.saturating_sub(RECHECK - RETRY), ..seen.clone() },
         None => Seen { checked: at.saturating_sub(RECHECK - RETRY), ..Seen::default() },
     }
 }
 
-fn check(product: &Product, path: &str, seen: Option<&Seen>, yanks: &BTreeSet<(String, String)>, at: u64) -> Seen {
-    let seen = seen.filter(|s| sound(path, s, yanks));
+fn check(product: &Product, path: &str, seen: Option<&Seen>, yanks: &BTreeSet<(String, String)>, keys: &[String], at: u64) -> Seen {
+    let seen = seen.filter(|s| sound(path, s, yanks, keys));
     if let Some(seen) = seen.filter(|s| at.saturating_sub(s.checked) < RECHECK) {
         return seen.clone();
     }
@@ -355,14 +394,18 @@ fn check(product: &Product, path: &str, seen: Option<&Seen>, yanks: &BTreeSet<(S
             if let Some(seen) = seen.filter(|s| s.tag.is_some() && s.tag == tag && s.release.is_some()) {
                 return Seen { checked: at, ..seen.clone() };
             }
-            match read_release(product, path, &body, modified, yanks) {
-                Outcome::Found(release, names) => Seen { checked: at, tag, release: Some(*release), names },
+            match assemble(product, path, &body, modified, yanks, keys) {
+                Outcome::Found(found) => {
+                    let Found { release, names, sums, signature } = *found;
+                    Seen { checked: at, tag, release: Some(release), names, sums: Some(sums), sums_signature: Some(signature), held_back: None }
+                }
+                Outcome::Held(held_back) => Seen { checked: at, tag, held_back: Some(held_back), ..Seen::default() },
                 Outcome::Refused => Seen { checked: at, tag, ..Seen::default() },
-                Outcome::Failed => retry(seen, path, yanks, at),
+                Outcome::Failed => retry(seen, path, yanks, keys, at),
             }
         }
         Fetched::Missing => Seen { checked: at, ..Seen::default() },
-        Fetched::Failed => retry(seen, path, yanks, at),
+        Fetched::Failed => retry(seen, path, yanks, keys, at),
     }
 }
 
@@ -399,7 +442,13 @@ pub fn merge(product: &mut Product, mut found: Release) -> bool {
     true
 }
 
-pub fn discover(root: &Path, catalog: &mut Catalog) -> Vec<String> {
+fn hold(product: &Product, seen: &Seen) -> Option<HeldBack> {
+    let held_back = seen.held_back.as_ref()?;
+    let newer = product.channels.get(&Channel::Stable).is_none_or(|r| version_newer(&held_back.version, &r.version));
+    newer.then(|| held_back.clone())
+}
+
+pub fn discover(root: &Path, catalog: &mut Catalog, catalogue_keys: &[String], listed: bool) -> Vec<String> {
     let mut kept = load(root);
     let at = now();
     let yanks: BTreeSet<(String, String)> = if kept.yanks_checked > 0 && at.saturating_sub(kept.yanks_checked) < RECHECK {
@@ -423,19 +472,20 @@ pub fn discover(root: &Path, catalog: &mut Catalog) -> Vec<String> {
                 let product = &catalog.products[*i];
                 let seen = kept.repos.get(&path.to_ascii_lowercase());
                 let yanks = &yanks;
-                scope.spawn(move || (*i, path.clone(), check(product, path, seen, yanks, at)))
+                scope.spawn(move || (*i, path.clone(), check(product, path, seen, yanks, &keys_for(product, catalogue_keys, listed), at)))
             })
             .collect();
         handles.into_iter().filter_map(|h| h.join().ok()).collect()
     });
     let mut newer = Vec::new();
     for (i, path, seen) in results {
+        let product = &mut catalog.products[i];
         if let Some(release) = seen.release.clone() {
-            let product = &mut catalog.products[i];
             if merge(product, release) {
                 newer.push(product.id.clone());
             }
         }
+        product.held_back = hold(product, &seen);
         kept.repos.insert(path.to_ascii_lowercase(), seen);
     }
     kept.format = RELEASES_FORMAT.to_string();
@@ -443,18 +493,19 @@ pub fn discover(root: &Path, catalog: &mut Catalog) -> Vec<String> {
     newer
 }
 
-pub fn apply_kept(root: &Path, catalog: &mut Catalog) {
+pub fn apply_kept(root: &Path, catalog: &mut Catalog, catalogue_keys: &[String], listed: bool) {
     let kept = load(root);
     let yanks: BTreeSet<(String, String)> = kept.yanks.iter().cloned().collect();
     for product in catalog.products.iter_mut() {
         let Some(path) = repo_path(&product.repository) else { continue };
         let Some(seen) = kept.repos.get(&path.to_ascii_lowercase()) else { continue };
-        if !sound(&path, seen, &yanks) {
+        if !sound(&path, seen, &yanks, &keys_for(product, catalogue_keys, listed)) {
             continue;
         }
         if let Some(release) = seen.release.clone() {
             merge(product, release);
         }
+        product.held_back = hold(product, seen);
     }
 }
 

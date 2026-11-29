@@ -348,7 +348,8 @@ impl Portal {
         }
         let dir = self.root.join("catalog");
         let body = fs::read(dir.join("apps.json"))?;
-        match fs::read_to_string(dir.join("apps.json.sig")).ok() {
+        let signature = fs::read_to_string(dir.join("apps.json.sig")).ok();
+        match &signature {
             Some(signature) => verify(&body, signature.trim(), &keys)?,
             None if allow_unsigned => {}
             None => return Err(CoreError::Signature("it is not signed".to_string())),
@@ -356,7 +357,7 @@ impl Portal {
         let text = String::from_utf8(body).map_err(|_| CoreError::Signature("it is not text".to_string()))?;
         let mut catalog = Catalog::from_json(&text)?;
         if self.reads_releases()? {
-            crate::releases::apply_kept(&self.root, &mut catalog);
+            crate::releases::apply_kept(&self.root, &mut catalog, &keys, signature.is_some());
         }
         crate::site::seen_launch(&self.root, &catalog);
         Ok(catalog)
@@ -406,7 +407,7 @@ impl Portal {
             }
         }
         if self.reads_releases()? {
-            crate::releases::discover(&self.root, &mut catalog);
+            crate::releases::discover(&self.root, &mut catalog, &keys, signature.is_some());
         }
         crate::site::seen_launch(&self.root, &catalog);
         Ok(catalog)

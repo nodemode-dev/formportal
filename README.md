@@ -120,9 +120,13 @@ An agent that is not the FormPortal window, whether it reaches FormPortal throug
 - **Allowed**: the request goes ahead.
 - **Blocked**: the request is always refused, and the message says the person can change that in the window.
 
-Only the window can change the choice; no tool or command can. It covers `install`, `update`, `rollback` and `remove` (and `later` on the command line, which is an update), and `extension-install` with a package file (`--path`), and nothing else: `status`, `apps`, `installs`, `open` and the rest work under every choice. `status` reports the choice as `outside_agents`. If the saved choice was changed outside FormPortal, it reads as Ask again and the window says so; with no system keychain a saved Allowed is asked as Ask.
+Only the window can change the choice; no tool or command can. It covers `install`, `update`, `rollback` and `remove` (and `later` on the command line, which is an update), every extension change (`extension-install` from the index or with a package file, `extension-enable` and `extension-remove`), and sharing, publishing and adding a folder, and nothing else: `status`, `apps`, `installs`, `open` and the rest work under every choice. `status` reports the choice as `outside_agents`. If the saved choice was changed outside FormPortal, it reads as Ask again and the window says so; with no system keychain a saved Allowed is asked as Ask.
 
 So `./formportal cli install formcut --channel beta` works as written once the person has chosen Allowed. Under Ask it is refused with a message saying so, and the person can make the same install in the window instead. A script that installs or updates apps has no flag or environment variable that stands in for the choice: the person sets Allowed first.
+
+### Newer releases on GitHub
+
+FormPortal also looks at each app's own GitHub release, so an app can be updated before the catalogue catches up. It installs such a release only when it is signed: the release's `SHA256SUMS.txt` must come with a `SHA256SUMS.txt.sig` made with the catalogue key, or with a publisher key that the signed catalogue lists for that app. A release that has only its own `SHA256SUMS.txt` is not offered. The app's page then shows the version under "Newer on GitHub" with the reason, and `apps` and `app_info` give it as `held_back`; the catalogue's own release stays the one you can install.
 
 ## Under the hood
 

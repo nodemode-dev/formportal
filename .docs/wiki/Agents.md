@@ -15,7 +15,7 @@ Without MCP: `./formportal cli [command]` prints the same JSON.
 
 ## Outside agents
 
-An agent that is not the FormPortal window is an outside agent: the MCP server is one, and so is `./formportal cli`. What an outside agent may do when it asks to install, update, roll back or remove an app is the person's choice, made only in the window, Preferences, Apps, Outside agents:
+An agent that is not the FormPortal window is an outside agent: the MCP server is one, and so is `./formportal cli`. What an outside agent may do when it asks to install, update, roll back or remove an app, or to install, turn on or off or remove an extension, is the person's choice, made only in the window, Preferences, Apps, Outside agents:
 
 | Choice (as the window words it) | What happens to the request |
 | --- | --- |
@@ -23,7 +23,7 @@ An agent that is not the FormPortal window is an outside agent: the MCP server i
 | Allowed | It goes ahead. |
 | Blocked | Refused every time. The message says outside agents are blocked and that the person can change that in the window. |
 
-- Only `install`, `update`, `rollback` and `remove` follow the choice, and `later` on the command line, which is an update. `status`, `apps`, `app_info`, `installs`, `open` and every other tool work under every choice.
+- `install`, `update`, `rollback` and `remove` follow the choice, and `later` on the command line, which is an update. So do `extension_install` (from the index or a package file), `extension_enable` and `extension_remove`, whose refusal says FormPortal asks before an outside agent installs, turns on or off or removes an extension, and `share`, `publish` and adding a folder. `status`, `apps`, `app_info`, `installs`, `open` and every other tool work under every choice.
 - `status` reports the choice as `outside_agents` (`outside_agents` is what applies, `stored` what was saved, `seal` whether the saved choice is intact). No tool and no command changes it.
 - The saved choice is `agent-access.json` in FormPortal's folder, sealed with a key held in the system keychain. A file that was edited by hand, has no valid seal or is not readable reads as Ask, and the window says the saved permission was changed outside FormPortal. With no system keychain, a saved Allowed is asked as Ask (Blocked stays Blocked), and the window says so.
 - Someone scripting FormPortal with `./formportal cli install` or `update` needs Allowed set first; there is no flag or environment variable instead. Without it, make the change in the window.

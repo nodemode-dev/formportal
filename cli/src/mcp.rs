@@ -7,7 +7,7 @@ use crate::ops::{self, Ctx};
 const PROTOCOL: &str = "2025-06-18";
 const SUPPORTED: [&str; 4] = ["2025-11-25", "2025-06-18", "2025-03-26", "2024-11-05"];
 
-const INSTRUCTIONS: &str = "FormPortal installs, opens, updates, rolls back and removes the Form family's desktop apps on this computer, from the signed catalogue on dl.formai.studio and the newer releases each app publishes on GitHub. Start with status, then apps. Every install verifies the file's SHA-256 before anything is unpacked: against the signed catalogue, or for a newer GitHub release, against the SHA256SUMS.txt that release publishes. install, rollback and remove change the person's computer: say what will change and get their go-ahead first. The formportal-harness skill has the workflow.";
+const INSTRUCTIONS: &str = "FormPortal installs, opens, updates, rolls back and removes the Form family's desktop apps on this computer, from the signed catalogue on dl.formai.studio and the newer releases each app publishes on GitHub. Start with status, then apps. Every install verifies the file's SHA-256 before anything is unpacked: against the signed catalogue, or for a newer GitHub release, against that release's SHA256SUMS.txt, which must carry a signature by the catalogue key or a publisher key the signed catalogue lists. A GitHub release with only its own SHA256SUMS.txt is not offered; apps and app_info name it under held_back with the reason. install, rollback and remove change the person's computer: say what will change and get their go-ahead first. The formportal-harness skill has the workflow.";
 
 fn props(extra: Value) -> Value {
     let mut base = json!({
@@ -41,11 +41,11 @@ fn tools() -> Value {
           "inputSchema": { "type": "object", "properties": {} },
           "annotations": { "readOnlyHint": true, "openWorldHint": false } },
         { "name": "apps", "title": "List the Form apps",
-          "description": "The Form apps that are released (a published release in the catalogue or on the app's GitHub repository) or installed here, as on formai.studio: name, what it replaces, group, and per channel what the catalogue offers this computer and what is installed. Apps not released yet are not named; on_the_way gives each scheduled group's opening date and how many apps it holds, plus one group with opens null for apps whose date is still to come; a names array per group appears only when the person has a supporter code that formai.studio confirmed. formai.studio is asked nothing unless ask_site is true: without it the counts come from the schedule built into FormPortal and the last answer FormPortal kept. Pass ask_site only when the person asks for the site's latest schedule. Works offline from the registry when the catalogue cannot be read, and says why.",
+          "description": "The Form apps that are released (a published release in the catalogue or on the app's GitHub repository) or installed here, as on formai.studio: name, what it replaces, group, and per channel what the catalogue offers this computer and what is installed; held_back, when present, names a newer GitHub release that is not offered because its SHA256SUMS.txt is not signed by a key FormPortal trusts, with why. Apps not released yet are not named; on_the_way gives each scheduled group's opening date and how many apps it holds, plus one group with opens null for apps whose date is still to come; a names array per group appears only when the person has a supporter code that formai.studio confirmed. formai.studio is asked nothing unless ask_site is true: without it the counts come from the schedule built into FormPortal and the last answer FormPortal kept. Pass ask_site only when the person asks for the site's latest schedule. Works offline from the registry when the catalogue cannot be read, and says why.",
           "inputSchema": { "type": "object", "properties": props(json!({ "ask_site": { "type": "boolean", "description": "true asks formai.studio once now for what is on the way, and checks a kept supporter code again. Default false: nothing is sent to formai.studio." } })) },
           "annotations": { "readOnlyHint": true, "openWorldHint": true } },
         { "name": "app_info", "title": "One app in detail",
-          "description": "The registry entry and the catalogue's releases for one product: versions per channel, artifacts with size, SHA-256 and minimum OS, and release notes.",
+          "description": "The registry entry and the catalogue's releases for one product: versions per channel, artifacts with size, SHA-256 and minimum OS, and release notes. held_back names a newer GitHub release that is not offered because its SHA256SUMS.txt is not signed by a key FormPortal trusts, with why.",
           "inputSchema": { "type": "object", "properties": props(json!({ "product": target()["product"] })), "required": ["product"] },
           "annotations": { "readOnlyHint": true, "openWorldHint": true } },
         { "name": "installs", "title": "Installed apps",
@@ -79,15 +79,15 @@ fn tools() -> Value {
           "inputSchema": { "type": "object", "properties": props(json!({ "extensions_source": { "type": "string", "description": "Extension index address or file." } })) },
           "annotations": { "readOnlyHint": true, "openWorldHint": true } },
         { "name": "extension_install", "title": "Install an extension",
-          "description": "Installs a package from the index by id (download, SHA-256 check, publisher signature check, manifest check against the index), or a local .formpkg file by path (sideloaded and labelled so unless the index lists the same file). A package whose manifest asks for an extension API other than \"1\", that runs native code, that is on the registry's block list, or (from the index) that carries no publisher signature without allow_unsigned, is refused. The app picks it up while it runs (it watches FormPortal's enabled.json); note says so, or that an older installed app uses it the next time it starts. Changes the person's computer: confirm first, and name the permissions it asks for.",
+          "description": "Installs a package from the index by id (download, SHA-256 check, publisher signature check, manifest check against the index), or a local .formpkg file by path (sideloaded and labelled so unless the index lists the same file). A package whose manifest asks for an extension API other than \"1\", that runs native code, that is on the registry's block list, or (from the index) that carries no publisher signature without allow_unsigned, is refused. The app picks it up while it runs (it watches FormPortal's enabled.json); note says so, or that an older installed app uses it the next time it starts. Changes the person's computer: confirm first, and name the permissions it asks for. Refused unless the person has allowed outside agents in the FormPortal window (Preferences, Apps, Outside agents); under Ask, ask them to do it in the window.",
           "inputSchema": { "type": "object", "properties": props(json!({ "id": { "type": "string" }, "path": { "type": "string", "description": "Absolute path of a .formpkg file." }, "extensions_source": { "type": "string" } })) },
           "annotations": { "readOnlyHint": false, "destructiveHint": false, "idempotentHint": true, "openWorldHint": true } },
         { "name": "extension_remove", "title": "Remove an extension",
-          "description": "Removes an installed extension and its files; the app drops it while it runs. Confirm first.",
+          "description": "Removes an installed extension and its files; the app drops it while it runs. Confirm first. Refused unless the person has allowed outside agents in the FormPortal window (Preferences, Apps, Outside agents); under Ask, ask them to do it in the window.",
           "inputSchema": { "type": "object", "properties": { "product": ext_product(), "id": { "type": "string" } }, "required": ["product", "id"] },
           "annotations": { "readOnlyHint": false, "destructiveHint": true, "openWorldHint": false } },
         { "name": "extension_enable", "title": "Turn an extension on or off",
-          "description": "Turns an installed extension on or off without removing it; the app sees the change while it runs (an app older than its extension host release sees it the next time it starts). An extension on the registry's block list stays off.",
+          "description": "Turns an installed extension on or off without removing it; the app sees the change while it runs (an app older than its extension host release sees it the next time it starts). An extension on the registry's block list stays off. Refused unless the person has allowed outside agents in the FormPortal window (Preferences, Apps, Outside agents); under Ask, ask them to do it in the window.",
           "inputSchema": { "type": "object", "properties": { "product": ext_product(), "id": { "type": "string" }, "enabled": { "type": "boolean" } }, "required": ["product", "id", "enabled"] },
           "annotations": { "readOnlyHint": false, "destructiveHint": false, "idempotentHint": true, "openWorldHint": false } },
         { "name": "account", "title": "GitHub sign-in",
@@ -214,6 +214,7 @@ fn without_unsigned(args: &Value) -> Value {
 }
 
 pub const GATED: [&str; 4] = ["install", "update", "rollback", "remove"];
+pub const EXTENSION_GATED: [&str; 6] = ["extension_install", "extension_enable", "extension_remove", "extension-install", "extension-enable", "extension-remove"];
 
 pub fn sends(name: &str, args: &Value) -> bool {
     match name {
@@ -228,6 +229,9 @@ fn call(ctx: &Ctx, name: &str, args: &Value) -> Result<Value, String> {
     let args = &without_unsigned(args);
     if GATED.contains(&name) {
         formportal_core::access::gate(ctx.portal.root(), name).map_err(|e| e.to_string())?;
+    }
+    if EXTENSION_GATED.contains(&name) {
+        formportal_core::access::gate_extensions(ctx.portal.root(), name).map_err(|e| e.to_string())?;
     }
     if sends(name, args) {
         formportal_core::access::gate_sending(ctx.portal.root(), name).map_err(|e| e.to_string())?;

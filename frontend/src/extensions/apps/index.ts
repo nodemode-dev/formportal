@@ -25,6 +25,9 @@ const WORDS: Record<Channel, Record<ChannelView["availability"], string>> = {
   },
 };
 
+const HELD_MISSING = "{version} is not offered: its GitHub release is not signed by the catalogue or by a publisher the catalogue lists.";
+const HELD_UNTRUSTED = "{version} is not offered: the signature on its GitHub release does not match a key the catalogue trusts.";
+
 const pillSizeText = (bytes: number): string => {
   const mb = Math.max(1, Math.round(bytes / 1_000_000));
   return mb >= 1000 ? t("{n} GB", { n: (bytes / 1_000_000_000).toFixed(2) }) : t("{n} MB", { n: mb });
@@ -195,6 +198,8 @@ export const apps: Extension = {
       field("installed-sha256", record?.sha256 ?? "");
       field("project", info?.project_extensions?.join(", ") ?? "");
       field("licence", info?.licence ?? "");
+      const held = channel === "stable" ? info?.held_back : undefined;
+      field("held", !held ? "" : held.signature === "missing" ? t(HELD_MISSING, { version: held.version }) : t(HELD_UNTRUSTED, { version: held.version }));
       const skills = row.querySelector<HTMLElement>("[data-skills]");
       const has = info ? (info.agents?.skills ? "yes" : "no") : "";
       if (skills && (skills.dataset.has ?? "") !== has) skills.dataset.has = has;
