@@ -217,7 +217,7 @@ pub const GATED: [&str; 4] = ["install", "update", "rollback", "remove"];
 
 pub fn sends(name: &str, args: &Value) -> bool {
     match name {
-        "share" | "folder-add" => true,
+        "share" | "share-send" | "folder-add" => true,
         "publish" => args.get("unpublish").and_then(Value::as_bool) != Some(true),
         "folders" => args.get("action").and_then(Value::as_str) == Some("add"),
         _ => false,

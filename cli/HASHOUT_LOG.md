@@ -9,7 +9,7 @@ Last updated: 2026-11-26 · v0.73.2 no command-line source changed (the version 
 
 Kind: fix · logged 2026-11-29.
 
-`mcp::sends` names the calls that send files or add a folder: `share`, `publish` (not with `unpublish` true), `folders` with action add, and `folder-add` on the command line. The MCP server and `main.rs` pass them to `access::gate_sending` after the `GATED` check; on the command line `publish` is always checked, because `unpublish` is its own command there. The tool descriptions say so, and `agents sync` regenerated tools.md. The MCP instructions now say a newer GitHub release is checked against that release's own SHA256SUMS.txt rather than the catalogue (../core/HASHOUT_LOG.md#send-gate).
+`mcp::sends` names the calls that send files or add a folder: `share`, `publish` (not with `unpublish` true), `folders` with action add, and `folder-add` and `share-send` on the command line. The MCP server and `main.rs` pass them to `access::gate_sending` after the `GATED` check; on the command line `publish` is always checked, because `unpublish` is its own command there. The tool descriptions say so, and `agents sync` regenerated tools.md. The MCP instructions now say a newer GitHub release is checked against that release's own SHA256SUMS.txt rather than the catalogue (../core/HASHOUT_LOG.md#send-gate).
 
 ## after v0.72.0 · preferences takes --linux-package {#linux-package}
 - refers-to: src/ops.rs :: `Ctx::from_env`, `preferences` · src/mcp.rs :: the `preferences` tool · src/main.rs :: the help text

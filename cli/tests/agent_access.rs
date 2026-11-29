@@ -115,7 +115,7 @@ fn sharing_publishing_and_adding_a_folder_follow_the_choice() {
         assert!(text.contains("shares or publishes files or adds a folder"), "{text}");
     }
     assert_eq!(replies[3]["result"]["structuredContent"]["folders"], serde_json::json!([]), "{}", replies[3]);
-    for args in [vec!["publish".to_string(), p.clone()], vec!["publish".to_string(), p.clone(), "--unpublish".to_string()], vec!["share".to_string(), f.clone()], vec!["folder-add".to_string(), f.clone()], vec!["folders".to_string(), "--action".to_string(), "add".to_string(), "--path".to_string(), f.clone()]] {
+    for args in [vec!["publish".to_string(), p.clone()], vec!["publish".to_string(), p.clone(), "--unpublish".to_string()], vec!["share".to_string(), f.clone()], vec!["share-send".to_string(), f.clone()], vec!["folder-add".to_string(), f.clone()], vec!["folders".to_string(), "--action".to_string(), "add".to_string(), "--path".to_string(), f.clone()]] {
         let text = refused(&cli(&root).args(&args).output().unwrap());
         assert!(text.contains("only its window can answer"), "{args:?}: {text}");
     }
