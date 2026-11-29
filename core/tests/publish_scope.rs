@@ -23,12 +23,20 @@ fn only_files_inside_a_files_folder_can_be_published() {
     let hidden = projects.join(".hidden/key.txt");
     std::fs::write(&hidden, "kept here").unwrap();
     let climbing = projects.join("../elsewhere/notes.txt");
+    #[cfg(unix)]
+    let linked = projects.join("linked.txt");
+    #[cfg(unix)]
+    std::os::unix::fs::symlink(&outside, &linked).unwrap();
 
     for file in [&outside, &hidden, &climbing] {
         assert!(refused_before_sign_in(&portal, file).contains("is not in one of your folders in Files"), "{}", file.display());
     }
     portal.add_folder(&projects, true, false).unwrap();
-    for file in [&outside, &hidden, &climbing] {
+    #[cfg_attr(not(unix), allow(unused_mut))]
+    let mut after = vec![&outside, &hidden, &climbing];
+    #[cfg(unix)]
+    after.push(&linked);
+    for file in after {
         assert!(refused_before_sign_in(&portal, file).contains("is not in one of your folders in Files"), "{}", file.display());
     }
     assert!(!root.join("shares.json").exists());
