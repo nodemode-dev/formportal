@@ -10,7 +10,8 @@ this repository with its history. The catalogue contract (catalog/, as of formai
 design tokens, icons and marker renderer (design/, as of formai_dev 0.26.0) are copies, GPL-3.0-only;
 formai_dev stays their publisher.
 
-Third-party material:
+Third-party material (the full licence texts of every bundled crate, package and font are in
+THIRD-PARTY-NOTICES.txt):
 
 - Inter typeface, Copyright 2016 The Inter Project Authors (https://github.com/rsms/inter),
   SIL Open Font License 1.1. Shipped as inter-4-var-latin.woff2 in frontend/public/fonts, with its

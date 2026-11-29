@@ -4,6 +4,7 @@ import { pickBridge } from "../../bridge/index.ts";
 import { CATALOG_KEY, UNSIGNED_KEY } from "../../bridge/tauri.ts";
 import type { Extension } from "../registry.ts";
 import { localDay } from "../versions/index.ts";
+import { wireNotices } from "./notices.ts";
 
 const OS: Record<Os, string> = { macos: "macOS", windows: "Windows", linux: "Linux", other: "Unknown" };
 const ARCH: Record<string, string> = { arm64: "ARM64", x86_64: "x86-64" };
@@ -169,5 +170,6 @@ export const settings: Extension = {
       keep(UNSIGNED_KEY, unsigned.checked ? "yes" : "");
       void engine.dispatch("catalog.load");
     });
+    wireNotices(bridge);
   },
 };

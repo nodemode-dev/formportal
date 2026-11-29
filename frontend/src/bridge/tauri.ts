@@ -68,6 +68,7 @@ const steps = async (product: string, channel: Channel, step?: (report: StepRepo
 export const tauriBridge: Bridge = {
   source: "live",
   platform: () => tauri().core.invoke<Platform>("platform"),
+  notices: () => tauri().core.invoke<string>("notices"),
   catalog: () => tauri().core.invoke<Catalog>("catalog", { url: catalogUrl(), allowUnsigned: allowUnsigned() }),
   catalogKept: () => tauri().core.invoke<Catalog>("catalog_kept", { url: catalogUrl(), allowUnsigned: allowUnsigned() }).catch(() => null),
   extensions: () => tauri().core.invoke<ExtensionsView>("extensions", { allowUnsigned: allowUnsigned() }),

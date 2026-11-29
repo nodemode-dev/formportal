@@ -1,6 +1,6 @@
 # Licences · formportal
 
-FormPortal is GPL-3.0-only (LICENSE, NOTICE), as FormPromo, FormMCP and FormSkills are. Everything in it is distributed to people's machines, so the distributed-build rules apply to all of it. Nothing is added to the tree before it is entered here.
+FormPortal is GPL-3.0-only (LICENSE, NOTICE), as FormPromo, FormMCP and FormSkills are. Everything in it is distributed to people's machines, so the distributed-build rules apply to all of it. Nothing is added to the tree before it is entered here. The full licence texts of everything shipped (every Rust crate in Cargo.lock that the desktop app reaches, the npm packages a production build bundles, and every font folder) are in THIRD-PARTY-NOTICES.txt, written by `python3 setup/notices.py` and checked in CI by `python3 setup/notices.py --check`. It ships inside every installer beside LICENSE, NOTICE and this ledger (`bundle.resources`), is compiled into the desktop app, and shows under Preferences, About, Third-party notices.
 
 ## Desktop app
 

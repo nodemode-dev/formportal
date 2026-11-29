@@ -75,6 +75,12 @@ jobs:
       - uses: swatinem/rust-cache@v2
       - name: D-Bus headers for the keychain
         run: sudo apt-get update && sudo apt-get install -y libdbus-1-dev pkg-config
+      - name: Third-party notices cover what ships
+        env:
+          PYTHONDONTWRITEBYTECODE: "1"
+        run: |
+          python3 setup/notices.py --check
+          python3 -m unittest discover -s setup/tests -v
       - name: Engine, command line and family layers
         run: cargo test --locked -p formportal-core -p formportal-cli
       - name: The sealed choice for outside agents, with the stand-in keychain

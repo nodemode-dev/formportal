@@ -9,6 +9,7 @@ import { tauriBridge } from "./tauri.ts";
 export interface Bridge {
   source: Source;
   platform(): Promise<Platform>;
+  notices?(): Promise<string>;
   catalog(): Promise<Catalog>;
   catalogKept(): Promise<Catalog | null>;
   extensions(): Promise<ExtensionsView>;
