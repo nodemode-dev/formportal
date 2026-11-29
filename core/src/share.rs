@@ -409,9 +409,19 @@ impl Portal {
         Ok(report)
     }
 
+    fn in_a_folder(&self, file: &Path) -> Result<bool> {
+        let file = fs::canonicalize(file)?;
+        Ok(self.folders()?.iter().filter_map(|f| fs::canonicalize(&f.path).ok()).any(|folder| {
+            file.strip_prefix(&folder).is_ok_and(|rel| rel.components().all(|c| matches!(c, Component::Normal(n) if !n.to_string_lossy().starts_with('.'))))
+        }))
+    }
+
     pub fn publish(&self, file: &Path) -> Result<Published> {
         if !file.is_file() {
             return Err(CoreError::Invalid(format!("{} is not a file", file.display())));
+        }
+        if !self.in_a_folder(file)? {
+            return Err(CoreError::Invalid(format!("{} is not in one of your folders in Files; only files listed there can be published", file.display())));
         }
         if fs::metadata(file)?.len() > FILE_LIMIT {
             return Err(CoreError::Invalid("files over 100 MB cannot be published as a link".to_string()));
