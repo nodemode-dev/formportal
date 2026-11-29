@@ -440,6 +440,7 @@ impl Portal {
             return Err(CoreError::Invalid(format!("{product:?} {version:?} is not a plain product and version name")));
         }
         let file = download_stepped(artifact, &self.root.join("downloads"), progress, step)?;
+        let _held = crate::state::hold(&self.root)?;
         let base = self.root.join("apps").join(product).join(channel_name(channel));
         let target = base.join(version);
         let staging = base.join(format!("{version}.tmp"));
@@ -647,6 +648,7 @@ impl Portal {
     }
 
     pub fn rollback_stepped(&self, product: &str, channel: Channel, step: &mut dyn FnMut(&'static str, String)) -> Result<Install> {
+        let held = crate::state::hold(&self.root)?;
         let mut state = self.state()?;
         let index = state.position(product, channel).ok_or_else(|| CoreError::NotInstalled(product.to_string()))?;
         let existing = state.installs[index].clone();
@@ -659,6 +661,7 @@ impl Portal {
         let swapped = Install { product: existing.product, channel, current: previous, previous: Some(existing.current) };
         state.installs[index] = swapped.clone();
         state.save(&self.root)?;
+        drop(held);
         step("swap", swapped.previous.as_ref().map(|p| p.version.clone()).unwrap_or_default());
         if older {
             self.hold(product, channel)?;
@@ -669,6 +672,7 @@ impl Portal {
     }
 
     pub fn uninstall(&self, product: &str, channel: Channel) -> Result<()> {
+        let held = crate::state::hold(&self.root)?;
         let mut state = self.state()?;
         let index = state.position(product, channel).ok_or_else(|| CoreError::NotInstalled(product.to_string()))?;
         let base = self.root.join("apps").join(product).join(channel_name(channel));
@@ -681,6 +685,7 @@ impl Portal {
         }
         state.installs.remove(index);
         state.save(&self.root)?;
+        drop(held);
         let _ = self.set_later(product, channel, false);
         Ok(())
     }

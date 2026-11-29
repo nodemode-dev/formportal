@@ -273,3 +273,30 @@ fn a_link_that_climbs_through_another_link_is_refused() {
     let refused = Portal::new(root.path()).install(APP, Channel::Stable, "1.0.0", &artifact, &mut quiet());
     assert!(matches!(refused, Err(CoreError::Archive(_))), "{refused:?}");
 }
+
+#[test]
+fn installs_and_removals_wait_for_one_another_across_processes() {
+    let _env = no_policy();
+    let server = Server::start();
+    let root = Scratch::new("held");
+    let portal = Portal::new(root.path());
+    portal.install(APP, Channel::Stable, "1.0.0", &release(&server, "1.0.0"), &mut quiet()).unwrap();
+    portal.install(APP, Channel::Stable, "1.1.0", &release(&server, "1.1.0"), &mut quiet()).unwrap();
+    let held = formportal_core::state::hold(root.path()).unwrap();
+    let (done, finished) = std::sync::mpsc::channel();
+    let other = root.path().to_path_buf();
+    let later = release(&server, "1.2.0");
+    let worker = std::thread::spawn(move || {
+        let portal = Portal::new(&other);
+        let back = portal.rollback(APP, Channel::Stable).map(|i| i.current.version);
+        let up = portal.install(APP, Channel::Stable, "1.2.0", &later, &mut |_, _| {}).map(|i| i.current.version);
+        let gone = portal.uninstall(APP, Channel::Stable);
+        done.send(()).unwrap();
+        (back.unwrap(), up.unwrap(), gone.is_ok())
+    });
+    assert!(finished.recv_timeout(std::time::Duration::from_millis(400)).is_err(), "nothing changed while another process held the record");
+    assert_eq!(portal.state().unwrap().get(APP, Channel::Stable).unwrap().current.version, "1.1.0");
+    drop(held);
+    assert_eq!(worker.join().unwrap(), ("1.0.0".to_string(), "1.2.0".to_string(), true));
+    assert!(portal.state().unwrap().installs.is_empty());
+}
