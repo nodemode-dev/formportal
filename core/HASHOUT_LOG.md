@@ -15,6 +15,8 @@ Kind: fix · logged 2026-11-29.
 
 **The catalogue cannot hold a release back itself.** `Catalog::from_json` clears `held_back` on every product; only discovery sets it. `publisher_keys` is optional and empty in today's catalogue: formai_dev's schema copy in `catalog/` does not list it yet, so until it does, the catalogue key is the only one in use.
 
+**Strict checks.** `signature::verify` skips a key of small order (`VerifyingKey::is_weak`) and checks with `verify_strict`. Such a key matches signatures its holder never made, and `publisher_keys` brings keys from many publishers into the list, so a listed key of that kind must not vouch for a release. Signatures made by a real key pass both checks, so every existing catalogue, font, media, learning and extension signature still verifies.
+
 **Extension changes.** `access::gate_extensions` reads the same sealed choice as `gate` with its own wording (installs, turns on or off or removes an extension). The command line and the MCP server call it for every extension change (../cli/HASHOUT_LOG.md#signed-releases); the window does not.
 
 ## after v0.73.2 · sending files follows the outside-agents choice, publishing stays inside Files, installs take turns {#send-gate}

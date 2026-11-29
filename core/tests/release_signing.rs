@@ -163,3 +163,21 @@ fn a_catalogue_cannot_name_a_held_back_release_itself() {
     let catalog = Catalog::from_json(&text).unwrap();
     assert!(catalog.product("formdemo").unwrap().held_back.is_none());
 }
+
+#[test]
+fn a_listed_publisher_key_of_small_order_does_not_vouch_for_a_release() {
+    use base64::Engine;
+    let _env = env_lock();
+    let mut point = [0u8; 32];
+    point[0] = 1;
+    let listed = [base64::engine::general_purpose::STANDARD.encode(point)];
+    let setup = setup(&listed, true);
+    let mut signature = [0u8; 64];
+    signature[0] = 1;
+    setup.server.put("/test/formdemo/releases/download/v1.1.0/SHA256SUMS.txt.sig", base64::engine::general_purpose::STANDARD.encode(signature));
+    let root = Scratch::new("release-small-order");
+    let catalog = Portal::new(root.path()).catalog(&setup.url, false).unwrap();
+    assert_eq!(stable(&catalog), "1.0.0");
+    assert_eq!(catalog.product("formdemo").unwrap().held_back.as_ref().map(|h| h.signature.as_str()), Some("untrusted"));
+    clear_env();
+}
