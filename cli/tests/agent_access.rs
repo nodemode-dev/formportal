@@ -163,3 +163,69 @@ fn a_choice_the_window_allowed_lets_the_agent_through() {
     assert_eq!(std::fs::read_to_string(root.join("agent-access.json")).unwrap(), saved);
     let _ = std::fs::remove_dir_all(&root);
 }
+
+fn installed_extension(root: &Path) -> PathBuf {
+    let dir = root.join("extensions/formvis/demo-look/1.0.0");
+    std::fs::create_dir_all(&dir).unwrap();
+    let record = serde_json::json!({ "extensions": [{
+        "id": "demo-look", "name": "Demo look", "product": "formvis", "kind": "look", "version": "1.0.0", "sha256": "0".repeat(64),
+        "source": "catalogue", "signed_by": "demo", "native": false, "permissions": [], "enabled": true, "path": dir
+    }] });
+    std::fs::write(root.join("extensions/installed.json"), record.to_string()).unwrap();
+    dir
+}
+
+#[test]
+fn extensions_from_the_index_follow_the_choice_like_a_package_file() {
+    let root = scratch("ext-index");
+    let dir = installed_extension(&root);
+    let record = std::fs::read_to_string(root.join("extensions/installed.json")).unwrap();
+    let index = root.join("no-index.json").to_string_lossy().into_owned();
+    let mcp_calls = [
+        call_with(1, "extension_install", serde_json::json!({ "id": "demo-look", "extensions_source": index })),
+        call_with(2, "extension_enable", serde_json::json!({ "product": "formvis", "id": "demo-look", "enabled": false })),
+        call_with(3, "extension_remove", serde_json::json!({ "product": "formvis", "id": "demo-look" })),
+    ];
+    let cli_calls: [&[&str]; 3] = [
+        &["extension-install", "--id", "demo-look", "--extensions-source", &index],
+        &["extension-enable", "--product", "formvis", "--id", "demo-look", "--enabled", "false"],
+        &["extension-remove", "--product", "formvis", "--id", "demo-look"],
+    ];
+    for (choice, wording) in [(None, "asks before an outside agent installs, turns on or off or removes an extension"), (Some(UNSEALED_BLOCKED), "outside agents are blocked from installing, turning on or off and removing extensions")] {
+        if let Some(text) = choice {
+            std::fs::write(root.join("agent-access.json"), text).unwrap();
+        }
+        let replies = mcp(&root, &mcp_calls);
+        assert_eq!(replies.len(), 3);
+        for (reply, action) in replies.iter().zip(["extension_install", "extension_enable", "extension_remove"]) {
+            let text = reply["result"]["content"][0]["text"].as_str().unwrap();
+            assert_eq!(reply["result"]["isError"], serde_json::json!(true), "{reply}");
+            assert!(text.starts_with(&format!("{action} was refused")), "{text}");
+            assert!(text.contains(wording), "{text}");
+        }
+        for args in cli_calls {
+            let text = refused(&cli(&root).args(args).output().unwrap());
+            assert!(text.starts_with(&format!("{} was refused", args[0])), "{args:?}: {text}");
+            assert!(text.contains(wording), "{args:?}: {text}");
+        }
+        assert!(dir.is_dir(), "a refused remove took the extension away");
+        assert_eq!(std::fs::read_to_string(root.join("extensions/installed.json")).unwrap(), record, "a refused change touched the record");
+    }
+    let _ = std::fs::remove_dir_all(&root);
+}
+
+#[cfg(feature = "seal-stand-in")]
+#[test]
+fn an_allowed_choice_lets_extension_changes_through() {
+    let _turn = STAND_IN.lock().unwrap_or_else(|held| held.into_inner());
+    let root = scratch("ext-index-allowed");
+    let key = root.join("stand-in.key");
+    std::env::set_var("FORMPORTAL_SEAL_STAND_IN", &key);
+    formportal_core::access::set(&root, formportal_core::access::Choice::Allowed).unwrap();
+    installed_extension(&root);
+    let out = cli(&root).env("FORMPORTAL_SEAL_STAND_IN", &key).args(["extension-enable", "--product", "formvis", "--id", "demo-look", "--enabled", "false"]).output().unwrap();
+    assert!(out.status.success(), "{}", String::from_utf8_lossy(&out.stderr));
+    let record = std::fs::read_to_string(root.join("extensions/installed.json")).unwrap();
+    assert!(record.contains("\"enabled\": false"), "{record}");
+    let _ = std::fs::remove_dir_all(&root);
+}

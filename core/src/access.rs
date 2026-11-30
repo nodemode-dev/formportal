@@ -183,6 +183,10 @@ pub fn gate(root: &Path, action: &str) -> Result<()> {
     refuse_unless_allowed(root, action, "installing, updating, rolling back or removing apps", "installs, updates, rolls back or removes an app")
 }
 
+pub fn gate_extensions(root: &Path, action: &str) -> Result<()> {
+    refuse_unless_allowed(root, action, "installing, turning on or off and removing extensions", "installs, turns on or off or removes an extension")
+}
+
 pub fn gate_sending(root: &Path, action: &str) -> Result<()> {
     refuse_unless_allowed(root, action, "sharing or publishing files and adding folders", "shares or publishes files or adds a folder")
 }

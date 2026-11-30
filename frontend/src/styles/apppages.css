@@ -50,7 +50,8 @@
 }
 
 .chips > .chip-size:has([data-field="size"]:empty),
-.facts dl > .facts-size:has([data-field="size"]:empty) {
+.facts dl > .facts-size:has([data-field="size"]:empty),
+.facts dl > .facts-held:has([data-field="held"]:empty) {
   display: none;
 }
 

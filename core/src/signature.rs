@@ -1,5 +1,5 @@
 use base64::Engine;
-use ed25519_dalek::{Signature, Verifier, VerifyingKey};
+use ed25519_dalek::{Signature, VerifyingKey};
 
 use crate::error::{CoreError, Result};
 
@@ -43,7 +43,10 @@ pub fn verify(body: &[u8], signature: &str, keys: &[String]) -> Result<()> {
         let Some(bytes) = decode(key) else { continue };
         let Ok(array) = <[u8; 32]>::try_from(bytes.as_slice()) else { continue };
         let Ok(verifying) = VerifyingKey::from_bytes(&array) else { continue };
-        if verifying.verify(body, &signature).is_ok() {
+        if verifying.is_weak() {
+            continue;
+        }
+        if verifying.verify_strict(body, &signature).is_ok() {
             return Ok(());
         }
     }
