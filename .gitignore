@@ -7,3 +7,4 @@ release-dist/
 release-updater.json
 .DS_Store
 .env
+__pycache__/

@@ -2647,6 +2647,26 @@ html[data-launch="included"] .nav-item[data-route-to="included"] {
   line-height: 1.45;
 }
 
+.prefs-notices summary {
+  color: var(--text-secondary);
+  font-size: 12.5px;
+  cursor: pointer;
+}
+
+.prefs-notices-text {
+  block-size: 320px;
+  margin: var(--space-2) 0 0;
+  padding: 10px 12px;
+  overflow: auto;
+  border: 1px solid var(--border-light);
+  border-radius: var(--radius-md);
+  background: var(--bg-primary);
+  color: var(--text-muted);
+  font: 11px/1.5 var(--font-mono);
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
 .cv-prefs-dlg .menu-check {
   min-block-size: var(--prefs-ctl);
   padding-block: var(--space-1);
