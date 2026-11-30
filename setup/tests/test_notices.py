@@ -81,6 +81,10 @@ class NoticesTest(unittest.TestCase):
         write(os.path.join(self.repo, "frontend", "public", "fonts", "OFL.txt"), OFL)
         write(os.path.join(self.repo, "demo", "fonts", "Sample.woff2"), "face")
         write(os.path.join(self.repo, "demo", "fonts", "OFL.txt"), OFL)
+        self.kept_ryu = os.path.join(self.repo, "setup", "licence_texts", "ryu-1.0.20")
+        write(os.path.join(self.kept_ryu, "LICENSE-APACHE"), "Apache License\nVersion 2.0, January 2004\n")
+        write(os.path.join(self.kept_ryu, "SOURCE.txt"), "Upstream licence files for this package.\n"
+              "Repository: https://example.org/ryu\nRef: 0123abcd\nFiles:\n  LICENSE-APACHE: https://example.org/ryu/LICENSE-APACHE\n")
         self.env = mock.patch.dict(os.environ, {"CARGO_HOME": self.cargo_home, "CARGO": os.path.join(self.base, "no-cargo")})
         self.env.start()
 
@@ -107,11 +111,35 @@ class NoticesTest(unittest.TestCase):
         self.assertEqual(notices.check(self.repo), [])
 
     def test_a_crate_without_licence_files_keeps_its_spdx_id_and_repository(self) -> None:
+        shutil.rmtree(self.kept_ryu)
         text = self.generate()
         ryu = text.split("crate: ryu 1.0.20", 1)[1].split(notices.RULE, 1)[0]
         self.assertIn("Licence: Apache-2.0 OR BSL-1.0", ryu)
         self.assertIn("Source: https://example.org/ryu", ryu)
         self.assertIn("carries no licence file", ryu)
+
+    def test_a_crate_without_licence_files_takes_the_kept_upstream_text_and_names_its_source(self) -> None:
+        text = self.generate()
+        ryu = text.split("crate: ryu 1.0.20", 1)[1].split(notices.RULE, 1)[0]
+        self.assertIn("Apache License", ryu)
+        self.assertIn("taken from https://example.org/ryu at 0123abcd", ryu)
+        self.assertIn("setup/licence_texts/ryu-1.0.20", ryu)
+        self.assertNotIn("SOURCE.txt ]]", ryu)
+        self.assertEqual(notices.check(self.repo), [])
+
+    def test_a_reconstructed_text_says_so(self) -> None:
+        write(os.path.join(self.kept_ryu, "SOURCE.txt"), "No licence file exists upstream for this package.\n"
+              "Declared licence: Apache-2.0\nStandard text: spdx/license-list-data v3.29.0\n")
+        ryu = self.generate().split("crate: ryu 1.0.20", 1)[1].split(notices.RULE, 1)[0]
+        self.assertIn("reconstructed from the SPDX Apache-2.0 text (spdx/license-list-data v3.29.0)", ryu)
+
+    def test_check_fails_for_a_crate_without_text_or_a_kept_text_that_no_longer_ships(self) -> None:
+        shutil.rmtree(self.kept_ryu)
+        self.generate()
+        write(os.path.join(self.repo, "setup", "licence_texts", "gone-0.1.0", "SOURCE.txt"), "Ref: x\n")
+        self.assertEqual(notices.check(self.repo), [
+            "crate ryu 1.0.20: no licence text; add its upstream files under setup/licence_texts/",
+            "setup/licence_texts/gone-0.1.0 is kept for a crate that no longer ships"])
 
     def test_identical_texts_are_printed_once_and_read_back(self) -> None:
         text = self.generate()

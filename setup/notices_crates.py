@@ -10,6 +10,7 @@ from typing import Dict, List, Optional, Tuple
 ROOT_CRATE = "formportal"
 LICENCE_PREFIXES = ("LICENSE", "LICENCE", "COPYING", "NOTICE", "COPYRIGHT", "UNLICENSE", "AUTHORS")
 Crate = Tuple[str, str]
+SOURCE_FILE = "SOURCE.txt"
 
 
 def locked_crates(lock_path: str, root_crate: str = ROOT_CRATE) -> List[Crate]:
@@ -86,3 +87,44 @@ def _licence_files(folder: str, named: Optional[str]) -> List[Tuple[str, str]]:
         with open(os.path.join(folder, name), "r", encoding="utf-8", errors="replace") as handle:
             files.append((name, handle.read()))
     return files
+
+
+def vendored_texts(texts_root: str, crate: Crate) -> Optional[Tuple[List[Tuple[str, str]], str]]:
+    """The licence files kept in setup/licence_texts/<name>-<version>/ for a crate that publishes none, and where they came from."""
+    folder = os.path.join(texts_root, f"{crate[0]}-{crate[1]}")
+    source_path = os.path.join(folder, SOURCE_FILE)
+    if not os.path.isfile(source_path):
+        return None
+    files = []
+    for name in sorted(os.listdir(folder)):
+        if name != SOURCE_FILE and os.path.isfile(os.path.join(folder, name)):
+            with open(os.path.join(folder, name), "r", encoding="utf-8", errors="replace") as handle:
+                files.append((name, handle.read()))
+    with open(source_path, "r", encoding="utf-8", errors="replace") as handle:
+        source = handle.read()
+    return (files, _vendored_note(source, f"setup/licence_texts/{crate[0]}-{crate[1]}")) if files else None
+
+
+def _source_fields(source: str) -> Dict[str, str]:
+    fields: Dict[str, str] = {}
+    for line in source.splitlines():
+        if ": " in line and not line.startswith(" "):
+            key, value = line.split(": ", 1)
+            fields.setdefault(key.strip(), value.strip())
+    return fields
+
+
+def _vendored_note(source: str, rel: str) -> str:
+    fields = _source_fields(source)
+    if fields.get("Ref"):
+        where = f"{fields.get('Repository', 'its repository')} at {fields['Ref']}"
+        folder = fields.get("Package folder in the repository")
+        origin = f"taken from {where}" + (f" (package folder {folder})" if folder else "")
+    elif fields.get("Standard text"):
+        holders = fields.get("Copyright holders named in the metadata")
+        origin = (f"reconstructed from the SPDX {fields.get('Declared licence', 'licence')} text "
+                  f"({fields['Standard text']})" + (f" with the holders {holders}" if holders else ""))
+    else:
+        origin = "taken from the source recorded beside it"
+    return (f"The published crate carries no licence file; the text below was {origin}. It is kept in {rel}, "
+            f"whose {SOURCE_FILE} records where each file came from.")
