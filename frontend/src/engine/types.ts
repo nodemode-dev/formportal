@@ -40,6 +40,13 @@ export interface Product {
   state: ProductState;
   agents?: { mcp: boolean; skills: boolean };
   channels: Partial<Record<Channel, Release>>;
+  held_back?: HeldBack;
+}
+
+export interface HeldBack {
+  version: string;
+  signature: "missing" | "untrusted";
+  why: string;
 }
 
 export interface Catalog {

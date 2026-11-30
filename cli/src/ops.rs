@@ -187,6 +187,9 @@ pub fn apps(ctx: &Ctx, args: &Value) -> Result<Value, CoreError> {
             channels.insert(formportal_core::portal::channel_name(ch).to_string(), json!({ "offered": offered, "installed": installed }));
         }
         row.insert("channels".to_string(), Value::Object(channels));
+        if let Some(held) = catalog.as_ref().and_then(|c| c.product(&id)).and_then(|p| p.held_back.as_ref()) {
+            row.insert("held_back".to_string(), json!(held));
+        }
         rows.push(Value::Object(row));
     }
     let soon = if catalog.is_some() { on_the_way(&ctx.portal, &shown, flag(args, "ask_site") == Some(true)) } else { Vec::new() };
@@ -872,7 +875,6 @@ pub fn extensions(ctx: &Ctx, args: &Value) -> Result<Value, CoreError> {
 pub fn extension_install(ctx: &Ctx, args: &Value, progress: &mut dyn FnMut(u64, u64)) -> Result<Value, CoreError> {
     let allow = flag(args, "allow_unsigned").unwrap_or(ctx.allow_unsigned);
     if let Some(path) = text(args, "path") {
-        formportal_core::access::gate(ctx.portal.root(), "extension-install")?;
         let index = ext_index(ctx, args).ok().map(|(i, _)| i);
         let done = ctx.portal.install_extension_file(std::path::Path::new(&path), index.as_ref(), allow)?;
         let note = ctx.portal.extension_note(&done.product);

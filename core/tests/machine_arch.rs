@@ -96,6 +96,8 @@ fn catalog_with(channel: Release) -> Catalog {
         state: ProductState::Live,
         agents: None,
         channels: BTreeMap::from([(Channel::Stable, latest)]),
+        publisher_keys: Vec::new(),
+        held_back: None,
     };
     Catalog { format: "formai-catalog".into(), format_version: 1, generated: String::new(), origin: String::new(), fixture: true, products: vec![product] }
 }

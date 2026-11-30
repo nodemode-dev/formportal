@@ -44,6 +44,7 @@ The block list names extensions, or single versions, that must not run. A blocke
 | ... is on form.ext-registry's block list: (reason) | the registry blocked this extension or version | do not install it; wait for a fixed version |
 | ... stays off: it is on form.ext-registry's block list | you tried to turn on a blocked extension | the same |
 | ... carries no publisher signature; only the developer setting installs it | an index entry without a publisher signature | install only for development, with the developer setting |
+| extension-install, extension-enable or extension-remove was refused: FormPortal asks before an outside agent installs, turns on or off or removes an extension (or: outside agents are blocked from ...) | an agent or the command line asked, and the choice in Preferences, Apps, Outside agents is Ask or Blocked | make the change in the window's Extensions, or choose Allowed there |
 | (your organisation) does not allow extensions / extensions installed from a file | a policy on a managed computer | ask whoever manages the computer (Preferences, About shows who) |
 
 ## After installing

@@ -287,6 +287,17 @@ pub struct Product {
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub agents: Option<ProductAgents>,
     pub channels: BTreeMap<Channel, Release>,
+    #[serde(default, skip_serializing_if = "Vec::is_empty")]
+    pub publisher_keys: Vec<String>,
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub held_back: Option<HeldBack>,
+}
+
+#[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
+pub struct HeldBack {
+    pub version: String,
+    pub signature: String,
+    pub why: String,
 }
 
 #[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
@@ -414,12 +425,15 @@ impl Release {
 
 impl Catalog {
     pub fn from_json(text: &str) -> Result<Self, CatalogError> {
-        let catalog: Catalog = serde_json::from_str(text).map_err(CatalogError::Parse)?;
+        let mut catalog: Catalog = serde_json::from_str(text).map_err(CatalogError::Parse)?;
         if catalog.format != CATALOG_FORMAT {
             return Err(CatalogError::Format(catalog.format));
         }
         if catalog.format_version != CATALOG_FORMAT_VERSION {
             return Err(CatalogError::FormatVersion(catalog.format_version));
+        }
+        for product in &mut catalog.products {
+            product.held_back = None;
         }
         Ok(catalog)
     }
