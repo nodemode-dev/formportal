@@ -43,7 +43,7 @@
   "plugins": {
     "updater": {
       "pubkey": "",
-      "endpoints": ["https://dl.formai.studio/formportal/updates/latest.json"]
+      "endpoints": ["https://dl.formai.tools/formportal/updates/latest.json", "https://dl.formai.studio/formportal/updates/latest.json"]
     },
     "deep-link": {
       "desktop": {
