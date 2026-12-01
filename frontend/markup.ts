@@ -72,19 +72,19 @@ const CATEGORIES: [string, string][] = [
   ["tools", "Tooling & Utilities Apps"],
 ];
 const CATEGORY: Record<string, string> = {
-  formvis: "image", formlit: "image", formref: "image",
+  formvis: "image", formlit: "image", formref: "image", formcraft: "image",
   formdesign: "design", formpath: "design",
-  formmd: "document", formtxt: "document", formcel: "document", formpdf: "document", formslide: "document",
+  formmd: "document", formtxt: "document", formcel: "document", formpdf: "document", formslide: "document", formledger: "document", formcite: "document",
   formcut: "video", formvfx: "video", formencoder: "video",
   formwav: "audio",
   formsculpt: "3d", formsurface: "3d", formfabric: "3d",
-  formcad: "3d",
-  formmorpheus: "video",
+  formcad: "3d", formrig: "3d",
+  formmorpheus: "video", formpromo: "video", formrec: "video",
   formweb: "web",
   formpublisher: "web",
-  formext: "code", formsubstrate: "code",
-  format: "agentic", formmcp: "agentic", formskills: "agentic",
-  formdam: "tools", formtools: "tools", formtray: "tools",
+  formext: "code", formsubstrate: "code", formnet: "code",
+  format: "agentic", formmcp: "agentic", formskills: "agentic", formslot: "agentic",
+  formdam: "tools", formtools: "tools", formtray: "tools", formbench: "tools",
 };
 const CATEGORY_FALLBACK = "tools";
 const ALIAS: Record<string, string> = { formportal: "formai", formdeck: "formslide", formskill: "formskills" };
