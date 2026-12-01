@@ -2,7 +2,7 @@
 
 Living log for demo 3. Source files stay comment-free; what they would have said lives here.
 
-Built against: v0.74.0 · 2026-12-01 (not rebuilt for v0.74.1; the Preferences line moved to 0.74.1 by hand, see ../../demo/HASHOUT_LOG.md)
+Built against: v0.74.0 · 2026-12-01 (not rebuilt for v0.74.1 or v0.75.0; the Preferences line moved to 0.75.0 by hand, see ../../demo/HASHOUT_LOG.md)
 
 ## Rebuilt after v0.73.2 {#rebuild-0-74-0}
 - refers-to: demos/library/index.html, demos/library/assets/library.js, demos/library/assets/style.css, demos/library/apps/formledger*.webp, formcite*.webp

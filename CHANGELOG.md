@@ -2,6 +2,10 @@
 
 FormPortal's own release notes. Each Form app publishes its own; FormPortal shows them under Details.
 
+## v0.75.0 · 2026-12-01
+
+The first published release since v0.73.2. It holds everything listed under v0.74.1 and v0.74.0 below, which were not published on their own.
+
 ## v0.74.1 · 2026-12-01
 
 ### Changed
