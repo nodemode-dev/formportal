@@ -2,6 +2,29 @@
 
 FormPortal's own release notes. Each Form app publishes its own; FormPortal shows them under Details.
 
+## v0.74.0 · 2026-12-01
+
+### Added
+
+- FormLedger (books for a small company) and FormCite (a reference library that cites into the app you write in) are in FormPortal, with their own icons and pages, and FormREC is listed as available. Each shows on Apps and Home as soon as its release is in the catalogue.
+- Home's upcoming apps section is now called Buffering... and follows the new dates. 1 December is FormREC, FormLedger and FormCite. 5 December is FormBench and two more apps, and 9 December is three more. 13 December shows 1 app, still sealed. With a supporter code the names show: FormBench, FormBlocks and FormShot on 5 December; FormSocial, FormSplat and FormField.io on 9 December.
+- Leave a Review, a tile beside Request a new Form App, opens the formai.studio reviews page in your browser.
+- Help is in the top bar, between Notifications and Preferences, and GitHub joins the links at the foot of the side panel.
+- Preferences, About has Third-party notices: the licence text of every component that ships inside FormPortal, shown when you open the section.
+
+### Changed
+
+- The cards in Buffering... are all the same height, Request a new Form App and Leave a Review included. They are taller while supporter names are shown, so that three names fit in every card.
+
+### Fixed
+
+- Apps puts every newer app in the section that matches what it does, instead of under Tooling & Utilities. FormCraft is under Image Editor Apps; FormLedger and FormCite under Document Editor Apps; FormPromo and FormREC under Video Editor Apps; FormRig under 3D Editor Apps; FormNET under Code Editor Apps; FormSlot under Agentic Apps. FormDAM, FormTools, FormTray and FormBench stay under Tooling & Utilities.
+- Every app has its own colour in the window again. FormPromo, FormNET, FormCAD, FormCraft, FormFabric, FormMorpheus, FormRig, FormSlot, FormTools, FormSubstrate, FormPublisher and FormREC showed in a plain cream or grey in their name, version pill, cards and dock tile; they now take their colours, and every app uses the same colour as on formai.studio. The three demos inside FormPortal show the colours too.
+- A newer release on an app's GitHub page is offered only when its checksums are signed by the catalogue's key or by a key the catalogue lists for that app. Otherwise the app's page lists it under "Newer on GitHub" with the reason, and it is not installed.
+- When outside agents are set to Ask or Blocked, an agent or the command line can no longer share, publish, add a folder, send a shared folder's changes again, or install, turn on, turn off or remove an extension. It is told to ask you to do it in the window. The window itself is unchanged.
+- A public link is made only for a file inside one of your Files folders, and never for a file that a link inside such a folder points to elsewhere.
+- Two FormPortal processes installing at the same time (the window and the command line, for example) take turns, so one no longer removes a version the other has just put in place.
+
 ## v0.73.2 · 2026-11-26
 
 ### Fixed

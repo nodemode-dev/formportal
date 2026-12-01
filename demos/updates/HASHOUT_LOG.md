@@ -2,7 +2,7 @@
 
 Living log for demo 2. Source files stay comment-free; what they would have said lives here.
 
-Built against: v0.73.2 · 2026-11-26
+Built against: v0.74.0 · 2026-12-01
 
 ## Rebuilt after v0.73.2 {#rebuild-0-74-0}
 - refers-to: demos/updates/index.html, demos/updates/assets/portal.js, demos/updates/assets/style.css, demos/updates/apps/formledger*.webp, formcite*.webp
