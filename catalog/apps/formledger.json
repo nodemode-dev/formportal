@@ -1,0 +1,271 @@
+{
+  "id": "formledger",
+  "name": "FormLedger",
+  "version": "0.15.0",
+  "repo": "https://github.com/nodemode-dev/formledger",
+  "kind": "Books for a small company",
+  "title": "sales, purchases, payments and stock in one ledger",
+  "summary": "Books for a small company: sales, purchases, payments and stock in one ledger, from the FormAI family of apps. Every document posts to shared ledgers for money and stock, and a command line drives the same books. Runs locally. Free and open-source under Apache-2.0.",
+  "lede": "FormLedger keeps a small company's books on your own computer. Every sale, purchase, payment and stock movement is a numbered document that posts to a general ledger and a stock ledger, and a trial balance and the stock check say whether the books agree. The window, a command line and an HTTP API drive the same books.",
+  "replaces": "",
+  "project": "",
+  "runs_on": "macOS 12 or newer, Windows and Linux",
+  "checks": [
+    "Runs the selling chain from quote to order, invoice and payment, and the buying chain from order to receipt, bill and payment, each a numbered document that posts to the ledger.",
+    "Keeps a stock ledger valued at moving average cost, with goods receipts into a warehouse and delivery notes that take stock out and post its cost.",
+    "Encrypts the database at rest when it has a key; the desktop app makes its own key and asks the owner to back it up.",
+    "Keeps the books on your computer: the server answers this computer only, and the window loads nothing from another host."
+  ],
+  "facts": [
+    {
+      "dt": "Server",
+      "dd": "Go; one process is the only writer to the database, and amounts are whole numbers of a currency's minor unit, never floats"
+    },
+    {
+      "dt": "Window",
+      "dd": "Vanilla TypeScript and Vite with no UI framework, embedded in the server binary, in a Tauri 2 desktop shell"
+    },
+    {
+      "dt": "Roles",
+      "dd": "Owner, accountant, sales, purchasing, stock and viewer, with an audit trail the database will not let anyone edit"
+    },
+    {
+      "dt": "Figures out",
+      "dd": "CSV of every list and report, PDFs of documents and statements, and a read-only SQLite snapshot of the books"
+    }
+  ],
+  "chapters": [
+    {
+      "id": "documents",
+      "kicker": "Whole chains",
+      "title": "Every sale and purchase is a document",
+      "text": "Quote, order, invoice and payment on the selling side; order, receipt, bill and payment on the buying side. Sales and purchase documents share one form with a grid of lines, and each posts to the general ledger and the stock ledger.",
+      "shot": "editor"
+    },
+    {
+      "id": "reports",
+      "kicker": "One ledger",
+      "title": "Books that say whether they agree",
+      "text": "Trial balance, general ledger, profit and loss, balance sheet, receivables and payables aging, and stock balance and value all read from the same ledgers. A chart of accounts, fiscal years and period locks sit under them, and journal entries post and cancel by reversal.",
+      "shot": "report"
+    },
+    {
+      "id": "start",
+      "kicker": "New in 0.15.0",
+      "title": "Home, Preferences and a menu bar",
+      "text": "FormLedger 0.15.0 adds a Home start screen and Preferences. The menu bar (File, Edit, View, Go, Window, Help) is drawn in the window on Windows and Linux and is the system menu on macOS, and the View menu opens the agent dock.",
+      "shot": "home"
+    }
+  ],
+  "features": [
+    {
+      "id": "ledger",
+      "icon": "book",
+      "title": "The ledger core",
+      "text": "A chart of accounts, fiscal years and period locks, and journal entries that post and cancel by reversal.",
+      "bullets": [
+        "Trial balance, general ledger, profit and loss and balance sheet",
+        "Receivables and payables aging, and stock balance and value",
+        "Amounts are whole numbers of a currency's minor unit, never floats"
+      ],
+      "shot": "report"
+    },
+    {
+      "id": "selling",
+      "icon": "tag",
+      "title": "Selling",
+      "text": "Customers, items and tax rates, then a quote, an order and an invoice that posts to the ledger.",
+      "bullets": [
+        "Payments with part payment, and receivables aging",
+        "Document templates, built-in and your own, from the Templates screen",
+        "A line with no item posts to a named account, shown on the line before you save"
+      ],
+      "shot": "editor"
+    },
+    {
+      "id": "buying",
+      "icon": "box",
+      "title": "Buying",
+      "text": "Suppliers, purchase orders, goods receipts into a warehouse, purchase invoices and payments made.",
+      "bullets": [
+        "Payables aging",
+        "A payment lists the party's open invoices; what is left over stays on account"
+      ],
+      "shot": ""
+    },
+    {
+      "id": "stock",
+      "icon": "layers",
+      "title": "Stock",
+      "text": "A stock ledger valued at moving average cost.",
+      "bullets": [
+        "Goods receipts into a warehouse",
+        "Delivery notes that take stock out and post its cost",
+        "Stock balance and value, with the check against the books"
+      ],
+      "shot": ""
+    },
+    {
+      "id": "dashboards",
+      "icon": "grid",
+      "title": "Dashboards",
+      "text": "Four tiles (revenue, expenses, profit, cash) with a sparkline and the change on the period before, and six charts.",
+      "bullets": [
+        "Revenue and expenses by month, profit, cash, receivables and payables, top customers and top items",
+        "Each chart has a data table for screen readers",
+        "docs/ledger/dashboards.md says where every number comes from"
+      ],
+      "shot": ""
+    },
+    {
+      "id": "figures-out",
+      "icon": "export",
+      "title": "Taking figures out",
+      "text": "CSV of every list and report, PDFs of documents and statements, and a read-only SQLite snapshot of the books.",
+      "bullets": [
+        "PDFs of quotes, orders, invoices, purchase documents and customer statements",
+        "FormTxt templates for every printable document, in Letter and A4",
+        "Write snapshot in the menu bar and the command palette, for the owner"
+      ],
+      "shot": ""
+    },
+    {
+      "id": "people",
+      "icon": "shield",
+      "title": "People, audit and encryption",
+      "text": "Every user has one of six roles, the owner invites the others, and an audit trail records who did what.",
+      "bullets": [
+        "Owner, accountant, sales, purchasing, stock and viewer",
+        "Encryption at rest with a key; formledger encrypt converts an existing ledger",
+        "The desktop app makes its own key and shows a notice until the owner has backed it up"
+      ],
+      "shot": ""
+    },
+    {
+      "id": "window",
+      "icon": "apps",
+      "title": "The window",
+      "text": "A list for every document type, one form with a line grid for sales and purchase documents, and a command palette that reaches every screen.",
+      "bullets": [
+        "Light, dark or system theme",
+        "From 0.15.0, a Home start screen and Preferences",
+        "From 0.15.0, a menu bar in the window on Windows and Linux and the system menu on macOS"
+      ],
+      "shot": "preferences"
+    },
+    {
+      "id": "agents",
+      "icon": "terminal",
+      "title": "Command line and agent dock",
+      "text": "The command line is a client of the running server and never opens the database; it prints JSON, or a table with --table.",
+      "bullets": [
+        "./formledger cli --help lists every command, with an app token in FORMLEDGER_TOKEN",
+        "From 0.15.0 the agent dock, opened from the View menu, runs a shell or an agent program installed on your computer",
+        "No MCP server yet: an agent drives the books through the command line"
+      ],
+      "shot": ""
+    }
+  ],
+  "parity": {
+    "against": "",
+    "summary": ""
+  },
+  "docs": {
+    "requirements": [
+      "Go 1.26",
+      "Node 22",
+      "Rust and the Tauri 2 system packages, only for the desktop shell"
+    ],
+    "install": "git clone https://github.com/nodemode-dev/formledger.git\ncd formledger\n./formledger_oc_install\nWindows: formledger_oc_install.bat",
+    "run": "./formledger\nWindows: formledger.bat",
+    "desktop": "./formledger desktop dev opens the desktop window with the server just compiled; ./build_app --server-only compiles bin/formledger with the web client inside.",
+    "agents": "The command line is a client of the running server: ./formledger cli --help lists every command, and it needs an app token in FORMLEDGER_TOKEN (./formledger cli token says how to make one). FormLedger has no MCP server yet.",
+    "topics": [
+      {
+        "title": "Ports",
+        "text": "The server listens on 127.0.0.1:8340 (FORMLEDGER_ADDR) and answers this computer only; the web client's dev server is on 5340."
+      },
+      {
+        "title": "Data and key",
+        "text": "FORMLEDGER_DATA sets the data directory and FORMLEDGER_KEY_FILE turns on encryption at rest; the desktop app keeps its own key in its app data folder. Losing the key loses the books: docs/ENCRYPTION.md says how to back it up."
+      },
+      {
+        "title": "From an empty company",
+        "text": "docs/ledger/cli.md walks from an empty company to a trial balance on the command line."
+      },
+      {
+        "title": "Roles and behaviours",
+        "text": "docs/ROLES.md says what each role may do, and docs/BEHAVIOURS.md lists what the app commits to do."
+      },
+      {
+        "title": "Status",
+        "text": "Early. The ledger, selling, buying and stock work from the command line and over the server's routes; the window's screens for them are new and only partly checked in a browser."
+      },
+      {
+        "title": "Releases",
+        "text": "All FormLedger builds are compiled and released from FormCompiler; the repository holds the source."
+      }
+    ]
+  },
+  "releases": [
+    {
+      "version": "0.15.0",
+      "date": "2026-12-01",
+      "items": [
+        "FormLedger is released, with a menu bar (in the window on Windows and Linux, the system menu on macOS), a Home start screen and Preferences",
+        "The agent dock: a terminal panel beside the books for a shell or an agent program, opened from the View menu"
+      ]
+    },
+    {
+      "version": "0.14.0",
+      "date": "2026-11-27",
+      "items": [
+        "Column widths apply on every list and report, and Home in the desktop app shows its figures on an empty ledger",
+        "A document started from a template keeps its party and tax rate, and a line with no item posts to a named account"
+      ]
+    },
+    {
+      "version": "0.13.9",
+      "date": "2026-11-27",
+      "items": [
+        "FormTxt templates for every printable document, in Letter and A4",
+        "A notice asks the owner to back up the key FormLedger made",
+        "Document lines are 30 pixels tall and add up as you type"
+      ]
+    },
+    {
+      "version": "0.12.0",
+      "date": "2026-11-27",
+      "items": [
+        "Write snapshot in the menu bar and the command palette",
+        "With FORMLEDGER_KEY_HOME set, the server makes its own key and encrypts the ledger"
+      ]
+    },
+    {
+      "version": "0.11.0",
+      "date": "2026-11-27",
+      "items": [
+        "Dashboards with four tiles and six charts, document templates and a command palette",
+        "Encryption at rest with formledger keygen and formledger encrypt"
+      ]
+    }
+  ],
+  "shots_wanted": [
+    {"key": "editor", "what": "A posted sales invoice on the document form", "how": "From the Linux build with a sample company that has posted sales, purchases, payments and stock, open a posted sales invoice."},
+    {"key": "report", "what": "A ledger report", "how": "Open the trial balance or the general ledger from Reports in the same sample company."},
+    {"key": "home", "what": "The Home start screen", "how": "Open Home from the sidebar or the menu bar."},
+    {"key": "preferences", "what": "Preferences", "how": "Open Preferences from the menu bar."}
+  ],
+  "sources": [
+    "README.md",
+    "CHANGELOG.md",
+    "docs/ROLES.md",
+    "docs/window/README.md",
+    "docs/ledger/dashboards.md",
+    "docs/ENCRYPTION.md",
+    "src-tauri/tauri.conf.json",
+    "LICENSE"
+  ],
+  "captures": {},
+  "credit": "The captures show FormLedger 0.15.0 with a sample company made for this page; every name and figure in it is invented."
+}

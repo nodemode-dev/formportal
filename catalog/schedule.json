@@ -10,7 +10,8 @@
     { "label": "Group 5", "at": "2026-11-22T17:00:00Z", "apps": ["formmorpheus", "formcad", "formpublisher"] },
     { "label": "Group 6", "at": "2026-11-25T17:00:00Z", "apps": ["formnet", "formslot", "formsubstrate"] },
     { "label": "Group 7", "at": "2026-11-28T17:00:00Z", "apps": ["formpromo", "formrig", "formcraft"] },
-    { "label": "Group 8", "at": "2026-12-01T17:00:00Z", "apps": ["formbench", "formrec"], "names": ["FormField.io"] },
+    { "label": "Group 8", "at": "2026-12-01T17:00:00Z", "apps": ["formrec", "formledger", "formcite"] },
+    { "label": "Group 9", "at": "2026-12-05T17:00:00Z", "apps": ["formbench"], "names": ["FormField.io", "FormBlocks"] },
     { "label": "Finale", "at": "2026-12-13T17:00:00Z", "apps": [], "sealed": true }
   ],
   "supporters": ["Form3D", "FormAD", "FormAPI", "FormCanvas", "FormDev", "FormHub", "FormLink", "FormPitch", "FormSIM", "FormUI", "NodeForm"]

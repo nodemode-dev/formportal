@@ -1,0 +1,274 @@
+{
+  "id": "formrec",
+  "name": "FormREC",
+  "version": "0.10.0",
+  "repo": "https://github.com/nodemode-dev/formREC",
+  "kind": "Screen and studio recording",
+  "title": "walkthroughs, podcasts and messages, by a person or by an agent",
+  "summary": "Record any app, website or desktop: walkthroughs, podcasts and messages, by a person or by an agent, from the FormAI family of apps; agents drive it over MCP. Local first, no account elsewhere. Free and open-source under Apache-2.0.",
+  "lede": "FormREC records any app, website or desktop on your own computer and finishes the recording itself. Every camera, screen and microphone records to its own track, guests on the same Wi-Fi record themselves at full quality, and an agent can write a walkthrough of any website and have FormREC record it headless, with no person. Share links reach the internet through a relay you run or a tunnel.",
+  "replaces": "",
+  "project": ".frec",
+  "runs_on": "macOS 14 or newer, Windows 10 or newer and Linux with glibc 2.35 or newer",
+  "checks": [
+    "Records screen, cameras and microphones each to their own track, uploaded in two-second chunks as they go, so a closed tab loses at most one chunk.",
+    "Lets an agent write a walkthrough of any website over MCP and records it in a headless browser with a cursor, a highlight ring and captions, each chapter linked to its route and code when there is code.",
+    "Shares on this network by default, and for anyone on the internet through a relay you deploy or a tunnel, which answer the share routes only.",
+    "Transcribes locally with whisper.cpp, and keeps the library on your computer, in ~/formrec unless FORMREC_DATA moves it."
+  ],
+  "facts": [
+    {
+      "dt": "Project file",
+      "dd": ".frec packages, with Open and Open Recent"
+    },
+    {
+      "dt": "Server",
+      "dd": "TypeScript on Node 22, on 127.0.0.1 only; the desktop app brings its own Node 22 runtime"
+    },
+    {
+      "dt": "Window",
+      "dd": "TypeScript with no framework, in a Tauri 2 window around the same server the command line runs"
+    },
+    {
+      "dt": "Agents",
+      "dd": "121 MCP tools over stdio and Streamable HTTP, with the formrec-harness and formrec-skillset skills"
+    }
+  ],
+  "chapters": [
+    {
+      "id": "studio",
+      "kicker": "A track per source",
+      "title": "A studio where every source is its own track",
+      "text": "Screen and camera, camera, or audio only, with every source on its own track, pause and resume, marks that become chapters and a level meter always on screen. A phone or laptop on the same Wi-Fi joins with a six-digit code and records itself at full quality, and one button places every track on its own FormCut timeline track.",
+      "shot": "editor"
+    },
+    {
+      "id": "walkthroughs",
+      "kicker": "Made by an agent",
+      "title": "Walkthroughs with no person",
+      "text": "An agent looks at any website or web app, writes a walkthrough and FormREC plays it in a headless browser with a cursor, a highlight ring and captions, recording the page as it goes. When FormREC has the codebase, every chapter carries its code anchors, and anchors that no longer match say so.",
+      "shot": "tour"
+    },
+    {
+      "id": "share",
+      "kicker": "Share",
+      "title": "Links on servers you choose",
+      "text": "A share link works on this network by default. A relay you deploy (Cloud Run, a VPS or Docker) or a tunnel makes it work for anyone, with privacy by link, password, people or your company's domain, comments, reactions and viewer insights. Your computer stays the source of truth.",
+      "shot": "share"
+    }
+  ],
+  "features": [
+    {
+      "id": "record",
+      "icon": "film",
+      "title": "Record",
+      "text": "Seven layouts: screen and camera, screen, camera, audio, meeting, slides and canvas.",
+      "bullets": [
+        "The whole screen, a window, a tab or part of the screen, up to 4K",
+        "Countdown, pause, restart, Live Rewind, a teleprompter and crash recovery",
+        "A camera bubble in five shapes and five sizes, with background blur and noise suppression",
+        "A browser extension, and a phone that records in its browser on the same Wi-Fi"
+      ],
+      "shot": "editor"
+    },
+    {
+      "id": "guests",
+      "icon": "phone",
+      "title": "Guests on this network",
+      "text": "A phone or computer on the same Wi-Fi opens the link, enters a six-digit code and joins the call.",
+      "bullets": [
+        "Each guest records their own camera and microphone at full quality",
+        "HTTPS with a certificate this computer makes, no tunnel and no outside server",
+        "Every track lands at its offset in FormCut with one button"
+      ],
+      "shot": ""
+    },
+    {
+      "id": "edit",
+      "icon": "cut",
+      "title": "Edit",
+      "text": "Trim, split, stitch and add clips, or edit by deleting words in the transcript.",
+      "bullets": [
+        "Filler words and silences removed, noise reduction and music",
+        "Overlays: text, arrows, boxes, blur and zoom",
+        "One exporter: MP4, WebM, GIF, M4A and WAV with burnt-in captions",
+        "Hand-offs to FormCut, FormEncoder and FormWav"
+      ],
+      "shot": ""
+    },
+    {
+      "id": "walkthroughs",
+      "icon": "code",
+      "title": "Walkthroughs linked to code",
+      "text": "Press M at each step in the studio, or let an agent write the walkthrough and record it headless.",
+      "bullets": [
+        "Each chapter can name its route and the code behind it",
+        "Anchors resolved at the checked-out commit, with stale ones marked",
+        "Variants record one walkthrough once for each row of a JSON or CSV file"
+      ],
+      "shot": "tour"
+    },
+    {
+      "id": "transcripts",
+      "icon": "captions",
+      "title": "Transcripts and AI",
+      "text": "Local transcription with whisper.cpp in about 80 languages, editable and searchable.",
+      "bullets": [
+        "SRT, VTT and TXT, styled and translated captions",
+        "Titles, summaries, chapters, tasks, guides and bug reports",
+        "Ask your recordings, with timestamped citations"
+      ],
+      "shot": ""
+    },
+    {
+      "id": "share",
+      "icon": "globe",
+      "title": "Share and engage",
+      "text": "A link on this network, a public link through your relay or a tunnel, or a page you host anywhere.",
+      "bullets": [
+        "Privacy by link, password, people or your company's domain",
+        "Timestamped comments, reactions, recorded replies and viewer insights",
+        "Quality from 360p to 4K, embeds and oEmbed"
+      ],
+      "shot": "share"
+    },
+    {
+      "id": "beyond",
+      "icon": "target",
+      "title": "Beyond recording",
+      "text": "Interactive demos, automatic zoom, automatic redaction, live streaming and short clips.",
+      "bullets": [
+        "A walkthrough or a person's recording becomes a click-through demo",
+        "Passwords, keys and card numbers covered before a frame is captured",
+        "Live to YouTube, Twitch, LinkedIn, Facebook or any RTMP or RTMPS server while recording"
+      ],
+      "shot": ""
+    },
+    {
+      "id": "window",
+      "icon": "apps",
+      "title": "The window",
+      "text": "A Tauri 2 window around the same server the command line runs, with no white flash.",
+      "bullets": [
+        "From 0.10.0, the Form family's menu bar, and on macOS the system menu bar from the same list",
+        "From 0.10.0, Home with New recording, New walkthrough, Go live and your recent takes",
+        "From 0.10.0, every setting in one Preferences window (Ctrl+, or Cmd+,)"
+      ],
+      "shot": "preferences"
+    },
+    {
+      "id": "agents",
+      "icon": "terminal",
+      "title": "Built for agents",
+      "text": "121 MCP tools, over stdio with formrec mcp and over Streamable HTTP at /mcp.",
+      "bullets": [
+        "formrec agents install connects Claude Code, Codex and Cursor",
+        "A player link an agent gives opens that one recording, never the library",
+        "From 0.10.0, View, Dock opens a terminal for Claude Code, Codex or another agent program"
+      ],
+      "shot": ""
+    }
+  ],
+  "parity": {
+    "against": "",
+    "summary": ""
+  },
+  "docs": {
+    "requirements": [
+      "Node.js 22 or newer",
+      "FFmpeg, optional, for MP4 export",
+      "Rust and the Tauri 2 system packages, only for the desktop shell"
+    ],
+    "install": "git clone git@github.com:nodemode-dev/formREC.git\ncd formREC\n./formrec_oc_install\nWindows: formrec_oc_install.bat",
+    "run": "./formrec\nWindows: formrec.bat",
+    "desktop": "./formrec desktop dev opens the desktop window; ./build_app builds the desktop app for this computer.",
+    "agents": "formrec agents install connects Claude Code, Codex and Cursor (name desktop or vscode to add those); formrec mcp serves the tools on stdio, and the app serves them at /mcp. The formrec-harness and formrec-skillset skills ship in .claude/skills.",
+    "topics": [
+      {
+        "title": "Ports",
+        "text": "8770 is the command line's app, 8772 the desktop app, 8775 formrec mcp --http and 8776 the tunnel's share server, all on 127.0.0.1; 8771 guests, 8773 share links and 8774 the recorder SDK listen on this network only while they are turned on."
+      },
+      {
+        "title": "What it writes",
+        "text": "~/formrec/recordings/<id>/ (or FORMREC_DATA) holds recording.json, one track per source or video.webm for walkthroughs, and the captions and chapters files. The tracks are plain WebM."
+      },
+      {
+        "title": "Public links",
+        "text": "formrec relay is a small server you deploy on Cloud Run, a VPS or Docker; docs/relay.md has every setting. A tunnel needs no server and works while this computer is on."
+      },
+      {
+        "title": "Recorder browser",
+        "text": "Walkthroughs an agent records headless need Playwright's Chromium, which is not bundled: Help > Install the Recorder Browser downloads it once. The studio does not need it."
+      },
+      {
+        "title": "Loom parity",
+        "text": "docs/LOOM_PARITY.md is the row-by-row table of 289 rows with sources, and docs/beyond-loom.md lists what FormREC does that Loom's own pages do not offer."
+      },
+      {
+        "title": "Releases",
+        "text": "All FormREC builds are compiled, signed and released from FormCompiler and installed from FormPortal; the repository holds the source."
+      }
+    ]
+  },
+  "releases": [
+    {
+      "version": "0.10.0",
+      "date": "2026-12-01",
+      "items": [
+        "FormREC is released, with the Form family's menu bar, and on macOS the system menu bar from the same list",
+        "Home with New recording, New walkthrough, Go live and your recent takes, and every setting in one Preferences window",
+        "The agent dock, opened from View, Dock"
+      ]
+    },
+    {
+      "version": "0.9.0",
+      "date": "2026-11-11",
+      "items": [
+        "A live link: viewers watch a take while it records, on this network or through the tunnel",
+        "Picture guides, demos from a person's recording, and variants of a walkthrough from a JSON or CSV file",
+        "The stream key is no longer on FFmpeg's command line; 121 MCP tools"
+      ]
+    },
+    {
+      "version": "0.8.0",
+      "date": "2026-11-11",
+      "items": [
+        "Interactive demos, automatic zoom, automatic redaction, live streaming and short clips",
+        "One player bar on the share page, and Linux X11 records the chosen monitor directly"
+      ]
+    },
+    {
+      "version": "0.7.0",
+      "date": "2026-11-10",
+      "items": [
+        "The player's own control bar, the same in Chromium, Firefox and WebKit",
+        "form.md replaces Notion, and SAML sign-in from the identity provider's app tile"
+      ]
+    },
+    {
+      "version": "0.6.0",
+      "date": "2026-11-10",
+      "items": [
+        "SAML 2.0 single sign-on on the relay, and everything the relay keeps sealed at rest",
+        "Workspaces switch live, and slides become chapters"
+      ]
+    }
+  ],
+  "shots_wanted": [
+    {"key": "editor", "what": "A studio recording", "how": "Open the Studio from Home's New recording with a camera and microphone, so the stage, the record bar and the track panels show."},
+    {"key": "tour", "what": "A walkthrough with steps linked to code", "how": "Open the A tour of FormRec demo from Home, so the player shows the chapters with their routes and code."},
+    {"key": "share", "what": "A share page", "how": "Share a recording on this network and open its share page."},
+    {"key": "preferences", "what": "Preferences", "how": "Open Preferences with Ctrl+, or Cmd+,."}
+  ],
+  "sources": [
+    "README.md",
+    "CHANGELOG.md",
+    "docs/LOOM_PARITY.md",
+    "docs/beyond-loom.md",
+    "docs/relay.md",
+    "src-tauri/tauri.conf.json",
+    "LICENSE"
+  ],
+  "captures": {},
+  "credit": "The captures show FormREC 0.10.0 with its own two demos, each a finished recording made by FormREC from generated pictures and voices."
+}
