@@ -9,7 +9,7 @@ Built against: v0.73.2 · 2026-11-26
 - kind: change
 - logged: after v0.73.2 · 2026-12-01 15:40 EST
 
-Rebuilt with the command in README.md for app colours under the window's CSP, the category table and the catalogue of 1 December (../../demo/HASHOUT_LOG.md#rebuild-0-74-0). The page's 362 `style="--hue:..."` attributes are gone; `data-hue` and the rules in `assets/style.css` replace them.
+Rebuilt with the command in README.md for app colours under the window's CSP, the category table and the catalogue of 1 December (../../demo/HASHOUT_LOG.md#rebuild-0-74-0). The page's 362 `style="--hue:..."` attributes are gone; `data-hue` and the rules in `assets/style.css` replace them. Rebuilt again at 16:30 EST for Buffering... and Help in the top bar (../../demo/HASHOUT_LOG.md#rebuild-0-74-0).
 
 ## Rebuilt after v0.71.7 {#rebuild-0-71-8}
 - refers-to: demos/updates/assets/portal.js

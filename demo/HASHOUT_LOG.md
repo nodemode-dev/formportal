@@ -12,6 +12,8 @@ Last updated: 2026-11-26 · v0.73.2 not rebuilt (no interface source changed); t
 
 Rebuilt with `npm run build` here (the interface's packages linked for the run and the link removed after) and the README command in demos/library and demos/updates, at 0.73.2, for three changes: every app's colour from app-hues.json through the same-origin stylesheet (../design/HASHOUT_LOG.md#hues-one-source), the category table (../frontend/HASHOUT_LOG.md#categories-1-december) and the catalogue of 1 December with FormLedger and FormCite and their icons. Each page lost its 362 `style="--hue:..."` attributes, which the window's CSP (`style-src 'self'`) dropped, so the in-app demos had shown the newer apps without their colour; `data-hue` takes their place and the rules are in `assets/style.css`. Checked on this demo served with the window's CSP header, headless Chrome at 4x CPU throttling: 0 CSP reports, and FormVis, FormCut, FormPublisher, FormLedger, FormCite, FormREC and FormCraft each take their app-hues.json colour on Apps.
 
+Rebuilt again the same way at 16:30 EST for Home's Buffering... section (../frontend/HASHOUT_LOG.md#buffering) and Help in the top bar (../frontend/HASHOUT_LOG.md#help-top-github). Checked on this demo with the window's CSP at 4x CPU, 1440 and 1000 wide, dark and light: 0 CSP reports, layout shift 0, the heading reads Buffering..., 13 December reads 1 app with one ? tile, and every card with Request and Leave a Review is 136 px. The demo sends no supporter code, so its tiles stay unnamed.
+
 ## Rebuilt after v0.72.0: Preferences carries the Linux package field {#rebuild-0-73-0}
 - refers-to: demo/index.html, demo/assets/portal.js
 - kind: change
