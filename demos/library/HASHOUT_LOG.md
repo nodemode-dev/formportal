@@ -4,6 +4,13 @@ Living log for demo 3. Source files stay comment-free; what they would have said
 
 Built against: v0.73.2 · 2026-11-26
 
+## Rebuilt after v0.73.2 {#rebuild-0-74-0}
+- refers-to: demos/library/index.html, demos/library/assets/library.js, demos/library/assets/style.css, demos/library/apps/formledger*.webp, formcite*.webp
+- kind: change
+- logged: after v0.73.2 · 2026-12-01 15:40 EST
+
+Rebuilt with the command in README.md for app colours under the window's CSP, the category table and the catalogue of 1 December (../../demo/HASHOUT_LOG.md#rebuild-0-74-0). The page's 362 `style="--hue:..."` attributes are gone; `data-hue` and the rules in `assets/style.css` replace them.
+
 ## Rebuilt after v0.71.7 {#rebuild-0-71-8}
 - refers-to: demos/library/assets/library.js
 - kind: change
