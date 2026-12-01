@@ -2,7 +2,7 @@
 
 Living log for demo 2. Source files stay comment-free; what they would have said lives here.
 
-Built against: v0.74.0 · 2026-12-01
+Built against: v0.74.0 · 2026-12-01 (not rebuilt for v0.74.1; the Preferences line moved to 0.74.1 by hand, see ../../demo/HASHOUT_LOG.md)
 
 ## Rebuilt after v0.73.2 {#rebuild-0-74-0}
 - refers-to: demos/updates/index.html, demos/updates/assets/portal.js, demos/updates/assets/style.css, demos/updates/apps/formledger*.webp, formcite*.webp

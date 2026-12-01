@@ -2,6 +2,19 @@
 
 FormPortal's own release notes. Each Form app publishes its own; FormPortal shows them under Details.
 
+## v0.74.1 · 2026-12-01
+
+### Changed
+
+- formai.tools is now the Form apps' website. Every link FormPortal opens (Official Site, Leave a Review, Every release, supporter codes, form.ext's page) goes to the same page on formai.tools. formai.studio is a full mirror of it, and its links still open.
+- The catalogue is read from dl.formai.tools. If dl.formai.tools cannot be reached, FormPortal reads the same catalogue from dl.formai.studio. Apps install from either address, as the signed catalogue names them.
+- FormPortal's own updates are looked for on dl.formai.tools first, then on dl.formai.studio. Copies of FormPortal already installed keep using dl.formai.studio, which stays.
+- What is on the way and the supporter check ask formai.tools, and ask formai.studio only when formai.tools cannot be reached.
+
+### Fixed
+
+- Make one on the Extensions page opens form.ext's page on the website. Before, FormPortal refused to open it.
+
 ## v0.74.0 · 2026-12-01
 
 ### Added
