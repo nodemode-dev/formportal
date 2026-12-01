@@ -52,10 +52,6 @@ html[data-rail="mini"] .soc {
   margin-block-start: 2px;
 }
 
-html[data-rail="mini"] .soc-help {
-  order: -1;
-}
-
 html[data-rail="mini"] .soc-wheel {
   position: relative;
   display: block;
