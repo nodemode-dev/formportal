@@ -156,7 +156,7 @@ export const notices: Extension = {
       const app = tone === "fault" || listed > 1 ? null : appOf(text);
       if (app) {
         item.dataset.app = app;
-        item.style.setProperty("--hue", (hues as Record<string, string>)[app] ?? "");
+        item.dataset.hue = app;
       }
       const more = document.createElement("span");
       more.className = "toast-more";

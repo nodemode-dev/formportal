@@ -70,9 +70,6 @@
   --bar-veil: color-mix(in srgb, var(--bg-primary) 92%, transparent);
   --focus: var(--accent-color);
 
-  --hue-cut: #ffae2b;
-  --hue-vis: #a98bf0;
-  --hue-wav: #1fe5c0;
   --hue-hub: #eef0f4;
   --hue: var(--hue-hub);
   --hue-depth: 0%;
@@ -209,56 +206,18 @@
   --rail-dark: #ffffff;
   --rail-ink: #465052;
 
-  --hue-cut: #a86400;
-  --hue-vis: #6a48c9;
-  --hue-wav: #00806a;
   --hue-hub: #14161b;
   --hue-depth: 42%;
 }
 
-[data-product="formlit"] { --hue: color-mix(in oklab, #5cb8ff calc(100% - var(--hue-depth)), #000); }
-[data-product="formdesign"] { --hue: color-mix(in oklab, #ff6fae calc(100% - var(--hue-depth)), #000); }
-[data-product="formpath"] { --hue: color-mix(in oklab, #ff8a4c calc(100% - var(--hue-depth)), #000); }
-[data-product="formvfx"] { --hue: color-mix(in oklab, #d86bff calc(100% - var(--hue-depth)), #000); }
-[data-product="formmd"] { --hue: color-mix(in oklab, #d8d2c4 calc(100% - var(--hue-depth)), #000); }
-[data-product="formdam"] { --hue: color-mix(in oklab, #7fdc6a calc(100% - var(--hue-depth)), #000); }
-[data-product="formslide"] { --hue: color-mix(in oklab, #c8ee4f calc(100% - var(--hue-depth)), #000); }
-[data-product="formhub"] { --hue: color-mix(in oklab, #8794ff calc(100% - var(--hue-depth)), #000); }
-[data-product="formencoder"] { --hue: color-mix(in oklab, #f2545b calc(100% - var(--hue-depth)), #000); }
-[data-product="formsurface"] { --hue: color-mix(in oklab, #f58f7c calc(100% - var(--hue-depth)), #000); }
-[data-product="formweb"] { --hue: color-mix(in oklab, #36d3f5 calc(100% - var(--hue-depth)), #000); }
-[data-product="formapp"] { --hue: color-mix(in oklab, #61e8a0 calc(100% - var(--hue-depth)), #000); }
-[data-product="formsim"] { --hue: color-mix(in oklab, #b6c2d6 calc(100% - var(--hue-depth)), #000); }
-[data-product="formui"] { --hue: color-mix(in oklab, #f2a3ff calc(100% - var(--hue-depth)), #000); }
-[data-product="formmcp"] { --hue: color-mix(in oklab, #9fe7ff calc(100% - var(--hue-depth)), #000); }
-[data-product="formskills"] { --hue: color-mix(in oklab, #ffc069 calc(100% - var(--hue-depth)), #000); }
-[data-product="formpdf"] { --hue: color-mix(in oklab, #ff5f6d calc(100% - var(--hue-depth)), #000); }
-[data-product="formtxt"] { --hue: color-mix(in oklab, #7aa2ff calc(100% - var(--hue-depth)), #000); }
-[data-product="formcel"] { --hue: color-mix(in oklab, #4fd18b calc(100% - var(--hue-depth)), #000); }
-[data-product="formref"] { --hue: color-mix(in oklab, #ffb347 calc(100% - var(--hue-depth)), #000); }
-[data-product="formsculpt"] { --hue: color-mix(in oklab, #c9a0ff calc(100% - var(--hue-depth)), #000); }
-[data-product="format"] { --hue: color-mix(in oklab, #f0883e calc(100% - var(--hue-depth)), #000); }
-[data-product="formtray"] { --hue: color-mix(in oklab, #a0aec0 calc(100% - var(--hue-depth)), #000); }
-[data-product="formbench"] { --hue: color-mix(in oklab, #f97316 calc(100% - var(--hue-depth)), #000); }
-
-[data-product="formcut"] {
-  --hue: var(--hue-cut);
-}
-
-[data-product="formvis"] {
-  --hue: var(--hue-vis);
-}
-
-[data-product="formwav"] {
-  --hue: var(--hue-wav);
-}
-
-[data-product="formai"] {
+[data-product="formai"],
+[data-hue="formai"] {
   --hue: var(--hue-hub);
 }
 
 :root,
-[data-product] {
+[data-product],
+[data-hue] {
   --hue-wash: color-mix(in srgb, var(--hue) 14%, transparent);
   --hue-line: color-mix(in srgb, var(--hue) 42%, transparent);
   --glow: 0 0 var(--sp-3) color-mix(in srgb, var(--hue) 30%, transparent), 0 var(--sp-2) var(--sp-7) calc(var(--sp-2) * -1) color-mix(in srgb, var(--hue) 62%, transparent);

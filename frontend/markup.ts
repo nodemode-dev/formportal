@@ -120,7 +120,14 @@ export function buildPortal(root: string, catalog: string, design: string): Buil
     return file ? loadJson<Caps>(file) : {};
   };
   const group = (p: App) => (p.group === "adobe" ? "adobe" : "other");
-  const hue = (p: App | string) => hues[typeof p === "string" ? p : p.id] ?? "#f3ebe3";
+  const unhued = all.filter((p) => p.id !== "formai" && !hues[p.id]).map((p) => p.id);
+  if (unhued.length) throw new Error(`design/app-hues.json has no hue for ${unhued.join(", ")}`);
+  const hueRules = Object.entries(hues)
+    .filter(([id]) => id !== "formai")
+    .map(([id, hex]) => {
+      if (!/^[a-z0-9.-]+$/.test(id) || !/^#[0-9a-fA-F]{6}$/.test(hex)) throw new Error(`design/app-hues.json: ${id} ${hex} is not an id and a #rrggbb hue`);
+      return `[data-product="${id}"], [data-hue="${id}"] { --hue: color-mix(in oklab, ${hex} calc(100% - var(--hue-depth)), #000); }`;
+    });
   const has = (dir: string, id: string) => existsSync(resolve(root, "public", dir, `${id}.webp`));
   const line = (p: App) => esc(p.alt_of ? `Instead of ${p.alt_of}` : (p.note || p.summary));
   const name = (p: App, cls = "nm") => {
@@ -133,7 +140,7 @@ export function buildPortal(root: string, catalog: string, design: string): Buil
       ? `<span class="${cls}" aria-hidden="true"><img class="ic-dark" src="/apps/${esc(id)}.webp" alt="" width="${size}" height="${size}" decoding="async" /><img class="ic-light" src="/apps/${esc(id)}-light.webp" alt="" width="${size}" height="${size}" decoding="async" /></span>`
       : `<span class="${cls} app-ic-none" aria-hidden="true"></span>`;
   };
-  const style = (p: App) => ` style="--hue:${hue(p)}"`;
+  const style = (p: App) => ` data-hue="${p.id}"`;
   const searchable = (p: App) => esc(`${p.name} ${p.summary} ${p.alt_of ?? ""} ${p.note ?? ""} ${p.kind}`.toLowerCase());
   const repo = (p: App) => (p.repository?.startsWith("https://github.com/nodemode-dev/") ? p.repository.replace(/\/$/, "") : null);
   const web = (href: string, text: string) => `<a class="link" href="${esc(href)}" data-web>${text}</a>`;
@@ -265,6 +272,7 @@ export function buildPortal(root: string, catalog: string, design: string): Buil
   const rootState = ` data-live=""${left.map((n, i) => ` data-soon-g${i}="${n}"`).join("")} data-soon-left="${left.reduce((a, b) => a + b, 0)}" data-soon-more="${Math.min(MORE, undated)}"`;
 
   const liveRules = [
+    ...hueRules,
     ...apps.map((p) => `html:not([data-live~="${p.id}"]) [data-product="${p.id}"]:not([data-path]) { display: none !important; }`),
     ...apps.map((p) => `html[data-live~="${p.id}"] .dk[data-slot="${p.id}"] { order: 0; } html[data-live~="${p.id}"] .dk[data-slot="${p.id}"] .dk-hit { display: grid; } html[data-live~="${p.id}"] .dk[data-slot="${p.id}"] .dk-seal { display: none; }`),
     ...schedule.flatMap((g, i) => [
