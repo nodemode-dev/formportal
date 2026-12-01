@@ -27,4 +27,4 @@ export function contractId(id: string): string {
 }
 
 export const MAKER = "formext";
-export const MAKER_PAGE = "https://formai.studio/apps/formext/";
+export const MAKER_PAGE = "https://formai.tools/apps/formext/";

@@ -116,9 +116,9 @@ export const supporter: Extension = {
       let text = t("Not set");
       if (view.state === "supporter") text = t("Supporter until {date}. Upcoming Form apps show their names.", { date: date(view.until) });
       else if (view.state === "no") text = t("That code is not a supporter code.");
-      else if (view.state === "unreachable") text = t("formai.studio cannot be reached; the last answer is kept.");
-      else if (view.state === "unchecked") text = t("Your code is kept. Upcoming names show for 7 days after formai.studio confirms it: press Check again.");
-      if (view.stale && view.state !== "unreachable") text = `${text} ${t("formai.studio cannot be reached; the last answer is kept.")}`;
+      else if (view.state === "unreachable") text = t("formai.tools cannot be reached; the last answer is kept.");
+      else if (view.state === "unchecked") text = t("Your code is kept. Upcoming names show for 7 days after formai.tools confirms it: press Check again.");
+      if (view.stale && view.state !== "unreachable") text = `${text} ${t("formai.tools cannot be reached; the last answer is kept.")}`;
       put(say, text);
       attr(say, "data-state", view.state);
       const again = view.state === "supporter" || view.state === "unchecked";
@@ -153,7 +153,7 @@ export const supporter: Extension = {
         if (input && view.state !== "no" && input.value !== "") input.value = "";
         await keepPrefs();
       } catch {
-        put(say, t("formai.studio cannot be reached; the last answer is kept."));
+        put(say, t("formai.tools cannot be reached; the last answer is kept."));
       } finally {
         busy(false);
       }
