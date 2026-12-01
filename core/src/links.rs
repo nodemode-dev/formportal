@@ -3,6 +3,8 @@ use crate::share::{PREFIX, PUBLIC_REPO};
 pub const PREFIXES: &[&str] = &[
     "https://github.com/nodemode-dev/",
     "https://github.com/sponsors/",
+    "https://formai.tools/download/",
+    "https://formai.tools/support/",
     "https://formai.studio/download/",
     "https://formai.studio/support/",
     "https://github.com/orgs/nodemode-dev/discussions/new?category=replicate-app-request&",
@@ -17,7 +19,11 @@ pub const PREFIXES: &[&str] = &[
 pub const EXACT: &[&str] = &[
     "https://github.com/login/device",
     "https://github.com/settings/applications",
+    "https://formai.tools/",
+    "https://formai.tools/reviews/?utm_source=formportal",
+    "https://formai.tools/apps/formext/",
     "https://formai.studio/",
+    "https://formai.studio/reviews/?utm_source=formportal",
     "https://www.youtube.com/@GetFormAI",
     "https://www.reddit.com/r/FormAI/",
     "https://www.reddit.com/user/nodemode_ai/",

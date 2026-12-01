@@ -1,6 +1,6 @@
 # The store
 
-Fonts, and Stock and templates, each show two things merged into one list: the starter library that ships inside FormPortal, and whatever the formai.studio store offers right now. The starter library is always there, so neither page is ever empty because the network is slow or the store is down. The store adds to it and can replace a starter item by publishing the same `id`.
+Fonts, and Stock and templates, each show two things merged into one list: the starter library that ships inside FormPortal, and whatever the formai.tools store offers right now. The starter library is always there, so neither page is ever empty because the network is slow or the store is down. The store adds to it and can replace a starter item by publishing the same `id`.
 
 Extensions are not in the store or the starter library since v0.63.1: they come only from form.ext-registry's signed index, checked with registry keys. See [Extensions Troubleshooting](Extensions-Troubleshooting).
 
@@ -9,8 +9,8 @@ Extensions are not in the store or the starter library since v0.63.1: they come 
 For each page, in this order, the first answer wins:
 
 1. An organisation's policy, when it locks the catalogue: `<catalogue folder>/fonts.json` or `media.json`.
-2. The formai.studio store: `https://formai.studio/catalog/v1/fonts.json`, `/media.json`.
-3. The folder beside the app catalogue: `https://dl.formai.studio/catalog/fonts.json` and so on.
+2. The formai.tools store: `https://formai.tools/catalog/v1/fonts.json`, `/media.json`, then its mirror `https://formai.studio/catalog/v1/fonts.json` and so on.
+3. The folder beside the app catalogue: `https://dl.formai.tools/catalog/fonts.json` and so on, then the same path on `dl.formai.studio`.
 
 Each index needs its detached signature beside it (`fonts.json.sig`, and so on): base64 Ed25519 over the exact bytes served, made with the catalogue key whose public half is in `core/catalog_keys.txt`. The site already signs `/catalog/v1/apps.json` with that key (`site/backend/app/main.py`, `signed_catalog`), so the store indexes can be signed the same way. An unsigned or tampered index is refused and the page keeps the starter library. Requests have a 4 s connect and 10 s read limit and run after the window has painted, so a slow store never delays the app.
 
@@ -36,4 +36,4 @@ To change the starter library: put the file under `frontend/public/store/`, add 
 
 ## What each page says
 
-A line under each page's intro says where the list came from: the store (a green dot) or the starter library alone (a grey dot, with "The formai.studio store adds more here when it is reachable"). The command line reports the same as `index_error` when the store was not reached.
+A line under each page's intro says where the list came from: the store (a green dot) or the starter library alone (a grey dot, with "The formai.tools store adds more here when it is reachable"). The command line reports the same as `index_error` when the store was not reached.

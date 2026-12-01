@@ -54,7 +54,7 @@ export function onTheWay(engine: Engine, bundled: number[]): void {
   const heading = document.querySelector<HTMLElement>("#h-soon");
   const name = (title: string) => {
     if (heading?.dataset.state === title) return;
-    const text = title === "request" ? t("Request") : title === "horizon" ? t("New app on the horizon") : t("On the way");
+    const text = title === "request" ? t("Request") : title === "horizon" ? t("New app on the horizon") : t("Buffering...");
     const node = heading?.firstChild;
     if (node instanceof Text) {
       if (node.nodeValue !== text) node.nodeValue = text;
@@ -186,6 +186,12 @@ export function onTheWay(engine: Engine, bundled: number[]): void {
       askedRun = true;
       void refresh(bridge.siteUpcoming(true));
     }
+  });
+
+  const review = document.querySelector<HTMLButtonElement>("[data-soon-review]");
+  review?.addEventListener("click", () => {
+    const address = review.dataset.soonReview ?? "";
+    if (address) void bridge.openWeb(address).catch(() => undefined);
   });
 
   const dialog = document.querySelector<HTMLDialogElement>("[data-request]");

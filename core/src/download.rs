@@ -44,6 +44,37 @@ pub fn fetch_bytes(url: &str) -> Result<Vec<u8>> {
     Ok(body)
 }
 
+fn direct() -> &'static ureq::Agent {
+    static AGENT: std::sync::OnceLock<ureq::Agent> = std::sync::OnceLock::new();
+    AGENT.get_or_init(|| {
+        ureq::AgentBuilder::new()
+            .timeout_connect(std::time::Duration::from_secs(4))
+            .timeout_read(std::time::Duration::from_secs(10))
+            .timeout(std::time::Duration::from_secs(20))
+            .redirects(0)
+            .user_agent("FormPortal")
+            .build()
+    })
+}
+
+pub fn fetch_bytes_mirrored(first: &str, mirror: &str) -> Result<(Vec<u8>, String)> {
+    check_url(first)?;
+    let response = match direct().get(first).call() {
+        Ok(response) => (response, first),
+        Err(ureq::Error::Status(500..=599, _)) | Err(ureq::Error::Transport(_)) => {
+            check_url(mirror)?;
+            (direct().get(mirror).call().map_err(|e| CoreError::Http(e.to_string()))?, mirror)
+        }
+        Err(e) => return Err(CoreError::Http(e.to_string())),
+    };
+    if response.0.status() != 200 {
+        return Err(CoreError::Http(format!("{} answered {} and redirects are refused", response.1, response.0.status())));
+    }
+    let mut body = Vec::new();
+    response.0.into_reader().take(16 * 1024 * 1024).read_to_end(&mut body)?;
+    Ok((body, response.1.to_string()))
+}
+
 pub fn sha256_file(path: &Path) -> Result<String> {
     let mut file = File::open(path)?;
     let mut hasher = Sha256::new();

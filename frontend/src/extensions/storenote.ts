@@ -5,8 +5,8 @@ export const storeNote = (pane: HTMLElement | null, store: string | null | undef
   if (!note) return;
   const live = Boolean(store);
   const text = live
-    ? t("{what} from the formai.studio store, with the starter library that ships in FormPortal.", { what })
-    : t("{what} from the starter library that ships in FormPortal. The formai.studio store adds more here when it is reachable.", { what });
+    ? t("{what} from the formai.tools store, with the starter library that ships in FormPortal.", { what })
+    : t("{what} from the starter library that ships in FormPortal. The formai.tools store adds more here when it is reachable.", { what });
   const state = live ? "live" : "starter";
   if (note.textContent !== text) note.textContent = text;
   if (note.dataset.store !== state) note.dataset.store = state;

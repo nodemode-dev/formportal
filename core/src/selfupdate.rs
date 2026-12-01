@@ -3,7 +3,7 @@ use serde::{Deserialize, Serialize};
 use crate::{version_newer, Catalog, Channel, Platform};
 
 pub const PRODUCT: &str = "formai";
-pub const DOWNLOAD_PAGE: &str = "https://formai.studio/download/";
+pub const DOWNLOAD_PAGE: &str = "https://formai.tools/download/";
 
 #[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
 pub struct Newer {

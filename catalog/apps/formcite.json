@@ -1,0 +1,262 @@
+{
+  "id": "formcite",
+  "name": "FormCite",
+  "version": "0.15.0",
+  "repo": "https://github.com/nodemode-dev/formcite",
+  "kind": "Research library",
+  "title": "collect sources, organize them and cite them from the app you are writing in",
+  "summary": "The Form family's personal research library: collect sources, organize them and cite them from the app you are writing in, from the FormAI family of apps; agents use it over MCP. Runs locally, no account. Free and open-source under GPL-3.0.",
+  "lede": "FormCite keeps your references, files and notes on your own computer, in a library you can copy or move as a folder. Add a source from a DOI, an arXiv id, an ISBN or a PubMed ID, drop a PDF on the window, or import BibTeX, RIS and CSL-JSON, then cite it in the styles the engine bundles or your own style file. The window, the command line, the cite service and the MCP server all work on the same library.",
+  "replaces": "",
+  "project": "",
+  "runs_on": "macOS, Windows and Linux",
+  "checks": [
+    "Adds a reference from a DOI, an arXiv id, an ISBN or a PubMed ID, or from a PDF dropped on the window, and imports and exports BibTeX, RIS and CSL-JSON with duplicates caught on the way in.",
+    "Formats citations and bibliographies in the styles the engine bundles, or in your own independent .csl style file.",
+    "Sends nothing over the network unless you ask for a lookup, and then only the identifier; a PDF and its text never leave your computer.",
+    "Opens to other apps and agents only with a token you approved in the window's Connections view, and you can remove that access at any time."
+  ],
+  "facts": [
+    {
+      "dt": "Engine",
+      "dd": "Python and FastAPI over a SQLite library, on 127.0.0.1:8330 when run from source"
+    },
+    {
+      "dt": "Citations",
+      "dd": "A Rust module built on Hayagriva 0.10.1, checked by a regression set of twelve cases"
+    },
+    {
+      "dt": "Window",
+      "dd": "Vanilla TypeScript and Vite with no UI framework, in a Tauri 2 shell with the engine as a sidecar"
+    },
+    {
+      "dt": "Formats",
+      "dd": "BibTeX, RIS and CSL-JSON in and out, and FormTxt text in"
+    }
+  ],
+  "chapters": [
+    {
+      "id": "library",
+      "kicker": "A library",
+      "title": "Your references, files and notes in one place",
+      "text": "References, collections and subcollections, tags, notes, attached files, full-text search and a trash. The item list stays smooth with thousands of items, and the details pane edits one field at a time. Stored PDFs open in FormPDF when it is installed.",
+      "shot": "editor"
+    },
+    {
+      "id": "cite",
+      "kicker": "Citations",
+      "title": "Cite in the style you need",
+      "text": "Citations and bibliographies in the styles the engine bundles, such as APA, MLA, Chicago, IEEE and Nature, or in your own independent .csl file, with page, chapter, section and other locators. The same formatting answers the window, the command line, other apps and agents.",
+      "shot": "bibliography"
+    },
+    {
+      "id": "start",
+      "kicker": "New in 0.15.0",
+      "title": "Home, Preferences and a menu bar",
+      "text": "FormCite 0.15.0 adds a menu bar in the window (on a Mac, the system menu bar), a right-click menu on the rows of the item list, a Home start screen, Preferences in the family's sections and the Form glass look, and an agent dock with terminal tabs and Claude Code.",
+      "shot": "home"
+    }
+  ],
+  "features": [
+    {
+      "id": "library",
+      "icon": "book",
+      "title": "A library",
+      "text": "References, collections, tags, notes, attached files, full-text search and a trash.",
+      "bullets": [
+        "Collections and subcollections, renamed and deleted in place",
+        "Search over titles, creators, container titles, abstracts, notes and tags",
+        "Several libraries, and a data folder you can copy or move"
+      ],
+      "shot": "editor"
+    },
+    {
+      "id": "adding",
+      "icon": "source",
+      "title": "Adding",
+      "text": "From a DOI, an arXiv id, an ISBN or a PubMed ID, or from a PDF you drop on the window.",
+      "bullets": [
+        "A lookup shows what it found before you add it, and says when the item is already there",
+        "A dropped PDF is read, identified, looked up and attached to the new item",
+        "Lookups go to doi.org, Crossref, DataCite, arXiv, Open Library and PubMed"
+      ],
+      "shot": ""
+    },
+    {
+      "id": "formats",
+      "icon": "export",
+      "title": "In and out",
+      "text": "Import and export BibTeX, RIS and CSL-JSON.",
+      "bullets": [
+        "Duplicates caught on the way in, with a view to merge them",
+        "Keywords can become tags on import",
+        "Export the items you are looking at"
+      ],
+      "shot": ""
+    },
+    {
+      "id": "citations",
+      "icon": "captions",
+      "title": "Citations",
+      "text": "Citations and bibliographies in the styles the engine bundles, or in your own style file.",
+      "bullets": [
+        "Built on Hayagriva 0.10.1, pinned",
+        "Your own independent .csl style file",
+        "Locators such as page, chapter, section, figure and volume"
+      ],
+      "shot": "bibliography"
+    },
+    {
+      "id": "duplicates",
+      "icon": "layers",
+      "title": "Duplicates and trash",
+      "text": "Sets of items with the same DOI, or the same title, year and first author, side by side with the fields that differ.",
+      "bullets": [
+        "Merge keeps the oldest copy unless you choose another",
+        "Restore from the trash, with Undo",
+        "Nothing leaves the trash on its own"
+      ],
+      "shot": ""
+    },
+    {
+      "id": "window",
+      "icon": "apps",
+      "title": "The window",
+      "text": "Items, Duplicates, Trash, Connections and Preferences views, in light, dark or one of 21 themes.",
+      "bullets": [
+        "From 0.15.0, a menu bar in the window, or the system menu bar on a Mac",
+        "From 0.15.0, a Home start screen, Preferences in the family's sections and a right-click menu on item rows",
+        "Stored PDFs open in FormPDF when it is installed, other files in your system viewer"
+      ],
+      "shot": "preferences"
+    },
+    {
+      "id": "network",
+      "icon": "shield",
+      "title": "Private by default",
+      "text": "Nothing goes over the network unless you ask for a lookup, and then only the identifier.",
+      "bullets": [
+        "No timer, no update check and no call at start-up",
+        "A switch for every lookup service in Preferences, and network off for all of them",
+        "network log shows every call that was made"
+      ],
+      "shot": ""
+    },
+    {
+      "id": "agents",
+      "icon": "terminal",
+      "title": "Other apps and agents",
+      "text": "A cite service and an MCP server, both closed until you approve a token.",
+      "bullets": [
+        "./formcite mcp is read-only unless started with --allow-write",
+        "./formcite agents install registers it with Claude Code, Codex, Cursor and Antigravity",
+        "service log shows everything a token holder added",
+        "From 0.15.0 the agent dock: terminal tabs, and a Claude Code tab with FormCite's tools when Claude Code is installed"
+      ],
+      "shot": ""
+    }
+  ],
+  "parity": {
+    "against": "",
+    "summary": ""
+  },
+  "docs": {
+    "requirements": [
+      "Python 3.12 or later",
+      "Node 22",
+      "Rust, only when no prebuilt citation style engine fits your platform, and for the desktop shell with the Tauri 2 system packages"
+    ],
+    "install": "git clone git@github.com:nodemode-dev/formcite.git\ncd formcite\n./formcite install\nWindows: formcite.bat install",
+    "run": "./formcite\nWindows: formcite.bat",
+    "desktop": "./formcite desktop dev opens the desktop window instead of the browser.",
+    "agents": "./formcite mcp serves MCP on stdio, read-only unless started with --allow-write, and the running engine answers POST /mcp with a token. ./formcite agents install registers it with Claude Code, Codex, Cursor and Antigravity; --dry-run shows what it would write.",
+    "topics": [
+      {
+        "title": "Ports",
+        "text": "From source the engine is on 127.0.0.1:8330 (FORMCITE_ENGINE_PORT) and the window's dev server on 5330 (FORMCITE_UI_PORT). ./formcite prints the window's address with a one-time launch code; only that window can change anything."
+      },
+      {
+        "title": "Command line",
+        "text": "./formcite cli --help lists the library's commands, which need no engine: add, search, attach, import, export, format, duplicates and identify."
+      },
+      {
+        "title": "Cite service",
+        "text": "Another app on this computer searches, reads and formats citations at /api/cite/v1 with a token you approved; docs/CITE_SERVICE.md has the contract."
+      },
+      {
+        "title": "Network",
+        "text": "docs/NETWORK.md lists every lookup service and its switch; FORMCITE_OFFLINE=1 forces the network off."
+      },
+      {
+        "title": "Data folder",
+        "text": "The data folder is ~/FormCite, and FORMCITE_DATA_DIR moves it."
+      },
+      {
+        "title": "Status",
+        "text": "Early. The library, the command line, the cite service and the MCP server work, and the window runs in a browser and in the desktop shell. The downloadable desktop apps are new in 0.15.0."
+      }
+    ]
+  },
+  "releases": [
+    {
+      "version": "0.15.0",
+      "date": "2026-12-01",
+      "items": [
+        "FormCite is released for macOS, Windows and Linux, built by FormCompiler",
+        "A menu bar, a Home start screen, Preferences in the family's sections, a right-click menu on item rows and the Form glass look",
+        "The agent dock, with terminal tabs and Claude Code"
+      ]
+    },
+    {
+      "version": "0.14.0",
+      "date": "2026-11-27",
+      "items": [
+        "The desktop app starts as soon as its engine is ready",
+        "A copied data folder stands on its own instead of writing into the original"
+      ]
+    },
+    {
+      "version": "0.13.9",
+      "date": "2026-11-27",
+      "items": [
+        "The theme and settings stay with the library, and the first frame already shows them",
+        "Enter saves the title, and a restore from the trash can be undone"
+      ]
+    },
+    {
+      "version": "0.13.0",
+      "date": "2026-11-27",
+      "items": [
+        "One list of all 21 themes in Preferences",
+        "A Title field setting, and removing a row no longer moves the rows below it"
+      ]
+    },
+    {
+      "version": "0.12.0",
+      "date": "2026-11-27",
+      "items": [
+        "Every theme from form.md and FormPortal, set before the first paint",
+        "The Add dialog in the family's shape, and a splash page with FormCite's icon"
+      ]
+    }
+  ],
+  "shots_wanted": [
+    {"key": "editor", "what": "Items with the details pane", "how": "From the Linux build with a sample library of about 2,000 items, open Items and select a reference so the details pane shows it."},
+    {"key": "bibliography", "what": "A formatted bibliography", "how": "Format a bibliography of several items in one of the bundled styles."},
+    {"key": "home", "what": "The Home start screen", "how": "Open Home from the menu bar."},
+    {"key": "preferences", "what": "Preferences", "how": "Open Preferences from the menu bar."}
+  ],
+  "sources": [
+    "README.md",
+    "CHANGELOG.md",
+    "docs/WINDOW.md",
+    "docs/MCP.md",
+    "docs/NETWORK.md",
+    "docs/STYLE_ENGINE.md",
+    "src-tauri/tauri.conf.json",
+    "packaging/formcompiler/apps/formcite.json",
+    "LICENSE"
+  ],
+  "captures": {},
+  "credit": "The captures show FormCite 0.15.0 with a sample library made for this page; its references are invented."
+}

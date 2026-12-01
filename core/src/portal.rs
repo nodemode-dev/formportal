@@ -4,10 +4,10 @@ use std::path::{Path, PathBuf};
 use std::process::Command;
 use std::time::{SystemTime, UNIX_EPOCH};
 
-use crate::download::{download_stepped, fetch_bytes};
+use crate::download::{download_stepped, fetch_bytes, fetch_bytes_mirrored};
 use crate::error::{CoreError, Result};
 use crate::{agents, installers, launch, process};
-use crate::releases::{COMPILER_CATALOG, STORE_CATALOG};
+use crate::releases::{COMPILER_CATALOG, STORE_CATALOG, STORE_MIRROR_CATALOG};
 use crate::signature::{read_local, trusted_keys, verify};
 use crate::policy::{self, Managed};
 use crate::prefs::Preferences;
@@ -375,9 +375,10 @@ impl Portal {
         let dir = self.root.join("catalog");
         let kept = dir.join("apps.json");
         let kept_signature = dir.join("apps.json.sig");
-        let fetched = fetch_bytes(&url).map(|b| (b, url.clone())).or_else(|e| match url.as_str() {
-            STORE_CATALOG => fetch_bytes(COMPILER_CATALOG).map(|b| (b, COMPILER_CATALOG.to_string())).map_err(|_| e),
-            _ => Err(e),
+        let store = url == STORE_CATALOG || url == STORE_MIRROR_CATALOG;
+        let fetched = if store { fetch_bytes_mirrored(STORE_CATALOG, STORE_MIRROR_CATALOG) } else { fetch_bytes(&url).map(|b| (b, url.clone())) }.or_else(|e| match store {
+            true => fetch_bytes(COMPILER_CATALOG).map(|b| (b, COMPILER_CATALOG.to_string())).map_err(|_| e),
+            false => Err(e),
         });
         let (body, signature, fresh) = match fetched {
             Ok((body, from)) => {

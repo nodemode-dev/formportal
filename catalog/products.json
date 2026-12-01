@@ -382,10 +382,9 @@
     {
       "id": "formrec",
       "name": "FormREC",
-      "alt_of": "",
-      "note": "Record walkthroughs, podcasts, messages and live feeds",
+      "note": "Walkthroughs, podcasts and messages, by a person or by an agent",
       "group": "other",
-      "status": "in-development",
+      "status": "available",
       "kind": "recording",
       "summary": "Recording for walkthroughs, podcasts, corporate messages and live feeds, by a person or by an agent.",
       "identifier": "ai.nodemode.formrec",
@@ -541,6 +540,34 @@
       "summary": "Starts FormWeb sites from templates, checks and signs them, and prepares them for your own host.",
       "identifier": "ai.nodemode.formpublisher",
       "repository": "https://github.com/nodemode-dev/formpublisher",
+      "licence": "GPL-3.0-only"
+    },
+    {
+      "id": "formledger",
+      "name": "FormLedger",
+      "note": "Books for a small company",
+      "group": "other",
+      "status": "available",
+      "kind": "ledger",
+      "summary": "Books for a small company: sales, purchases, payments and stock as numbered documents that post to shared ledgers, local-first.",
+      "identifier": "ai.nodemode.formledger",
+      "repository": "https://github.com/nodemode-dev/formledger",
+      "licence": "Apache-2.0",
+      "minimum_os": {
+        "macos": "macOS 12",
+        "linux": "glibc 2.35"
+      }
+    },
+    {
+      "id": "formcite",
+      "name": "FormCite",
+      "note": "The Form family's personal research library",
+      "group": "other",
+      "status": "available",
+      "kind": "citations",
+      "summary": "Reference library and citation formatting: import, organize and cite in any CSL style.",
+      "identifier": "ai.nodemode.formcite",
+      "repository": "https://github.com/nodemode-dev/formcite",
       "licence": "GPL-3.0-only"
     }
   ]

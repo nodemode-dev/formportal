@@ -486,7 +486,7 @@ fn still_open(product: String, channel: Channel) -> Vec<u32> {
 #[tauri::command]
 fn open_web(url: String) -> Result<(), String> {
     if !formportal_core::links::may_open(&url) {
-        return Err("FormPortal opens only formai.studio's download page, GitHub sign-in, the Form family's repositories and your shared libraries".to_string());
+        return Err("FormPortal opens only the formai.tools download page, GitHub sign-in, the Form family's repositories and your shared libraries".to_string());
     }
     #[cfg(target_os = "macos")]
     let mut command = std::process::Command::new("open");
@@ -705,7 +705,7 @@ async fn self_update_install(app: AppHandle) -> Result<(), String> {
         return Err("FormPortal's own updates are not set up in this build yet".to_string());
     }
     let Some(update) = app.updater().map_err(text)?.check().await.map_err(text)? else {
-        return Err("FormPortal's update feed offers no newer version to install in place; get it from formai.studio/download".to_string());
+        return Err("FormPortal's update feed offers no newer version to install in place; get it from formai.tools/download".to_string());
     };
     update.download_and_install(|_, _| {}, || {}).await.map_err(|e| format!("FormPortal {} could not be downloaded and installed in place: {e}", update.version))?;
     app.restart()

@@ -34,6 +34,8 @@
   "formtools": "#de6c94",
   "formsubstrate": "#a077e0",
   "formext": "#4f6bff",
-  "formrec": "#ae75ec",
-  "formpublisher": "#5fe07a"
+  "formrec": "#b06cf0",
+  "formpublisher": "#5fe07a",
+  "formledger": "#9a8cff",
+  "formcite": "#ff7f66"
 }

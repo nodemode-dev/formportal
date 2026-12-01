@@ -4,7 +4,7 @@ FormPortal teaches itself and the Form apps with tutorials you follow step by st
 
 ## Tutorials
 
-FormPortal's six tutorials ship inside it (`core/data/learn-portal.json`). The Form apps' tutorials come from `learn.json` beside the catalogue (in the same folder as `apps.json`, so `https://dl.formai.studio/catalog/learn.json` once published there, or `FORMPORTAL_LEARN`), with a detached Ed25519 signature `learn.json.sig` made with the catalogue's key. When an organisation locks the catalogue, the tutorial index follows it.
+FormPortal's six tutorials ship inside it (`core/data/learn-portal.json`). The Form apps' tutorials come from `learn.json` beside the catalogue (in the same folder as `apps.json`, so `https://dl.formai.tools/catalog/learn.json` once published there, or `FORMPORTAL_LEARN`), with a detached Ed25519 signature `learn.json.sig` made with the catalogue's key. When an organisation locks the catalogue, the tutorial index follows it.
 ```json
 {
   "format": "formai-learn",

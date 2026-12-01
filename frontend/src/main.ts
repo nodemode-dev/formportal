@@ -415,7 +415,7 @@ async function selfOffer(): Promise<SelfUpdate> {
   const s = await bridge.selfUpdateCheck();
   if (!s.available) engine.setSelf(t("FormPortal is up to date."), false);
   else if (s.action === "install") engine.setSelf(t("FormPortal {version} is available.", { version: s.available }), true, selfLabel(s));
-  else engine.setSelf(t("FormPortal {version} is available. The button opens formai.studio/download in your browser.", { version: s.available }), true, selfLabel(s));
+  else engine.setSelf(t("FormPortal {version} is available. The button opens formai.tools/download in your browser.", { version: s.available }), true, selfLabel(s));
   return s;
 }
 

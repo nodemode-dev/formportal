@@ -72,19 +72,19 @@ const CATEGORIES: [string, string][] = [
   ["tools", "Tooling & Utilities Apps"],
 ];
 const CATEGORY: Record<string, string> = {
-  formvis: "image", formlit: "image", formref: "image",
+  formvis: "image", formlit: "image", formref: "image", formcraft: "image",
   formdesign: "design", formpath: "design",
-  formmd: "document", formtxt: "document", formcel: "document", formpdf: "document", formslide: "document",
+  formmd: "document", formtxt: "document", formcel: "document", formpdf: "document", formslide: "document", formledger: "document", formcite: "document",
   formcut: "video", formvfx: "video", formencoder: "video",
   formwav: "audio",
   formsculpt: "3d", formsurface: "3d", formfabric: "3d",
-  formcad: "3d",
-  formmorpheus: "video",
+  formcad: "3d", formrig: "3d",
+  formmorpheus: "video", formpromo: "video", formrec: "video",
   formweb: "web",
   formpublisher: "web",
-  formext: "code", formsubstrate: "code",
-  format: "agentic", formmcp: "agentic", formskills: "agentic",
-  formdam: "tools", formtools: "tools", formtray: "tools",
+  formext: "code", formsubstrate: "code", formnet: "code",
+  format: "agentic", formmcp: "agentic", formskills: "agentic", formslot: "agentic",
+  formdam: "tools", formtools: "tools", formtray: "tools", formbench: "tools",
 };
 const CATEGORY_FALLBACK = "tools";
 const ALIAS: Record<string, string> = { formportal: "formai", formdeck: "formslide", formskill: "formskills" };
@@ -120,7 +120,14 @@ export function buildPortal(root: string, catalog: string, design: string): Buil
     return file ? loadJson<Caps>(file) : {};
   };
   const group = (p: App) => (p.group === "adobe" ? "adobe" : "other");
-  const hue = (p: App | string) => hues[typeof p === "string" ? p : p.id] ?? "#f3ebe3";
+  const unhued = all.filter((p) => p.id !== "formai" && !hues[p.id]).map((p) => p.id);
+  if (unhued.length) throw new Error(`design/app-hues.json has no hue for ${unhued.join(", ")}`);
+  const hueRules = Object.entries(hues)
+    .filter(([id]) => id !== "formai")
+    .map(([id, hex]) => {
+      if (!/^[a-z0-9.-]+$/.test(id) || !/^#[0-9a-fA-F]{6}$/.test(hex)) throw new Error(`design/app-hues.json: ${id} ${hex} is not an id and a #rrggbb hue`);
+      return `[data-product="${id}"], [data-hue="${id}"] { --hue: color-mix(in oklab, ${hex} calc(100% - var(--hue-depth)), #000); }`;
+    });
   const has = (dir: string, id: string) => existsSync(resolve(root, "public", dir, `${id}.webp`));
   const line = (p: App) => esc(p.alt_of ? `Instead of ${p.alt_of}` : (p.note || p.summary));
   const name = (p: App, cls = "nm") => {
@@ -133,7 +140,7 @@ export function buildPortal(root: string, catalog: string, design: string): Buil
       ? `<span class="${cls}" aria-hidden="true"><img class="ic-dark" src="/apps/${esc(id)}.webp" alt="" width="${size}" height="${size}" decoding="async" /><img class="ic-light" src="/apps/${esc(id)}-light.webp" alt="" width="${size}" height="${size}" decoding="async" /></span>`
       : `<span class="${cls} app-ic-none" aria-hidden="true"></span>`;
   };
-  const style = (p: App) => ` style="--hue:${hue(p)}"`;
+  const style = (p: App) => ` data-hue="${p.id}"`;
   const searchable = (p: App) => esc(`${p.name} ${p.summary} ${p.alt_of ?? ""} ${p.note ?? ""} ${p.kind}`.toLowerCase());
   const repo = (p: App) => (p.repository?.startsWith("https://github.com/nodemode-dev/") ? p.repository.replace(/\/$/, "") : null);
   const web = (href: string, text: string) => `<a class="link" href="${esc(href)}" data-web>${text}</a>`;
@@ -176,11 +183,12 @@ export function buildPortal(root: string, catalog: string, design: string): Buil
     ),
     ...sealed.map(
       (g) =>
-        `<li class="wave-sealed" data-soon-sealed data-soon-at="${esc(g.at)}"><p class="wave-head"><b class="soon-date">${esc(opens(g.at))}</b></p><div class="sealed-body"><svg class="sealed-mark" viewBox="0 0 40 40" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 3.5l3.1 2.6 4-.6 1.7 3.7 3.8 1.4-.3 4 2.9 2.9-1.9 3.6 1.3 3.8-3.4 2.2-.6 4-4 .5-2.4 3.3-3.7-1.6-3.7 1.6-2.4-3.3-4-.5-.6-4-3.4-2.2 1.3-3.8-1.9-3.6 2.9-2.9-.3-4 3.8-1.4 1.7-3.7 4 .6z"/><circle cx="20" cy="20" r="9.5"/><circle cx="20" cy="17.6" r="2.4"/><path d="M18.9 19.8l-1 5.2h4.2l-1-5.2"/></svg><span class="sealed-say">Sealed until the day</span></div></li>`,
+        `<li class="wave-sealed" data-soon-sealed data-soon-at="${esc(g.at)}"><p class="wave-head"><b class="soon-date">${esc(opens(g.at))}</b><span class="wave-n">1 app</span></p><ul class="wave-tiles soon-tiles"><li class="seal soon-tile"><span class="soon-mark" aria-hidden="true">?</span></li></ul><div class="sealed-body"><svg class="sealed-mark" viewBox="0 0 40 40" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 3.5l3.1 2.6 4-.6 1.7 3.7 3.8 1.4-.3 4 2.9 2.9-1.9 3.6 1.3 3.8-3.4 2.2-.6 4-4 .5-2.4 3.3-3.7-1.6-3.7 1.6-2.4-3.3-4-.5-.6-4-3.4-2.2 1.3-3.8-1.9-3.6 2.9-2.9-.3-4 3.8-1.4 1.7-3.7 4 .6z"/><circle cx="20" cy="20" r="9.5"/><circle cx="20" cy="17.6" r="2.4"/><path d="M18.9 19.8l-1 5.2h4.2l-1-5.2"/></svg><span class="sealed-say">Sealed until the day</span></div></li>`,
     ),
     `<template data-soon-faces>${apps.filter((p) => has("apps", ICON_FILE[p.id] ?? p.id)).map((p) => `<span class="soon-face" data-face="${p.id}"${style(p)}>${icon(p.id, 28, "app-ic soon-ic")}</span>`).join("")}</template>`,
     `<li class="wave soon-group" data-soon-extra><p class="wave-head"><b class="soon-date">Date to come</b><span class="wave-n" data-wave-n></span></p><ul class="wave-tiles soon-tiles">${Array.from({ length: MORE }, () => sealTile).join("")}</ul></li>`,
     `<li class="wave-ask" data-soon-ask-tile><button class="ask-tile" type="button" data-soon-ask-open><svg class="ask-mark" viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="3.5" width="17" height="17" rx="4.5"/><path d="M12 8v8M8 12h8"/></svg><span class="ask-text"><b class="ask-name">Request a new Form App</b><span class="ask-sub">Name an app for the Form family to take on next.</span></span></button></li>`,
+    `<li class="wave-ask" data-soon-review-tile><button class="ask-tile" type="button" data-soon-review="https://formai.tools/reviews/?utm_source=formportal"><svg class="ask-mark" viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4.2l2.4 4.9 5.4.8-3.9 3.8.9 5.4L12 16.6l-4.8 2.5.9-5.4-3.9-3.8 5.4-.8z"/></svg><span class="ask-text"><b class="ask-name">Leave a Review</b><span class="ask-sub">Say what you think of the Form apps on formai.tools.</span></span></button></li>`,
   ];
 
   const changed = '<span class="st-more"><span class="mono" data-field="update-size"></span><button class="fold-head" type="button" data-notes-toggle aria-expanded="false">What changed</button></span>';
@@ -211,7 +219,7 @@ export function buildPortal(root: string, catalog: string, design: string): Buil
     const linked = (text: string) => text.split(/(https:\/\/github\.com\/nodemode-dev\/[^\s<>"]+)/).map((part, i) => (i % 2 ? web(part, esc(part.replace(/^https:\/\/github\.com\//, "").replace("/blob/main/", "/"))) : esc(part))).join("");
     const chapters = (c.chapters ?? []).map((ch) => `<li class="chapter"><p class="chapter-kicker">${esc(ch.kicker)}</p><h4 class="chapter-title">${esc(ch.title)}</h4><p class="chapter-text">${linked(ch.text)}</p></li>`).join("");
     const sizeNote = "This is the size of the download, not the space the app takes once installed.";
-    const links = r ? `${web(`${r}#readme`, "Guide and docs")}${web("https://formai.studio/download/", "Every release")}${web(`${r}/issues/new`, "Report a problem")}${web(`${r}/discussions`, "Ask the community")}` : "";
+    const links = r ? `${web(`${r}#readme`, "Guide and docs")}${web("https://formai.tools/download/", "Every release")}${web(`${r}/issues/new`, "Report a problem")}${web(`${r}/discussions`, "Ask the community")}` : "";
     const beta = `<div class="beta-row" data-row="beta" data-product="${p.id}"${style(p)}><div><h3 class="h3">Beta</h3><p class="sub">The next version while it is still being tested. It installs beside ${esc(p.name)}, keeps its own settings, and can be unstable.</p><p class="row-state">${state}${bar}</p></div>${acts(true)}${r ? `<p class="links">${web(`${r}/issues/new?labels=beta&title=${encodeURIComponent(`${p.name} beta: `)}`, "Send feedback on the beta")}</p>` : ""}</div>`;
     const agents = `<section class="ap-agents" data-agents="${p.id}" hidden aria-label="${esc(p.name)} with your AI tools"><h3 class="h3">Use ${esc(p.name)} with your AI tools</h3><p class="sub">${esc(p.name)} has its own MCP server. FormPortal adds it to Claude Code, Codex, Cursor and Antigravity and starts whichever version is installed.</p><ul class="agent-list">${[["claude", "Claude Code"], ["codex", "Codex"], ["cursor", "Cursor"], ["antigravity", "Antigravity"]].map(([id, label]) => `<li class="agent" data-client="${id}"><span class="agent-name">${label}</span><span class="agent-state" data-agent-state>Checking</span></li>`).join("")}</ul><div class="agent-acts"><button class="btn btn-primary" type="button" data-agents-connect>Connect</button><button class="btn" type="button" data-agents-disconnect>Disconnect</button></div></section>`;
     return `<section class="pane pane-app" data-pane="app-${p.id}" data-title="${esc(p.name)}" data-product="${p.id}" data-tab="overview" aria-label="${esc(p.name)}"${style(p)}>
@@ -235,7 +243,7 @@ export function buildPortal(root: string, catalog: string, design: string): Buil
     (c) => `<li class="own-item" data-own-client="${esc(c.id)}"><span class="own-name">${esc(c.label)}</span><span class="own-state" data-own-state aria-live="polite">&nbsp;</span><button class="btn btn-small own-act" type="button" data-own-act disabled>Connect</button><p class="fine own-note" data-own-note>&nbsp;</p></li>`,
   );
 
-  const learn = apps.filter((p) => repo(p)).map((p) => `<li class="learn" data-product="${p.id}"${style(p)}>${icon(p.id, 40)}<div class="learn-text"><h3 class="learn-name">${name(p)}</h3><p class="links">${web(`${repo(p)}#readme`, "Guide and docs")}${web("https://formai.studio/download/", "Every release")}${web(`${repo(p)}/discussions`, "Ask the community")}</p></div></li>`);
+  const learn = apps.filter((p) => repo(p)).map((p) => `<li class="learn" data-product="${p.id}"${style(p)}>${icon(p.id, 40)}<div class="learn-text"><h3 class="learn-name">${name(p)}</h3><p class="links">${web(`${repo(p)}#readme`, "Guide and docs")}${web("https://formai.tools/download/", "Every release")}${web(`${repo(p)}/discussions`, "Ask the community")}</p></div></li>`);
 
   const extIds = EXT_PRODUCTS.map(catalogueId).filter((id) => all.some((p) => p.id === id));
   const extfilters = extIds.map((id) => `<button class="seg-item" type="button" data-ext-filter="${id}" data-product="${id}" aria-pressed="false">${esc(all.find((p) => p.id === id)?.name ?? id)}</button>`);
@@ -265,6 +273,7 @@ export function buildPortal(root: string, catalog: string, design: string): Buil
   const rootState = ` data-live=""${left.map((n, i) => ` data-soon-g${i}="${n}"`).join("")} data-soon-left="${left.reduce((a, b) => a + b, 0)}" data-soon-more="${Math.min(MORE, undated)}"`;
 
   const liveRules = [
+    ...hueRules,
     ...apps.map((p) => `html:not([data-live~="${p.id}"]) [data-product="${p.id}"]:not([data-path]) { display: none !important; }`),
     ...apps.map((p) => `html[data-live~="${p.id}"] .dk[data-slot="${p.id}"] { order: 0; } html[data-live~="${p.id}"] .dk[data-slot="${p.id}"] .dk-hit { display: grid; } html[data-live~="${p.id}"] .dk[data-slot="${p.id}"] .dk-seal { display: none; }`),
     ...schedule.flatMap((g, i) => [

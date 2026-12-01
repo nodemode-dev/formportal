@@ -12,7 +12,8 @@ use crate::download::check_url;
 use crate::error::Result;
 use crate::{Availability, Catalog, Channel, Platform, Portal};
 
-pub const SITE: &str = "https://formai.studio";
+pub const SITE: &str = "https://formai.tools";
+pub const SITE_MIRROR: &str = "https://formai.studio";
 pub const SITE_ENV: &str = "FORMPORTAL_SITE";
 pub const SITE_FILE: &str = "site.json";
 pub const SITE_FORMAT: &str = "formportal-site";
@@ -104,6 +105,7 @@ pub struct SupporterView {
 enum Asked {
     Answer(Value),
     Failed,
+    Unreached,
 }
 
 fn now() -> u64 {
@@ -140,7 +142,7 @@ fn origin(url: &str) -> &str {
 fn exchange(url: &str, body: Option<&str>) -> Asked {
     let first = origin(url).to_string();
     let mut url = url.to_string();
-    for _ in 0..4 {
+    for hop in 0..4 {
         if check_url(&url).is_err() {
             return Asked::Failed;
         }
@@ -164,10 +166,19 @@ fn exchange(url: &str, body: Option<&str>) -> Asked {
                 }
                 return serde_json::from_slice::<Value>(&bytes).map_or(Asked::Failed, Asked::Answer);
             }
+            Err(ureq::Error::Status(500..=599, _)) | Err(ureq::Error::Transport(_)) if hop == 0 => return Asked::Unreached,
             _ => return Asked::Failed,
         }
     }
     Asked::Failed
+}
+
+fn ask_site(path: &str, body: Option<&str>) -> Option<Asked> {
+    let site = base()?;
+    match exchange(&format!("{site}{path}"), body) {
+        Asked::Unreached if site == SITE => Some(exchange(&format!("{SITE_MIRROR}{path}"), body)),
+        asked => Some(asked),
+    }
 }
 
 fn kept_path(root: &Path) -> PathBuf {
@@ -304,7 +315,7 @@ pub fn upcoming(root: &Path, ask: bool) -> UpcomingView {
             return upcoming_view(have, at >= have.checked + RETRY, launched);
         }
     }
-    let answer = base().and_then(|site| match exchange(&format!("{site}/api/upcoming"), None) {
+    let answer = ask_site("/api/upcoming", None).and_then(|asked| match asked {
         Asked::Answer(v) if v.get("dated").is_some() || v.get("undated").is_some() => Some(read_upcoming(&v)),
         _ => None,
     });
@@ -379,7 +390,7 @@ pub fn check_supporter(root: &Path, code: &str, force: bool) -> SupporterView {
             return SupporterView { stale: true, ..plain("unreachable") };
         }
     }
-    let asked = base().map(|site| exchange(&format!("{site}/api/supporter/check"), Some(&json!({ "code": code }).to_string())));
+    let asked = ask_site("/api/supporter/check", Some(&json!({ "code": code }).to_string()));
     let answer = match asked {
         Some(Asked::Answer(v)) => v.get("supporter").and_then(Value::as_bool).map(|s| (s, v)),
         _ => None,

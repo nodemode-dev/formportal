@@ -2,7 +2,7 @@
 use formportal_core::{Availability, Catalog, Channel, CoreError, Platform, Portal, CORE_VERSION};
 use serde_json::{json, Map, Value};
 
-pub const DEFAULT_SOURCE: &str = "https://dl.formai.studio/catalog/apps.json";
+pub const DEFAULT_SOURCE: &str = "https://dl.formai.tools/catalog/apps.json";
 const REGISTRY: &str = include_str!("../../catalog/products.json");
 const SCHEDULE: &str = include_str!("../../catalog/schedule.json");
 const EXT_PRODUCT: &str = "give the product the extension is for: formvis, formcut, formwav, formpdf, formdeck, formlit, formmd, formencoder, formvfx, formmcp, formtray, formskills or formportal";
