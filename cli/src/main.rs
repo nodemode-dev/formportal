@@ -8,7 +8,7 @@ use serde_json::{json, Map, Value};
 const USAGE: &str = "formportal-cli: FormPortal without the window
 
   status                          version, platform, install folder, catalogue source, installs
-  apps [--source S] [--ask-site]  the Form family and what this computer is offered; --ask-site also asks formai.studio what is on the way
+  apps [--source S] [--ask-site]  the Form family and what this computer is offered; --ask-site also asks formai.tools what is on the way
   info <product> [--source S]     one product's registry entry and releases
   installs                        what is installed
   install <product> [--channel C] [--version V] [--source S] [--allow-unsigned]
