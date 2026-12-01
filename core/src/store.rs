@@ -7,7 +7,10 @@ use crate::media::MediaIndex;
 use crate::portal::Portal;
 
 pub const SCHEME: &str = "bundled:";
-pub const STORE: &str = "https://formai.studio/catalog/v1";
+pub const STORE: &str = "https://formai.tools/catalog/v1";
+pub const STORE_MIRROR: &str = "https://formai.studio/catalog/v1";
+pub const DOWNLOADS: &str = "https://dl.formai.tools/";
+pub const DOWNLOADS_MIRROR: &str = "https://dl.formai.studio/";
 
 type Reader = Box<dyn Fn(&str) -> Option<Vec<u8>> + Send + Sync>;
 static READER: OnceLock<Reader> = OnceLock::new();
@@ -51,9 +54,12 @@ pub struct Shelf<T> {
 }
 
 fn reach<T>(name: &str, sibling: &str, fetch: impl Fn(&str) -> crate::error::Result<T>) -> (Option<T>, Option<String>, Option<String>) {
-    let mut tried = vec![store_url(name)];
-    if !tried.iter().any(|u| u == sibling) {
-        tried.push(sibling.to_string());
+    let mut tried = vec![store_url(name), format!("{STORE_MIRROR}/{name}")];
+    let mirrored = sibling.strip_prefix(DOWNLOADS).map(|rest| format!("{DOWNLOADS_MIRROR}{rest}"));
+    for url in std::iter::once(sibling.to_string()).chain(mirrored) {
+        if !tried.contains(&url) {
+            tried.push(url);
+        }
     }
     let mut why = Vec::new();
     for url in tried {

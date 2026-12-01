@@ -18,7 +18,8 @@ use crate::{plain_name, version_newer, AgentAsset, Arch, Artifact, ArtifactKind,
 pub const RELEASES_ENV: &str = "FORMPORTAL_RELEASES";
 pub const RELEASES_FILE: &str = "releases.json";
 pub const RELEASES_FORMAT: &str = "formportal-releases";
-pub const STORE_CATALOG: &str = "https://dl.formai.studio/catalog/apps.json";
+pub const STORE_CATALOG: &str = "https://dl.formai.tools/catalog/apps.json";
+pub const STORE_MIRROR_CATALOG: &str = "https://dl.formai.studio/catalog/apps.json";
 pub const COMPILER_CATALOG: &str = "https://github.com/nodemode-dev/formcompiler/releases/download/catalog/apps.json";
 pub const ORIGIN_GITHUB: &str = "github";
 pub const RAW_ENV: &str = "FORMPORTAL_GITHUB_RAW";

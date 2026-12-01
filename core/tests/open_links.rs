@@ -35,7 +35,7 @@ fn every_link_the_interface_opens_is_allowed() {
     let anchors = web_anchors(&html);
     assert!(anchors.len() >= 9, "{anchors:?}");
     let pages = literals(&format!("{}\n{}", repo_file("frontend/vite.config.ts"), repo_file("frontend/markup.ts")));
-    assert!(pages.iter().any(|u| u == "https://formai.studio/download/"), "{pages:?}");
+    assert!(pages.iter().any(|u| u == "https://formai.tools/download/"), "{pages:?}");
     let products: serde_json::Value = serde_json::from_str(&repo_file("catalog/products.json")).unwrap();
     let mut app_pages = Vec::new();
     for product in products["products"].as_array().unwrap() {
@@ -62,10 +62,14 @@ fn every_link_the_interface_opens_is_allowed() {
 fn anything_else_is_refused() {
     for url in [
         "http://formai.studio/download/",
+        "http://formai.tools/download/",
         "http://github.com/nodemode-dev/formportal",
         "https://formai.studio/anything",
+        "https://formai.tools/anything",
         "https://formai.studio.example.com/download/",
         "https://formai.studio.example.com/support/",
+        "https://formai.tools.example.com/download/",
+        "https://formai.tools.example.com/support/",
         "https://github.com/someone/anything",
         "https://github.com/login/device/../../someone/anything",
         "https://github.com/someone/formportal-library-",
@@ -73,6 +77,7 @@ fn anything_else_is_refused() {
         "https://github.com/nodemode-dev/formportal\" --flag",
         "https://formai.studio/download/ x",
         "https://formai.studio/download/\\@example.com",
+        "https://formai.tools/download/ x",
         "file:///etc/passwd",
         "javascript:alert(1)",
         "",
