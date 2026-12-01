@@ -18,7 +18,7 @@
 </p>
 
 <p align="center">
-  <a href="https://formportal.formai.studio/"><b>Download FormPortal on formai.studio</b></a> ·
+  <a href="https://formportal.formai.tools/"><b>Download FormPortal on formai.tools</b></a> ·
   <a href="https://github.com/nodemode-dev/formportal/releases/latest">Latest release</a> ·
   <a href="#run-it-from-source">Run it from source</a>
 </p>
@@ -69,13 +69,13 @@
       <img src="docs/images/formportal-fonts.webp" alt="The Fonts page with open-licensed font families and Install family buttons" width="100%">
       <br><sub>Open-licensed fonts, installed for you alone.</sub>
       <h3>Fonts without an account</h3>
-      Twelve open families ship inside FormPortal, each shown in its own typeface; the formai.studio store adds more, and Fontsource and Google Fonts (with your own key) add their whole catalogues. Your own TTF and OTF files install the same way, with no administrator.
+      Twelve open families ship inside FormPortal, each shown in its own typeface; the formai.tools store adds more, and Fontsource and Google Fonts (with your own key) add their whole catalogues. Your own TTF and OTF files install the same way, with no administrator.
     </td>
     <td width="50%" valign="top">
       <img src="docs/images/formportal-stock.webp" alt="The Stock and templates page with openly licensed images and Form app templates" width="100%">
       <br><sub>Stock and templates, each saved with its credit line.</sub>
       <h3>Stock and templates</h3>
-      Public-domain photographs and Form app templates ship inside FormPortal, and the formai.studio store adds more. Search Pexels, Pixabay, Openverse, Freesound and ccMixter for images, video and audio, and get the templates and demos of every public Form app from nodemode-dev/formai-templates. Each saves with its credit line, and a template opens in its app in one step.
+      Public-domain photographs and Form app templates ship inside FormPortal, and the formai.tools store adds more. Search Pexels, Pixabay, Openverse, Freesound and ccMixter for images, video and audio, and get the templates and demos of every public Form app from nodemode-dev/formai-templates. Each saves with its credit line, and a template opens in its app in one step.
     </td>
   </tr>
 </table>
@@ -86,7 +86,7 @@ Extensions for the Form apps that host them come from one place, [form.ext-regis
 
 ## What FormPortal keeps and sends
 
-No account and no telemetry: FormPortal sends no usage data and no identifiers. Your profile is kept only on this computer. A supporter code is kept locally and sent only to formai.studio, to be checked when you choose Check, or once at start if you turned on asking formai.studio. Connecting GitHub is optional: the token is kept in the system keychain (or, on a computer without one, in a file in FormPortal's folder that only you can read), used only against github.com and api.github.com, and asks for `read:user` to connect, `repo` only if you allow sharing, and `public_repo` only if you set up your own fork of form.ext-registry, which is made only when you confirm it. API keys for Pexels, Pixabay, Freesound and Google Fonts are set in Preferences, Keys and kept in the keychain, or, where there is none, in that user-only file (never logged), and sent only to their own service; the keychain is asked only when you save or remove a key or use a feature that needs it; Openverse, ccMixter and Fontsource need no key. A stock search goes from this computer straight to the sources you chose, and the previews and files you save come from the addresses their answers give. Fontsource and Google Fonts are asked nothing until you press Browse on the Fonts page, and a font family is installed only when its source states an open licence (OFL-1.1, Apache-2.0 or MIT), saved beside the files. The templates list comes from the public repository nodemode-dev/formai-templates on GitHub only when you choose Get the list or Check again, and each file only when you choose Download, kept only if its SHA-256 matches. Request a new Form App and the social links open in your browser; FormPortal sends nothing for them. The update checks fetch the signed catalogue from dl.formai.studio and each app's newest release from GitHub. formai.studio is asked nothing about what is on the way unless you turn on Preferences, General, Ask formai.studio what is on the way, and then only once each time FormPortal starts; off, FormPortal shows the schedule it was built with and learns that the launch is complete from the signed catalogue. Your own TTF and OTF files are added with your confirmation alone, with no web source, key or network. [SECURITY.md](SECURITY.md) has the full statement, and what you take on when you connect FormPortal to GitHub, an agent or an outside API.
+No account and no telemetry: FormPortal sends no usage data and no identifiers. Your profile is kept only on this computer. A supporter code is kept locally and sent only to formai.tools (or its mirror formai.studio when formai.tools cannot be reached), to be checked when you choose Check, or once at start if you turned on asking formai.tools. Connecting GitHub is optional: the token is kept in the system keychain (or, on a computer without one, in a file in FormPortal's folder that only you can read), used only against github.com and api.github.com, and asks for `read:user` to connect, `repo` only if you allow sharing, and `public_repo` only if you set up your own fork of form.ext-registry, which is made only when you confirm it. API keys for Pexels, Pixabay, Freesound and Google Fonts are set in Preferences, Keys and kept in the keychain, or, where there is none, in that user-only file (never logged), and sent only to their own service; the keychain is asked only when you save or remove a key or use a feature that needs it; Openverse, ccMixter and Fontsource need no key. A stock search goes from this computer straight to the sources you chose, and the previews and files you save come from the addresses their answers give. Fontsource and Google Fonts are asked nothing until you press Browse on the Fonts page, and a font family is installed only when its source states an open licence (OFL-1.1, Apache-2.0 or MIT), saved beside the files. The templates list comes from the public repository nodemode-dev/formai-templates on GitHub only when you choose Get the list or Check again, and each file only when you choose Download, kept only if its SHA-256 matches. Request a new Form App and the social links open in your browser; FormPortal sends nothing for them. The update checks fetch the signed catalogue from dl.formai.tools (from dl.formai.studio when dl.formai.tools cannot be reached) and each app's newest release from GitHub. formai.tools is asked nothing about what is on the way unless you turn on Preferences, General, Ask formai.tools what is on the way, and then only once each time FormPortal starts; off, FormPortal shows the schedule it was built with and learns that the launch is complete from the signed catalogue. Your own TTF and OTF files are added with your confirmation alone, with no web source, key or network. [SECURITY.md](SECURITY.md) has the full statement, and what you take on when you connect FormPortal to GitHub, an agent or an outside API.
 
 ## Everything in the box
 
@@ -147,11 +147,13 @@ FormPortal also looks at each app's own GitHub release, so an app can be updated
 
 | Platform | Download | Release |
 |---|---|---|
-| macOS | [Download FormPortal for macOS](https://formai.studio/get/formportal/macos) | [FormPortal releases on FormCompiler](https://github.com/nodemode-dev/formcompiler/releases?q=formportal-v&expanded=true) |
-| Windows | [Download FormPortal for Windows](https://formai.studio/get/formportal/windows) | [FormPortal releases on FormCompiler](https://github.com/nodemode-dev/formcompiler/releases?q=formportal-v&expanded=true) |
-| Linux | [Download FormPortal for Linux](https://formai.studio/get/formportal/linux) | [FormPortal releases on FormCompiler](https://github.com/nodemode-dev/formcompiler/releases?q=formportal-v&expanded=true) |
+| macOS | [Download FormPortal for macOS](https://formai.tools/get/formportal/macos) | [FormPortal releases on FormCompiler](https://github.com/nodemode-dev/formcompiler/releases?q=formportal-v&expanded=true) |
+| Windows | [Download FormPortal for Windows](https://formai.tools/get/formportal/windows) | [FormPortal releases on FormCompiler](https://github.com/nodemode-dev/formcompiler/releases?q=formportal-v&expanded=true) |
+| Linux | [Download FormPortal for Linux](https://formai.tools/get/formportal/linux) | [FormPortal releases on FormCompiler](https://github.com/nodemode-dev/formcompiler/releases?q=formportal-v&expanded=true) |
 
 All FormPortal builds are compiled and released from [FormCompiler](https://github.com/nodemode-dev/formcompiler); this repo holds the source.
+
+formai.tools is the Form apps' website; formai.studio is a full mirror of it, served by the same service. Downloads come from dl.formai.tools and dl.formai.studio, which serve the same files, and FormPortal accepts both: it reads the catalogue from dl.formai.tools first and from dl.formai.studio when dl.formai.tools cannot be reached, and it installs a file from whichever of the two the signed catalogue names. Builds before 0.74.1 keep reading dl.formai.studio, which stays.
 
 ## Run it from source
 

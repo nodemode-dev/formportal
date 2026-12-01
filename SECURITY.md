@@ -47,9 +47,10 @@ leaves this computer.
 
 - **Your profile** (Preferences, Profile) is kept only on this computer.
 - **The supporter code**, if you enter one, is kept in FormPortal's preferences on
-  this computer and sent only to formai.studio (`/api/supporter/check`), to be checked:
+  this computer and sent only to formai.tools (`/api/supporter/check`), or to its mirror
+  formai.studio when formai.tools cannot be reached, to be checked:
   when you choose Check (or Check again), and otherwise once when FormPortal starts,
-  only if Ask formai.studio what is on the way is on. The answer is kept beside it, and
+  only if Ask formai.tools what is on the way is on. The answer is kept beside it, and
   a supporter's upcoming names are shown for 7 days after the last check (or until the
   code's own end date, if sooner); after that Profile says to press Check again.
 - **GitHub, if you connect it** (optional; Preferences, Profile, Connect to GitHub):
@@ -103,26 +104,31 @@ leaves this computer.
   from there only when you choose Download, with no account, and is kept only if its
   size and SHA-256 match the list.
 - **Update checks**: while FormPortal is open, it fetches the signed catalogue from
-  `dl.formai.studio` and each app's newest release manifest from its GitHub releases.
+  `dl.formai.tools` (or `dl.formai.studio`, the same files, when `dl.formai.tools`
+  cannot be reached; a redirect is refused, never followed to the other host) and each
+  app's newest release manifest from its GitHub releases.
   These requests carry nothing about you or your computer beyond what any web request
   carries.
-- **What is on the way**: by default FormPortal asks formai.studio nothing about it
+- **What is on the way**: by default FormPortal asks formai.tools nothing about it
   and shows the schedule it was built with, and it learns that the launch is complete
   from the signed catalogue it reads anyway. Only if you turn on Preferences, General,
-  Ask formai.studio what is on the way does it ask formai.studio (`/api/upcoming`),
+  Ask formai.tools what is on the way does it ask formai.tools (`/api/upcoming`, then
+  formai.studio's when formai.tools cannot be reached),
   once each time it starts (and once when you turn the switch on), never again in that
   run. The command line and the MCP server ask only when given `--ask-site`
   (`ask_site`).
 - **Links** in the window open in your own browser, and only addresses on FormPortal's
   list (`core/src/links.rs`) open; FormPortal itself makes no request for them. These
-  include the nine social links in the sidebar (formai.studio, YouTube, two Reddit
+  include the nine social links in the sidebar (formai.tools, YouTube, two Reddit
   pages, Instagram, Threads, TikTok, X and Discord), the stock sources' pages and key pages,
   Creative Commons licence pages, Google Cloud's credentials page and GitHub's
   application settings. Request a new Form App opens a GitHub discussion page in your
   browser with your words filled in; FormPortal sends nothing itself, and nothing is
   posted until you press Start discussion there.
-- **Every host FormPortal itself may contact**: `dl.formai.studio` and `formai.studio`
-  (the catalogue, the store, what is on the way, the supporter check); `github.com`,
+- **Every host FormPortal itself may contact**: `dl.formai.tools`, `formai.tools`,
+  and their mirrors `dl.formai.studio` and `formai.studio` (the catalogue, the store,
+  what is on the way, the supporter check, and the files the signed catalogue names,
+  which are on `dl.formai.studio`); `github.com`,
   `raw.githubusercontent.com` and the download hosts GitHub hands its release files
   to (app releases, extensions from `nodemode-dev/form.ext-registry`, templates);
   `api.github.com` (only if you connect GitHub); `api.fontsource.org`,
