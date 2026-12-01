@@ -7,6 +7,19 @@ Last updated: 2026-11-26 · v0.73.2 no design source changed (the version only);
 
 ---
 
+## after v0.73.2 · app-hues.json is the only source of an app's colour {#hues-one-source}
+- refers-to: app-hues.json :: `formrec`, `formledger`, `formcite` · tokens.css :: `--hue-hub`, `--hue-depth`, `[data-product="formai"], [data-hue="formai"]`, `:root, [data-product], [data-hue]` · ../frontend/markup.ts :: `hueRules` (see ../frontend/HASHOUT_LOG.md#hues-csp)
+- kind: fix, supersedes the per-product rules of #hues, tokens.css · FormBench's hue, tokens.css · hues for the seven apps, tokens.css · the family ground and the product hues
+- logged: after v0.73.2 · 2026-12-01 15:20 EST
+
+Newer apps showed no colour in the installed window because their only colour was an inline style the window's CSP drops, and tokens.css had hand-written rules for the older apps only (the cause and measurements are in the frontend log). tokens.css no longer keys any product but the hub: the build writes one rule per app-hues.json entry. Removed from tokens.css: the dark `--hue-cut: #ffae2b; --hue-vis: #a98bf0; --hue-wav: #1fe5c0;`, the light `--hue-cut: #a86400; --hue-vis: #6a48c9; --hue-wav: #00806a;`, the three blocks `[data-product="formcut"] { --hue: var(--hue-cut); }` (and formvis, formwav), and the 24 one-line rules from `[data-product="formlit"] { --hue: color-mix(in oklab, #5cb8ff calc(100% - var(--hue-depth)), #000); }` to `[data-product="formbench"] { --hue: color-mix(in oklab, #f97316 calc(100% - var(--hue-depth)), #000); }`, including formhub `#8794ff`, formapp `#61e8a0`, formsim `#b6c2d6` and formui `#f2a3ff`, which are no products. The hub keeps its own rule (`--hue-hub`, ink colour), now also on `[data-hue="formai"]` (the dock's own tile), and `--hue-wash`, `--hue-line` and the glows are re-derived on `[data-hue]` as on `[data-product]`.
+
+What changes on screen besides the eleven apps getting their colour: FormCut, FormVis and FormWav are unchanged in dark; in light they now mix 42% toward black like every other app instead of the hand-picked `#a86400`, `#6a48c9`, `#00806a` (a little darker: oklab L 0.47 to 0.40, 0.43 to 0.36, 0.45 to 0.41). Seven older apps had a tokens.css value that differed from app-hues.json and the site, and now show app-hues.json's: FormPDF `#ff5f6d` to `#ff5d7a`, FormCel `#4fd18b` to `#3ecf8e`, FormRef `#ffb347` to `#c9a27a`, FormSculpt `#c9a0ff` to `#f7d08a`, FormAT `#f0883e` to `#e6c34a`, FormTray `#a0aec0` to `#e08bd8`, FormBench `#f97316` (orange) to `#5ee0e0` (cyan). No value in app-hues.json changed for them.
+
+The site's new hues (formai.studio `design/tokens.css`, 1 December): FormLedger `#9a8cff` and FormCite `#ff7f66` added, FormREC `#ae75ec` to `#b06cf0`. Still differing from the site, left as they are: formext `#4f6bff` here, `#bca8fd` on the site (#formext-hue chose form.ext's own accent); the site also overrides its base hues per theme for twelve apps (dark formlit `#60a5fa`, formdesign `#f472b6`, formpath `#fb923c`, formvfx `#e879f9`, formencoder `#f87171`, formdam `#a3e635`, formdeck `#bef264`, formsurface `#fda4af`, formweb `#38bdf8`, formmcp `#7dd3fc`, formpdf `#fb7185`, formtray `#c4b5fd`; and a fixed light value for each) and uses `--hue-cut #fbbf24`, `--hue-vis #a78bfa`, `--hue-wav #2dd4bf` in dark with a 48% light depth; FormPortal mixes its base values with 42%.
+
+---
+
 ## after v0.71.2 · a key icon for Preferences, Keys {#pf-key}
 - refers-to: design/icons.json :: `pf-key`
 - kind: feature
