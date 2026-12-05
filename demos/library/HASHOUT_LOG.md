@@ -2,7 +2,7 @@
 
 Living log for demo 3. Source files stay comment-free; what they would have said lives here.
 
-Built against: v0.75.0 · 2026-12-05, for v0.76.0 (the Preferences line moves to 0.76.0 with the release commit, see ../../demo/HASHOUT_LOG.md)
+Built against: v0.76.0 · 2026-12-05, for v0.76.1 (the Preferences line moves to 0.76.1 with the release commit; the rebuild is ../../demo/HASHOUT_LOG.md#rebuild-0-76-1)
 
 ## Rebuilt for v0.76.0 {#rebuild-0-76-0}
 - refers-to: demos/library/index.html, demos/library/assets/library.js, demos/library/assets/style.css, demos/library/apps/formblocks*.webp, formchem*.webp, formshot*.webp
