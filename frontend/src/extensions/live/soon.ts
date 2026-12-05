@@ -195,7 +195,8 @@ export function onTheWay(engine: Engine, bundled: number[]): void {
   });
 
   const dialog = document.querySelector<HTMLDialogElement>("[data-request]");
-  const opener = document.querySelector<HTMLButtonElement>("[data-soon-ask-open]");
+  const openers = Array.from(document.querySelectorAll<HTMLButtonElement>("[data-soon-ask-open]"));
+  let opener = openers[0];
   const nameIn = dialog?.querySelector<HTMLInputElement>("[data-request-name]") ?? null;
   const useIn = dialog?.querySelector<HTMLTextAreaElement>("[data-request-use]") ?? null;
   const linkIn = dialog?.querySelector<HTMLInputElement>("[data-request-link]") ?? null;
@@ -211,11 +212,14 @@ export function onTheWay(engine: Engine, bundled: number[]): void {
     const off = nameIn.value.trim() === "" || !good;
     if (go.disabled !== off) go.disabled = off;
   };
-  opener.addEventListener("click", () => {
-    check();
-    if (!dialog.open) dialog.showModal();
-    nameIn.focus();
-  });
+  for (const button of openers) {
+    button.addEventListener("click", () => {
+      opener = button;
+      check();
+      if (!dialog.open) dialog.showModal();
+      nameIn.focus();
+    });
+  }
   for (const field of [nameIn, useIn, linkIn]) field.addEventListener("input", check);
   dialog.addEventListener("click", (event) => {
     if (event.target === dialog) dialog.close();
