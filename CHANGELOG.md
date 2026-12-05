@@ -2,6 +2,19 @@
 
 FormPortal's own release notes. Each Form app publishes its own; FormPortal shows them under Details.
 
+## v0.76.0 · 2026-12-05
+
+### Added
+
+- FormBlocks (brick building on the open LDraw parts library), FormChem (structure drawing for molecules and reactions) and FormShot (3D product rendering) are in FormPortal, with their own icons, colours and pages. Each shows on Apps and Home as soon as its release is in the catalogue.
+- Apps: FormBlocks and FormShot are under 3D Editor Apps, FormChem under Design Editor Apps.
+- Home: The Form family counts 49 apps. Each app not released yet, including those not announced, shows as a "?" in the family's row of icons, and a "+" at the end of the row opens Request a new Form App, as the tile at the foot of Home does.
+- For the owners: `./formportal family add` brings a new app in from the website (its entry, page, icons, colour and category) in one step, and `./formportal family size` sets how many apps the family counts.
+
+### Changed
+
+- Buffering... follows the schedule of 5 December: today is FormBlocks, FormChem and FormShot; 9 December is FormBench and two more apps; 13 December shows one more app beside the sealed day.
+
 ## v0.75.0 · 2026-12-01
 
 The first published release since v0.73.2. It holds everything listed under v0.74.1 and v0.74.0 below, which were not published on their own.

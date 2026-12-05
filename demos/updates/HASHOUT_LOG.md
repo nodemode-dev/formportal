@@ -2,7 +2,14 @@
 
 Living log for demo 2. Source files stay comment-free; what they would have said lives here.
 
-Built against: v0.74.0 · 2026-12-01 (not rebuilt for v0.74.1 or v0.75.0; the Preferences line moved to 0.75.0 by hand, see ../../demo/HASHOUT_LOG.md)
+Built against: v0.75.0 · 2026-12-05, for v0.76.0 (the Preferences line moves to 0.76.0 with the release commit, see ../../demo/HASHOUT_LOG.md)
+
+## Rebuilt for v0.76.0 {#rebuild-0-76-0}
+- refers-to: demos/updates/index.html, demos/updates/assets/portal.js, demos/updates/assets/style.css, demos/updates/apps/formblocks*.webp, formchem*.webp, formshot*.webp
+- kind: change
+- logged: v0.76.0 · 2026-12-05 EST
+
+Rebuilt with the command in README.md, after its type check, for FormBlocks, FormChem and FormShot and the schedule of 5 December (../../demo/HASHOUT_LOG.md#rebuild-0-76-0). The build copies the three apps' icons in, and the page now carries 0.74.1's formai.tools links as well.
 
 ## Rebuilt after v0.73.2 {#rebuild-0-74-0}
 - refers-to: demos/updates/index.html, demos/updates/assets/portal.js, demos/updates/assets/style.css, demos/updates/apps/formledger*.webp, formcite*.webp

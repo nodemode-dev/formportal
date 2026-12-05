@@ -73,12 +73,12 @@ const CATEGORIES: [string, string][] = [
 ];
 const CATEGORY: Record<string, string> = {
   formvis: "image", formlit: "image", formref: "image", formcraft: "image",
-  formdesign: "design", formpath: "design",
+  formdesign: "design", formpath: "design", formchem: "design",
   formmd: "document", formtxt: "document", formcel: "document", formpdf: "document", formslide: "document", formledger: "document", formcite: "document",
   formcut: "video", formvfx: "video", formencoder: "video",
   formwav: "audio",
   formsculpt: "3d", formsurface: "3d", formfabric: "3d",
-  formcad: "3d", formrig: "3d",
+  formcad: "3d", formrig: "3d", formblocks: "3d", formshot: "3d",
   formmorpheus: "video", formpromo: "video", formrec: "video",
   formweb: "web",
   formpublisher: "web",
@@ -106,6 +106,12 @@ export function buildPortal(root: string, catalog: string, design: string): Buil
   const all = loadJson<{ products: App[] }>(resolve(catalog, "products.json")).products;
   const apps = all.filter((p) => p.id !== "formai");
   const hues = loadJson<Record<string, string>>(resolve(design, "app-hues.json"));
+  const family = loadJson<{ size: number; categories?: Record<string, string> }>(resolve(root, "family.json"));
+  const unannounced = family.size - apps.length - 1;
+  if (!Number.isInteger(family.size) || unannounced < 0) throw new Error(`frontend/family.json says the family is ${family.size} apps, but the registry already holds ${apps.length + 1} with FormPortal; raise it with ./formportal family size <n>`);
+  const unknown = Object.entries(family.categories ?? {}).filter(([, c]) => !CATEGORIES.some(([k]) => k === c));
+  if (unknown.length) throw new Error(`frontend/family.json names categories that do not exist: ${unknown.map(([id, c]) => `${id}: ${c}`).join(", ")}`);
+  const placedIn: Record<string, string> = { ...CATEGORY, ...(family.categories ?? {}) };
   const listed = loadJson<{ releases: { label: string; at: string | null; apps: string[]; names?: string[]; sealed?: boolean }[] }>(resolve(catalog, "schedule.json")).releases;
   const releases = listed.filter((g): g is typeof g & { at: string } => typeof g.at === "string");
   const sealed = releases.filter((g) => g.sealed);
@@ -161,6 +167,8 @@ export function buildPortal(root: string, catalog: string, design: string): Buil
       (p) =>
         `<li class="dk" data-slot="${p.id}"${style(p)}><button class="dk-hit" type="button" data-route-to="app-${p.id}" tabindex="-1">${icon(p.id, 40)}<span class="dk-tip">${esc(p.name)}</span></button><span class="dk-seal" aria-hidden="true">?</span></li>`,
     ),
+    ...Array.from({ length: unannounced }, () => '<li class="dk" data-unannounced><span class="dk-seal" aria-hidden="true">?</span></li>'),
+    '<li class="dk dk-ask"><button class="dk-hit dk-ask-hit" type="button" data-soon-ask-open aria-label="Request a new Form App"><svg class="dk-ask-mark" viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M12 7v10M7 12h10"/></svg><span class="dk-tip">Request a new Form App</span></button></li>',
   ];
 
   const cards = apps.map(
@@ -192,8 +200,8 @@ export function buildPortal(root: string, catalog: string, design: string): Buil
   ];
 
   const changed = '<span class="st-more"><span class="mono" data-field="update-size"></span><button class="fold-head" type="button" data-notes-toggle aria-expanded="false">What changed</button></span>';
-  const category = (p: App) => CATEGORY[p.id] ?? CATEGORY_FALLBACK;
-  const placed = Object.keys(CATEGORY);
+  const category = (p: App) => placedIn[p.id] ?? CATEGORY_FALLBACK;
+  const placed = Object.keys(placedIn);
   const rank = (p: App) => (placed.includes(p.id) ? placed.indexOf(p.id) : placed.length);
   const section = (p: App) => (group(p) === "adobe" ? "adobe" : "canvas");
   const pill = '<span class="row-pill" data-field="pill"><span class="pill-in"><span data-pill="lead"></span><span class="pill-ver" data-pill="ver"></span><span data-pill="tail"></span></span></span>';

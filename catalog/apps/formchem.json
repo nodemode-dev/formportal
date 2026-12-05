@@ -1,0 +1,284 @@
+{
+  "id": "formchem",
+  "name": "FormChem",
+  "version": "0.10.0",
+  "repo": "https://github.com/nodemode-dev/formchem",
+  "kind": "Chemistry",
+  "title": "draw molecules and reactions with a chemistry engine underneath",
+  "summary": "Structure drawing for molecules and reactions, from the FormAI family of apps, with a chemistry engine that checks every change. An MCP server lets an agent draw in the same window you see. Runs locally. Free and open-source under Apache-2.0.",
+  "lede": "FormChem draws structures and reactions with the mouse or the keyboard, and a chemistry engine checks every change, reads reaction schemes, labels stereochemistry and computes properties with the method behind each number. Drawings go out as chemistry files and as pictures that open again as the drawing, names turn into structures offline, and a structure becomes a molecule you can turn in 3D.",
+  "replaces": "",
+  "project": ".fchem",
+  "runs_on": "macOS 12 or newer, Windows and Linux",
+  "checks": [
+    "Draws structures and reaction schemes with a tool rail and hover keys, and RDKit checks valence and works out SMILES, InChI, formula and masses after each change.",
+    "Reads and writes Molfile, SD, RXN, SMILES, InChI, CML, CDXML and CDX, each export with a report of what the format could not keep.",
+    "Reads names offline, predicts 1H and 13C NMR, opens JCAMP-DX spectra and builds 3D conformers with the force field and version behind each energy.",
+    "Keeps drawings on your computer: the engine listens on this computer only, with no account."
+  ],
+  "facts": [
+    {
+      "dt": "Engine",
+      "dd": "Python and FastAPI holding every document; each change is a JSON op with an inverse, and RDKit and Indigo are the chemistry core"
+    },
+    {
+      "dt": "Window",
+      "dd": "Vanilla TypeScript and Vite with no UI framework, in a Tauri 2 desktop shell, in 26 interface languages"
+    },
+    {
+      "dt": "Files",
+      "dd": "Molfile V2000 and V3000, SD, RXN, RD, SMILES, CXSMILES, SMARTS, InChI, CML, CDXML, CDX, PDB and mmCIF; PNG, SVG, PDF and EPS pictures"
+    },
+    {
+      "dt": "Agents",
+      "dd": "An MCP server with 60 tools over HTTP and stdio, every change one undo step, and Agent Activity listing each call"
+    }
+  ],
+  "chapters": [
+    {
+      "id": "draw",
+      "kicker": "Draw and check",
+      "title": "A canvas with chemistry underneath",
+      "text": "A tool rail with ten bond kinds, chains, rings and labels, and hover keys for elements, charges and bond orders. The engine checks every change, flags valence problems on the canvas and powers Clean Up, Lay Out and Check Structure; the Analysis panel gives formula, masses and properties with the method behind each.",
+      "shot": "editor"
+    },
+    {
+      "id": "reactions",
+      "kicker": "Reactions",
+      "title": "Schemes the engine can read",
+      "text": "Perceive Reactions reads reactants, products, reagents and conditions around each arrow, multi-step schemes included. Atom mapping, balance checks with suggested coefficients, and a stoichiometry panel for moles, equivalents, the limiting reagent and yields.",
+      "shot": "reaction"
+    },
+    {
+      "id": "new",
+      "kicker": "New in 0.10.0",
+      "title": "Structures you can turn in 3D",
+      "text": "FormChem 0.10.0 builds 3D from 2D keeping every wedge and double bond as drawn, shows it in five styles with surfaces and measurements, searches conformers and runs dihedral scans, and opens PDB and mmCIF files with the ligand in focus.",
+      "shot": "3d"
+    }
+  ],
+  "features": [
+    {
+      "id": "canvas",
+      "icon": "grid",
+      "title": "Canvas and tools",
+      "text": "Selection and lasso, ten bond kinds, chains, benzene and rings of 3 to 8, atom labels, text and an eraser.",
+      "bullets": [
+        "Hover keys: point at an atom or a bond and press a key for an element, a charge, a chain or a ring",
+        "Fifteen arrow types and electron-pushing arrows, brackets, shapes, tables and TLC plates",
+        "206 original templates, from rings to glassware"
+      ],
+      "shot": "editor"
+    },
+    {
+      "id": "engine",
+      "icon": "check",
+      "title": "The chemistry engine",
+      "text": "RDKit works out canonical SMILES, CXSMILES, InChI, InChIKey, formula and masses after each change.",
+      "bullets": [
+        "Valence problems flagged on the canvas, and a structure check with a code for each finding",
+        "CIP labels, enhanced stereo groups and Assign Wedges",
+        "cLogP, TPSA, the rule of five and the isotope pattern, each with its method"
+      ],
+      "shot": ""
+    },
+    {
+      "id": "reactions",
+      "icon": "arrow-right",
+      "title": "Reactions",
+      "text": "Reactants, products, reagents and conditions read around each arrow.",
+      "bullets": [
+        "Atom mapping with reacting bonds",
+        "Balance checks with suggested coefficients",
+        "Reaction SMILES and RXN in and out"
+      ],
+      "shot": "reaction"
+    },
+    {
+      "id": "files",
+      "icon": "export",
+      "title": "Chemistry files and pictures",
+      "text": "The common chemistry files in and out, each export with a report of exactly what the format could not keep.",
+      "bullets": [
+        "Molfile, SD, RXN, SMILES, InChI, CML, CDXML and CDX",
+        "PNG up to 600 dpi, SVG, PDF and EPS, with the drawing kept inside so a picture opens again",
+        "./formchem convert and batch work on whole files and folders"
+      ],
+      "shot": ""
+    },
+    {
+      "id": "names",
+      "icon": "search",
+      "title": "Names",
+      "text": "Structure from Name reads common and systematic names offline as you type, with a confidence and the reason when it refuses.",
+      "bullets": [
+        "A dictionary of 629 common names and a systematic IUPAC parser",
+        "Paste a name to draw it",
+        "A systematic name is shown only when it reads back to the same structure"
+      ],
+      "shot": ""
+    },
+    {
+      "id": "spectra",
+      "icon": "sliders",
+      "title": "NMR and spectra",
+      "text": "1H and 13C NMR predicted with FormChem's own increment method, and measured spectra opened from JCAMP-DX files.",
+      "bullets": [
+        "Shifts with a confidence and an uncertainty, multiplets with J values",
+        "IR, Raman, UV-Vis, MS and NMR spectra, kept byte for byte in the drawing",
+        "Peaks, integrals and multiplets linked to atoms"
+      ],
+      "shot": "spectrum"
+    },
+    {
+      "id": "3d",
+      "icon": "box",
+      "title": "3D, conformers and proteins",
+      "text": "Build 3D from 2D, five display styles, surfaces and measurements in a 3D View.",
+      "bullets": [
+        "Conformer searches and minimisation with MMFF94, MMFF94s or UFF, each energy with its force field",
+        "Relaxed dihedral scans plotted with their barrier",
+        "PDB and mmCIF files as cartoon, and Extract Ligand into an editable structure"
+      ],
+      "shot": "3d"
+    },
+    {
+      "id": "agents",
+      "icon": "formai",
+      "title": "MCP server and agent dock",
+      "text": "60 tools over HTTP, with an agent token, and stdio: agents draw, edit, check and convert in the window you have open.",
+      "bullets": [
+        "draw_from_smiles lays a structure out and answers with its ids, SMILES, InChIKey and a picture",
+        "Every change is one undo step, and the window asks before an outside agent changes anything",
+        "Window > Agent Activity lists each call, with undo for the latest"
+      ],
+      "shot": ""
+    },
+    {
+      "id": "desktop",
+      "icon": "laptop",
+      "title": "Desktop app",
+      "text": "A Tauri 2 shell around the same window, with the engine frozen beside it.",
+      "bullets": [
+        "Home, Preferences, twelve menus and Find a Command",
+        "Form extensions installed by FormPortal, in a sandboxed frame",
+        "No account, and the engine listens on this computer only"
+      ],
+      "shot": ""
+    }
+  ],
+  "parity": {
+    "against": "",
+    "summary": ""
+  },
+  "docs": {
+    "requirements": [
+      "Python 3.12 or newer",
+      "Node 20.19 or newer",
+      "Rust and the Tauri 2 system packages, only for the desktop app"
+    ],
+    "install": "git clone https://github.com/nodemode-dev/formchem.git\ncd formchem\n./formchem install\nWindows: formchem.bat install",
+    "run": "./formchem\nWindows: formchem.bat",
+    "desktop": "./formchem desktop dev opens the desktop window; ./build_app builds the desktop app (build_app.bat on Windows).",
+    "agents": "./formchem mcp is the MCP server on stdio, and the engine serves it over HTTP at /mcp with the agent token. ./formchem agents install writes the configs for Claude Code, Codex, Cursor and Antigravity and installs the skills; docs/AGENTS.md lists every tool.",
+    "topics": [
+      {
+        "title": "Ports",
+        "text": "The window is at http://localhost:5220 and the engine listens on 127.0.0.1:8220, with MCP at /mcp; FORMCHEM_DATA_DIR moves the data folder from ~/formchem."
+      },
+      {
+        "title": "The command line",
+        "text": "./formchem convert, batch, descriptors and render work on whole files and folders without the window; docs/CLI.md has every option."
+      },
+      {
+        "title": "Formats",
+        "text": "docs/FORMATS.md says what each chemistry file keeps and loses, and docs/FORMAT.md specifies the .fchem package."
+      },
+      {
+        "title": "Names, spectra and 3D",
+        "text": "docs/NAMES.md, docs/SPECTRA.md and docs/3D.md describe the name engine, the NMR predictor and the 3D tools, with their methods and limits."
+      },
+      {
+        "title": "Releases",
+        "text": "All FormChem builds are compiled and released from FormCompiler; the repository holds the source."
+      }
+    ]
+  },
+  "releases": [
+    {
+      "version": "0.10.0",
+      "date": "2026-12-03",
+      "items": [
+        "FormChem is released, with Build 3D from 2D, a 3D View with surfaces and measurements, and conformer searches",
+        "PDB and mmCIF files open with the ligand in focus, and Extract Ligand makes it editable"
+      ]
+    },
+    {
+      "version": "0.9.0",
+      "date": "2026-12-03",
+      "items": [
+        "Names read and written offline",
+        "1H and 13C NMR prediction, and JCAMP-DX spectra"
+      ]
+    },
+    {
+      "version": "0.8.0",
+      "date": "2026-12-03",
+      "items": [
+        "Agents draw, edit, check and convert directly through the MCP server",
+        "Agent Activity lists every call with undo"
+      ]
+    },
+    {
+      "version": "0.7.0",
+      "date": "2026-12-03",
+      "items": [
+        "The common chemistry files in and out, and pictures that open again as drawings",
+        "Copy, paste and conversion of whole files on the command line"
+      ]
+    },
+    {
+      "version": "0.6.0",
+      "date": "2026-12-03",
+      "items": [
+        "Stereochemistry in depth, query structures and R-groups",
+        "Properties, structure checks and isotope patterns with their methods"
+      ]
+    }
+  ],
+  "shots_wanted": [
+    {
+      "key": "editor",
+      "what": "A structure being drawn, with the Analysis panel",
+      "how": "From the 0.10.0 build, draw or paste a drug-sized structure and open the Analysis panel beside it."
+    },
+    {
+      "key": "reaction",
+      "what": "A reaction scheme with its stoichiometry",
+      "how": "Draw a two-step scheme with reagents over the arrows, run Perceive Reactions and open the stoichiometry panel."
+    },
+    {
+      "key": "3d",
+      "what": "The 3D View",
+      "how": "Build 3D from 2D on the structure and open 3D View in Ball and Stick with a surface."
+    },
+    {
+      "key": "spectrum",
+      "what": "A predicted NMR spectrum beside its structure",
+      "how": "Predict a 1H spectrum for the structure and select a multiplet so its atoms light up."
+    }
+  ],
+  "sources": [
+    "README.md",
+    "CHANGELOG.md",
+    "docs/AGENTS.md",
+    "docs/FORMATS.md",
+    "docs/NAMES.md",
+    "docs/SPECTRA.md",
+    "docs/3D.md",
+    "src-tauri/tauri.conf.json",
+    "LICENSE"
+  ],
+  "captures": {},
+  "credit": ""
+}

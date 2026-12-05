@@ -18,6 +18,7 @@ export const home: Extension = {
     const appsSay = document.querySelector("[data-apps-say]");
     const slots = Array.from(document.querySelectorAll<HTMLElement>(".dk[data-slot]"));
     const own = document.querySelectorAll(".dk.dk-self").length;
+    const unannounced = document.querySelectorAll(".dk[data-unannounced]").length;
     const waves = Array.from(document.querySelectorAll<HTMLElement>(".wave"));
     const allButton = document.querySelector<HTMLButtonElement>("[data-install-all]");
     const restSay = say?.textContent ?? "";
@@ -50,7 +51,7 @@ export const home: Extension = {
           next = t("next {n} open {day}", { n, day }).toUpperCase();
         }
       }
-      write(count, [t("{live} of {total} out", { live, total: slots.length + own }).toUpperCase(), next].filter(Boolean).join(" · "));
+      write(count, [t("{live} of {total} out", { live, total: slots.length + own + unannounced }).toUpperCase(), next].filter(Boolean).join(" · "));
       write(appsSay, left() ? t("{live} Form apps are out. {left} more open on the dates shown on Home.", { live, left: left() }) : t("{live} Form apps are out.", { live }));
     };
     const observer = new MutationObserver(counts);

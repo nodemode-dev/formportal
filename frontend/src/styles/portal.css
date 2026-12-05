@@ -1114,6 +1114,30 @@ html[data-offline] .offline-say {
   font-size: 13px;
 }
 
+.dk-ask {
+  order: 2;
+}
+
+.dk .dk-ask-hit {
+  display: grid;
+  border: 1px dashed var(--fp-edge-2);
+  border-radius: 10px;
+  background: color-mix(in srgb, var(--fp-ink) 3%, transparent);
+  color: var(--fp-ink-3);
+  transition: color 160ms var(--ease-out, ease), border-color 160ms var(--ease-out, ease);
+}
+
+.dk .dk-ask-hit:hover,
+.dk .dk-ask-hit:focus-visible {
+  border-color: var(--fp-ink-3);
+  color: var(--fp-ink);
+}
+
+.dk-ask-mark {
+  inline-size: 18px;
+  block-size: 18px;
+}
+
 .family-acts {
   display: flex;
   flex-direction: column;

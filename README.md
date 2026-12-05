@@ -9,7 +9,7 @@
 </p>
 
 <p align="center">
-  <img alt="version 0.75.0" src="https://img.shields.io/badge/version-0.75.0-eef0f4?style=flat-square">
+  <img alt="version 0.76.0" src="https://img.shields.io/badge/version-0.76.0-eef0f4?style=flat-square">
   <img alt="Rust" src="https://img.shields.io/badge/Rust-stable-B7410E?style=flat-square&logo=rust&logoColor=white">
   <img alt="Tauri 2" src="https://img.shields.io/badge/Tauri-2-24C8DB?style=flat-square">
   <img alt="macOS, Windows, Linux" src="https://img.shields.io/badge/macOS%20%C2%B7%20Windows%20%C2%B7%20Linux-native-2f7bf5?style=flat-square">
@@ -174,6 +174,18 @@ npm run dev         # web UI at http://localhost:3250, on the sample catalogue
 > **Status:** released. FormPortal is built and bundled for macOS, Windows and Linux and has been tested on all three. The browser preview runs on a bundled sample catalogue, so installs there are simulated. See [`.docs/wiki/Releasing.md`](.docs/wiki/Releasing.md).
 
 **Contributing:** branch from `main`, keep changes to source here, and leave packaging and releases to formcompiler. See [`.docs/BRANCHING.md`](.docs/BRANCHING.md) and [`AGENTS.md`](AGENTS.md).
+
+## Adding an app to the family
+
+For the owners. Home counts the family as "X of N out", where N is the size in [`frontend/family.json`](frontend/family.json); every app not in the registry yet is a "?" tile in the family's dock, beside one "+" tile that opens Request a new Form App.
+
+```sh
+./formportal family status                                   # the size, the apps in the registry, the ? tiles left
+./formportal family size 52                                  # announce a bigger family: more ? tiles
+./formportal family add formxyz --site ../formai.studio --category 3d --group "Group 10"
+```
+
+`add` takes one app from a formai.studio checkout, where it is registered first: its registry row, its page, its dark and light icons, its colour, its category on Apps (one of image, design, document, video, audio, 3d, web, code, agentic, tools) and its LICENSES.md row, and with `--group` its place in that schedule group. Each app takes one "?" tile, so the count stays at N; when none is left it stops and says so (`--grow` raises N by one). Then build the interface, rebuild the three demos and commit.
 
 ## Repository
 
