@@ -582,7 +582,9 @@
       "identifier": "ai.nodemode.formblocks",
       "repository": "https://github.com/nodemode-dev/formblocks",
       "licence": "Apache-2.0",
-      "project_extensions": [".fblk"],
+      "project_extensions": [
+        ".fblk"
+      ],
       "minimum_os": {
         "macos": "macOS 14",
         "linux": "glibc 2.35"
@@ -599,7 +601,9 @@
       "identifier": "ai.nodemode.formchem",
       "repository": "https://github.com/nodemode-dev/formchem",
       "licence": "Apache-2.0",
-      "project_extensions": [".fchem"],
+      "project_extensions": [
+        ".fchem"
+      ],
       "minimum_os": {
         "macos": "macOS 12",
         "linux": "glibc 2.35"
@@ -616,7 +620,9 @@
       "identifier": "ai.nodemode.formshot",
       "repository": "https://github.com/nodemode-dev/formshot",
       "licence": "Apache-2.0",
-      "project_extensions": [".fshot"],
+      "project_extensions": [
+        ".fshot"
+      ],
       "minimum_os": {
         "macos": "macOS 12",
         "linux": "glibc 2.35"

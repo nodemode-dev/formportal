@@ -9,6 +9,7 @@ if errorlevel 1 (
 if /i "%~1"=="mcp" goto mcp
 if /i "%~1"=="cli" goto cli
 if /i "%~1"=="agents" goto agents
+if /i "%~1"=="family" goto family
 if not exist frontend\node_modules (
   echo Run formportal_oc_install.bat first.
   exit /b 1
@@ -37,4 +38,10 @@ exit /b %errorlevel%
 set "FP_ARGS=%*"
 call set "FP_ARGS=%%FP_ARGS:*%1=%%"
 python "%~dp0setup\agents.py" %FP_ARGS%
+exit /b %errorlevel%
+
+:family
+set "FP_ARGS=%*"
+call set "FP_ARGS=%%FP_ARGS:*%1=%%"
+python "%~dp0setup\family.py" %FP_ARGS%
 exit /b %errorlevel%

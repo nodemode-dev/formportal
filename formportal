@@ -14,6 +14,9 @@ case "${1:-}" in
   agents)
     exec python3 setup/agents.py "${@:2}"
     ;;
+  family)
+    exec python3 setup/family.py "${@:2}"
+    ;;
   desktop)
     if [ "${2:-}" = build ]; then
       [ "$(uname -s)" = Darwin ] && exec setup/build_macos_app "${@:3}"
