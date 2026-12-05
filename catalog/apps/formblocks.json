@@ -1,0 +1,288 @@
+{
+  "id": "formblocks",
+  "name": "FormBlocks",
+  "version": "0.7.0",
+  "repo": "https://github.com/nodemode-dev/formblocks",
+  "kind": "Brick building",
+  "title": "build with bricks on the open LDraw parts library",
+  "summary": "Brick building on the open LDraw parts library, from the FormAI family of apps: find parts, place and snap them in 3D, colour them and save LDraw files. The window, a command line and an MCP server run the same commands. Runs locally. Free and open-source under Apache-2.0.",
+  "lede": "FormBlocks is an open brick building app for anyone who designs models from bricks on a computer, by hand or with an agent program. Its parts are the LDraw Parts Library, about 20,000 open brick shapes kept by many authors at ldraw.org; FormBlocks fetches it once, only after you agree, and saves files that other LDraw programs open too.",
+  "replaces": "",
+  "project": ".fblk",
+  "runs_on": "macOS 14 or newer, Windows and Linux",
+  "checks": [
+    "Finds parts from the open LDraw library as you type, and places them in a 3D view where they snap onto studs, clips, bars, hinges, pins and axles.",
+    "Builds in steps and submodels, counts what the model needs and saves the list as a CSV a spreadsheet opens directly.",
+    "Opens and saves LDraw .ldr and .mpd files and its own .fblk project, and saves a picture of the view or one per step.",
+    "Keeps everything on your computer: no account, no telemetry, and the one download, the parts library, happens only when you agree to it."
+  ],
+  "facts": [
+    {
+      "dt": "Engine",
+      "dd": "Python and FastAPI on 127.0.0.1 only; it owns the library, the model and every command, and flattens each part into one mesh with numpy, once"
+    },
+    {
+      "dt": "Window",
+      "dd": "Vanilla TypeScript and Vite with no UI framework, a WebGL 2 view, in a Tauri 2 desktop shell"
+    },
+    {
+      "dt": "Parts",
+      "dd": "The LDraw Parts Library under CC BY 2.0 and CC BY 4.0, fetched by you or read from a folder you have, never bundled"
+    },
+    {
+      "dt": "Files",
+      "dd": "LDraw .ldr and .mpd, the .fblk project with saved views, a parts list as CSV and pictures as PNG"
+    }
+  ],
+  "chapters": [
+    {
+      "id": "build",
+      "kicker": "Snap to fit",
+      "title": "Parts that seat where they belong",
+      "text": "Pick a part and a ghost follows the pointer, resting on whatever is under its whole footprint and seating on studs as you move. Clips grip bars, hinge halves meet, pins seat in pin holes and axles slide through axle holes, each found from the part's own shape. Turn a part on its pin, axle or hinge with the pivot tool, or type the angle.",
+      "shot": "editor"
+    },
+    {
+      "id": "model",
+      "kicker": "Steps and counts",
+      "title": "A model you can follow and count",
+      "text": "Build in steps with the earlier ones faded, pack parts into submodels, and let the Parts tab count what the model needs by part and colour, for the whole model, a submodel or a step. Save the list as CSV and a picture of each step.",
+      "shot": "parts"
+    },
+    {
+      "id": "new",
+      "kicker": "New in 0.7.0",
+      "title": "Hide, right-click and saved views",
+      "text": "FormBlocks 0.7.0 adds a hide tool, a right-click menu in the 3D view, a View menu with preset and saved views kept in the .fblk project, a row of tool buttons, and a Keys page in Preferences where any command's key can change.",
+      "shot": "views"
+    }
+  ],
+  "features": [
+    {
+      "id": "library",
+      "icon": "search",
+      "title": "The open parts library",
+      "text": "Every part's number, description, category and keywords, searched on every keystroke, with the library's own colours.",
+      "bullets": [
+        "Fetched from library.ldraw.org only after you agree, or read in place from a folder you already have",
+        "Favourites, Recent and your own order of categories",
+        "Part 3001 first for \"brick 2 x 4\", and a moved number follows to its new one"
+      ],
+      "shot": ""
+    },
+    {
+      "id": "snap",
+      "icon": "target",
+      "title": "Placing and snapping",
+      "text": "A ghost shows where a part will seat before you drop it, and snapping never turns a part for you.",
+      "bullets": [
+        "Studs, clips on bars, hinge halves, pins in pin holes and axles through axle holes",
+        "An overlap check judged on the parts' real shapes, with parts that nest by design kept apart",
+        "Move, copy, cut and paste, a stamp, a brush, a sampler and move handles"
+      ],
+      "shot": "editor"
+    },
+    {
+      "id": "view",
+      "icon": "box",
+      "title": "The 3D view",
+      "text": "Orbit, pan and zoom with a mouse or a trackpad, with a ground grid of studs and edge lines.",
+      "bullets": [
+        "Six preset views, fit, perspective or orthographic, and views you save, name and reorder",
+        "A right-click menu for the part under the pointer, the selection or empty space",
+        "A hide tool: click parts or drag a box to hide them, and Show All brings them back"
+      ],
+      "shot": "views"
+    },
+    {
+      "id": "steps",
+      "icon": "layers",
+      "title": "Steps and submodels",
+      "text": "A model tree in step order, a strip with a chip per step, and submodels you pack, unpack and rename.",
+      "bullets": [
+        "Earlier steps faded so the current one reads",
+        "Drag parts and steps to another place, or move them with Alt and the arrow keys",
+        "An Info tab with the model's name, author, licence, counts and size"
+      ],
+      "shot": "parts"
+    },
+    {
+      "id": "parts",
+      "icon": "grid",
+      "title": "The parts list",
+      "text": "One row per part and colour with its picture, number, description and count, and a total.",
+      "bullets": [
+        "For the whole model, a submodel, up to the step shown or this step only",
+        "Saved as a CSV with LDraw part and colour numbers that a spreadsheet opens directly",
+        "The same list from the command line and to agents"
+      ],
+      "shot": "parts"
+    },
+    {
+      "id": "files",
+      "icon": "export",
+      "title": "Files and pictures",
+      "text": "LDraw .ldr and .mpd files that other LDraw programs open, and FormBlocks' own .fblk project.",
+      "bullets": [
+        "A saved model holds references to parts, never a part file's own lines",
+        "Save Picture at the view's size, 2x, 4x or a typed size, with a white or transparent background",
+        "One picture per step into a folder"
+      ],
+      "shot": ""
+    },
+    {
+      "id": "keys",
+      "icon": "settings",
+      "title": "Keys and Preferences",
+      "text": "Every command has a key, and the Keys page of Preferences changes any of them.",
+      "bullets": [
+        "Swap or Cancel when a key is already in use",
+        "On a Mac, Command stands where Ctrl does",
+        "A Building page with the angle step and how much earlier steps fade"
+      ],
+      "shot": "keys"
+    },
+    {
+      "id": "agents",
+      "icon": "formai",
+      "title": "MCP server and agent dock",
+      "text": "The window, a JSON command line and an MCP server run the same catalogue of commands, so an agent program can build beside you.",
+      "bullets": [
+        "./formblocks mcp serves the commands as MCP tools over stdio",
+        "The agent dock runs Claude Code, Codex, Cursor and Antigravity beside the model, each tab with a token of its own",
+        "A change an outside agent asks for waits for your answer in the window, and no agent can agree to the library download"
+      ],
+      "shot": ""
+    },
+    {
+      "id": "desktop",
+      "icon": "laptop",
+      "title": "Desktop app",
+      "text": "A Tauri 2 shell starts the frozen engine beside the window, on this computer only.",
+      "bullets": [
+        "Every start-up failure ends in a sentence you can act on",
+        "The installers carry the licence texts of what they ship",
+        "No account, no telemetry, and no update check of its own"
+      ],
+      "shot": ""
+    }
+  ],
+  "parity": {
+    "against": "",
+    "summary": ""
+  },
+  "docs": {
+    "requirements": [
+      "Node 22.12 or newer",
+      "Python 3.12 or newer",
+      "Rust and the Tauri 2 system packages, only for the desktop app",
+      "A browser or webview with WebGL 2"
+    ],
+    "install": "git clone https://github.com/nodemode-dev/formblocks.git\ncd formblocks\n./formblocks_oc_install\nWindows: formblocks_oc_install.bat",
+    "run": "./formblocks\nWindows: formblocks.bat",
+    "desktop": "./formblocks install-desktop, then ./formblocks desktop dev to run the desktop app, or ./build_app to build and install it.",
+    "agents": "./formblocks mcp serves the engine's commands as MCP tools over stdio, and a checkout already names the server for Claude Code, Codex, Cursor and Antigravity. ./formblocks cli runs the same commands and prints JSON. Two skill packs live in skills/: formblocks-driving for using the app and formblocks-harness for changing its code.",
+    "topics": [
+      {
+        "title": "Ports",
+        "text": "The window's dev server is on localhost:5330 and its preview on 5331; the engine listens on 127.0.0.1:8330 (FORMBLOCKS_PORT) and answers this computer only."
+      },
+      {
+        "title": "The parts library",
+        "text": "About 147 MB as one archive and about 20,000 parts. The window asks on first start whether to use a library folder you already have or to fetch the official one; ./formblocks cli library fetch --i-consent does the same from the command line, and an agent can never give that consent."
+      },
+      {
+        "title": "Data folder",
+        "text": "FORMBLOCKS_DATA_DIR, else the system's application data folder, holds settings.json, the fetched library and the mesh cache. FORMBLOCKS_LDRAW_DIR names a library folder when the settings name none."
+      },
+      {
+        "title": "The manual",
+        "text": "docs/MANUAL.md walks through the window from the first start and ends with what does not work yet; docs/AGENT_DOCK.md says what each agent program gets."
+      },
+      {
+        "title": "Status",
+        "text": "Functional and in active development. It has been run from source and as a desktop build on Linux; macOS and Windows are made to work and were not run. Ball joints, gears, flexible parts and limits on how far a hinge turns are not built yet."
+      },
+      {
+        "title": "Releases",
+        "text": "All FormBlocks builds are compiled and released from FormCompiler; the repository holds the source."
+      }
+    ]
+  },
+  "releases": [
+    {
+      "version": "0.7.0",
+      "date": "2026-11-28",
+      "items": [
+        "FormBlocks is released, with a hide tool, a right-click menu in the 3D view and a View menu with saved views",
+        "A row of tool buttons, and a Keys page in Preferences where any command's key can change"
+      ]
+    },
+    {
+      "version": "0.6.0",
+      "date": "2026-11-27",
+      "items": [
+        "Pins seat in pin holes and axles slide through axle holes, and plates with a clip, a handle or a hinge finger sit on studs",
+        "Copy, cut and paste, a stamp, a brush, a sampler and move handles"
+      ]
+    },
+    {
+      "version": "0.5.0",
+      "date": "2026-11-27",
+      "items": [
+        "The pivot tool turns parts with the pointer, and clips, bars and hinges join",
+        "The overlap check judges real shapes, and an Info tab shows the model's details and counts"
+      ]
+    },
+    {
+      "version": "0.4.0",
+      "date": "2026-11-26",
+      "items": [
+        "Drag placed parts, and a part held over a gap rests on what is under its whole footprint",
+        "The Parts tab, Save Picture and the agent dock"
+      ]
+    },
+    {
+      "version": "0.3.0",
+      "date": "2026-11-26",
+      "items": [
+        "The window: a 3D view, the parts and colour palettes, steps and the panels around them",
+        "The library card fetches the parts library only after you agree"
+      ]
+    }
+  ],
+  "shots_wanted": [
+    {
+      "key": "editor",
+      "what": "A model being built in the 3D view",
+      "how": "From the 0.7.0 build with the official library, open the library's sample car, select a part and hold a new brick over the model so its ghost and stud marks show."
+    },
+    {
+      "key": "parts",
+      "what": "The Parts tab",
+      "how": "With the sample car open, show the Parts tab in the right column for the whole model."
+    },
+    {
+      "key": "views",
+      "what": "The View menu and the right-click menu",
+      "how": "Open the View menu in the 3D view's corner, or right-click a part, with the sample car open."
+    },
+    {
+      "key": "keys",
+      "what": "The Keys page of Preferences",
+      "how": "Open Preferences and its Keys page."
+    }
+  ],
+  "sources": [
+    "README.md",
+    "CHANGELOG.md",
+    "docs/MANUAL.md",
+    "docs/AGENT_DOCK.md",
+    "spec/SPEC.md",
+    "NOTICE.md",
+    "src-tauri/tauri.conf.json",
+    "LICENSE"
+  ],
+  "captures": {},
+  "credit": ""
+}

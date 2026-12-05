@@ -569,6 +569,58 @@
       "identifier": "ai.nodemode.formcite",
       "repository": "https://github.com/nodemode-dev/formcite",
       "licence": "GPL-3.0-only"
+    },
+    {
+      "id": "formblocks",
+      "name": "FormBlocks",
+      "alt_of": "BrickLink Studio",
+      "note": "Brick building on the open LDraw parts library",
+      "group": "other",
+      "status": "available",
+      "kind": "bricks",
+      "summary": "Brick building on the open LDraw parts library: find parts, place and snap them in 3D, colour them and save LDraw files.",
+      "identifier": "ai.nodemode.formblocks",
+      "repository": "https://github.com/nodemode-dev/formblocks",
+      "licence": "Apache-2.0",
+      "project_extensions": [".fblk"],
+      "minimum_os": {
+        "macos": "macOS 14",
+        "linux": "glibc 2.35"
+      }
+    },
+    {
+      "id": "formchem",
+      "name": "FormChem",
+      "note": "Structure drawing for molecules and reactions",
+      "group": "other",
+      "status": "available",
+      "kind": "chemistry",
+      "summary": "Structure drawing for molecules and reactions, with an MCP server so an agent draws in the same window you see.",
+      "identifier": "ai.nodemode.formchem",
+      "repository": "https://github.com/nodemode-dev/formchem",
+      "licence": "Apache-2.0",
+      "project_extensions": [".fchem"],
+      "minimum_os": {
+        "macos": "macOS 12",
+        "linux": "glibc 2.35"
+      }
+    },
+    {
+      "id": "formshot",
+      "name": "FormShot",
+      "note": "3D product rendering with its own path tracer",
+      "group": "other",
+      "status": "available",
+      "kind": "rendering",
+      "summary": "3D product rendering: open a model, dress its parts in materials, light it and watch a physically based picture converge.",
+      "identifier": "ai.nodemode.formshot",
+      "repository": "https://github.com/nodemode-dev/formshot",
+      "licence": "Apache-2.0",
+      "project_extensions": [".fshot"],
+      "minimum_os": {
+        "macos": "macOS 12",
+        "linux": "glibc 2.35"
+      }
     }
   ]
 }
