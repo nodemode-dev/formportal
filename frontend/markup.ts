@@ -73,12 +73,12 @@ const CATEGORIES: [string, string][] = [
 ];
 const CATEGORY: Record<string, string> = {
   formvis: "image", formlit: "image", formref: "image", formcraft: "image",
-  formdesign: "design", formpath: "design",
+  formdesign: "design", formpath: "design", formchem: "design",
   formmd: "document", formtxt: "document", formcel: "document", formpdf: "document", formslide: "document", formledger: "document", formcite: "document",
   formcut: "video", formvfx: "video", formencoder: "video",
   formwav: "audio",
   formsculpt: "3d", formsurface: "3d", formfabric: "3d",
-  formcad: "3d", formrig: "3d",
+  formcad: "3d", formrig: "3d", formblocks: "3d", formshot: "3d",
   formmorpheus: "video", formpromo: "video", formrec: "video",
   formweb: "web",
   formpublisher: "web",
