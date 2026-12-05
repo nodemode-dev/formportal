@@ -593,6 +593,7 @@
     {
       "id": "formchem",
       "name": "FormChem",
+      "alt_of": "ChemDraw",
       "note": "Structure drawing for molecules and reactions",
       "group": "other",
       "status": "available",
@@ -612,6 +613,7 @@
     {
       "id": "formshot",
       "name": "FormShot",
+      "alt_of": "KeyShot",
       "note": "3D product rendering with its own path tracer",
       "group": "other",
       "status": "available",

@@ -2,6 +2,12 @@
 
 FormPortal's own release notes. Each Form app publishes its own; FormPortal shows them under Details.
 
+## v0.76.1 · 2026-12-05
+
+### Fixed
+
+- FormChem and FormShot say which app each stands in for: FormChem is in place of ChemDraw and FormShot of KeyShot, on Apps, Home and their own pages. They showed no such line before.
+
 ## v0.76.0 · 2026-12-05
 
 ### Added
