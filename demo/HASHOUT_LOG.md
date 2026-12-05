@@ -14,6 +14,8 @@ Rebuilt with `npm run build` here (the interface's packages linked for the run a
 
 Checked on this demo in Chrome at 1440 by 900 from file://: Buffering... shows 9 December with 3 apps, 13 December with 1 app and the sealed 13 December, and 5 December with the earlier groups as being prepared; the six new icons load at 256 px; no console error.
 
+Rebuilt again the same way, all three, for the family of 49 (../frontend/HASHOUT_LOG.md#family-49): each page's dock has 41 app tiles, 7 unannounced tiles and the + tile. On this demo Home reads "13 OF 49 OUT" with its sample catalogue, the + opens the request dialog, and focus comes back to it on Escape.
+
 ## Rebuilt after v0.73.2: app colours under the window's CSP, the categories and the catalogue of 1 December {#rebuild-0-74-0}
 - refers-to: demo/index.html, demo/assets/portal.js, demo/assets/style.css, demo/apps/formledger.webp, formledger-light.webp, formcite.webp, formcite-light.webp (and the same in demos/library and demos/updates)
 - kind: change
