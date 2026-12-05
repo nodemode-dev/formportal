@@ -7,6 +7,13 @@ Last updated: 2026-12-01 · v0.75.0 no design source changed (the version only);
 
 ---
 
+## v0.76.0 · the hues of FormBlocks, FormChem and FormShot {#group-9-hues}
+- refers-to: app-hues.json :: `formblocks`, `formchem`, `formshot` · ../frontend/markup.ts :: `hueRules` (read, unchanged)
+- kind: content, follows #hues-one-source
+- logged: v0.76.0 · 2026-12-05 EST
+
+Three entries after FormCite's, the site's values (formai.studio `design/tokens.css`, 0.76.0 and 0.77.0, where the choice and its measurements are logged): FormBlocks `#ffa040`, the orange brick on top of its icon, because its own accent `#9a7bd8` is another app's; FormChem `#f57e95`, the pink at the centre of its card; FormShot `#6687ff`, its blue blade lifted to read on the dark ground. The build writes one rule per entry, as for every app since #hues-one-source, so nothing else changes here.
+
 ## after v0.73.2 · app-hues.json is the only source of an app's colour {#hues-one-source}
 - refers-to: app-hues.json :: `formrec`, `formledger`, `formcite` · tokens.css :: `--hue-hub`, `--hue-depth`, `[data-product="formai"], [data-hue="formai"]`, `:root, [data-product], [data-hue]` · ../frontend/markup.ts :: `hueRules` (see ../frontend/HASHOUT_LOG.md#hues-csp)
 - kind: fix, supersedes the per-product rules of #hues, tokens.css · FormBench's hue, tokens.css · hues for the seven apps, tokens.css · the family ground and the product hues

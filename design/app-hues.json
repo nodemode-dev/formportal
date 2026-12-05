@@ -37,5 +37,8 @@
   "formrec": "#b06cf0",
   "formpublisher": "#5fe07a",
   "formledger": "#9a8cff",
-  "formcite": "#ff7f66"
+  "formcite": "#ff7f66",
+  "formblocks": "#ffa040",
+  "formchem": "#f57e95",
+  "formshot": "#6687ff"
 }
