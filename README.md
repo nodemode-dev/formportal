@@ -182,10 +182,10 @@ For the owners. Home counts the family as "X of N out", where N is the size in [
 ```sh
 ./formportal family status                                   # the size, the apps in the registry, the ? tiles left
 ./formportal family size 52                                  # announce a bigger family: more ? tiles
-./formportal family add formxyz --site ../formai.studio --category 3d --group "Group 10"
+./formportal family add formxyz --site ../formai.tools --category 3d --group "Group 10"
 ```
 
-`add` takes one app from a formai.studio checkout, where it is registered first: its registry row, its page, its dark and light icons, its colour, its category on Apps (one of image, design, document, video, audio, 3d, web, code, agentic, tools) and its LICENSES.md row, and with `--group` its place in that schedule group. Each app takes one "?" tile, so the count stays at N; when none is left it stops and says so (`--grow` raises N by one). Then build the interface, rebuild the three demos and commit.
+`add` takes one app from a formai.tools checkout, where it is registered first: its registry row, its page, its dark and light icons, its colour, its category on Apps (one of image, design, document, video, audio, 3d, web, code, agentic, tools) and its LICENSES.md row, and with `--group` its place in that schedule group. Each app takes one "?" tile, so the count stays at N; when none is left it stops and says so (`--grow` raises N by one). Then build the interface, rebuild the three demos and commit.
 
 ## Repository
 

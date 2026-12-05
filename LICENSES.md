@@ -88,7 +88,7 @@ Since v0.60.0 FormPortal ships a starter library in `frontend/public/store/`, bu
 | Eight photographs (portrait in a headwrap, coffee at a market, alpine valley, sunset storm cloud, bicycle in snow, peppers, Trajan's Market, tea with lemon) | CC0-1.0 | Wilfredor, DimiTalen, Jebulon, Nayan j Nath on Wikimedia Commons | each item's `source_url` in `core/data/store-media.json` |
 | FormCut gentle warm colour LUT | Apache-2.0 | Copyright 2026 NodeAgentc, Inc. | https://github.com/nodemode-dev/formcut/blob/1e9b4f3bb664b7b0fae0ab9d209d9e2d8a3852e9/examples/gentle-warm.cube |
 
-Fonts came from google/fonts at commit 86aced91de05cd4f96a06838124cca45be337b2b; each family's full OFL text is beside its files. CC0 covers copyright only: two photographs show identifiable people and no model release is known, so they are offered for editorial and creative use and the credit line travels with them. Items the formai.studio store adds at run time carry their own licences in the signed store index; FormPortal refuses any licence outside the allow lists in `core/src/fonts.rs` and `core/src/media.rs`.
+Fonts came from google/fonts at commit 86aced91de05cd4f96a06838124cca45be337b2b; each family's full OFL text is beside its files. CC0 covers copyright only: two photographs show identifiable people and no model release is known, so they are offered for editorial and creative use and the credit line travels with them. Items the formai.tools store adds at run time carry their own licences in the signed store index; FormPortal refuses any licence outside the allow lists in `core/src/fonts.rs` and `core/src/media.rs`.
 
 ## Rules
 

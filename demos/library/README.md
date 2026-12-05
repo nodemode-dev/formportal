@@ -18,7 +18,7 @@ The other demos: `../../demo/index.html` (installs and files) and `../updates/in
 - Nothing is written to a disk and no app is launched: the viewers stand in for the Form app that opens a template, and Use template says so through the real notice only when that app is installed.
 - Inter's "earlier build" is a recorded hash that does not match the index, to show the update path; the bytes registered are the current file.
 - Saved items, installed fonts from the index, tutorial progress and the two seeded apps are remembered in local storage; your own fonts, photographs and looks are not.
-- The font and stock indexes are the bundled starter library, not the formai.studio store.
+- The font and stock indexes are the bundled starter library, not the formai.tools store.
 - Nothing on the page asks the outside world. A stock search, Browse Fontsource and Google Fonts, the templates list on GitHub, the extension registry and Connect to GitHub show their real screens and, when pressed, say that this demo does not connect to them; Check on a supporter code sends nothing and says formai.studio cannot be reached. Keys are set in Preferences, Keys; a key saved there is kept in the page's memory only, and the panel says so.
 
 ## Rebuild
