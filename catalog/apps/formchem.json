@@ -7,7 +7,7 @@
   "title": "draw molecules and reactions with a chemistry engine underneath",
   "summary": "Structure drawing for molecules and reactions, from the FormAI family of apps, with a chemistry engine that checks every change. An MCP server lets an agent draw in the same window you see. Runs locally. Free and open-source under Apache-2.0.",
   "lede": "FormChem draws structures and reactions with the mouse or the keyboard, and a chemistry engine checks every change, reads reaction schemes, labels stereochemistry and computes properties with the method behind each number. Drawings go out as chemistry files and as pictures that open again as the drawing, names turn into structures offline, and a structure becomes a molecule you can turn in 3D.",
-  "replaces": "",
+  "replaces": "ChemDraw",
   "project": ".fchem",
   "runs_on": "macOS 12 or newer, Windows and Linux",
   "checks": [
