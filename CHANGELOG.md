@@ -2,6 +2,16 @@
 
 FormPortal's own release notes. Each Form app publishes its own; FormPortal shows them under Details.
 
+## v0.76.2 · 2026-12-05
+
+### Fixed
+
+- Every app page shows its screenshot. FormBench's was there but no longer found under its name, and FormREC, FormLedger, FormCite, FormBlocks, FormChem and FormShot had none, so their pages showed the icon instead.
+
+### Changed
+
+- FormShot has its final icon.
+
 ## v0.76.1 · 2026-12-05
 
 ### Fixed
