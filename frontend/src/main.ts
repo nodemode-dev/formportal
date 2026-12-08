@@ -36,6 +36,7 @@ import { progress } from "./extensions/progress/index.ts";
 import { revealApp } from "./bridge/reveal.ts";
 import { templates } from "./extensions/templates/index.ts";
 import { keys } from "./extensions/keys/index.ts";
+import { places } from "./extensions/places/index.ts";
 
 const revealLate = window.setTimeout(revealApp, 900);
 
@@ -49,6 +50,7 @@ engine.setNames(Object.fromEntries(registry.products.map((p) => [p.id, p.id === 
 register(templates);
 register(progress);
 register(keys);
+register(places);
 activateAll(engine);
 
 interface Target {
@@ -126,6 +128,8 @@ engine.command("prefs.set", (arg) =>
     engine.setPrefs(next);
   }),
 );
+
+engine.command("installs.refresh", () => guard(refresh));
 
 engine.command("app.install", (arg) =>
   guard(async () => {

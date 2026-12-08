@@ -496,6 +496,34 @@ export interface Preferences {
   ask_site?: boolean;
   linux_package?: LinuxPackage;
   apps_folder?: string | null;
+  location_asked?: boolean;
+  graphics?: GraphicsMode;
+}
+
+export type PlaceName = "apps" | "files" | "extensions" | "stock" | "fonts";
+
+export interface PlaceView {
+  place: PlaceName;
+  path: string;
+  default: string;
+  custom: boolean;
+}
+
+export interface AppFolderView {
+  product: string;
+  path: string;
+  folder: string;
+  default: string;
+  custom: boolean;
+}
+
+export type GraphicsMode = "auto" | "standard" | "compatibility" | "software";
+
+export interface GraphicsView {
+  chosen: GraphicsMode;
+  used: GraphicsMode;
+  detected: { mode: GraphicsMode; adapters: string[]; reason: string };
+  env: [string, string][];
 }
 
 export interface AppsFolder {
@@ -504,8 +532,8 @@ export interface AppsFolder {
   custom: boolean;
 }
 
-export type LinuxPackage = "auto" | "appimage" | "deb" | "rpm";
-export const LINUX_ORDER: string[] = ["appimage", "deb", "rpm"];
+export type LinuxPackage = "auto" | "appimage" | "deb" | "rpm" | "flatpak";
+export const LINUX_ORDER: string[] = ["appimage", "deb", "rpm", "flatpak"];
 
 export type NoticeCategory = "updates" | "installs" | "library" | "agents" | "learn" | "system";
 

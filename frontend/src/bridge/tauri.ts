@@ -2,7 +2,7 @@ import type { AgentAccess, RepairReport, WebPlan, AssistantAgent, LearnView, Age
 import type { KeyState } from "../engine/types.ts";
 import type { SavedMedia, StockPage, StockSource } from "../engine/types.ts";
 import type { StepReport } from "../engine/types.ts";
-import type { AppsFolder } from "../engine/types.ts";
+import type { AppsFolder, AppFolderView, GraphicsView, PlaceView } from "../engine/types.ts";
 import type { Downloaded, FileHash, TextFacts } from "../engine/types.ts";
 import type { Bridge } from "./index.ts";
 
@@ -212,6 +212,13 @@ export const tauriBridge: Bridge = {
   appsFolder: () => tauri().core.invoke<AppsFolder>("apps_folder"),
   appsFolderPick: () => tauri().core.invoke<string | null>("apps_folder_pick"),
   appsFolderMove: (path) => tauri().core.invoke<AppsFolder>("apps_folder_move", { path }),
+  places: () => tauri().core.invoke<PlaceView[]>("places"),
+  placeCheck: (path) => tauri().core.invoke<string>("place_check", { path }),
+  placeSet: (place, path) => tauri().core.invoke<PlaceView[]>("place_set", { place, path }),
+  placePick: (place, product) => tauri().core.invoke<string | null>("place_pick", { place, product: product ?? null }),
+  appFolder: (product) => tauri().core.invoke<AppFolderView>("app_folder", { product }),
+  appFolderMove: (product, path) => tauri().core.invoke<AppFolderView>("app_folder_move", { product, path }),
+  graphics: () => tauri().core.invoke<GraphicsView>("graphics"),
   folderAdd: async (path, keepVersions, create) => {
     await tauri().core.invoke("folder_add", { path, keepVersions, create });
   },

@@ -74,6 +74,26 @@ export const settings: Extension = {
       void pickBridge().appsFolderPick().then((path) => (path ? moveApps(path) : undefined), () => undefined);
     });
     appsDefault?.addEventListener("click", () => void moveApps(null));
+    const appsInput = document.querySelector<HTMLInputElement>("[data-apps-folder-input]");
+    const appsUse = document.querySelector<HTMLButtonElement>("[data-apps-folder-use]");
+    const useTyped = () => {
+      const typed = appsInput?.value.trim() ?? "";
+      if (!typed) return;
+      void pickBridge()
+        .placeCheck(typed)
+        .then(
+          async (path) => {
+            await moveApps(path);
+            if (appsInput && appsStatus?.textContent === appsIdle) appsInput.value = "";
+          },
+          (e) => sayApps(t("The apps were not moved: {why}", { why: String(e instanceof Error ? e.message : e) })),
+        );
+    };
+    appsUse?.addEventListener("click", useTyped);
+    appsInput?.addEventListener("keydown", (e) => {
+      if (e.key === "Enter") useTyped();
+    });
+    window.addEventListener("formportal-apps-folder", () => void pickBridge().appsFolder().then((view) => showAppsFolder(view), () => undefined));
     engine.on("source", ({ source: s, generated: when }) => {
       document.documentElement.setAttribute("data-source", s);
       for (const source of sources) if (source.textContent !== SOURCE[s]) source.textContent = SOURCE[s];

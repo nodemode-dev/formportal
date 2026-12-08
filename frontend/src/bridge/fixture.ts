@@ -10,6 +10,7 @@ import { DEFAULT_PREFS, versionNewer } from "../engine/index.ts";
 import type { AgentAccess, RepairFinding, AgentClient, OwnAgent, MediaItem, SavedMedia, FontFamilyEntry, InstalledFont, WebFontSource, WebFontFamily,FileVersion, FolderView, ProjectFile, Catalog, Channel, ExtensionBlocked, ExtensionIndex, ExtensionTurnedOff, InstalledExtension, InstallRecord, Os, Platform, Preferences, UpdateOutcome, GithubAccount, SharesView } from "../engine/types.ts";
 import type { KeyState } from "../engine/types.ts";
 import type { StepReport } from "../engine/types.ts";
+import type { AppFolderView, PlaceName, PlaceView } from "../engine/types.ts";
 import type { Bridge } from "./index.ts";
 import { templatesFixture } from "./fixture-templates.ts";
 import { stockFixture } from "./stockfixture.ts";
@@ -45,6 +46,17 @@ const key = (product: string, channel: Channel) => `${product}:${channel}`;
 const SAMPLE = "/home/you/Documents/Form";
 const FIXTURE_APPS_DEFAULT = "/home/you/.local/share/formportal/apps";
 let fixtureApps: string | null = null;
+const FIXTURE_PLACES: Record<Exclude<PlaceName, "apps">, string> = { files: SAMPLE, extensions: "/home/you/.local/share/formportal/extensions", stock: `${SAMPLE}/Library`, fonts: "/home/you/.local/share/fonts/FormPortal" };
+const fixtureOwnPlaces: Partial<Record<PlaceName, string>> = {};
+const fixtureAppFolders: Record<string, string> = {};
+const fixturePlaces = (): PlaceView[] => [
+  { place: "apps", path: fixtureApps ?? FIXTURE_APPS_DEFAULT, default: FIXTURE_APPS_DEFAULT, custom: fixtureApps !== null },
+  ...(Object.keys(FIXTURE_PLACES) as Exclude<PlaceName, "apps">[]).map((place) => ({ place, path: fixtureOwnPlaces[place] ?? FIXTURE_PLACES[place], default: FIXTURE_PLACES[place], custom: fixtureOwnPlaces[place] !== undefined })),
+];
+const fixtureAppFolder = (product: string): AppFolderView => {
+  const folder = fixtureAppFolders[product] ?? fixtureApps ?? FIXTURE_APPS_DEFAULT;
+  return { product, path: `${folder}/${product}`, folder, default: fixtureApps ?? FIXTURE_APPS_DEFAULT, custom: product in fixtureAppFolders };
+};
 const folders: FolderView[] = new URLSearchParams(window.location.search).has("files") ? [{ path: SAMPLE, keep_versions: true, exists: true, files: 0, bytes: 0 }] : [];
 const day = 86400;
 const SAMPLE_TEXT = "# Shot list\n\nNorthern coast, four days on the road.\n\n- Hamnoy village at blue hour\n- Mountain lake, first light\n- Lighthouse at dusk\n- Slow waves on the shore\n- Drone pass over the headland\n";
@@ -397,6 +409,30 @@ export const fixtureBridge: Bridge = {
     fixtureApps = path;
     return { path: fixtureApps ?? FIXTURE_APPS_DEFAULT, default: FIXTURE_APPS_DEFAULT, custom: fixtureApps !== null };
   },
+  places: async () => fixturePlaces(),
+  placeCheck: async (path) => {
+    const typed = path.trim().replace(/^["']|["']$/g, "");
+    if (/^[A-Za-z]:/.test(typed)) throw new Error(`${typed} is a Windows path; on this computer a folder starts with /, such as /media/you/Drive/Form apps`);
+    const full = typed.startsWith("~") ? `/home/you${typed.slice(1)}` : typed;
+    if (!full.startsWith("/")) throw new Error(`${typed} is not a full folder path; it must start at a drive or at /`);
+    return full.length > 1 ? full.replace(/\/+$/, "") : "/FormPortal";
+  },
+  placeSet: async (place, path) => {
+    if (path !== null && !path.startsWith("/")) throw new Error(`${path} is not a full folder path`);
+    if (place === "apps") fixtureApps = path;
+    else if (path === null) delete fixtureOwnPlaces[place];
+    else fixtureOwnPlaces[place] = path;
+    return fixturePlaces();
+  },
+  placePick: async (place, product) => (product ? `/media/you/Big/${product}` : `/media/you/Big/Form ${place}`),
+  appFolder: async (product) => fixtureAppFolder(product),
+  appFolderMove: async (product, path) => {
+    if (path !== null && !path.startsWith("/")) throw new Error(`${path} is not a full folder path`);
+    if (path === null) delete fixtureAppFolders[product];
+    else fixtureAppFolders[product] = path;
+    return fixtureAppFolder(product);
+  },
+  graphics: async () => ({ chosen: "auto", used: "standard", detected: { mode: "standard", adapters: ["amdgpu"], reason: "the graphics card has a current driver" }, env: [["FORMAI_GRAPHICS", "standard"]] }),
   folderAdd: async (path, keepVersions) => {
     if (!path.startsWith("/")) throw new Error(`${path} is not a full path; give the whole path to the folder`);
     if (!folders.some((f) => f.path === path)) folders.push({ path, keep_versions: keepVersions, exists: true, files: 0, bytes: 0 });

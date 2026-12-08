@@ -2,7 +2,7 @@ import type { AgentAccess, AgentChoice, RepairReport, WebPlan, AssistantAgent, L
 import type { KeyState } from "../engine/types.ts";
 import type { SavedMedia, StockKind, StockPage, StockSource } from "../engine/types.ts";
 import type { StepReport } from "../engine/types.ts";
-import type { AppsFolder } from "../engine/types.ts";
+import type { AppsFolder, AppFolderView, GraphicsView, PlaceName, PlaceView } from "../engine/types.ts";
 import type { Downloaded, FileHash, TextFacts } from "../engine/types.ts";
 import { fixtureBridge } from "./fixture.ts";
 import { tauriBridge } from "./tauri.ts";
@@ -48,6 +48,13 @@ export interface Bridge {
   appsFolder(): Promise<AppsFolder>;
   appsFolderPick(): Promise<string | null>;
   appsFolderMove(path: string | null): Promise<AppsFolder>;
+  places(): Promise<PlaceView[]>;
+  placeCheck(path: string): Promise<string>;
+  placeSet(place: PlaceName, path: string | null): Promise<PlaceView[]>;
+  placePick(place: PlaceName, product?: string): Promise<string | null>;
+  appFolder(product: string): Promise<AppFolderView>;
+  appFolderMove(product: string, path: string | null): Promise<AppFolderView>;
+  graphics(): Promise<GraphicsView>;
   folderAdd(path: string, keepVersions: boolean, create: boolean): Promise<void>;
   folderRemove(path: string): Promise<void>;
   fileOpen(path: string): Promise<string>;
