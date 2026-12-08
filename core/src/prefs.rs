@@ -5,6 +5,8 @@ use std::path::Path;
 use serde::{Deserialize, Serialize};
 
 use crate::error::{CoreError, Result};
+use crate::graphics::Graphics;
+use crate::places::Places;
 use crate::{Channel, LinuxPackage};
 
 pub const PREFS_FILE: &str = "preferences.json";
@@ -41,6 +43,14 @@ pub struct Preferences {
     pub linux_package: LinuxPackage,
     #[serde(default)]
     pub apps_folder: Option<String>,
+    #[serde(default, skip_serializing_if = "BTreeMap::is_empty")]
+    pub app_folders: BTreeMap<String, String>,
+    #[serde(default)]
+    pub places: Places,
+    #[serde(default)]
+    pub location_asked: bool,
+    #[serde(default)]
+    pub graphics: Graphics,
 }
 
 pub const LANGUAGES: [&str; 2] = ["en", "es"];
@@ -56,7 +66,7 @@ impl Preferences {
 
 impl Default for Preferences {
     fn default() -> Self {
-        Preferences { auto_update: true, auto_update_beta: false, only_when_closed: true, notices: true, per_app: BTreeMap::new(), keep_previous: true, quiet: Vec::new(), language: None, open_at_login: false, supporter_code: None, ask_site: false, linux_package: LinuxPackage::Auto, apps_folder: None }
+        Preferences { auto_update: true, auto_update_beta: false, only_when_closed: true, notices: true, per_app: BTreeMap::new(), keep_previous: true, quiet: Vec::new(), language: None, open_at_login: false, supporter_code: None, ask_site: false, linux_package: LinuxPackage::Auto, apps_folder: None, app_folders: BTreeMap::new(), places: Places::default(), location_asked: false, graphics: Graphics::Auto }
     }
 }
 

@@ -802,7 +802,11 @@ pub fn preferences(ctx: &Ctx, args: &Value) -> Result<Value, CoreError> {
     set("open_at_login", &mut prefs.open_at_login);
     set("ask_site", &mut prefs.ask_site);
     if let Some(wanted) = args.get("linux_package").and_then(Value::as_str) {
-        prefs.linux_package = formportal_core::LinuxPackage::parse(wanted).ok_or_else(|| fail("linux_package is one of auto, appimage, deb or rpm"))?;
+        prefs.linux_package = formportal_core::LinuxPackage::parse(wanted).ok_or_else(|| fail("linux_package is one of auto, appimage, deb, rpm or flatpak"))?;
+        changed = true;
+    }
+    if let Some(wanted) = args.get("graphics").and_then(Value::as_str) {
+        prefs.graphics = formportal_core::graphics::Graphics::parse(wanted).ok_or_else(|| fail("graphics is one of auto, standard, compatibility or software"))?;
         changed = true;
     }
     if let Some(map) = args.get("per_app").and_then(Value::as_object) {
@@ -825,7 +829,8 @@ pub fn preferences(ctx: &Ctx, args: &Value) -> Result<Value, CoreError> {
     if let Some(slot) = shown.get_mut("supporter_code") {
         *slot = json!(prefs.supporter_code.is_some());
     }
-    Ok(json!({ "preferences": shown, "saved": changed }))
+    let places = ctx.portal.places().map(|p| serde_json::to_value(p).unwrap_or(Value::Null)).unwrap_or(Value::Null);
+    Ok(json!({ "preferences": shown, "saved": changed, "places": places, "graphics": formportal_core::graphics::view(prefs.graphics) }))
 }
 
 fn ext_source(args: &Value) -> String {

@@ -68,6 +68,9 @@ pub fn library_dir() -> PathBuf {
     if let Some(dir) = std::env::var_os(LIBRARY_ENV) {
         return PathBuf::from(dir);
     }
+    if let Some(dir) = crate::places::chosen(crate::places::Place::Stock) {
+        return dir;
+    }
     crate::files::suggested_folder().join("Library")
 }
 

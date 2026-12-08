@@ -230,6 +230,8 @@ fn classify(name: &str) -> Vec<(Os, Arch, ArtifactKind)> {
         each(Os::Linux, ArtifactKind::Deb)
     } else if ends(".rpm") {
         each(Os::Linux, ArtifactKind::Rpm)
+    } else if ends(".flatpak") {
+        each(Os::Linux, ArtifactKind::Flatpak)
     } else if ends(".msi") {
         each(Os::Windows, ArtifactKind::Msi)
     } else if ends(".exe") && lower.contains("setup") {

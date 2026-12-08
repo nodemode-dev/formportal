@@ -497,7 +497,7 @@ impl Portal {
     }
 
     fn place_package(&self, package: &Path, manifest: &Manifest, sha256: String, source: Source, signed_by: Option<String>) -> Result<InstalledExtension> {
-        let base = self.ext_root().join(&manifest.product).join(&manifest.id);
+        let base = self.place_dir(crate::places::Place::Extensions).join(&manifest.product).join(&manifest.id);
         let target = base.join(&manifest.version);
         let staging = base.join(format!("{}.tmp", manifest.version));
         if staging.exists() {
@@ -614,13 +614,16 @@ impl Portal {
     pub fn remove_extension(&self, product: &str, id: &str) -> Result<()> {
         let mut state = self.ext_state()?;
         let before = state.extensions.len();
+        let placed: Vec<PathBuf> = state.extensions.iter().filter(|e| e.product == product && e.id == id).filter_map(|e| e.path.parent().map(Path::to_path_buf)).collect();
         state.extensions.retain(|e| !(e.product == product && e.id == id));
         if state.extensions.len() == before {
             return Err(CoreError::NotInstalled(format!("the extension {id} for {product}")));
         }
         let dir = self.ext_root().join(product).join(id);
-        if dir.exists() {
-            fs::remove_dir_all(dir)?;
+        for dir in placed.into_iter().chain(std::iter::once(dir)) {
+            if dir.ends_with(Path::new(product).join(id)) && dir.exists() {
+                fs::remove_dir_all(dir)?;
+            }
         }
         self.ext_save(&state)?;
         if !state.extensions.iter().any(|e| e.product == product) {

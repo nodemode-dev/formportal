@@ -1987,6 +1987,70 @@ html:not([data-installed]) .list-updates {
   margin: 0;
 }
 
+.place-box {
+  display: grid;
+  gap: 10px;
+  margin-block-start: 14px;
+  padding: 18px;
+  border: 1px solid var(--fp-edge);
+  border-radius: 14px;
+  background: var(--fp-pane);
+}
+
+.place-box > .h3,
+.place-box > p {
+  margin: 0;
+}
+
+.place-path {
+  min-block-size: 16px;
+  line-height: 16px;
+  overflow-wrap: anywhere;
+  user-select: text;
+  cursor: text;
+}
+
+.place-paste {
+  display: flex;
+  gap: var(--sp-2);
+  align-items: center;
+}
+
+.place-paste .field {
+  flex: 1 1 auto;
+  min-inline-size: 0;
+}
+
+.place-paste .btn {
+  flex: none;
+}
+
+.place-rows {
+  display: grid;
+  gap: var(--sp-4);
+  margin: 0;
+}
+
+.place-rows > div {
+  display: grid;
+  gap: var(--sp-1);
+}
+
+.place-rows dt {
+  color: var(--fp-ink);
+  font-weight: 500;
+}
+
+.place-rows dd {
+  display: grid;
+  gap: var(--sp-1);
+  margin: 0;
+}
+
+.place-rows [data-place-status] {
+  min-block-size: 16px;
+}
+
 .ver-list {
   display: grid;
   margin: 0;

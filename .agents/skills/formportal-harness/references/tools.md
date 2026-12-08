@@ -13,14 +13,14 @@ Generated from the FormPortal MCP server by `./formportal agents sync`; do not e
 | Tool | Changes the computer | What it does |
 | --- | --- | --- |
 | `status` | no | FormPortal's version, this computer's platform, the install folder, the catalogue source and everything installed. Call first. |
-| `apps` | no | The Form apps that are released (a published release in the catalogue or on the app's GitHub repository) or installed here, as on formai.studio: name, what it replaces, group, and per channel what the catalogue offers this computer and what is installed; held_back, when present, names a newer GitHub release that is not offered because its SHA256SUMS.txt is not signed by a key FormPortal trusts, with why. Apps not released yet are not named; on_the_way gives each scheduled group's opening date and how many apps it holds, plus one group with opens null for apps whose date is still to come; a names array per group appears only when the person has a supporter code that formai.studio confirmed. formai.studio is asked nothing unless ask_site is true: without it the counts come from the schedule built into FormPortal and the last answer FormPortal kept. Pass ask_site only when the person asks for the site's latest schedule. Works offline from the registry when the catalogue cannot be read, and says why. |
+| `apps` | no | The Form apps that are released (a published release in the catalogue or on the app's GitHub repository) or installed here, as on formai.tools: name, what it replaces, group, and per channel what the catalogue offers this computer and what is installed; held_back, when present, names a newer GitHub release that is not offered because its SHA256SUMS.txt is not signed by a key FormPortal trusts, with why. Apps not released yet are not named; on_the_way gives each scheduled group's opening date and how many apps it holds, plus one group with opens null for apps whose date is still to come; a names array per group appears only when the person has a supporter code that formai.studio confirmed. formai.studio is asked nothing unless ask_site is true: without it the counts come from the schedule built into FormPortal and the last answer FormPortal kept. Pass ask_site only when the person asks for the site's latest schedule. Works offline from the registry when the catalogue cannot be read, and says why. |
 | `app_info` | no | The registry entry and the catalogue's releases for one product: versions per channel, artifacts with size, SHA-256 and minimum OS, and release notes. held_back names a newer GitHub release that is not offered because its SHA256SUMS.txt is not signed by a key FormPortal trusts, with why. |
 | `installs` | no | What FormPortal has installed: product, channel, current version with path and SHA-256, the previous version kept for rollback, and the process ids of any copy that is open. |
 | `install` | yes | Downloads the release the catalogue offers this computer for the product and channel, verifies its SHA-256, unpacks it per user (no administrator) and keeps the version it replaces for rollback. Installing the newer version over an older one is how an update is done. If the app is open, the new version goes into its own folder, the open copy keeps running untouched, and the result's note says the new version opens next time; reinstalling the exact version that is open is refused. Changes the person's computer: confirm first. |
 | `versions` | no | Every version of a product's channel the catalogue offers, newest first (the latest and its history), with date, release notes, size and whether there is a file for this computer, plus what is installed and kept for rollback. Install one with install and version. |
 | `updates` | no | Every installed app and channel with a newer version in the catalogue: from and to versions, download size, release notes, whether a copy is open, and whether the person's preferences would update it automatically. Also says when a newer FormPortal is available. |
 | `update` | yes | With product (and channel), installs that app's newer version; with later true instead, puts it off until the app is closed (installed the next time FormPortal checks, whatever the automatic setting), and later false cancels that. Without product, installs every waiting update; with automatic_only, only those the person's preferences allow or put off (skipping open apps when only_when_closed is on, and always for put-off ones). An open app keeps running and the new version opens next time. Changes the person's computer: confirm first. |
-| `preferences` | yes | Reads FormPortal's update preferences, or changes the ones given: auto_update (all apps, default on, applied while FormPortal is open), auto_update_beta (default off), only_when_closed (default on), notices (default on), keep_previous (default on: keep the replaced version for rollback; off deletes it after each update), per_app (an object of product id to true, false, or null to follow the global setting), open_at_login (default off: open the FormPortal window when the person logs in; the window writes or removes its login item when it next starts, and runs nothing in the background), ask_site (default off: the window asks formai.studio what is on the way once each time it starts; off, it asks nothing and shows the schedule it was built with), linux_package (Linux only: which kind of file an install or update takes when an app offers more than one; auto, the default, takes the AppImage, then the deb, then the rpm; appimage, deb or rpm takes that kind when the app has it and falls back to auto's order when it does not; an app already installed keeps its file until it is next installed or updated). supporter_code is only ever reported as true or false. Changing them is the person's choice: confirm first. |
+| `preferences` | yes | Reads FormPortal's update preferences, or changes the ones given: auto_update (all apps, default on, applied while FormPortal is open), auto_update_beta (default off), only_when_closed (default on), notices (default on), keep_previous (default on: keep the replaced version for rollback; off deletes it after each update), per_app (an object of product id to true, false, or null to follow the global setting), open_at_login (default off: open the FormPortal window when the person logs in; the window writes or removes its login item when it next starts, and runs nothing in the background), ask_site (default off: the window asks formai.studio what is on the way once each time it starts; off, it asks nothing and shows the schedule it was built with), linux_package (Linux only: which kind of file an install or update takes when an app offers more than one; auto, the default, takes the AppImage, then the deb, then the rpm, then the Flatpak; appimage, deb, rpm or flatpak takes that kind when the app has it and falls back to auto's order when it does not; a Flatpak installs through the computer's own flatpak command into the person's Flatpak installation and carries its own up-to-date graphics libraries; an app already installed keeps its file until it is next installed or updated), graphics (auto, the default, follows the graphics card FormPortal finds; standard; compatibility, for older cards such as a Radeon HD 7670 or GeForce GT 730: the apps FormPortal opens avoid Vulkan and the newest OpenGL paths; software: drawing on the processor; it applies to apps opened from FormPortal and to FormPortal's own window after a restart, and each app gets FORMAI_GRAPHICS). The answer also lists places (where apps, files, extensions and plugins, stock media and fonts go, each with its default) and graphics (the card found and the setting in use); the places are changed only in the window. supporter_code is only ever reported as true or false. Changing them is the person's choice: confirm first. |
 | `extensions` | no | The open extension index (effects, looks, templates, presets, plugins for the Form apps that load extensions: formvis, formcut, formwav, formpdf, formdeck, formlit, formmd, formencoder, formvfx, formmcp, formtray, formskills, formportal) with each package's app, author, kind, permissions, extension API, homepage, whether it is signed, verified (reviewed and published by form.ext-registry), source (its folder in the registry), blocked (the block list's reason, if any), its install state, and support, an https page where people can pay or sponsor its maker if it has one (the extension is free either way); plus every installed extension, including sideloaded ones (source sideload), the block list (blocked) and any installed extension the block list just turned off (turned_off, with the reason). The index is form.ext-registry's signed index (https://github.com/nodemode-dev/form.ext-registry/releases/download/index/extensions.json, verified with registry keys only), or extensions_source, or FORMPORTAL_EXTENSIONS. index_error says when it was refused (this build trusts no registry key yet, a signature that does not match) or when the registry is private or unreachable. |
 | `extension_install` | yes | Installs a package from the index by id (download, SHA-256 check, publisher signature check, manifest check against the index), or a local .formpkg file by path (sideloaded and labelled so unless the index lists the same file). A package whose manifest asks for an extension API other than "1", that runs native code, that is on the registry's block list, or (from the index) that carries no publisher signature without allow_unsigned, is refused. The app picks it up while it runs (it watches FormPortal's enabled.json); note says so, or that an older installed app uses it the next time it starts. Changes the person's computer: confirm first, and name the permissions it asks for. Refused unless the person has allowed outside agents in the FormPortal window (Preferences, Apps, Outside agents); under Ask, ask them to do it in the window. |
 | `extension_remove` | yes, destructive | Removes an installed extension and its files; the app drops it while it runs. Confirm first. Refused unless the person has allowed outside agents in the FormPortal window (Preferences, Apps, Outside agents); under Ask, ask them to do it in the window. |
@@ -61,13 +61,13 @@ No parameters.
 
 ### apps
 
-- `ask_site` (optional): boolean. true asks formai.studio once now for what is on the way, and checks a kept supporter code again. Default false: nothing is sent to formai.studio.
-- `source` (optional): string. Catalogue address (https) or a local catalogue file with its .sig beside it. Defaults to FORMPORTAL_CATALOG or https://dl.formai.studio/catalog/apps.json.
+- `ask_site` (optional): boolean. true asks formai.tools once now for what is on the way, and checks a kept supporter code again. Default false: nothing is sent to formai.tools.
+- `source` (optional): string. Catalogue address (https) or a local catalogue file with its .sig beside it. Defaults to FORMPORTAL_CATALOG or https://dl.formai.tools/catalog/apps.json.
 
 ### app_info
 
 - `product`: string. Product id from apps, e.g. formcut, formvis, formencoder.
-- `source` (optional): string. Catalogue address (https) or a local catalogue file with its .sig beside it. Defaults to FORMPORTAL_CATALOG or https://dl.formai.studio/catalog/apps.json.
+- `source` (optional): string. Catalogue address (https) or a local catalogue file with its .sig beside it. Defaults to FORMPORTAL_CATALOG or https://dl.formai.tools/catalog/apps.json.
 
 ### installs
 
@@ -77,18 +77,18 @@ No parameters.
 
 - `channel` (optional): stable|beta|nightly. Defaults to stable. A beta installs beside the stable build.
 - `product`: string. Product id from apps, e.g. formcut, formvis, formencoder.
-- `source` (optional): string. Catalogue address (https) or a local catalogue file with its .sig beside it. Defaults to FORMPORTAL_CATALOG or https://dl.formai.studio/catalog/apps.json.
+- `source` (optional): string. Catalogue address (https) or a local catalogue file with its .sig beside it. Defaults to FORMPORTAL_CATALOG or https://dl.formai.tools/catalog/apps.json.
 - `version` (optional): string. An earlier version from the versions tool. Omit for the newest.
 
 ### versions
 
 - `channel` (optional): stable|beta|nightly. Defaults to stable. A beta installs beside the stable build.
 - `product`: string. Product id from apps, e.g. formcut, formvis, formencoder.
-- `source` (optional): string. Catalogue address (https) or a local catalogue file with its .sig beside it. Defaults to FORMPORTAL_CATALOG or https://dl.formai.studio/catalog/apps.json.
+- `source` (optional): string. Catalogue address (https) or a local catalogue file with its .sig beside it. Defaults to FORMPORTAL_CATALOG or https://dl.formai.tools/catalog/apps.json.
 
 ### updates
 
-- `source` (optional): string. Catalogue address (https) or a local catalogue file with its .sig beside it. Defaults to FORMPORTAL_CATALOG or https://dl.formai.studio/catalog/apps.json.
+- `source` (optional): string. Catalogue address (https) or a local catalogue file with its .sig beside it. Defaults to FORMPORTAL_CATALOG or https://dl.formai.tools/catalog/apps.json.
 
 ### update
 
@@ -96,15 +96,16 @@ No parameters.
 - `channel` (optional): stable|beta|nightly. Defaults to stable. A beta installs beside the stable build.
 - `later` (optional): boolean. Put this app's update off until it is closed (true), or cancel that (false).
 - `product` (optional): string. Product id from apps, e.g. formcut, formvis, formencoder.
-- `source` (optional): string. Catalogue address (https) or a local catalogue file with its .sig beside it. Defaults to FORMPORTAL_CATALOG or https://dl.formai.studio/catalog/apps.json.
+- `source` (optional): string. Catalogue address (https) or a local catalogue file with its .sig beside it. Defaults to FORMPORTAL_CATALOG or https://dl.formai.tools/catalog/apps.json.
 
 ### preferences
 
 - `ask_site` (optional): boolean. 
 - `auto_update` (optional): boolean. 
 - `auto_update_beta` (optional): boolean. 
+- `graphics` (optional): auto|standard|compatibility|software. 
 - `keep_previous` (optional): boolean. 
-- `linux_package` (optional): auto|appimage|deb|rpm. 
+- `linux_package` (optional): auto|appimage|deb|rpm|flatpak. 
 - `notices` (optional): boolean. 
 - `only_when_closed` (optional): boolean. 
 - `open_at_login` (optional): boolean. 
@@ -113,14 +114,14 @@ No parameters.
 ### extensions
 
 - `extensions_source` (optional): string. Extension index address or file.
-- `source` (optional): string. Catalogue address (https) or a local catalogue file with its .sig beside it. Defaults to FORMPORTAL_CATALOG or https://dl.formai.studio/catalog/apps.json.
+- `source` (optional): string. Catalogue address (https) or a local catalogue file with its .sig beside it. Defaults to FORMPORTAL_CATALOG or https://dl.formai.tools/catalog/apps.json.
 
 ### extension_install
 
 - `extensions_source` (optional): string. 
 - `id` (optional): string. 
 - `path` (optional): string. Absolute path of a .formpkg file.
-- `source` (optional): string. Catalogue address (https) or a local catalogue file with its .sig beside it. Defaults to FORMPORTAL_CATALOG or https://dl.formai.studio/catalog/apps.json.
+- `source` (optional): string. Catalogue address (https) or a local catalogue file with its .sig beside it. Defaults to FORMPORTAL_CATALOG or https://dl.formai.tools/catalog/apps.json.
 
 ### extension_remove
 
@@ -193,7 +194,7 @@ No parameters.
 
 - `fonts_source` (optional): string. 
 - `query` (optional): string. 
-- `source` (optional): string. Catalogue address (https) or a local catalogue file with its .sig beside it. Defaults to FORMPORTAL_CATALOG or https://dl.formai.studio/catalog/apps.json.
+- `source` (optional): string. Catalogue address (https) or a local catalogue file with its .sig beside it. Defaults to FORMPORTAL_CATALOG or https://dl.formai.tools/catalog/apps.json.
 
 ### font_install
 
@@ -201,7 +202,7 @@ No parameters.
 - `id` (optional): string. 
 - `path` (optional): string. 
 - `rights_confirmed` (optional): boolean. 
-- `source` (optional): string. Catalogue address (https) or a local catalogue file with its .sig beside it. Defaults to FORMPORTAL_CATALOG or https://dl.formai.studio/catalog/apps.json.
+- `source` (optional): string. Catalogue address (https) or a local catalogue file with its .sig beside it. Defaults to FORMPORTAL_CATALOG or https://dl.formai.tools/catalog/apps.json.
 - `style` (optional): string. 
 
 ### font_remove
@@ -214,14 +215,14 @@ No parameters.
 - `kind` (optional): image|video|audio|template. 
 - `media_source` (optional): string. 
 - `query` (optional): string. 
-- `source` (optional): string. Catalogue address (https) or a local catalogue file with its .sig beside it. Defaults to FORMPORTAL_CATALOG or https://dl.formai.studio/catalog/apps.json.
+- `source` (optional): string. Catalogue address (https) or a local catalogue file with its .sig beside it. Defaults to FORMPORTAL_CATALOG or https://dl.formai.tools/catalog/apps.json.
 
 ### media_save
 
 - `folder` (optional): string. 
 - `id`: string. 
 - `media_source` (optional): string. 
-- `source` (optional): string. Catalogue address (https) or a local catalogue file with its .sig beside it. Defaults to FORMPORTAL_CATALOG or https://dl.formai.studio/catalog/apps.json.
+- `source` (optional): string. Catalogue address (https) or a local catalogue file with its .sig beside it. Defaults to FORMPORTAL_CATALOG or https://dl.formai.tools/catalog/apps.json.
 - `use` (optional): boolean. 
 
 ### media_remove
@@ -231,7 +232,7 @@ No parameters.
 ### repair
 
 - `fix` (optional): boolean. 
-- `source` (optional): string. Catalogue address (https) or a local catalogue file with its .sig beside it. Defaults to FORMPORTAL_CATALOG or https://dl.formai.studio/catalog/apps.json.
+- `source` (optional): string. Catalogue address (https) or a local catalogue file with its .sig beside it. Defaults to FORMPORTAL_CATALOG or https://dl.formai.tools/catalog/apps.json.
 
 ### demo
 
@@ -242,7 +243,7 @@ No parameters.
 - `learn_source` (optional): string. 
 - `product` (optional): string. 
 - `query` (optional): string. 
-- `source` (optional): string. Catalogue address (https) or a local catalogue file with its .sig beside it. Defaults to FORMPORTAL_CATALOG or https://dl.formai.studio/catalog/apps.json.
+- `source` (optional): string. Catalogue address (https) or a local catalogue file with its .sig beside it. Defaults to FORMPORTAL_CATALOG or https://dl.formai.tools/catalog/apps.json.
 
 ### learn_progress
 
@@ -250,7 +251,7 @@ No parameters.
 - `id`: string. 
 - `learn_source` (optional): string. 
 - `reset` (optional): boolean. 
-- `source` (optional): string. Catalogue address (https) or a local catalogue file with its .sig beside it. Defaults to FORMPORTAL_CATALOG or https://dl.formai.studio/catalog/apps.json.
+- `source` (optional): string. Catalogue address (https) or a local catalogue file with its .sig beside it. Defaults to FORMPORTAL_CATALOG or https://dl.formai.tools/catalog/apps.json.
 - `step` (optional): integer. 
 
 ### app_agents
