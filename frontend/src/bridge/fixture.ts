@@ -43,6 +43,8 @@ const failure = (step: StepReport["step"], file: string, sha256: string): string
       : `the download did not complete: no network (browser mode, ?fail=${step})`;
 const key = (product: string, channel: Channel) => `${product}:${channel}`;
 const SAMPLE = "/home/you/Documents/Form";
+const FIXTURE_APPS_DEFAULT = "/home/you/.local/share/formportal/apps";
+let fixtureApps: string | null = null;
 const folders: FolderView[] = new URLSearchParams(window.location.search).has("files") ? [{ path: SAMPLE, keep_versions: true, exists: true, files: 0, bytes: 0 }] : [];
 const day = 86400;
 const SAMPLE_TEXT = "# Shot list\n\nNorthern coast, four days on the road.\n\n- Hamnoy village at blue hour\n- Mountain lake, first light\n- Lighthouse at dusk\n- Slow waves on the shore\n- Drone pass over the headland\n";
@@ -388,6 +390,13 @@ export const fixtureBridge: Bridge = {
     return { scan: { folders: views, files: files.map((f) => ({ ...f, versions: versionsOf(f.path, f.versions).length })), truncated: false, new_versions: 0 }, suggested: SAMPLE };
   },
   folderPick: async () => SAMPLE,
+  appsFolder: async () => ({ path: fixtureApps ?? FIXTURE_APPS_DEFAULT, default: FIXTURE_APPS_DEFAULT, custom: fixtureApps !== null }),
+  appsFolderPick: async () => "/media/you/Big/Form apps",
+  appsFolderMove: async (path) => {
+    if (path !== null && !path.startsWith("/")) throw new Error(`${path} is not a full folder path`);
+    fixtureApps = path;
+    return { path: fixtureApps ?? FIXTURE_APPS_DEFAULT, default: FIXTURE_APPS_DEFAULT, custom: fixtureApps !== null };
+  },
   folderAdd: async (path, keepVersions) => {
     if (!path.startsWith("/")) throw new Error(`${path} is not a full path; give the whole path to the folder`);
     if (!folders.some((f) => f.path === path)) folders.push({ path, keep_versions: keepVersions, exists: true, files: 0, bytes: 0 });

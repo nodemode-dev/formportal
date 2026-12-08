@@ -495,6 +495,13 @@ export interface Preferences {
   supporter_code?: string | null;
   ask_site?: boolean;
   linux_package?: LinuxPackage;
+  apps_folder?: string | null;
+}
+
+export interface AppsFolder {
+  path: string;
+  default: string;
+  custom: boolean;
 }
 
 export type LinuxPackage = "auto" | "appimage" | "deb" | "rpm";

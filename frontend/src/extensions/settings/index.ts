@@ -1,4 +1,4 @@
-import type { AgentAccess, AgentChoice, Os, Source } from "../../engine/types.ts";
+import type { AgentAccess, AgentChoice, AppsFolder, Os, Source } from "../../engine/types.ts";
 import { t } from "../../i18n/index.ts";
 import { pickBridge } from "../../bridge/index.ts";
 import { CATALOG_KEY, UNSIGNED_KEY } from "../../bridge/tauri.ts";
@@ -40,8 +40,40 @@ export const settings: Extension = {
         linux: "~/.local/share/formportal",
         other: "",
       };
-      if (folder) folder.textContent = where[p.os];
+      if (folder && !folder.textContent) folder.textContent = where[p.os];
+      void pickBridge().appsFolder().then((view) => showAppsFolder(view), () => undefined);
     });
+
+    const appsChange = document.querySelector<HTMLButtonElement>("[data-apps-folder-change]");
+    const appsDefault = document.querySelector<HTMLButtonElement>("[data-apps-folder-default]");
+    const appsStatus = document.querySelector<HTMLElement>("[data-apps-folder-status]");
+    const appsIdle = appsStatus?.textContent ?? "";
+    const sayApps = (text: string) => {
+      if (appsStatus && appsStatus.textContent !== text) appsStatus.textContent = text;
+    };
+    const showAppsFolder = (view: AppsFolder) => {
+      const folder = field("folder");
+      if (folder && folder.textContent !== view.path) folder.textContent = view.path;
+      if (appsDefault && appsDefault.hidden === view.custom) appsDefault.hidden = !view.custom;
+    };
+    const moveApps = async (path: string | null) => {
+      if (appsChange) appsChange.disabled = true;
+      if (appsDefault) appsDefault.disabled = true;
+      sayApps(t("Moving the apps. This can take a while across drives."));
+      try {
+        showAppsFolder(await pickBridge().appsFolderMove(path));
+        sayApps(appsIdle);
+      } catch (e) {
+        sayApps(t("The apps were not moved: {why}", { why: String(e instanceof Error ? e.message : e) }));
+      } finally {
+        if (appsChange) appsChange.disabled = false;
+        if (appsDefault) appsDefault.disabled = false;
+      }
+    };
+    appsChange?.addEventListener("click", () => {
+      void pickBridge().appsFolderPick().then((path) => (path ? moveApps(path) : undefined), () => undefined);
+    });
+    appsDefault?.addEventListener("click", () => void moveApps(null));
     engine.on("source", ({ source: s, generated: when }) => {
       document.documentElement.setAttribute("data-source", s);
       for (const source of sources) if (source.textContent !== SOURCE[s]) source.textContent = SOURCE[s];

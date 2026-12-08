@@ -284,6 +284,70 @@ fn moved_root(old: &Path, new: &Path) -> PathBuf {
     new.to_path_buf()
 }
 
+fn beside_program(program_dir: &Path) -> Option<PathBuf> {
+    if !cfg!(target_os = "windows") || std::env::var_os("FORMPORTAL_ROOT").is_some() {
+        return None;
+    }
+    let here = program_dir.to_string_lossy().to_lowercase();
+    for var in ["LOCALAPPDATA", "APPDATA", "ProgramFiles", "ProgramFiles(x86)", "ProgramW6432", "SystemRoot"] {
+        let Some(system) = std::env::var_os(var).filter(|v| !v.is_empty()) else { continue };
+        if here.starts_with(&PathBuf::from(system).to_string_lossy().to_lowercase()) {
+            return None;
+        }
+    }
+    let apps = program_dir.join("Apps");
+    fs::create_dir_all(&apps).ok()?;
+    let probe = apps.join(".formportal-check");
+    fs::write(&probe, b"").ok()?;
+    let _ = fs::remove_file(&probe);
+    Some(apps)
+}
+
+fn move_tree(from: &Path, to: &Path) -> Result<()> {
+    if let Some(parent) = to.parent() {
+        fs::create_dir_all(parent)?;
+    }
+    if to.is_dir() {
+        let _ = fs::remove_dir(to);
+    }
+    if fs::rename(from, to).is_ok() {
+        return Ok(());
+    }
+    if let Err(e) = copy_tree(from, to) {
+        let _ = fs::remove_dir_all(to);
+        return Err(CoreError::Io(e));
+    }
+    fs::remove_dir_all(from)?;
+    Ok(())
+}
+
+fn copy_tree(from: &Path, to: &Path) -> io::Result<()> {
+    fs::create_dir_all(to)?;
+    for entry in fs::read_dir(from)? {
+        let entry = entry?;
+        let kind = entry.file_type()?;
+        let dest = to.join(entry.file_name());
+        if kind.is_dir() {
+            copy_tree(&entry.path(), &dest)?;
+        } else if kind.is_symlink() {
+            copy_link(&entry.path(), &dest)?;
+        } else {
+            fs::copy(entry.path(), &dest)?;
+        }
+    }
+    Ok(())
+}
+
+#[cfg(unix)]
+fn copy_link(from: &Path, to: &Path) -> io::Result<()> {
+    std::os::unix::fs::symlink(fs::read_link(from)?, to)
+}
+
+#[cfg(not(unix))]
+fn copy_link(from: &Path, to: &Path) -> io::Result<()> {
+    fs::copy(from, to).map(|_| ())
+}
+
 impl Portal {
     pub fn default_root() -> PathBuf {
         if let Some(root) = std::env::var_os("FORMPORTAL_ROOT") {
@@ -305,6 +369,83 @@ impl Portal {
 
     pub fn root(&self) -> &Path {
         &self.root
+    }
+
+    pub fn apps_dir(&self) -> PathBuf {
+        Preferences::load(&self.root).ok().and_then(|p| p.apps_folder).filter(|f| !f.trim().is_empty()).map(PathBuf::from).unwrap_or_else(|| self.root.join("apps"))
+    }
+
+    pub fn app_base(&self, product: &str, channel: Channel) -> PathBuf {
+        let recorded = self.state().ok().and_then(|s| s.get(product, channel).and_then(|i| i.current.path.parent().map(Path::to_path_buf)));
+        recorded.unwrap_or_else(|| self.apps_dir().join(product).join(channel_name(channel)))
+    }
+
+    pub fn settle_apps_folder(&self, program_dir: &Path) -> Result<Option<PathBuf>> {
+        let mut prefs = Preferences::load(&self.root)?;
+        if prefs.apps_folder.is_some() || !self.state()?.installs.is_empty() {
+            return Ok(None);
+        }
+        let Some(apps) = beside_program(program_dir) else { return Ok(None) };
+        prefs.apps_folder = Some(apps.to_string_lossy().into_owned());
+        prefs.save(&self.root)?;
+        Ok(Some(apps))
+    }
+
+    pub fn move_apps(&self, to: Option<&Path>) -> Result<PathBuf> {
+        let target = to.map(Path::to_path_buf).unwrap_or_else(|| self.root.join("apps"));
+        if !target.is_absolute() {
+            return Err(CoreError::Invalid(format!("{} is not a full folder path", target.display())));
+        }
+        let _held = crate::state::hold(&self.root)?;
+        let mut state = self.state()?;
+        for install in &state.installs {
+            let open = process::under(&self.app_base(&install.product, install.channel));
+            if !open.is_empty() {
+                return Err(CoreError::Running { what: install.product.clone(), pids: open.iter().map(|r| r.pid).collect() });
+            }
+        }
+        fs::create_dir_all(&target)?;
+        let probe = target.join(".formportal-check");
+        fs::write(&probe, b"").map_err(|e| CoreError::Invalid(format!("FormPortal cannot write in {} ({e})", target.display())))?;
+        let _ = fs::remove_file(&probe);
+        for index in 0..state.installs.len() {
+            let install = &mut state.installs[index];
+            let Some(old) = install.current.path.parent().map(Path::to_path_buf) else { continue };
+            let new = target.join(&install.product).join(channel_name(install.channel));
+            if old == new {
+                continue;
+            }
+            if new.starts_with(&old) {
+                return Err(CoreError::Invalid(format!("{} is inside the folder it would move out of", target.display())));
+            }
+            if new.exists() && fs::read_dir(&new).map(|mut d| d.next().is_some()).unwrap_or(false) {
+                return Err(CoreError::Invalid(format!("{} already has files in it; choose an empty folder", new.display())));
+            }
+            if old.exists() {
+                move_tree(&old, &new)?;
+                if let Some(product_dir) = old.parent() {
+                    let _ = fs::remove_dir(product_dir);
+                }
+            }
+            for kept in std::iter::once(&mut install.current).chain(install.previous.as_mut()) {
+                if let Ok(rest) = kept.path.strip_prefix(&old) {
+                    kept.path = new.join(rest);
+                }
+                if let Some(record) = kept.files.as_mut() {
+                    if let Ok(rest) = record.strip_prefix(&old) {
+                        *record = new.join(rest);
+                    }
+                }
+            }
+            state.save(&self.root)?;
+        }
+        let mut prefs = Preferences::load(&self.root)?;
+        prefs.apps_folder = to.map(|t| t.to_string_lossy().into_owned());
+        prefs.save(&self.root)?;
+        for install in &state.installs {
+            crate::shortcuts::place(&self.launch_target(&install.product, install.channel).ok(), &install.product, install.channel);
+        }
+        Ok(target)
     }
 
     pub fn state(&self) -> Result<State> {
@@ -443,7 +584,7 @@ impl Portal {
         }
         let file = download_stepped(artifact, &self.root.join("downloads"), progress, step)?;
         let _held = crate::state::hold(&self.root)?;
-        let base = self.root.join("apps").join(product).join(channel_name(channel));
+        let base = self.app_base(product, channel);
         let target = base.join(version);
         let staging = base.join(format!("{version}.tmp"));
         if staging.exists() {
@@ -522,6 +663,7 @@ impl Portal {
         step("place", install.previous.as_ref().map(|p| p.version.clone()).unwrap_or_default());
         let _ = fs::remove_file(&file);
         self.sweep(&base, &install);
+        crate::shortcuts::place(&self.launch_target(product, channel).ok(), product, channel);
         Ok(install)
     }
 
@@ -546,7 +688,7 @@ impl Portal {
     }
 
     pub fn running(&self, product: &str, channel: Channel) -> Vec<process::Running> {
-        process::under(&self.root.join("apps").join(product).join(channel_name(channel)))
+        process::under(&self.app_base(product, channel))
     }
 
     pub fn hold_if_older(&self, catalog: &Catalog, product: &str, channel: Channel, installed: &str) -> Result<bool> {
@@ -580,10 +722,11 @@ impl Portal {
 
     pub fn set_preferences(&self, prefs: &Preferences) -> Result<()> {
         prefs.linux_package.prefer();
-        let Some(managed) = self.policy()? else { return prefs.save(&self.root) };
         let own = Preferences::load(&self.root)?;
-        let locked = managed.policy.locked();
         let mut next = prefs.clone();
+        next.apps_folder = own.apps_folder.clone();
+        let Some(managed) = self.policy()? else { return next.save(&self.root) };
+        let locked = managed.policy.locked();
         if locked.contains(&"auto_update") {
             next.auto_update = own.auto_update;
             next.per_app = own.per_app;
@@ -665,6 +808,7 @@ impl Portal {
         state.save(&self.root)?;
         drop(held);
         step("swap", swapped.previous.as_ref().map(|p| p.version.clone()).unwrap_or_default());
+        crate::shortcuts::place(&self.launch_target(product, channel).ok(), product, channel);
         if older {
             self.hold(product, channel)?;
             self.set_later(product, channel, false)?;
@@ -677,7 +821,7 @@ impl Portal {
         let held = crate::state::hold(&self.root)?;
         let mut state = self.state()?;
         let index = state.position(product, channel).ok_or_else(|| CoreError::NotInstalled(product.to_string()))?;
-        let base = self.root.join("apps").join(product).join(channel_name(channel));
+        let base = self.app_base(product, channel);
         let open = process::under(&base);
         if !open.is_empty() {
             return Err(CoreError::Running { what: product.to_string(), pids: open.iter().map(|r| r.pid).collect() });
@@ -687,6 +831,7 @@ impl Portal {
         }
         state.installs.remove(index);
         state.save(&self.root)?;
+        crate::shortcuts::remove(product, channel);
         drop(held);
         let _ = self.set_later(product, channel, false);
         Ok(())

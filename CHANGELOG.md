@@ -2,6 +2,17 @@
 
 FormPortal's own release notes. Each Form app publishes its own; FormPortal shows them under Details.
 
+## v0.77.0 · 2026-12-08
+
+### Added
+
+- Preferences, Catalogue, This computer: "Apps go in" now shows the real folder, and Change folder... picks another one, on any drive. The apps already installed move with it, and later installs and updates go there too. Use the default folder moves them back. Close the apps first; FormPortal says which one is still open.
+- On Windows, if FormPortal itself is installed outside your user folder and Program Files (on another drive, say), and no app is installed yet, apps go in an Apps folder next to FormPortal.
+
+### Fixed
+
+- On Windows an app's launcher no longer disappears right after FormPortal installs it. The app's own installer made Start menu and desktop shortcuts into a temporary folder that FormPortal then renamed. FormPortal now asks it to make none and keeps its own Start menu entry for each app, under Form apps. The entry follows updates, Go back and a folder move, and is removed with the app.
+
 ## v0.76.2 · 2026-12-05
 
 ### Fixed
