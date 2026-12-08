@@ -364,7 +364,9 @@ impl Portal {
     }
 
     pub fn new(root: impl Into<PathBuf>) -> Self {
-        Portal { root: root.into() }
+        let root = root.into();
+        Preferences::load(&root).map(|p| p.places).unwrap_or_default().apply();
+        Portal { root }
     }
 
     pub fn root(&self) -> &Path {
@@ -377,7 +379,86 @@ impl Portal {
 
     pub fn app_base(&self, product: &str, channel: Channel) -> PathBuf {
         let recorded = self.state().ok().and_then(|s| s.get(product, channel).and_then(|i| i.current.path.parent().map(Path::to_path_buf)));
-        recorded.unwrap_or_else(|| self.apps_dir().join(product).join(channel_name(channel)))
+        recorded.unwrap_or_else(|| self.app_dir(product).join(product).join(channel_name(channel)))
+    }
+
+    pub fn app_dir(&self, product: &str) -> PathBuf {
+        Preferences::load(&self.root).ok().and_then(|p| p.app_folders.get(product).cloned()).filter(|f| !f.trim().is_empty()).map(PathBuf::from).unwrap_or_else(|| self.apps_dir())
+    }
+
+    pub fn downloads_dir(&self, product: &str) -> PathBuf {
+        let apps = self.app_dir(product);
+        if apps == self.root.join("apps") {
+            self.root.join("downloads")
+        } else {
+            apps.join(".downloads")
+        }
+    }
+
+    pub fn move_app(&self, product: &str, to: Option<&Path>) -> Result<PathBuf> {
+        if !plain_name(product) {
+            return Err(CoreError::Invalid(format!("{product:?} is not a plain product name")));
+        }
+        let target = match to {
+            Some(t) => t.to_path_buf(),
+            None => self.apps_dir(),
+        };
+        crate::places::ready(&target)?;
+        let _held = crate::state::hold(&self.root)?;
+        let mut state = self.state()?;
+        let mine: Vec<usize> = (0..state.installs.len()).filter(|i| state.installs[*i].product == product).collect();
+        for index in &mine {
+            let install = &state.installs[*index];
+            let open = process::under(&self.app_base(&install.product, install.channel));
+            if !open.is_empty() {
+                return Err(CoreError::Running { what: install.product.clone(), pids: open.iter().map(|r| r.pid).collect() });
+            }
+        }
+        for index in mine {
+            let install = &mut state.installs[index];
+            let Some(old) = install.current.path.parent().map(Path::to_path_buf) else { continue };
+            let new = target.join(product).join(channel_name(install.channel));
+            if old == new {
+                continue;
+            }
+            if new.starts_with(&old) {
+                return Err(CoreError::Invalid(format!("{} is inside the folder it would move out of", target.display())));
+            }
+            if new.exists() && fs::read_dir(&new).map(|mut d| d.next().is_some()).unwrap_or(false) {
+                return Err(CoreError::Invalid(format!("{} already has files in it; choose an empty folder", new.display())));
+            }
+            if old.exists() {
+                move_tree(&old, &new)?;
+                if let Some(product_dir) = old.parent() {
+                    let _ = fs::remove_dir(product_dir);
+                }
+            }
+            for kept in std::iter::once(&mut install.current).chain(install.previous.as_mut()) {
+                if let Ok(rest) = kept.path.strip_prefix(&old) {
+                    kept.path = new.join(rest);
+                }
+                if let Some(record) = kept.files.as_mut() {
+                    if let Ok(rest) = record.strip_prefix(&old) {
+                        *record = new.join(rest);
+                    }
+                }
+            }
+            state.save(&self.root)?;
+        }
+        let mut prefs = Preferences::load(&self.root)?;
+        match to {
+            Some(t) if t != self.apps_dir() => {
+                prefs.app_folders.insert(product.to_string(), t.to_string_lossy().into_owned());
+            }
+            _ => {
+                prefs.app_folders.remove(product);
+            }
+        }
+        prefs.save(&self.root)?;
+        for install in state.installs.iter().filter(|i| i.product == product) {
+            crate::shortcuts::place(&self.launch_target(&install.product, install.channel).ok(), &install.product, install.channel);
+        }
+        Ok(target)
     }
 
     pub fn settle_apps_folder(&self, program_dir: &Path) -> Result<Option<PathBuf>> {
@@ -408,8 +489,12 @@ impl Portal {
         let probe = target.join(".formportal-check");
         fs::write(&probe, b"").map_err(|e| CoreError::Invalid(format!("FormPortal cannot write in {} ({e})", target.display())))?;
         let _ = fs::remove_file(&probe);
+        let own_folder = Preferences::load(&self.root)?.app_folders;
         for index in 0..state.installs.len() {
             let install = &mut state.installs[index];
+            if own_folder.contains_key(&install.product) {
+                continue;
+            }
             let Some(old) = install.current.path.parent().map(Path::to_path_buf) else { continue };
             let new = target.join(&install.product).join(channel_name(install.channel));
             if old == new {
@@ -582,7 +667,7 @@ impl Portal {
         if !plain_name(product) || !plain_name(version) {
             return Err(CoreError::Invalid(format!("{product:?} {version:?} is not a plain product and version name")));
         }
-        let file = download_stepped(artifact, &self.root.join("downloads"), progress, step)?;
+        let file = download_stepped(artifact, &self.downloads_dir(product), progress, step)?;
         let _held = crate::state::hold(&self.root)?;
         let base = self.app_base(product, channel);
         let target = base.join(version);
@@ -599,6 +684,7 @@ impl Portal {
             ArtifactKind::Dmg => installers::dmg(&file, &staging),
             ArtifactKind::Msi => installers::msi(&file, &staging),
             ArtifactKind::Nsis => installers::nsis(&file, &staging),
+            ArtifactKind::Flatpak => installers::flatpak(&file, &staging, product),
             other => Err(CoreError::Unsupported(format!("{other:?}").to_lowercase())),
         };
         if let Err(e) = unpacked {
@@ -717,6 +803,7 @@ impl Portal {
             None => own,
         };
         prefs.linux_package.prefer();
+        prefs.places.apply();
         Ok(prefs)
     }
 
@@ -725,6 +812,8 @@ impl Portal {
         let own = Preferences::load(&self.root)?;
         let mut next = prefs.clone();
         next.apps_folder = own.apps_folder.clone();
+        next.app_folders = own.app_folders.clone();
+        next.places = own.places.clone();
         let Some(managed) = self.policy()? else { return next.save(&self.root) };
         let locked = managed.policy.locked();
         if locked.contains(&"auto_update") {
@@ -802,6 +891,11 @@ impl Portal {
             return Err(CoreError::NotInstalled(format!("{product} {}", previous.version)));
         }
         step("find", previous.path.to_string_lossy().into_owned());
+        if installers::flatpak_id(&previous.path).is_some() {
+            if let Some(bundle) = installers::flatpak_bundle(&previous.path) {
+                installers::flatpak_install(&bundle, true)?;
+            }
+        }
         let older = version_newer(&existing.current.version, &previous.version);
         let swapped = Install { product: existing.product, channel, current: previous, previous: Some(existing.current) };
         state.installs[index] = swapped.clone();
@@ -825,6 +919,9 @@ impl Portal {
         let open = process::under(&base);
         if !open.is_empty() {
             return Err(CoreError::Running { what: product.to_string(), pids: open.iter().map(|r| r.pid).collect() });
+        }
+        if let Some(id) = installers::flatpak_id(&state.installs[index].current.path) {
+            installers::flatpak_remove(&id)?;
         }
         if base.exists() {
             fs::remove_dir_all(&base)?;
@@ -878,8 +975,12 @@ impl Portal {
                 None => Command::new("open").arg(&target).spawn()?,
             }
         } else {
-            let mut command = if guided && cfg!(target_os = "linux") { launch::in_terminal(&target)? } else { Command::new(&target) };
+            let drawing = crate::graphics::env(self.preferences().map(|p| p.graphics).unwrap_or_default());
+            let mut command = if guided && cfg!(target_os = "linux") { launch::in_terminal(&target)? } else { crate::host::command_in(&target, None, &drawing) };
             launch::outside(&mut command);
+            for (name, value) in &drawing {
+                command.env(name, value);
+            }
             if let Some(file) = file {
                 command.arg(file);
             }

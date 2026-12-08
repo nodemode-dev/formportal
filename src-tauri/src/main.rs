@@ -678,7 +678,7 @@ fn updater_configured(app: &AppHandle) -> bool {
 }
 
 async fn in_place(app: &AppHandle) -> Option<(String, Option<String>)> {
-    if !updater_configured(app) {
+    if !updater_configured(app) || formportal_core::host::sandboxed() {
         return None;
     }
     let update = app.updater().ok()?.check().await.ok()??;
@@ -753,6 +753,79 @@ async fn apps_folder_pick(app: AppHandle) -> Option<String> {
 async fn apps_folder_move(path: Option<String>) -> Result<serde_json::Value, String> {
     tauri::async_runtime::spawn_blocking(move || hub().move_apps(path.as_deref().map(std::path::Path::new)).map_err(text)).await.map_err(text)??;
     Ok(apps_folder())
+}
+
+fn place_of(place: &str) -> Result<formportal_core::places::Place, String> {
+    formportal_core::places::Place::parse(place).ok_or_else(|| format!("{place:?} is not apps, files, extensions, stock or fonts"))
+}
+
+#[tauri::command]
+fn places() -> Result<Vec<formportal_core::places::PlaceView>, String> {
+    hub().places().map_err(text)
+}
+
+#[tauri::command]
+fn place_check(path: String) -> Result<String, String> {
+    formportal_core::places::parse(&path).map(|p| p.to_string_lossy().into_owned()).map_err(text)
+}
+
+#[tauri::command]
+async fn place_set(place: String, path: Option<String>) -> Result<Vec<formportal_core::places::PlaceView>, String> {
+    let place = place_of(&place)?;
+    tauri::async_runtime::spawn_blocking(move || hub().set_place(place, path.as_deref()).map_err(text)).await.map_err(text)?
+}
+
+#[tauri::command]
+async fn place_pick(app: AppHandle, place: String, product: Option<String>) -> Result<Option<String>, String> {
+    use tauri_plugin_dialog::DialogExt;
+    let which = place_of(&place)?;
+    let hub = hub();
+    let start = match &product {
+        Some(id) => hub.app_dir(id),
+        None => hub.place_dir(which),
+    };
+    let title = match (which, &product) {
+        (_, Some(_)) => "Choose where this app goes",
+        (formportal_core::places::Place::Apps, None) => "Choose where FormPortal keeps your Form apps",
+        (formportal_core::places::Place::Files, None) => "Choose where your Form projects go",
+        (formportal_core::places::Place::Extensions, None) => "Choose where extensions and plugins go",
+        (formportal_core::places::Place::Stock, None) => "Choose where stock media goes",
+        (formportal_core::places::Place::Fonts, None) => "Choose where fonts go",
+    };
+    let (tx, rx) = std::sync::mpsc::channel();
+    let mut dialog = app.dialog().file().set_title(title);
+    if let Some(existing) = start.ancestors().find(|p| p.is_dir()) {
+        dialog = dialog.set_directory(existing);
+    }
+    dialog.pick_folder(move |picked| {
+        let _ = tx.send(picked.and_then(|p| p.into_path().ok()).map(|p| p.to_string_lossy().to_string()));
+    });
+    Ok(tauri::async_runtime::spawn_blocking(move || rx.recv().ok().flatten()).await.ok().flatten())
+}
+
+#[tauri::command]
+fn app_folder(product: String) -> serde_json::Value {
+    let hub = hub();
+    let custom = hub.preferences().ok().is_some_and(|p| p.app_folders.contains_key(&product));
+    let installed = hub.state().ok().and_then(|s| s.installs.into_iter().find(|i| i.product == product).and_then(|i| i.current.path.parent().and_then(|c| c.parent()).map(std::path::Path::to_path_buf)));
+    serde_json::json!({ "product": product, "path": installed.unwrap_or_else(|| hub.app_dir(&product).join(&product)), "folder": hub.app_dir(&product), "default": hub.apps_dir(), "custom": custom })
+}
+
+#[tauri::command]
+async fn app_folder_move(product: String, path: Option<String>) -> Result<serde_json::Value, String> {
+    let id = product.clone();
+    tauri::async_runtime::spawn_blocking(move || {
+        let target = path.as_deref().map(formportal_core::places::check).transpose().map_err(text)?;
+        hub().move_app(&id, target.as_deref()).map_err(text)
+    })
+    .await
+    .map_err(text)??;
+    Ok(app_folder(product))
+}
+
+#[tauri::command]
+fn graphics() -> Result<formportal_core::graphics::GraphicsView, String> {
+    Ok(formportal_core::graphics::view(hub().preferences().map_err(text)?.graphics))
 }
 
 #[tauri::command]
@@ -949,6 +1022,7 @@ fn main() {
         });
     }
     migrate::webview_data();
+    formportal_core::graphics::for_self(hub().preferences().map(|p| p.graphics).unwrap_or_default());
     tauri::Builder::default()
         .plugin(tauri_plugin_single_instance::init(|app, argv, _cwd| {
             if let Some(window) = app.get_webview_window("main") {
@@ -1036,7 +1110,7 @@ fn main() {
         })
         .invoke_handler(tauri::generate_handler![
             platform, notices, catalog, catalog_kept, installs, install, open, rollback, remove, launch_link, updates, auto_update, preferences, set_preferences, agent_access, set_agent_access,
-            extensions, extension_install, extension_remove, extension_enable, launch_package, self_update_check, self_update_install, still_open, open_web, policy, app_agents, connect_agents, own_agents, connect_own, files_scan, folder_pick, folder_add, apps_folder, apps_folder_pick, apps_folder_move, folder_remove, file_open, file_versions, storage, fonts_view, font_install, font_pick, font_add, font_remove, media_view, media_save, media_remove, media_thumb, learn_view, learn_mark, assistant_agents, assistant_ask, repair, later_list, update_later, web_plan, web_fetch, file_preview, github_status, github_start, github_poll, github_sign_out, shares_view, share_folder, share_send, share_accept, share_pull, publish_file, site_upcoming, supporter_check,
+            extensions, extension_install, extension_remove, extension_enable, launch_package, self_update_check, self_update_install, still_open, open_web, policy, app_agents, connect_agents, own_agents, connect_own, files_scan, folder_pick, folder_add, apps_folder, apps_folder_pick, apps_folder_move, places, place_check, place_set, place_pick, app_folder, app_folder_move, graphics,folder_remove, file_open, file_versions, storage, fonts_view, font_install, font_pick, font_add, font_remove, media_view, media_save, media_remove, media_thumb, learn_view, learn_mark, assistant_agents, assistant_ask, repair, later_list, update_later, web_plan, web_fetch, file_preview, github_status, github_start, github_poll, github_sign_out, shares_view, share_folder, share_send, share_accept, share_pull, publish_file, site_upcoming, supporter_check,
             provider_keys,
             provider_key_set,
             provider_key_clear,

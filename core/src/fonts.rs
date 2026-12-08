@@ -81,6 +81,52 @@ pub fn font_dir() -> PathBuf {
     if let Some(dir) = std::env::var_os(FONTS_DIR_ENV) {
         return PathBuf::from(dir);
     }
+    crate::places::chosen(crate::places::Place::Fonts).unwrap_or_else(default_font_dir)
+}
+
+pub const FONTCONFIG_FILE: &str = "60-formportal.conf";
+
+fn fontconfig_file() -> Option<PathBuf> {
+    let config = std::env::var_os("XDG_CONFIG_HOME").map(PathBuf::from).or_else(|| std::env::var_os("HOME").map(|h| PathBuf::from(h).join(".config")))?;
+    Some(config.join("fontconfig").join("conf.d").join(FONTCONFIG_FILE))
+}
+
+pub fn follow_place() {
+    if testing() || !cfg!(target_os = "linux") {
+        return;
+    }
+    let Some(file) = fontconfig_file() else { return };
+    match crate::places::chosen(crate::places::Place::Fonts) {
+        Some(dir) => {
+            let text = format!("<?xml version=\"1.0\"?>\n<!DOCTYPE fontconfig SYSTEM \"fonts.dtd\">\n<fontconfig>\n  <dir>{}</dir>\n</fontconfig>\n", dir.display().to_string().replace('&', "&amp;").replace('<', "&lt;"));
+            if let Some(parent) = file.parent() {
+                let _ = fs::create_dir_all(parent);
+            }
+            let _ = fs::write(&file, text);
+            let _ = Command::new("fc-cache").arg("-f").arg(&dir).output();
+        }
+        None => {
+            let _ = fs::remove_file(&file);
+        }
+    }
+}
+
+fn mac_link(file: &Path, add: bool) {
+    if !cfg!(target_os = "macos") || testing() || file.starts_with(default_font_dir()) {
+        return;
+    }
+    let Some(name) = file.file_name() else { return };
+    let link = default_font_dir().join(name);
+    if add {
+        let _ = fs::create_dir_all(default_font_dir());
+        #[cfg(unix)]
+        let _ = std::os::unix::fs::symlink(file, &link);
+    } else if fs::symlink_metadata(&link).is_ok_and(|m| m.file_type().is_symlink()) {
+        let _ = fs::remove_file(&link);
+    }
+}
+
+pub fn default_font_dir() -> PathBuf {
     let home = std::env::var_os("HOME").or_else(|| std::env::var_os("USERPROFILE")).map(PathBuf::from).unwrap_or_else(|| PathBuf::from("."));
     if cfg!(target_os = "macos") {
         home.join("Library").join("Fonts")
@@ -216,6 +262,7 @@ impl Portal {
             font_kind(&file)?;
             let target = dir.join(format!("FormPortal-{}-{}.{ext}", safe(&family.family), safe(&s.style)));
             fs::copy(&file, &target)?;
+            mac_link(&target, true);
             let _ = fs::remove_file(&file);
             let registry_name = cfg!(target_os = "windows").then(|| format!("{} {} ({})", family.family, s.style, if ext == "otf" { "OpenType" } else { "TrueType" }));
             if let Some(name) = &registry_name {
@@ -241,6 +288,7 @@ impl Portal {
         fs::create_dir_all(&dir)?;
         let target = dir.join(format!("FormPortal-own-{}.{ext}", safe(&stem)));
         fs::copy(path, &target)?;
+        mac_link(&target, true);
         let sha256 = sha256_file(&target)?;
         let registry_name = cfg!(target_os = "windows").then(|| format!("{stem} ({})", if ext == "otf" { "OpenType" } else { "TrueType" }));
         let mut state = self.font_state()?;
@@ -262,7 +310,8 @@ impl Portal {
             return Err(CoreError::NotInstalled(format!("the font {family}")));
         }
         for f in &gone {
-            if f.file.starts_with(font_dir()) {
+            if f.file.starts_with(font_dir()) || f.file.file_name().is_some_and(|n| n.to_string_lossy().starts_with("FormPortal-")) {
+                mac_link(&f.file, false);
                 let _ = fs::remove_file(&f.file);
             }
             if let Some(licence) = f.licence_file.as_ref().filter(|l| l.starts_with(font_dir()) && !keep.iter().any(|k| k.licence_file.as_ref() == Some(l))) {
@@ -324,6 +373,7 @@ impl Portal {
         for (face, tmp, ext, body) in files {
             let target = dir.join(format!("FormPortal-{}-{}.{ext}", safe(&detail.family), safe(&face.style)));
             fs::copy(&tmp, &target)?;
+            mac_link(&target, true);
             let _ = fs::remove_file(&tmp);
             let sha256 = {
                 use sha2::{Digest, Sha256};

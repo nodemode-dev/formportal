@@ -100,7 +100,9 @@ impl Portal {
             }
         }
         catalog.origin = base.to_string();
-        let body = serde_json::to_vec_pretty(&catalog).map_err(|e| CoreError::State(e.to_string()))?;
+        let mut shaped = serde_json::to_value(&catalog).map_err(|e| CoreError::State(e.to_string()))?;
+        crate::packages::unfold(&mut shaped);
+        let body = serde_json::to_vec_pretty(&shaped).map_err(|e| CoreError::State(e.to_string()))?;
         let path = out.join("apps.json");
         fs::write(&path, &body)?;
         let (signature, public_key) = match key {

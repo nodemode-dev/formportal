@@ -143,6 +143,10 @@ pub fn extensions_from_registry(registry: &str) -> BTreeMap<String, String> {
 }
 
 pub fn suggested_folder() -> PathBuf {
+    crate::places::chosen(crate::places::Place::Files).unwrap_or_else(default_folder)
+}
+
+pub fn default_folder() -> PathBuf {
     let home = std::env::var_os("HOME").or_else(|| std::env::var_os("USERPROFILE")).map(PathBuf::from).unwrap_or_else(|| PathBuf::from("."));
     home.join("Documents").join("Form")
 }

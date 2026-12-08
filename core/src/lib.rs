@@ -12,6 +12,8 @@ pub mod error;
 pub mod files;
 pub mod fonts;
 pub mod github;
+pub mod graphics;
+pub mod host;
 pub mod media;
 pub mod extensions;
 pub mod installers;
@@ -22,6 +24,8 @@ pub mod learn;
 pub mod links;
 pub mod login;
 pub mod mirror;
+pub mod packages;
+pub mod places;
 pub mod policy;
 pub mod portal;
 pub mod prefs;
@@ -153,6 +157,9 @@ pub enum ArtifactKind {
     Rpm,
     Apk,
     Ipa,
+    Flatpak,
+    #[serde(other)]
+    Unknown,
 }
 
 #[derive(Debug, Clone, Copy, PartialEq, Eq, Default, Serialize, Deserialize)]
@@ -161,6 +168,7 @@ pub enum LinuxPackage {
     Appimage,
     Deb,
     Rpm,
+    Flatpak,
     #[default]
     #[serde(other)]
     Auto,
@@ -169,8 +177,8 @@ pub enum LinuxPackage {
 static LINUX_PACKAGE: std::sync::atomic::AtomicU8 = std::sync::atomic::AtomicU8::new(0);
 
 impl LinuxPackage {
-    pub const ALL: [LinuxPackage; 4] = [LinuxPackage::Auto, LinuxPackage::Appimage, LinuxPackage::Deb, LinuxPackage::Rpm];
-    pub const ORDER: [ArtifactKind; 3] = [ArtifactKind::Appimage, ArtifactKind::Deb, ArtifactKind::Rpm];
+    pub const ALL: [LinuxPackage; 5] = [LinuxPackage::Auto, LinuxPackage::Appimage, LinuxPackage::Deb, LinuxPackage::Rpm, LinuxPackage::Flatpak];
+    pub const ORDER: [ArtifactKind; 4] = [ArtifactKind::Appimage, ArtifactKind::Deb, ArtifactKind::Rpm, ArtifactKind::Flatpak];
 
     pub fn name(self) -> &'static str {
         match self {
@@ -178,6 +186,7 @@ impl LinuxPackage {
             LinuxPackage::Appimage => "appimage",
             LinuxPackage::Deb => "deb",
             LinuxPackage::Rpm => "rpm",
+            LinuxPackage::Flatpak => "flatpak",
         }
     }
 
@@ -191,6 +200,7 @@ impl LinuxPackage {
             LinuxPackage::Appimage => Some(ArtifactKind::Appimage),
             LinuxPackage::Deb => Some(ArtifactKind::Deb),
             LinuxPackage::Rpm => Some(ArtifactKind::Rpm),
+            LinuxPackage::Flatpak => Some(ArtifactKind::Flatpak),
         }
     }
 
@@ -409,7 +419,7 @@ impl Release {
 
     pub fn artifact_as(&self, platform: Platform, package: LinuxPackage) -> Option<&Artifact> {
         let built_for = |arch: Arch| {
-            let mut fits = self.artifacts.iter().filter(|a| a.platform == platform.os && a.arch == arch);
+            let mut fits = self.artifacts.iter().filter(|a| a.platform == platform.os && a.arch == arch && a.kind != ArtifactKind::Unknown);
             if platform.os == Os::Linux {
                 fits.min_by_key(|a| package.rank(a.kind))
             } else {
@@ -426,7 +436,9 @@ impl Release {
 
 impl Catalog {
     pub fn from_json(text: &str) -> Result<Self, CatalogError> {
-        let mut catalog: Catalog = serde_json::from_str(text).map_err(CatalogError::Parse)?;
+        let mut raw: serde_json::Value = serde_json::from_str(text).map_err(CatalogError::Parse)?;
+        packages::fold(&mut raw);
+        let mut catalog: Catalog = serde_json::from_value(raw).map_err(CatalogError::Parse)?;
         if catalog.format != CATALOG_FORMAT {
             return Err(CatalogError::Format(catalog.format));
         }
