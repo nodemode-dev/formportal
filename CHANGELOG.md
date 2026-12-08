@@ -2,6 +2,20 @@
 
 FormPortal's own release notes. Each Form app publishes its own; FormPortal shows them under Details.
 
+## v0.78.0 · 2026-12-08
+
+### Added
+
+- The first time FormPortal opens, it asks where to keep your Form apps: choose a folder, or paste a path (D:\Form apps on Windows, /Volumes/Drive/Form apps on a Mac, /media/you/Drive/Form apps on Linux). Use the default folder keeps today's place.
+- Preferences, Catalogue: the apps folder also takes a pasted path, and Where things go sets the folder for projects and files, extensions and plugins, stock media and fonts, each on any drive.
+- Each app's Versions tab: Where it goes moves that one app to a folder of its own.
+- Preferences, Apps: Graphics. Automatic picks Compatibility for older graphics cards (such as a Radeon HD 7670 or a GeForce GT 730) on Windows and Linux, so the apps FormPortal opens, and FormPortal itself after a restart, stay off Vulkan and the newest OpenGL paths those cards lack. Standard and Software can be chosen too.
+- Linux: Flatpak is a package choice. FormPortal installs an app's Flatpak into your own Flatpak installation, goes back a version and removes it, and runs inside a Flatpak itself.
+
+### Changed
+
+- An app's download now waits next to the app's folder instead of in FormPortal's own folder on the system drive.
+
 ## v0.77.0 · 2026-12-08
 
 ### Added
