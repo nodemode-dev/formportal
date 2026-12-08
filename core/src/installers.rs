@@ -110,7 +110,7 @@ pub fn msi(file: &Path, into: &Path) -> Result<()> {
 pub fn nsis(file: &Path, into: &Path) -> Result<()> {
     let target = absolute(into)?;
     let mut command = Command::new(absolute(file)?);
-    command.arg("/S");
+    command.args(["/S", "/NS"]);
     #[cfg(windows)]
     std::os::windows::process::CommandExt::raw_arg(&mut command, format!("/D={}", target.display()));
     #[cfg(not(windows))]

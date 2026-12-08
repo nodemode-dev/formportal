@@ -56,7 +56,7 @@ impl Portal {
         let mut known: BTreeSet<PathBuf> = BTreeSet::new();
 
         for install in &state.installs {
-            let base = self.root().join("apps").join(&install.product).join(channel_name(install.channel));
+            let base = install.current.path.parent().map(Path::to_path_buf).unwrap_or_else(|| self.apps_dir().join(&install.product).join(channel_name(install.channel)));
             known.insert(install.current.path.clone());
             known.insert(base.join(&install.current.version));
             let name = format!("{} {}{}", install.product, install.current.version, if install.channel == Channel::Stable { String::new() } else { format!(" ({})", channel_name(install.channel)) });
@@ -77,7 +77,7 @@ impl Portal {
             }
         }
 
-        let apps = self.root().join("apps");
+        let apps = self.apps_dir();
         for product_dir in fs::read_dir(&apps).map(|it| it.filter_map(|e| e.ok()).map(|e| e.path()).collect::<Vec<_>>()).unwrap_or_default() {
             for channel_dir in fs::read_dir(&product_dir).map(|it| it.filter_map(|e| e.ok()).map(|e| e.path()).collect::<Vec<_>>()).unwrap_or_default() {
                 for version_dir in fs::read_dir(&channel_dir).map(|it| it.filter_map(|e| e.ok()).map(|e| e.path()).collect::<Vec<_>>()).unwrap_or_default() {

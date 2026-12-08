@@ -2,6 +2,7 @@ import type { AgentAccess, RepairReport, WebPlan, AssistantAgent, LearnView, Age
 import type { KeyState } from "../engine/types.ts";
 import type { SavedMedia, StockPage, StockSource } from "../engine/types.ts";
 import type { StepReport } from "../engine/types.ts";
+import type { AppsFolder } from "../engine/types.ts";
 import type { Downloaded, FileHash, TextFacts } from "../engine/types.ts";
 import type { Bridge } from "./index.ts";
 
@@ -208,6 +209,9 @@ export const tauriBridge: Bridge = {
   publishFile: (file, remove) => tauri().core.invoke<PublishedFile>("publish_file", { file, remove }),
   filesScan: (query) => tauri().core.invoke<FilesScan>("files_scan", { query: query ?? null }),
   folderPick: () => tauri().core.invoke<string | null>("folder_pick"),
+  appsFolder: () => tauri().core.invoke<AppsFolder>("apps_folder"),
+  appsFolderPick: () => tauri().core.invoke<string | null>("apps_folder_pick"),
+  appsFolderMove: (path) => tauri().core.invoke<AppsFolder>("apps_folder_move", { path }),
   folderAdd: async (path, keepVersions, create) => {
     await tauri().core.invoke("folder_add", { path, keepVersions, create });
   },

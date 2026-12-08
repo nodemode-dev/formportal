@@ -422,7 +422,7 @@ impl Portal {
 
     pub fn storage(&self) -> Result<Storage> {
         let root = self.root();
-        let parts = [("Installed apps", root.join("apps")), ("Downloads in progress", root.join("downloads")), ("Extensions", root.join("extensions")), ("File versions", self.history_dir()), ("Catalogue copy", root.join("catalog"))];
+        let parts = [("Installed apps", self.apps_dir()), ("Downloads in progress", root.join("downloads")), ("Extensions", root.join("extensions")), ("File versions", self.history_dir()), ("Catalogue copy", root.join("catalog"))];
         let formportal: Vec<StoragePart> = parts.into_iter().map(|(what, path)| StoragePart { what: what.to_string(), bytes: bytes_under(&path), path }).collect();
         let formportal_bytes = formportal.iter().map(|p| p.bytes).sum();
         let folders = self

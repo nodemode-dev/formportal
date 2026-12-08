@@ -728,6 +728,34 @@ fn preferences() -> Result<Preferences, String> {
 }
 
 #[tauri::command]
+fn apps_folder() -> serde_json::Value {
+    let hub = hub();
+    let custom = hub.preferences().ok().and_then(|p| p.apps_folder).is_some();
+    serde_json::json!({ "path": hub.apps_dir(), "default": hub.root().join("apps"), "custom": custom })
+}
+
+#[tauri::command]
+async fn apps_folder_pick(app: AppHandle) -> Option<String> {
+    use tauri_plugin_dialog::DialogExt;
+    let start = hub().apps_dir();
+    let (tx, rx) = std::sync::mpsc::channel();
+    let mut dialog = app.dialog().file().set_title("Choose where FormPortal puts apps");
+    if let Some(existing) = start.ancestors().find(|p| p.is_dir()) {
+        dialog = dialog.set_directory(existing);
+    }
+    dialog.pick_folder(move |picked| {
+        let _ = tx.send(picked.and_then(|p| p.into_path().ok()).map(|p| p.to_string_lossy().to_string()));
+    });
+    tauri::async_runtime::spawn_blocking(move || rx.recv().ok().flatten()).await.ok().flatten()
+}
+
+#[tauri::command]
+async fn apps_folder_move(path: Option<String>) -> Result<serde_json::Value, String> {
+    tauri::async_runtime::spawn_blocking(move || hub().move_apps(path.as_deref().map(std::path::Path::new)).map_err(text)).await.map_err(text)??;
+    Ok(apps_folder())
+}
+
+#[tauri::command]
 fn agent_access() -> formportal_core::access::Access {
     formportal_core::access::read(hub().root())
 }
@@ -938,6 +966,9 @@ fn main() {
         .manage(PendingPackage(Mutex::new(package_arg(std::env::args()))))
         .setup(|app| {
             reveal::round_splash(app.handle());
+            if let Some(program_dir) = std::env::current_exe().ok().and_then(|exe| exe.parent().map(std::path::Path::to_path_buf)) {
+                let _ = hub().settle_apps_folder(&program_dir);
+            }
             #[cfg(any(target_os = "linux", all(debug_assertions, windows)))]
             {
                 let _ = app.deep_link().register_all();
@@ -1005,7 +1036,7 @@ fn main() {
         })
         .invoke_handler(tauri::generate_handler![
             platform, notices, catalog, catalog_kept, installs, install, open, rollback, remove, launch_link, updates, auto_update, preferences, set_preferences, agent_access, set_agent_access,
-            extensions, extension_install, extension_remove, extension_enable, launch_package, self_update_check, self_update_install, still_open, open_web, policy, app_agents, connect_agents, own_agents, connect_own, files_scan, folder_pick, folder_add, folder_remove, file_open, file_versions, storage, fonts_view, font_install, font_pick, font_add, font_remove, media_view, media_save, media_remove, media_thumb, learn_view, learn_mark, assistant_agents, assistant_ask, repair, later_list, update_later, web_plan, web_fetch, file_preview, github_status, github_start, github_poll, github_sign_out, shares_view, share_folder, share_send, share_accept, share_pull, publish_file, site_upcoming, supporter_check,
+            extensions, extension_install, extension_remove, extension_enable, launch_package, self_update_check, self_update_install, still_open, open_web, policy, app_agents, connect_agents, own_agents, connect_own, files_scan, folder_pick, folder_add, apps_folder, apps_folder_pick, apps_folder_move, folder_remove, file_open, file_versions, storage, fonts_view, font_install, font_pick, font_add, font_remove, media_view, media_save, media_remove, media_thumb, learn_view, learn_mark, assistant_agents, assistant_ask, repair, later_list, update_later, web_plan, web_fetch, file_preview, github_status, github_start, github_poll, github_sign_out, shares_view, share_folder, share_send, share_accept, share_pull, publish_file, site_upcoming, supporter_check,
             provider_keys,
             provider_key_set,
             provider_key_clear,
