@@ -5,7 +5,7 @@ use std::process::{Command, Stdio};
 use crate::error::{CoreError, Result};
 
 fn run(command: &mut Command, what: &str, tool: &str) -> Result<()> {
-    let output = command.stdin(Stdio::null()).output().map_err(|e| {
+    let output = crate::launch::outside(command).stdin(Stdio::null()).output().map_err(|e| {
         if e.kind() == std::io::ErrorKind::NotFound {
             CoreError::Archive(format!("unpacking a {what} needs {tool}, which this computer does not have"))
         } else {
@@ -24,7 +24,16 @@ fn absolute(path: &Path) -> Result<PathBuf> {
 }
 
 pub fn deb(file: &Path, into: &Path) -> Result<()> {
-    run(crate::host::command("dpkg-deb").arg("-x").arg(absolute(file)?).arg(absolute(into)?), "deb package", "dpkg-deb")
+    let (file, into) = (absolute(file)?, absolute(into)?);
+    let tried = run(crate::host::command("dpkg-deb").arg("-x").arg(&file).arg(&into), "deb package", "dpkg-deb");
+    if tried.is_ok() {
+        return tried;
+    }
+    let script = "bsdtar -xOf \"$1\" 'data.tar*' | bsdtar -xf - -C \"$2\"";
+    if run(crate::host::command("sh").arg("-c").arg(script).arg("sh").arg(&file).arg(&into), "deb package", "bsdtar").is_ok() {
+        return Ok(());
+    }
+    tried
 }
 
 pub const FLATPAK_ID: &str = "flatpak.id";
