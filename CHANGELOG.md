@@ -2,6 +2,13 @@
 
 FormPortal's own release notes. Each Form app publishes its own; FormPortal shows them under Details.
 
+## v0.78.1 · 2026-12-09
+
+### Fixed
+
+- Linux: installing an app shipped as a .deb (such as FormCut) from FormPortal's AppImage could stop with "dpkg-deb could not unpack the deb package ... liblzma.so.5: version 'XZ_5.4' not found", seen on Arch. The unpacking tools now use the system's own libraries, not the ones packed in FormPortal's AppImage.
+- Linux: a .deb now unpacks through bsdtar when dpkg-deb is missing or fails, so Arch and other systems without dpkg can install it.
+
 ## v0.78.0 · 2026-12-08
 
 ### Added
