@@ -103,7 +103,7 @@ pub fn follow_place() {
                 let _ = fs::create_dir_all(parent);
             }
             let _ = fs::write(&file, text);
-            let _ = Command::new("fc-cache").arg("-f").arg(&dir).output();
+            let _ = crate::launch::outside(Command::new("fc-cache").arg("-f").arg(&dir)).output();
         }
         None => {
             let _ = fs::remove_file(&file);
@@ -171,7 +171,7 @@ fn after_change(registered: &[(String, PathBuf)], removed: &[String]) {
             let _ = Command::new("reg").args(["delete", key, "/v", name, "/f"]).output();
         }
     } else if !cfg!(target_os = "macos") {
-        let _ = Command::new("fc-cache").arg("-f").arg(font_dir()).output();
+        let _ = crate::launch::outside(Command::new("fc-cache").arg("-f").arg(font_dir())).output();
     }
 }
 
