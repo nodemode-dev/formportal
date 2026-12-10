@@ -40,5 +40,8 @@
   "formcite": "#ff7f66",
   "formblocks": "#ffa040",
   "formchem": "#f57e95",
-  "formshot": "#6687ff"
+  "formshot": "#6687ff",
+  "formavatar": "#ff52a8",
+  "formdepth": "#ff5e3d",
+  "formsocial": "#4aa3ff"
 }

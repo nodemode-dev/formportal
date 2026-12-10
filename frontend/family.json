@@ -2,5 +2,9 @@
   "format": "formportal-family",
   "format_version": 1,
   "size": 49,
-  "categories": {}
+  "categories": {
+    "formavatar": "3d",
+    "formdepth": "3d",
+    "formsocial": "agentic"
+  }
 }
