@@ -2,6 +2,12 @@
 
 FormPortal's own release notes. Each Form app publishes its own; FormPortal shows them under Details.
 
+## v0.79.1 · 2026-12-10
+
+### Changed
+
+- The release dates follow the website's again, each opening at 11:59 PM Eastern: FormAvatar, FormDepth and FormSocial on 9 December, FormSplat and FormLingo on 13 December, and FormBench and FormField.io on 17 December.
+
 ## v0.79.0 · 2026-12-09
 
 ### New
