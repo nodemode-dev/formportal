@@ -2,6 +2,16 @@
 
 FormPortal's own release notes. Each Form app publishes its own; FormPortal shows them under Details.
 
+## v0.79.0 · 2026-12-09
+
+### New
+
+- Three apps join the family: FormAvatar (2.5D characters rigged, animated and given a voice), FormDepth (depth maps, masks and 3D from pictures and video) and FormSocial (social posts for your own accounts). Each has its page, its dark and light icon and its colour, and installs from FormPortal once its first release is out. Home counts 45 of the family's 49.
+
+### Changed
+
+- The release dates follow the website's: FormAvatar, FormDepth and FormSocial on 9 December, and FormBench, FormSplat and FormField.io on 17 December.
+
 ## v0.78.1 · 2026-12-09
 
 ### Fixed

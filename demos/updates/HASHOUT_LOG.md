@@ -2,7 +2,7 @@
 
 Living log for demo 2. Source files stay comment-free; what they would have said lives here.
 
-Built against: v0.76.1 · 2026-12-05, for v0.76.2; not rebuilt for v0.77.0, v0.78.0 or v0.78.1, whose release commits moved only the Preferences line, to 0.77.0, 0.78.0 and then 0.78.1 (../../frontend/HASHOUT_LOG.md#apps-folder, #places-graphics-flatpak; ../../core/HASHOUT_LOG.md#deb-unpack)
+Built against: v0.76.1 · 2026-12-05, for v0.76.2; not rebuilt for v0.77.0, v0.78.0, v0.78.1 or v0.79.0, whose release commits moved only the Preferences line, to 0.77.0, 0.78.0, 0.78.1 and then 0.79.0 (../../frontend/HASHOUT_LOG.md#apps-folder, #places-graphics-flatpak; ../../core/HASHOUT_LOG.md#deb-unpack)
 
 ## Rebuilt for v0.76.0 {#rebuild-0-76-0}
 - refers-to: demos/updates/index.html, demos/updates/assets/portal.js, demos/updates/assets/style.css, demos/updates/apps/formblocks*.webp, formchem*.webp, formshot*.webp
