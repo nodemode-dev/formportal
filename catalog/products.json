@@ -629,6 +629,57 @@
         "macos": "macOS 12",
         "linux": "glibc 2.35"
       }
+    },
+    {
+      "id": "formavatar",
+      "name": "FormAvatar",
+      "note": "2.5D characters rigged, animated and given a voice",
+      "group": "other",
+      "status": "available",
+      "kind": "avatar",
+      "summary": "2.5D character avatars made layer by layer in FormVis: rig, animate and give them a voice, on your own computer.",
+      "identifier": "ai.nodemode.formavatar",
+      "repository": "https://github.com/nodemode-dev/formavatar",
+      "licence": "Apache-2.0",
+      "project_extensions": [
+        ".fav"
+      ],
+      "minimum_os": {
+        "macos": "macOS 14",
+        "linux": "glibc 2.35"
+      }
+    },
+    {
+      "id": "formdepth",
+      "name": "FormDepth",
+      "note": "Depth maps, masks and 3D from pictures and video",
+      "group": "other",
+      "status": "available",
+      "kind": "depth",
+      "summary": "Depth maps, masks and 3D from pictures and video, made on your own computer.",
+      "identifier": "ai.nodemode.formdepth",
+      "repository": "https://github.com/nodemode-dev/formdepth",
+      "licence": "Apache-2.0",
+      "minimum_os": {
+        "macos": "macOS 14",
+        "linux": "glibc 2.35"
+      }
+    },
+    {
+      "id": "formsocial",
+      "name": "FormSocial",
+      "note": "Social posts for your own accounts",
+      "group": "other",
+      "status": "available",
+      "kind": "social",
+      "summary": "Social posts for your own accounts: write, review, voice and publish, from one self-hosted app.",
+      "identifier": "ai.nodemode.formsocial",
+      "repository": "https://github.com/nodemode-dev/formsocial",
+      "licence": "GPL-3.0-only",
+      "minimum_os": {
+        "macos": "macOS 12",
+        "linux": "glibc 2.35"
+      }
     }
   ]
 }

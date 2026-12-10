@@ -1,0 +1,71 @@
+{
+  "id": "formavatar",
+  "name": "FormAvatar",
+  "version": "0.15.1",
+  "repo": "https://github.com/nodemode-dev/formavatar",
+  "kind": "2.5D character avatars",
+  "title": "characters rigged, animated and given a voice",
+  "summary": "2.5D character avatars made layer by layer in FormVis, from the FormAI family of apps: rig them, animate them on a timeline and give them a voice, all on your own computer.",
+  "lede": "FormAvatar turns a layered drawing into a character that moves. Make it in FormVis, one layer for each part that moves, and FormAvatar rigs it: meshes, head and body turns, blinks, gaze, swaying hair and a mouth that speaks. Animate it on a timeline, give it a voice that speaks on this computer, and export video, frames or a page that plays it.",
+  "replaces": "",
+  "project": ".fav",
+  "runs_on": "macOS 14 or newer, Windows and Linux",
+  "checks": [
+    "Rigs a FormVis document, a layered PSD or a folder of layers into a posable character, with meshes, turns, blinks, gaze and hair that sways.",
+    "Animates the character's controls on a timeline with an ease per key, live take recording and motions such as a wave or a nod.",
+    "Speaks a typed line with Kokoro on this computer; the mouth follows it live, and Bake turns it into keys you can edit.",
+    "Sends nothing anywhere on its own: no account, no telemetry and no update check; the local voice downloads only when you ask."
+  ],
+  "facts": [
+    {"dt": "Characters", "dd": "A Rust module over catchlight's runtime, with its humanoid, expressions and animations extensions and an undo history"},
+    {"dt": "Stage", "dd": "catchlight's player in the window, on WebGPU, WebGL2 or WebAssembly"},
+    {"dt": "Engine", "dd": "Python and FastAPI on this computer only; every change needs the window's key"},
+    {"dt": "Window", "dd": "Vanilla TypeScript and Vite with no UI framework, in a Tauri 2 desktop shell"}
+  ],
+  "chapters": [
+    {"id": "animate", "kicker": "Animate", "title": "A character on the Stage, its clip on the Timeline", "text": "The Animate workspace puts the character in the middle, its layers with thumbnails on the left, Pose, Faces and Voice on the right and the clip's lanes below. Turn the head, change a face, record a take, and ease each key on its own.", "shot": "editor"},
+    {"id": "mesh", "kicker": "Layers and Mesh", "title": "Every part, and the mesh that moves it", "text": "Layers and Mesh lists every part of the rig in its tree. Pick one and shape its mesh over its own picture: drag, box or lasso vertices, add them on edges, or automesh by contour or grid.", "shot": "mesh"},
+    {"id": "looks", "kicker": "Character", "title": "Looks, colours and proportions", "text": "Recolour hair, eyes, skin and clothes keeping their shading, change head and body proportions, keep the result as a look, and swap a part in from another open character.", "shot": "character"},
+    {"id": "voice", "kicker": "Voice", "title": "A voice on this computer", "text": "Type a line and Kokoro speaks it with the mouth following live, or import a take. Bake turns a take into mouth keys on the timeline that you can edit like any other.", "shot": "voice"}
+  ],
+  "features": [
+    {"id": "rig", "icon": "layers", "title": "Rigged from layers", "text": "A FormVis document in, a posable character out.", "bullets": ["Meshes, head and body turns, blinks and gaze", "Hair and cloth that sway with physics", "A layered PSD or a folder of layers works too"], "shot": "mesh"},
+    {"id": "animate", "icon": "keyframe", "title": "Animated", "text": "A timeline of the character's controls, with an ease per key.", "bullets": ["Live take recording", "Motions such as a wave or a nod, and arms and legs that bend", "Undo for every change to the character"], "shot": "editor"},
+    {"id": "looks", "icon": "sliders", "title": "Looks and proportions", "text": "Colours and proportions kept as named looks.", "bullets": ["Hair, eyes, skin and clothes recoloured with their shading kept", "Head size, head width and eye size", "Swap a part or a group in from another character"], "shot": "character"},
+    {"id": "voice", "icon": "captions", "title": "Given a voice", "text": "Kokoro speaks a typed line on this computer.", "bullets": ["The mouth follows the voice live", "Bake turns a take into editable keys", "Or an OpenAI-compatible voice server on this computer"], "shot": "voice"},
+    {"id": "export", "icon": "export", "title": "Export", "text": "Video with alpha, frames and stills, drawn by the GPU on this computer.", "bullets": ["The .clm character, or a web page that plays it", "Hand a clip to FormVFX or FormCut", "Video encoded by the FFmpeg you have"], "shot": ""},
+    {"id": "agents", "icon": "formai", "title": "Agent-ready", "text": "One command catalogue drives the palette, a command line and an MCP server.", "bullets": ["Claude Code, Codex, Cursor and Antigravity in the agent dock", "Changes from an outside agent wait for your answer", "Skill packs for driving the app"], "shot": ""}
+  ],
+  "parity": {"against": "", "summary": ""},
+  "docs": {
+    "requirements": ["Python 3.12", "Node 22", "Rust through rustup (the character module is built with maturin)", "FFmpeg, only for video export"],
+    "install": "git clone https://github.com/nodemode-dev/formavatar.git\ncd formavatar\n./formavatar_oc_install\nWindows: formavatar_oc_install.bat",
+    "run": "./formavatar\nWindows: formavatar.bat",
+    "desktop": "./formavatar install-desktop, then ./formavatar desktop dev runs the desktop app and ./build_app builds it.",
+    "agents": "./formavatar mcp serves the command catalogue as MCP tools over stdio, and ./formavatar agents install registers FormAvatar with Claude Code, Codex, Cursor and Antigravity.",
+    "topics": [
+      {"title": "Ports", "text": "The engine serves the built window on 127.0.0.1:8320 and answers this computer only."},
+      {"title": "Demo characters", "text": "Three demo characters come with FormAvatar, dedicated to the public domain (CC0): open one from Home, Characters, edit it and save it as your own project."},
+      {"title": "Offline demo", "text": "demo/index.html opens from file:// and runs the real character runtime: Perform, Animate with an ease per key, and Voice with lip sync."},
+      {"title": "Releases", "text": "All FormAvatar builds are compiled and released from FormCompiler; the repository holds the source."}
+    ]
+  },
+  "releases": [
+    {"version": "0.15.1", "date": "2026-12-09", "items": ["FormAvatar is released, with the owners' final icon"]},
+    {"version": "0.15.0", "date": "2026-12-07", "items": ["Part swaps between characters, an ease per key and three offline demos", "Layers shows each part's own picture, and every panel minimizes and closes"]}
+  ],
+  "shots_wanted": [
+    {"key": "editor", "what": "The Animate workspace with a character", "how": "Open a demo character from Home, Characters, and choose Head on the Stage."},
+    {"key": "mesh", "what": "Layers and Mesh", "how": "Switch to Layers and Mesh with the same character."},
+    {"key": "character", "what": "Looks and colours", "how": "Switch to Character."},
+    {"key": "voice", "what": "The Voice workspace", "how": "Switch to Voice."}
+  ],
+  "sources": ["README.md", "CHANGELOG.md", "apps/formavatar.json", "src-tauri/tauri.conf.json", "LICENSE"],
+  "captures": {
+    "editor": {"file": "/media/formavatar/ui-editor-1.webp", "light": "/media/formavatar/ui-editor-light-1.webp", "width": 2400, "height": 1500, "alt": "FormAvatar's Animate workspace with the demo character Lan framed at the head: Layers with the rig's tree on the left, the Pose controls and the Voice panel on the right, and the idle clip's lanes on the Timeline below", "size": ""},
+    "mesh": {"file": "/media/formavatar/ui-mesh-1.webp", "light": "/media/formavatar/ui-mesh-light-1.webp", "width": 2400, "height": 1500, "alt": "Layers and Mesh with Lan on the Stage, the rig's parts listed with their blend modes, and the Mesh panel asking to pick a part", "size": ""},
+    "character": {"file": "/media/formavatar/ui-character-1.webp", "light": "/media/formavatar/ui-character-light-1.webp", "width": 2400, "height": 1500, "alt": "The Character workspace: the Looks panel with Natural, Crimson, Ocean, Forest, Platinum, Sunset, Chibi and Heroic and the colour rows for hair, eyes, skin and clothes, beside Lan and the Pose controls", "size": ""},
+    "voice": {"file": "/media/formavatar/ui-voice-1.webp", "light": "/media/formavatar/ui-voice-light-1.webp", "width": 2400, "height": 1500, "alt": "The Voice workspace: a box for the line to say, the af_heart voice, Speak, Install the local voice and Import a take, beside Lan on the Stage", "size": ""}
+  },
+  "credit": "The screenshots show Lan, one of the three demo characters that come with FormAvatar, dedicated to the public domain (CC0), in FormAvatar 0.15.1 running from its production build."
+}

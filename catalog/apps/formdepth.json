@@ -1,0 +1,71 @@
+{
+  "id": "formdepth",
+  "name": "FormDepth",
+  "version": "0.8.1",
+  "repo": "https://github.com/nodemode-dev/formdepth",
+  "kind": "Depth, masks and 3D",
+  "title": "depth maps, masks and 3D from pictures and video",
+  "summary": "Depth maps, masks and 3D from pictures and video, from the FormAI family of apps, made on your own computer with the model you choose, and sent to Blender, FormSculpt, FormVis or FormVFX.",
+  "lede": "FormDepth turns pictures and video into depth maps, masks and 3D geometry, on your own computer. Drop in a picture or a clip, choose a depth model, and get a 16-bit or full-precision depth map, a SAM 2.1 mask of what you clicked, a normal map, a point cloud or a relief mesh. Send the result on, or let an agent do all of it over MCP while you watch.",
+  "replaces": "",
+  "project": "",
+  "runs_on": "macOS 14 or newer, Windows and Linux",
+  "checks": [
+    "Makes depth maps on this computer with ONNX Runtime from every installer; PyTorch, for the larger models, installs from the Models page when you ask.",
+    "Downloads each model from its publisher on Hugging Face only when you want it, and marks the non-commercial ones, which wait for you to accept their licence.",
+    "Raises a picture into a relief mesh or a point cloud with the camera that took it, and exports GLB, PLY or OBJ.",
+    "Hands an agent every operation over MCP, while every change waits for your answer in the window."
+  ],
+  "facts": [
+    {"dt": "Models", "dd": "Depth Anything V2 and 3, Video Depth Anything, MoGe-2 and SAM 2.1, downloaded from their publishers"},
+    {"dt": "Runtime", "dd": "ONNX Runtime in every installer; PyTorch added from the Models page"},
+    {"dt": "Engine", "dd": "Python and FastAPI on this computer only; every change needs the window's key"},
+    {"dt": "Window", "dd": "Vanilla TypeScript and Vite with no UI framework, in a Tauri 2 desktop shell"}
+  ],
+  "chapters": [
+    {"id": "depth", "kicker": "Depth", "title": "The picture and its depth, side by side", "text": "Pick a model, press Make depth, and every picture in the project gets its map in 8 or 16 bits, float TIFF or EXR. Wipe or compare side by side, then smooth, clip and tone it in Adjust.", "shot": "editor"},
+    {"id": "colour", "kicker": "Develop", "title": "Toned and coloured through 170 maps", "text": "A colour map, a histogram and presets for stencils, fog passes and relief turn a depth map into what the next app needs, and Send as a layer hands it on.", "shot": "depth"},
+    {"id": "relief", "kicker": "3D", "title": "Raised into a mesh", "text": "The 3D view raises the picture into a relief mesh, a wireframe or a point cloud from its depth, with the picture as its texture, and exports it with the camera that took it.", "shot": "relief"},
+    {"id": "library", "kicker": "Library", "title": "Every picture and what was made from it", "text": "The Library holds the project's pictures and videos, each with its size and the depth maps made from it.", "shot": "library"}
+  ],
+  "features": [
+    {"id": "depth", "icon": "layers", "title": "Depth of pictures and video", "text": "8-bit, 16-bit, float TIFF and EXR depth.", "bullets": ["Depth Anything 3 and V2, and steady video depth from Video Depth Anything", "Metric depth in metres from the metric models", "Toned and coloured through 170 colour maps"], "shot": "editor"},
+    {"id": "masks", "icon": "target", "title": "Masks", "text": "Click or drag on a picture and SAM 2.1 cuts out what you meant.", "bullets": ["Follows the mask through a video", "Writes the subject or the background alone", "Grow and feather before you keep it"], "shot": ""},
+    {"id": "3d", "icon": "box", "title": "3D", "text": "Relief meshes and point clouds with the picture as their texture.", "bullets": ["The camera that took the picture, in the file", "Normal maps from any depth", "GLB, PLY and OBJ"], "shot": "relief"},
+    {"id": "links", "icon": "plug", "title": "Into your other apps", "text": "Results go where you work next.", "bullets": ["A Blender add-on pulls results into your scene", "FormSculpt picks them up from its hand-off folder", "FormVis and FormVFX take depth and masks as layers"], "shot": "depth"},
+    {"id": "models", "icon": "download", "title": "Your models, your choice", "text": "No model ships with FormDepth.", "bullets": ["Each model downloads from its publisher when you want it", "Free-to-use and non-commercial models are marked", "A non-commercial model waits for you to accept its licence"], "shot": ""},
+    {"id": "agents", "icon": "formai", "title": "Built for agents", "text": "Every operation is an MCP tool named formdepth_ and the operation.", "bullets": ["Claude Code, Codex, Cursor and Antigravity in the agent dock", "An outside agent gets a key for /mcp only and works in the agent folder", "Downloads and sends are asked every time"], "shot": ""}
+  ],
+  "parity": {"against": "", "summary": ""},
+  "docs": {
+    "requirements": ["Python 3.12", "Node 22", "Rust and the Tauri 2 system packages, only for the desktop app", "FFmpeg, only for video"],
+    "install": "git clone https://github.com/nodemode-dev/formdepth.git\ncd formdepth\n./formdepth_oc_install\nWindows: formdepth_oc_install.bat",
+    "run": "./formdepth\nWindows: formdepth.bat",
+    "desktop": "./formdepth install-desktop, then ./formdepth desktop dev runs the desktop app and ./build_app builds it.",
+    "agents": "./formdepth mcp serves the engine's MCP server over stdio, and ./formdepth agents install registers FormDepth with Claude Code, Codex, Cursor and Antigravity. The skill packs formdepth-driving, formdepth-harness and formdepth-blender come with it.",
+    "topics": [
+      {"title": "Ports", "text": "The engine listens on 127.0.0.1:8294 (FORMDEPTH_PORT) and answers this computer only."},
+      {"title": "Models", "text": "The Models page lists every model with its licence and size; Depth Anything V2 Small (99 MB) is the first depth map's only download."},
+      {"title": "PyTorch", "text": "Install PyTorch from the Models page, Standard or CPU only; FormDepth uses it at once, with no restart."},
+      {"title": "Releases", "text": "All FormDepth builds are compiled and released from FormCompiler; the repository holds the source."}
+    ]
+  },
+  "releases": [
+    {"version": "0.8.1", "date": "2026-12-09", "items": ["FormDepth is released, with the owner's icon", "An outside agent gets a key for /mcp only and works inside the agent folder"]},
+    {"version": "0.8.0", "date": "2026-12-04", "items": ["Every installer makes a depth map with ONNX Runtime, and PyTorch installs from the Models page"]}
+  ],
+  "shots_wanted": [
+    {"key": "editor", "what": "A picture and its depth map side by side", "how": "Add pictures, download Depth Anything V2 Small, Make depth, and choose Side by side."},
+    {"key": "depth", "what": "A coloured depth map", "how": "Choose the Spectral preset in the same view."},
+    {"key": "relief", "what": "The 3D view", "how": "Open 3D with the same picture."},
+    {"key": "library", "what": "The Library", "how": "Open Library."}
+  ],
+  "sources": ["README.md", "CHANGELOG.md", "CLAUDE.md", "apps/formdepth.json", "src-tauri/tauri.conf.json", "LICENSE"],
+  "captures": {
+    "editor": {"file": "/media/formdepth/ui-editor-1.webp", "light": "/media/formdepth/ui-editor-light-1.webp", "width": 2400, "height": 1500, "alt": "FormDepth's workspace with NASA's astronaut portrait beside the depth map Depth Anything V2 Small made of it, side by side, the presets on the left, Adjust and Masks on the right and four pictures in the filmstrip", "size": ""},
+    "depth": {"file": "/media/formdepth/ui-depth-1.webp", "light": "/media/formdepth/ui-depth-light-1.webp", "width": 2400, "height": 1500, "alt": "The astronaut's depth map coloured with the Spectral preset beside the picture, with the colour map list and the depth histogram on the right", "size": ""},
+    "relief": {"file": "/media/formdepth/ui-relief-1.webp", "light": "/media/formdepth/ui-relief-light-1.webp", "width": 2400, "height": 1500, "alt": "The 3D view: the astronaut portrait raised into a relief mesh from its depth, seen at an angle, with the Shape, Look and Export panels", "size": ""},
+    "library": {"file": "/media/formdepth/ui-library-1.webp", "light": "/media/formdepth/ui-library-light-1.webp", "width": 2400, "height": 1500, "alt": "The Library with four pictures, an astronaut, a rocket launch, a cup of coffee and a cat, each with its size and one depth map", "size": ""}
+  },
+  "credit": "The screenshots show FormDepth 0.8.1 running Depth Anything V2 Small on scikit-image's sample photographs: NASA's astronaut portrait and SpaceX's Falcon 9 launch (public domain), and the coffee cup and the cat Chelsea (CC0)."
+}

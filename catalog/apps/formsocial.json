@@ -1,0 +1,71 @@
+{
+  "id": "formsocial",
+  "name": "FormSocial",
+  "version": "0.5.0",
+  "repo": "https://github.com/nodemode-dev/formsocial",
+  "kind": "Social posts",
+  "title": "write, review, voice and publish to your own accounts",
+  "summary": "Social posts for your own accounts, from the FormAI family of apps: one self-hosted app to write each post for eight platforms, voice its video, get it reviewed and publish it.",
+  "lede": "FormSocial is where one person or a small team write social posts, with one text per platform and a live character count, give each post's silent video a voice, sound effects and music from their own ElevenLabs account, get it reviewed, and publish it to X, YouTube, Instagram, Threads, Reddit, Discord, Bluesky and TikTok. It is one Go binary with one SQLite file, and nothing in it belongs to anyone but you.",
+  "replaces": "",
+  "project": "",
+  "runs_on": "macOS 12 or newer and Linux, or any computer Go runs on as a server",
+  "checks": [
+    "Keeps one text per platform under each post, with a live character count against each platform's limit.",
+    "Plans every publish first, naming every problem before anything goes out, with a dry run and a confirm before each real post.",
+    "Puts voice-over, sound effects and music from your own ElevenLabs account into every size of a post's video, without re-encoding it.",
+    "Builds in no brand's accounts: each platform starts empty and posts only to the accounts you add."
+  ],
+  "facts": [
+    {"dt": "Server", "dd": "Go, one binary with the web client inside it and one SQLite file"},
+    {"dt": "Window", "dd": "Vanilla TypeScript and Vite with no UI framework, in a Tauri 2 desktop shell on macOS and Linux"},
+    {"dt": "Platforms", "dd": "X, YouTube, Instagram, Threads, Reddit, Discord and Bluesky, and TikTok as a hand-off"},
+    {"dt": "Agents", "dd": "An MCP server with 69 tools over HTTP and stdio, and the formsocial-harness skills pack"}
+  ],
+  "chapters": [
+    {"id": "posts", "kicker": "Posts", "title": "One post, a text for each platform", "text": "A post holds its caption, its clips in every size and one text per platform, each counted against that platform's limit. A link costs what X says it costs.", "shot": "editor"},
+    {"id": "accounts", "kicker": "Your accounts", "title": "Every platform starts empty", "text": "Add the accounts you post to, each with the setup steps its platform needs. Nothing is built in for any brand, and Reddit posts only to the subreddit you set.", "shot": "accounts"},
+    {"id": "library", "kicker": "Library", "title": "Every post, from draft to published", "text": "The Posts library lists every post by app and series, with filters for each step: draft, in review, approved, scheduled, published and archived.", "shot": "posts"},
+    {"id": "home", "kicker": "Home", "title": "What waits for you", "text": "Home starts a post, counts the pipeline and shows what waits for review, what is coming up and what the ElevenLabs account has left.", "shot": "home"}
+  ],
+  "features": [
+    {"id": "posts", "icon": "copy", "title": "Posts", "text": "A library and an editor with one text per platform.", "bullets": ["A live character count for each platform", "Clips in every size, and the X compose link", "Import a posts folder, voice-over scripts and an X post kit"], "shot": "editor"},
+    {"id": "audio", "icon": "captions", "title": "Audio", "text": "Timed voice-over scripts with voices from your own ElevenLabs library.", "bullets": ["Takes fitted to each line's window, with overruns flagged", "Sound effects, music, ducking and one loudness target", "A render into every size of a clip without re-encoding the video"], "shot": ""},
+    {"id": "review", "icon": "check", "title": "Review", "text": "Request, approve or send back, with threaded comments.", "bullets": ["One markdown file of every script for review", "Reviews waiting show on Home"], "shot": ""},
+    {"id": "publish", "icon": "external", "title": "Publish", "text": "One connector per platform, with a plan before anything goes out.", "bullets": ["Dry runs, and a confirm before each real post", "A history of every publication", "Accounts you add, and no others"], "shot": "accounts"},
+    {"id": "recipes", "icon": "plug", "title": "Recipes and webhooks", "text": "A step graph that runs on a trigger.", "bullets": ["A post approved, a render ready, a GitHub release, a schedule or an incoming hook", "Signed webhooks in and out with a delivery log"], "shot": ""},
+    {"id": "agents", "icon": "formai", "title": "Agents", "text": "A dock with terminals and Claude Code, Codex, Cursor, Antigravity and Ollama.", "bullets": ["An MCP server with 69 tools over HTTP and stdio", "An agent's publish is a dry run unless it is told otherwise", "The formsocial-harness skills pack"], "shot": ""}
+  ],
+  "parity": {"against": "", "summary": ""},
+  "docs": {
+    "requirements": ["Go 1.26", "Node 22", "Rust and the Tauri 2 system packages, only for the desktop app", "FFmpeg, for audio and video work"],
+    "install": "git clone https://github.com/nodemode-dev/formsocial.git\ncd formsocial\n./formsocial_oc_install",
+    "run": "./formsocial",
+    "desktop": "./build_app builds the web client, the server and FormSocial.app (a .dmg on macOS, a .deb and an AppImage on Linux); ./build_app --server-only builds bin/formsocial alone.",
+    "agents": "./formsocial agents install adds FormSocial's MCP server to the agent programs it finds, and ./formsocial agents skills [folder] writes the formsocial-harness skills pack into a project. An outside agent can read, and can change things only after you allow it in Settings, Agents.",
+    "topics": [
+      {"title": "Ports", "text": "The server listens on 127.0.0.1:8760 (FORMSOCIAL_ADDR); the development client is on 5760 and answers this computer only."},
+      {"title": "Your data", "text": "The database, media, audio, renders and secret.key live in the data folder; back it up as one piece, since secret.key seals every stored token."},
+      {"title": "First post", "text": "Turn on Dry run in Settings, Publishing to try an account without posting anything."},
+      {"title": "Releases", "text": "FormSocial's desktop builds for macOS and Linux are compiled and released from FormCompiler; the repository holds the source."}
+    ]
+  },
+  "releases": [
+    {"version": "0.5.0", "date": "2026-12-09", "items": ["FormSocial is released for anyone's own accounts, with no brand built in", "The owners' icon, and builds from FormCompiler for macOS and Linux"]},
+    {"version": "0.4.0", "date": "2026-12-08", "items": ["The Mac app with the server inside, and connected folders"]}
+  ],
+  "shots_wanted": [
+    {"key": "editor", "what": "A post open in the editor", "how": "Sign in, open Posts and open a post with a picture."},
+    {"key": "accounts", "what": "The platforms with no account yet", "how": "Open Publish, then Accounts."},
+    {"key": "posts", "what": "The Posts library", "how": "Open Posts."},
+    {"key": "home", "what": "Home", "how": "Open Home."}
+  ],
+  "sources": ["README.md", "CHANGELOG.md", "AGENTS.md", ".docs/wiki/Home.md", ".docs/wiki/Publishing-Platforms.md", "src-tauri/tauri.conf.json", "LICENSE"],
+  "captures": {
+    "editor": {"file": "/media/formsocial/ui-editor-1.webp", "light": "/media/formsocial/ui-editor-light-1.webp", "width": 2400, "height": 1500, "alt": "FormSocial with a post open: The spring menu is here, a draft for the made-up Harbor Coffee, its caption and its cover picture of a cup of coffee, with the script, renders and review panels on the right", "size": ""},
+    "accounts": {"file": "/media/formsocial/ui-accounts-1.webp", "light": "/media/formsocial/ui-accounts-light-1.webp", "width": 2400, "height": 1500, "alt": "Publish, Accounts: the X, YouTube, Discord and Instagram cards, each with Add account and no account yet", "size": ""},
+    "posts": {"file": "/media/formsocial/ui-posts-1.webp", "light": "/media/formsocial/ui-posts-light-1.webp", "width": 2400, "height": 1500, "alt": "The Posts library with four drafts for Harbor Coffee, newest change first, and filters for each step from draft to archived", "size": ""},
+    "home": {"file": "/media/formsocial/ui-home-1.webp", "light": "/media/formsocial/ui-home-light-1.webp", "width": 2400, "height": 1500, "alt": "FormSocial's Home: Start a post, and the pipeline from draft to archived with four drafts", "size": ""}
+  },
+  "credit": "The screenshots show a made-up coffee shop, Harbor Coffee, with posts written for this page in FormSocial 0.5.0; the cup of coffee is scikit-image's CC0 sample photograph. No real account is connected."
+}
