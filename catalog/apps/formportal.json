@@ -19,7 +19,7 @@
   "facts": [
     {"dt": "Catalogue", "dd": "Ed25519-signed, published by FormCompiler (nodemode-dev/formcompiler)"},
     {"dt": "Engine", "dd": "Rust (formportal-core, formportal-cli) in a Tauri 2 shell with a vanilla TypeScript interface"},
-    {"dt": "Agents", "dd": "39 MCP tools for Claude Code, Codex, Cursor and Antigravity"},
+    {"dt": "Agents", "dd": "39 MCP tools for Claude Code, Codex, Cursor, Antigravity and Grok"},
     {"dt": "Channels", "dd": "Stable, beta and nightly, each its own install"}
   ],
   "chapters": [
@@ -48,7 +48,7 @@
     "install": "chmod +x formportal formportal_oc_install\n./formportal_oc_install",
     "run": "./formportal",
     "desktop": "",
-    "agents": "./formportal agents install adds the MCP server to Claude Code, Codex, Cursor and Antigravity, and the formportal-harness skill to the first three; ./formportal mcp serves it on stdio.",
+    "agents": "./formportal agents install adds the MCP server to Claude Code, Codex, Cursor, Antigravity and Grok, and the formportal-harness skill to the first three; ./formportal mcp serves it on stdio.",
     "topics": [
       {"title": "Quick Start", "text": "The README gives requirements and commands for macOS, Linux and Windows (formportal_oc_install.bat, formportal.bat); the first boot compiles the shell, which takes a few minutes."},
       {"title": "Command line", "text": "./formportal cli apps lists the family; ./formportal cli install formcut --channel beta installs a beta."},
