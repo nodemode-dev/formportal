@@ -191,11 +191,11 @@
     "topics": [
       {
         "title": "Web UI and desktop window",
-        "text": "./formrig starts the backend on 8270 and the web UI at http://localhost:5270; ./formrig desktop dev opens the desktop window instead."
+        "text": "./formrig starts the backend on 8370 and the web UI at http://localhost:5370; ./formrig desktop dev opens the desktop window instead."
       },
       {
         "title": "Data and port",
-        "text": "FORMRIG_DATA_DIR sets where projects, models, received files and settings live (default ~/Formrig); FORMRIG_PORT sets the backend port (default 8270)."
+        "text": "FORMRIG_DATA_DIR sets where projects, models, received files and settings live (default ~/Formrig); FORMRIG_PORT sets the backend port (default 8370)."
       },
       {
         "title": "Where things live",

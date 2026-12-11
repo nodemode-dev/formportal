@@ -23,6 +23,7 @@ pub mod launch;
 pub mod learn;
 pub mod links;
 pub mod login;
+pub mod menu;
 pub mod mirror;
 pub mod packages;
 pub mod places;

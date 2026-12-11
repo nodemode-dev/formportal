@@ -1,12 +1,12 @@
 #!/usr/bin/env python3
-"""./formportal agents: Claude Code, Codex, Cursor and Antigravity driving FormPortal.
+"""./formportal agents: Claude Code, Codex, Cursor, Antigravity and Grok driving FormPortal.
 
   sync [--check]    regenerate the formportal-harness skill's references/tools.md, the MCP tool count in README.md and
                     agents/manifest.json (what the app offers agents) from the MCP server itself and mirror
                     .claude/skills/formportal-harness to .agents/skills; --check exits 1 when anything drifted
-  install [--dry-run] [claude|codex|cursor|antigravity ...]
-                    set the clients up for this user account: the MCP server and the skill (all four by default;
-                    Antigravity gets the MCP server only)
+  install [--dry-run] [claude|codex|cursor|antigravity|grok ...]
+                    set the clients up for this user account: the MCP server and the skill (all five by default;
+                    Antigravity and Grok get the MCP server only)
   status            which clients are on this computer and whether the skill is in step
 """
 
@@ -261,7 +261,25 @@ def install_antigravity(home: Path, dry: bool, said: list) -> None:
         os.replace(part, cfg)
 
 
-CLIENTS = {"claude": install_claude, "codex": install_codex, "cursor": install_cursor, "antigravity": install_antigravity}
+def install_grok(home: Path, dry: bool, said: list) -> None:
+    said.append("Grok:")
+    cmd = launch().replace("\\", "\\\\")
+    cfg = home / ".grok" / "config.toml"
+    block = f'[mcp_servers.{NAME}]\ncommand = "{cmd}"\nargs = ["mcp"]\nstartup_timeout_sec = 600\ntool_timeout_sec = 3600\n'
+    text = cfg.read_text(encoding="utf-8") if cfg.exists() else ""
+    found = re.search(rf"(?ms)^\[mcp_servers\.{NAME}\]\n.*?(?=^\[|\Z)", text)
+    if found and found.group(0).strip() == block.strip():
+        said.append(f"  MCP server {NAME} already in {cfg}")
+        return
+    said.append(f"  MCP server {NAME} -> {cfg}")
+    if not dry:
+        _backup(cfg, dry)
+        cfg.parent.mkdir(parents=True, exist_ok=True)
+        new = text[: found.start()] + block + "\n" + text[found.end():] if found else (text.rstrip("\n") + "\n\n" if text.strip() else "") + block
+        cfg.write_text(new, encoding="utf-8")
+
+
+CLIENTS = {"claude": install_claude, "codex": install_codex, "cursor": install_cursor, "antigravity": install_antigravity, "grok": install_grok}
 
 
 def install(args: list[str]) -> int:
@@ -273,13 +291,13 @@ def install(args: list[str]) -> int:
         if w in CLIENTS:
             CLIENTS[w](home, dry, said)
         else:
-            said.append(f"unknown client {w} (claude, codex, cursor or antigravity)")
+            said.append(f"unknown client {w} (claude, codex, cursor, antigravity or grok)")
     print("\n".join(said))
     return 0
 
 
 def status() -> int:
-    for name, binary in (("claude", "claude"), ("codex", "codex"), ("cursor", "cursor-agent"), ("antigravity", "agy")):
+    for name, binary in (("claude", "claude"), ("codex", "codex"), ("cursor", "cursor-agent"), ("antigravity", "agy"), ("grok", "grok")):
         print(f"{name}: {'found' if shutil.which(binary) else 'not found'}")
     return sync(True)
 

@@ -28,6 +28,12 @@
       "label": "Antigravity",
       "programs": ["agy"],
       "apps": {}
+    },
+    {
+      "id": "grok",
+      "label": "Grok",
+      "programs": ["grok"],
+      "apps": {}
     }
   ]
 }

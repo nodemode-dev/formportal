@@ -3,9 +3,35 @@ import type { Extension } from "../registry.ts";
 
 const KEY = "formportal-theme";
 const SHARED = "nodemode_ui_settings";
+const OWN_ACCENT = "formportal-accent";
 const APPEARANCE = 3;
 const ACCENT = "#f97316";
 const HEX = /^#[0-9a-fA-F]{6}$/;
+
+export function accentInk(hex: string): "#000000" | "#ffffff" {
+  const h = hex.replace("#", "");
+  const full = h.length === 3 ? h.split("").map((c) => c + c).join("") : h.slice(0, 6);
+  const n = parseInt(full, 16);
+  if (Number.isNaN(n)) return "#ffffff";
+  const lin = (c: number): number => {
+    const s = c / 255;
+    return s <= 0.03928 ? s / 12.92 : ((s + 0.055) / 1.055) ** 2.4;
+  };
+  const lum = 0.2126 * lin((n >> 16) & 255) + 0.7152 * lin((n >> 8) & 255) + 0.0722 * lin(n & 255);
+  return (lum + 0.05) / 0.05 >= 1.05 / (lum + 0.05) ? "#000000" : "#ffffff";
+}
+
+export function savedAccent(): string | "spectrum" {
+  try {
+    const own = localStorage.getItem(OWN_ACCENT);
+    if (own === "spectrum") return "spectrum";
+    const saved = JSON.parse(localStorage.getItem(SHARED) || "null");
+    if (saved && typeof saved.accentColor === "string" && HEX.test(saved.accentColor)) return saved.accentColor.toLowerCase();
+  } catch {
+    return "spectrum";
+  }
+  return "spectrum";
+}
 
 type Mode = "system" | "light" | "dark" | "amoled";
 
@@ -58,37 +84,48 @@ export const theme: Extension = {
     paint(engine.state.light);
 
     const picker = document.querySelector<HTMLInputElement>("[data-accent]");
-    const reset = document.querySelector<HTMLButtonElement>("[data-accent-reset]");
-    const apply = (hex: string) => {
-      root.style.setProperty("--accent-color", hex);
-      root.style.setProperty("--accent-color-dim", `${hex}33`);
-      root.style.setProperty("--accent-color-hover", `color-mix(in srgb, ${hex} 82%, #ffffff)`);
+    const spectrum = document.querySelector<HTMLButtonElement>("[data-accent-spectrum]");
+    const VARS = ["--accent-color", "--accent-color-dim", "--accent-color-hover", "--text-on-accent"];
+    const apply = (accent: string) => {
+      const on = accent === "spectrum";
+      if (on) {
+        for (const name of VARS) if (root.style.getPropertyValue(name)) root.style.removeProperty(name);
+        if (root.getAttribute("data-accent") !== "spectrum") root.setAttribute("data-accent", "spectrum");
+      } else {
+        if (root.hasAttribute("data-accent")) root.removeAttribute("data-accent");
+        root.style.setProperty("--accent-color", accent);
+        root.style.setProperty("--accent-color-dim", `${accent}33`);
+        root.style.setProperty("--accent-color-hover", `color-mix(in srgb, ${accent} 82%, #ffffff)`);
+        root.style.setProperty("--text-on-accent", accentInk(accent));
+      }
+      if (spectrum && spectrum.getAttribute("aria-pressed") !== String(on)) spectrum.setAttribute("aria-pressed", String(on));
+      if (picker && picker.hasAttribute("data-off") !== on) picker.toggleAttribute("data-off", on);
     };
-    const keep = (hex: string) => {
+    const keep = (accent: string) => {
       try {
+        if (accent === "spectrum") {
+          localStorage.setItem(OWN_ACCENT, "spectrum");
+          return;
+        }
+        localStorage.setItem(OWN_ACCENT, "solid");
         const raw = localStorage.getItem(SHARED);
-        const merged = { ...(raw ? JSON.parse(raw) : {}), accentColor: hex, appearance: APPEARANCE };
+        const merged = { ...(raw ? JSON.parse(raw) : {}), accentColor: accent, appearance: APPEARANCE };
         localStorage.setItem(SHARED, JSON.stringify(merged));
       } catch {
         engine.setNotice(t("This choice could not be saved on this computer."));
       }
     };
+    const current = savedAccent();
     if (picker) {
-      let current = ACCENT;
-      try {
-        const saved = JSON.parse(localStorage.getItem(SHARED) || "null");
-        if (saved && typeof saved.accentColor === "string" && HEX.test(saved.accentColor)) current = saved.accentColor.toLowerCase();
-      } catch {
-        current = ACCENT;
-      }
-      if (picker.value !== current) picker.value = current;
+      const shown = current === "spectrum" ? ACCENT : current;
+      if (picker.value !== shown) picker.value = shown;
       picker.addEventListener("input", () => apply(picker.value));
       picker.addEventListener("change", () => keep(picker.value));
-      reset?.addEventListener("click", () => {
-        if (picker.value !== ACCENT) picker.value = ACCENT;
-        apply(ACCENT);
-        keep(ACCENT);
-      });
     }
+    spectrum?.addEventListener("click", () => {
+      apply("spectrum");
+      keep("spectrum");
+    });
+    apply(current);
   },
 };

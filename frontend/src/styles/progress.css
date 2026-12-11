@@ -464,7 +464,7 @@ html[data-rail="mini"] .side-app .side-bar {
 }
 
 .appwin .switch:checked {
-  background: var(--accent-color);
+  background: var(--accent-mark);
   box-shadow: none;
 }
 

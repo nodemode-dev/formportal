@@ -384,7 +384,7 @@ html:not([data-installed]) .nav-title-mine {
   inline-size: 7px;
   block-size: 7px;
   border-radius: 50%;
-  background: var(--accent-color);
+  background: var(--accent-mark);
 }
 
 .side-app[data-install="update"] .side-dot {
@@ -449,7 +449,7 @@ html:not([data-installed]) .nav-title-mine {
 .side-edge:hover::after,
 html[data-side-drag] .side-edge::after,
 .side-edge:focus-visible::after {
-  background: var(--accent-color);
+  background: var(--accent-mark);
   transform: scaleX(2);
 }
 
@@ -540,7 +540,7 @@ html[data-rail="mini"] .side-dot {
   padding: 0;
   overflow: hidden;
   border-radius: 50%;
-  background: var(--accent-color);
+  background: var(--accent-mark);
   color: transparent;
 }
 

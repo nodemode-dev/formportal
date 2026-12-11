@@ -44,7 +44,7 @@
     "desktop": "./formavatar install-desktop, then ./formavatar desktop dev runs the desktop app and ./build_app builds it.",
     "agents": "./formavatar mcp serves the command catalogue as MCP tools over stdio, and ./formavatar agents install registers FormAvatar with Claude Code, Codex, Cursor and Antigravity.",
     "topics": [
-      {"title": "Ports", "text": "The engine serves the built window on 127.0.0.1:8320 and answers this computer only."},
+      {"title": "Ports", "text": "The engine serves the built window on 127.0.0.1:8420 and answers this computer only."},
       {"title": "Demo characters", "text": "Three demo characters come with FormAvatar, dedicated to the public domain (CC0): open one from Home, Characters, edit it and save it as your own project."},
       {"title": "Offline demo", "text": "demo/index.html opens from file:// and runs the real character runtime: Perform, Animate with an ease per key, and Voice with lip sync."},
       {"title": "Releases", "text": "All FormAvatar builds are compiled and released from FormCompiler; the repository holds the source."}

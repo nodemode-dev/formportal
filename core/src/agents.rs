@@ -245,9 +245,10 @@ pub enum Client {
     Codex,
     Cursor,
     Antigravity,
+    Grok,
 }
 
-pub const CLIENTS: [Client; 4] = [Client::Claude, Client::Codex, Client::Cursor, Client::Antigravity];
+pub const CLIENTS: [Client; 5] = [Client::Claude, Client::Codex, Client::Cursor, Client::Antigravity, Client::Grok];
 
 impl Client {
     pub fn label(self) -> &'static str {
@@ -256,6 +257,7 @@ impl Client {
             Client::Codex => "Codex",
             Client::Cursor => "Cursor",
             Client::Antigravity => "Antigravity",
+            Client::Grok => "Grok",
         }
     }
 
@@ -265,6 +267,7 @@ impl Client {
             "codex" => Some(Client::Codex),
             "cursor" => Some(Client::Cursor),
             "antigravity" | "agy" => Some(Client::Antigravity),
+            "grok" | "grok-build" | "grok build" => Some(Client::Grok),
             _ => None,
         }
     }
@@ -326,6 +329,18 @@ fn home() -> PathBuf {
 
 fn codex_config() -> PathBuf {
     std::env::var_os("CODEX_HOME").map(PathBuf::from).unwrap_or_else(|| home().join(".codex")).join("config.toml")
+}
+
+fn grok_config() -> PathBuf {
+    home().join(".grok").join("config.toml")
+}
+
+fn toml_config(client: Client) -> PathBuf {
+    if client == Client::Grok {
+        grok_config()
+    } else {
+        codex_config()
+    }
 }
 
 fn cursor_config() -> PathBuf {
@@ -670,8 +685,8 @@ fn held(client: Client, found: Option<&Path>, launcher: &Launcher) -> Option<Hel
             let exact = command.as_deref() == Some(exe.as_str()) && seen == args;
             Some(Held { command, args: seen, exact })
         }
-        Client::Codex => {
-            let text = fs::read_to_string(codex_config()).unwrap_or_default();
+        Client::Codex | Client::Grok => {
+            let text = fs::read_to_string(toml_config(client)).unwrap_or_default();
             let (a, b) = toml_section(&text, OWN_SERVER)?;
             let section = &text[a..b];
             Some(Held {
@@ -697,7 +712,7 @@ pub fn own_state(client: Client, launcher: &Launcher) -> OwnState {
     let program = client_program(client);
     let config = match client {
         Client::Claude => None,
-        Client::Codex => Some(codex_config()),
+        Client::Codex | Client::Grok => Some(toml_config(client)),
         Client::Cursor | Client::Antigravity => Some(json_config(client)),
     };
     let held = held(client, program.as_deref(), launcher);
@@ -881,8 +896,8 @@ fn client_state(client: Client, name: &str) -> ClientState {
                 }
             }
         },
-        Client::Codex => {
-            let path = codex_config();
+        Client::Codex | Client::Grok => {
+            let path = toml_config(client);
             let text = fs::read_to_string(&path).unwrap_or_default();
             let state = match toml_section(&text, name) {
                 Some((a, b)) if ours(&text[a..b]) => Link::Connected,
@@ -920,19 +935,21 @@ fn put(client: Client, name: &str, program: &Path, args: &[String], limits: &str
         Client::Claude => {
             let claude = which("claude").ok_or_else(|| CoreError::Invalid("the claude command is not installed".to_string()))?;
             let _ = crate::programs::command(&claude).args(["mcp", "remove", name, "--scope", "user"]).output();
-            let mut command = crate::programs::command(&claude);
-            command.args(["mcp", "add", "--scope", "user", name]);
+            let mut words: Vec<String> = ["mcp", "add", "--scope", "user", name].map(String::from).to_vec();
             if let Some(root) = &root {
-                command.arg("-e").arg(format!("FORMPORTAL_ROOT={root}"));
+                words.push("-e".to_string());
+                words.push(format!("FORMPORTAL_ROOT={root}"));
             }
-            command.args(["--", &exe]).args(args);
-            let out = command.output()?;
+            words.push("--".to_string());
+            words.push(exe.clone());
+            words.extend(args.iter().cloned());
+            let out = crate::programs::start(&claude, &words).map_err(|refused| CoreError::Invalid(format!("claude mcp add was not started: {refused}")))?.output()?;
             if !out.status.success() {
                 return Err(CoreError::Invalid(format!("claude mcp add failed: {}", crate::programs::last_line(&String::from_utf8_lossy(&out.stderr)).unwrap_or("it stopped without saying why"))));
             }
         }
-        Client::Codex => {
-            let path = codex_config();
+        Client::Codex | Client::Grok => {
+            let path = toml_config(client);
             let text = fs::read_to_string(&path).unwrap_or_default();
             let block = codex_block(name, &exe, args, root.as_deref(), limits);
             let next = match toml_section(&text, name) {
@@ -1006,8 +1023,8 @@ fn take(client: Client, name: &str) -> Result<()> {
                 let _ = crate::programs::command(&claude).args(["mcp", "remove", name, "--scope", "user"]).output();
             }
         }
-        Client::Codex => {
-            let path = codex_config();
+        Client::Codex | Client::Grok => {
+            let path = toml_config(client);
             let text = fs::read_to_string(&path).unwrap_or_default();
             if let Some((a, b)) = toml_section(&text, name) {
                 backup(&path)?;

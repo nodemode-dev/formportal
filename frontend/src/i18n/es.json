@@ -441,9 +441,9 @@
     "The download page is open in your browser. Install FormPortal {version} from there, then start FormPortal again.": "La página de descargas está abierta en tu navegador. Instala FormPortal {version} desde allí y vuelve a abrir FormPortal.",
     "FormPortal could not be updated: {why}": "No se pudo actualizar FormPortal: {why}",
     "FormPortal could not check for a newer version: {why}": "FormPortal no pudo buscar una versión más nueva: {why}",
-    "FormPortal did not find Claude Code, Codex, Cursor's agent or Antigravity on this computer. It looked on your PATH, in the PATH your shell reports and in the usual install folders. Install one, sign in to it, then open this again.": "FormPortal no encontró Claude Code, Codex, el agente de Cursor ni Antigravity en este ordenador. Buscó en tu PATH, en el PATH que indica tu shell y en las carpetas de instalación habituales. Instala uno, inicia sesión en él y vuelve a abrir esto.",
+    "FormPortal did not find Claude Code, Codex, Cursor's agent, Antigravity or Grok on this computer. It looked on your PATH, in the PATH your shell reports and in the usual install folders. Install one, sign in to it, then open this again.": "FormPortal no encontró Claude Code, Codex, el agente de Cursor, Antigravity ni Grok en este ordenador. Buscó en tu PATH, en el PATH que indica tu shell y en las carpetas de instalación habituales. Instala uno, inicia sesión en él y vuelve a abrir esto.",
     "Go back to this": "Volver a esta",
-    "It has its own MCP server: connect it to Claude Code, Codex, Cursor and Antigravity from its page.": "Tiene su propio servidor MCP: conéctalo a Claude Code, Codex, Cursor y Antigravity desde su página.",
+    "It has its own MCP server: connect it to Claude Code, Codex, Cursor, Antigravity and Grok from its page.": "Tiene su propio servidor MCP: conéctalo a Claude Code, Codex, Cursor, Antigravity y Grok desde su página.",
     "It was installed from a file, not the catalogue.": "Se instaló desde un archivo, no desde el catálogo.",
     "Opening {file} in {app}.": "Abriendo {file} en {app}.",
     "Repaired {fixed} of {total}.": "Reparados {fixed} de {total}.",
@@ -459,7 +459,7 @@
     "{app} is no longer waiting to update later.": "{app} ya no espera para actualizarse más tarde.",
     "{app} is not installed, so {file} cannot open yet. Install {app} from Apps.": "{app} no está instalada, así que {file} aún no se puede abrir. Instala {app} desde Apps.",
     "{app} updates to {version} when you close it. FormPortal checks every few minutes while it is open, and when it next opens.": "{app} se actualiza a {version} cuando la cierres. FormPortal lo comprueba cada pocos minutos mientras está abierto, y la próxima vez que se abra.",
-    "{app} was taken out of Claude Code, Codex, Cursor and Antigravity.": "{app} se ha quitado de Claude Code, Codex, Cursor y Antigravity.",
+    "{app} was taken out of Claude Code, Codex, Cursor, Antigravity and Grok.": "{app} se ha quitado de Claude Code, Codex, Cursor, Antigravity y Grok.",
     "{app} {version} is installed. Automatic updates for it are off so it stays; turn them back on under More.": "{app} {version} está instalada. Sus actualizaciones automáticas están desactivadas para que se quede así; vuelve a activarlas en Más.",
     "{app} {version} is installed.": "{app} {version} está instalada.",
     "{app} is back to {version}. Automatic updates for it are off so it stays; turn them back on under More.": "{app} ha vuelto a la {version}. Sus actualizaciones automáticas están desactivadas para que se quede así; vuelve a activarlas en Más.",
@@ -826,7 +826,21 @@
     "Your {name} key is kept in a file only you can read: this computer has no keychain FormPortal can use.": "Tu clave de {name} se guarda en un archivo que solo tú puedes leer: este equipo no tiene un llavero que FormPortal pueda usar.",
     "Your {name} key is kept in this page's memory only; the demo sends it nowhere.": "Tu clave de {name} se guarda solo en la memoria de esta página; la demo no la envía a ningún sitio.",
     "Your {name} key is removed.": "Tu clave de {name} se ha quitado.",
-    "{name} needs your own free API key: add it in Preferences, Keys.": "{name} necesita tu propia clave de API gratuita: añádela en Preferencias, Claves."
+    "{name} needs your own free API key: add it in Preferences, Keys.": "{name} necesita tu propia clave de API gratuita: añádela en Preferencias, Claves.",
+    "Add to the applications menu (AppImage)": "Añadir al menú de aplicaciones (AppImage)",
+    "FormPortal was added to your applications menu. You can remove it now or turn this off at any time in Preferences.": "FormPortal se ha añadido a tu menú de aplicaciones. Puedes quitarlo ahora o desactivarlo cuando quieras en Preferencias.",
+    "FormPortal is in your applications menu.": "FormPortal está en tu menú de aplicaciones.",
+    "FormPortal was taken out of your applications menu. You can add it again in Preferences, General.": "FormPortal se ha quitado de tu menú de aplicaciones. Puedes volver a añadirlo en Preferencias, General.",
+    "FormPortal could not write its applications menu entry.": "FormPortal no pudo escribir su entrada en el menú de aplicaciones.",
+    "The applications menu entry could not be changed: {error}": "No se pudo cambiar la entrada del menú de aplicaciones: {error}",
+    "Asking. An agent can take a minute.": "Preguntando. Un agente puede tardar un minuto.",
+    "It could not answer: {error}": "No pudo responder: {error}",
+    "Form spectrum": "Espectro Form",
+    "Interface size": "Tamaño de la interfaz",
+    "Custom size": "Tamaño personalizado",
+    "Custom size, in percent": "Tamaño personalizado, en porcentaje",
+    "From 50 to 200%. Ctrl or Cmd with + or - changes the size, and with 0 goes back to 100%.": "De 50 a 200 %. Ctrl o Cmd con + o - cambia el tamaño, y con 0 vuelve al 100 %.",
+    "The interface size could not be changed: {error}": "No se pudo cambiar el tamaño de la interfaz: {error}"
   },
   "patterns": [
     ["There is no demo called {id}.", "No hay ninguna demo llamada {id}."],
@@ -839,6 +853,7 @@
     ["Versions of {app}", "Versiones de {app}"],
     ["Where {app} goes", "Dónde se instala {app}"],
     ["Every version of {app}, and the one kept to go back to, goes here. Changing it moves them; close {other} first.", "Aquí van todas las versiones de {app} y la que se guarda para volver atrás. Al cambiarla se mueven; cierra {other} antes."],
-    ["{app} has its own MCP server. FormPortal adds it to Claude Code, Codex, Cursor and Antigravity and starts whichever version is installed, so updates and going back a version need nothing more.", "{app} tiene su propio servidor MCP. FormPortal lo añade a Claude Code, Codex, Cursor y Antigravity y arranca la versión que esté instalada, así que las actualizaciones y volver a una versión anterior no requieren nada más."]
+    ["{app} has its own MCP server. FormPortal adds it to Claude Code, Codex, Cursor, Antigravity and Grok and starts whichever version is installed, so updates and going back a version need nothing more.", "{app} tiene su propio servidor MCP. FormPortal lo añade a Claude Code, Codex, Cursor, Antigravity y Grok y arranca la versión que esté instalada, así que las actualizaciones y volver a una versión anterior no requieren nada más."],
+    ["{app} has its own MCP server. FormPortal adds it to Claude Code, Codex, Cursor, Antigravity and Grok and starts whichever version is installed.", "{app} tiene su propio servidor MCP. FormPortal lo añade a Claude Code, Codex, Cursor, Antigravity y Grok y arranca la versión que esté instalada."]
   ]
 }

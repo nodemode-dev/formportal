@@ -43,7 +43,7 @@ exit 0
 const CODEX: &str = "model = \"gpt-5\"\n\n[mcp_servers.notes]\ncommand = \"npx\"\nargs = [\"-y\", \"notes-server\"]\n\n[profiles.fast]\nmodel = \"gpt-5-mini\"\n";
 const CURSOR: &str = "{\n  \"mcpServers\": {\n    \"notes\": { \"command\": \"npx\", \"args\": [\"-y\", \"notes-server\"] },\n    \"alpha\": { \"url\": \"https://example.com/mcp\" }\n  },\n  \"zeta\": true,\n  \"beta\": [1, 2]\n}\n";
 const ANTIGRAVITY: &str = "{\n  \"theme\": \"dark\",\n  \"mcpServers\": {\n    \"notes\": { \"command\": \"npx\", \"args\": [\"-y\", \"notes-server\"], \"timeoutSeconds\": 30 },\n    \"remote\": { \"serverUrl\": \"https://example.com/mcp\", \"headers\": { \"X-A\": \"b\" } }\n  },\n  \"zeta\": [1, 2]\n}\n";
-const ALL: [&str; 4] = ["claude", "codex", "cursor", "agy"];
+const ALL: [&str; 5] = ["claude", "codex", "cursor", "agy", "grok"];
 
 fn home(tag: &str, programs: &[&str]) -> PathBuf {
     let home = std::env::temp_dir().join(format!("formportal-cli-test-{}-{tag}", std::process::id()));
@@ -66,7 +66,7 @@ fn home(tag: &str, programs: &[&str]) -> PathBuf {
 fn cli(home: &Path) -> Command {
     let mut cmd = Command::new(env!("CARGO_BIN_EXE_formportal-cli"));
     for dir in ["/usr/bin", "/bin"] {
-        for program in ["claude", "codex", "cursor", "cursor-agent", "agy"] {
+        for program in ["claude", "codex", "cursor", "cursor-agent", "agy", "grok"] {
             assert!(!Path::new(dir).join(program).exists(), "{dir}/{program} is an agent program this test could start, so it does not run here");
         }
     }
@@ -89,7 +89,7 @@ fn states(reply: &serde_json::Value) -> Vec<String> {
 
 fn files(home: &Path) -> Vec<(PathBuf, Vec<u8>, std::time::SystemTime)> {
     let mut out = Vec::new();
-    for folder in [".codex", ".cursor", ".claude-stand-in", ".gemini/config", ".gemini/antigravity-cli"] {
+    for folder in [".codex", ".cursor", ".claude-stand-in", ".gemini/config", ".gemini/antigravity-cli", ".grok"] {
         let Ok(entries) = std::fs::read_dir(home.join(folder)) else { continue };
         for entry in entries.flatten().filter(|e| e.file_name() != "calls.log") {
             out.push((entry.path(), std::fs::read(entry.path()).unwrap(), entry.metadata().unwrap().modified().unwrap()));
@@ -111,11 +111,12 @@ fn text(home: &Path, file: &str) -> String {
 fn connect_adds_only_formportals_entry_and_a_second_connect_writes_nothing() {
     let home = home("own-connect", &ALL);
     let exe = env!("CARGO_BIN_EXE_formportal-cli");
-    assert_eq!(states(&run(&home, &["app-agents"])), ["claude:not-connected", "codex:not-connected", "cursor:not-connected", "antigravity:not-connected"]);
+    assert_eq!(states(&run(&home, &["app-agents"])), ["claude:not-connected", "codex:not-connected", "cursor:not-connected", "antigravity:not-connected", "grok:not-connected"]);
     assert_eq!(files(&home).len(), 3);
 
     let reply = run(&home, &["connect"]);
-    assert_eq!(states(&reply), ["claude:connected", "codex:connected", "cursor:connected", "antigravity:connected"]);
+    assert_eq!(states(&reply), ["claude:connected", "codex:connected", "cursor:connected", "antigravity:connected", "grok:connected"]);
+    assert_eq!(text(&home, ".grok/config.toml"), format!("[mcp_servers.formportal]\ncommand = \"{exe}\"\nargs = [\"mcp\"]\nstartup_timeout_sec = 600\ntool_timeout_sec = 3600\n"));
     let antigravity = text(&home, ".gemini/config/mcp_config.json");
     assert!(antigravity.starts_with(&ANTIGRAVITY[..ANTIGRAVITY.find("\n  },").unwrap()]), "{antigravity}");
     assert!(antigravity.ends_with("\n  },\n  \"zeta\": [1, 2]\n}\n"), "{antigravity}");
@@ -139,7 +140,7 @@ fn connect_adds_only_formportals_entry_and_a_second_connect_writes_nothing() {
 
     let before = files(&home);
     let asked = calls(&home).len();
-    assert_eq!(states(&run(&home, &["connect"])), ["claude:connected", "codex:connected", "cursor:connected", "antigravity:connected"]);
+    assert_eq!(states(&run(&home, &["connect"])), ["claude:connected", "codex:connected", "cursor:connected", "antigravity:connected", "grok:connected"]);
     assert_eq!(files(&home), before, "a second connect wrote a file");
     assert_eq!(calls(&home)[asked..], ["mcp get formportal".to_string()]);
     let _ = std::fs::remove_dir_all(&home);
@@ -149,13 +150,14 @@ fn connect_adds_only_formportals_entry_and_a_second_connect_writes_nothing() {
 fn disconnect_takes_only_formportals_entry_out_and_a_second_disconnect_writes_nothing() {
     let home = home("own-disconnect", &ALL);
     run(&home, &["connect"]);
-    assert_eq!(states(&run(&home, &["disconnect"])), ["claude:not-connected", "codex:not-connected", "cursor:not-connected", "antigravity:not-connected"]);
+    assert_eq!(states(&run(&home, &["disconnect"])), ["claude:not-connected", "codex:not-connected", "cursor:not-connected", "antigravity:not-connected", "grok:not-connected"]);
     assert_eq!(text(&home, ".codex/config.toml"), CODEX);
     assert_eq!(text(&home, ".cursor/mcp.json"), CURSOR);
     assert_eq!(text(&home, ".gemini/config/mcp_config.json"), ANTIGRAVITY);
+    assert!(!text(&home, ".grok/config.toml").contains("formportal"));
     assert!(!home.join(".claude-stand-in/formportal.entry").exists());
     let before = files(&home);
-    assert_eq!(states(&run(&home, &["disconnect"])), ["claude:not-connected", "codex:not-connected", "cursor:not-connected", "antigravity:not-connected"]);
+    assert_eq!(states(&run(&home, &["disconnect"])), ["claude:not-connected", "codex:not-connected", "cursor:not-connected", "antigravity:not-connected", "grok:not-connected"]);
     assert_eq!(files(&home), before, "a second disconnect wrote a file");
     let _ = std::fs::remove_dir_all(&home);
 }
@@ -178,10 +180,12 @@ fn an_entry_of_the_same_name_that_something_else_wrote_is_left_alone_and_reporte
     std::fs::write(home.join(".cursor/mcp.json"), "{ \"mcpServers\": { \"formportal\": { \"command\": \"node\", \"args\": [\"/opt/other/server.js\"] } } }\n").unwrap();
     std::fs::create_dir_all(home.join(".claude-stand-in")).unwrap();
     std::fs::write(home.join(".claude-stand-in/formportal.entry"), "uvx\nother-formportal-server\n").unwrap();
+    std::fs::create_dir_all(home.join(".grok")).unwrap();
+    std::fs::write(home.join(".grok/config.toml"), "[mcp_servers.formportal]\ncommand = \"npx\"\nargs = [\"-y\", \"someone-elses-server\"]\n").unwrap();
     let before = files(&home);
     for action in ["connect", "disconnect"] {
         let reply = run(&home, &[action]);
-        assert_eq!(states(&reply), ["claude:taken", "codex:taken", "cursor:taken", "antigravity:taken"], "{action}");
+        assert_eq!(states(&reply), ["claude:taken", "codex:taken", "cursor:taken", "antigravity:taken", "grok:taken"], "{action}");
         for client in reply["clients"].as_array().unwrap() {
             assert_eq!(client["note"], serde_json::json!("another server named formportal is set up; left alone"), "{client}");
         }
@@ -196,7 +200,7 @@ fn a_client_whose_program_is_missing_says_where_formportal_looked() {
     let home = home("own-missing", &["codex"]);
     let before = files(&home);
     let reply = run(&home, &["connect"]);
-    assert_eq!(states(&reply), ["claude:no-client", "codex:connected", "cursor:no-client", "antigravity:no-client"]);
+    assert_eq!(states(&reply), ["claude:no-client", "codex:connected", "cursor:no-client", "antigravity:no-client", "grok:no-client"]);
     assert_eq!(reply["clients"][3]["note"], serde_json::json!("FormPortal did not find Antigravity on this computer. It looked for agy on your PATH, in the PATH your shell reports and in the usual install folders."));
     assert_eq!(text(&home, ".gemini/config/mcp_config.json"), ANTIGRAVITY);
     assert_eq!(reply["clients"][0]["note"], serde_json::json!("FormPortal did not find Claude Code on this computer. It looked for claude on your PATH, in the PATH your shell reports and in the usual install folders."));
@@ -215,7 +219,7 @@ fn the_entry_the_repository_launcher_wrote_is_formportals_own() {
     std::fs::create_dir_all(home.join(".claude-stand-in")).unwrap();
     std::fs::write(home.join(".claude-stand-in/formportal.entry"), "/home/someone/formportal/formportal\nmcp\n").unwrap();
     let seen = run(&home, &["app-agents"]);
-    assert_eq!(states(&seen), ["claude:connected", "codex:connected", "cursor:connected", "antigravity:not-connected"]);
+    assert_eq!(states(&seen), ["claude:connected", "codex:connected", "cursor:connected", "antigravity:not-connected", "grok:not-connected"]);
     let seen = serde_json::json!({ "clients": seen["clients"].as_array().unwrap()[..3] });
     for client in seen["clients"].as_array().unwrap() {
         assert_eq!(client["current"], serde_json::json!(false), "{client}");
@@ -225,7 +229,7 @@ fn the_entry_the_repository_launcher_wrote_is_formportals_own() {
         assert_eq!(client["current"], serde_json::json!(true), "{client}");
         assert_eq!(client["command"], serde_json::json!(exe), "{client}");
     }
-    assert_eq!(states(&run(&home, &["disconnect"])), ["claude:not-connected", "codex:not-connected", "cursor:not-connected", "antigravity:not-connected"]);
+    assert_eq!(states(&run(&home, &["disconnect"])), ["claude:not-connected", "codex:not-connected", "cursor:not-connected", "antigravity:not-connected", "grok:not-connected"]);
     assert_eq!(text(&home, ".codex/config.toml"), CODEX);
     assert_eq!(text(&home, ".gemini/config/mcp_config.json"), ANTIGRAVITY);
     assert_eq!(text(&home, ".cursor/mcp.json"), "{\n  \"mcpServers\": {}\n}\n");

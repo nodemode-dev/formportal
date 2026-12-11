@@ -1,6 +1,6 @@
 [package]
 name = "formportal-core"
-version = "0.79.1"
+version = "0.80.0"
 description = "FormPortal's core: the catalogue, what it offers a computer, and installing, opening, rolling back and removing apps. No window, no interface."
 authors = ["nodemode-ai"]
 license = "GPL-3.0-only"
@@ -17,6 +17,7 @@ ureq = { version = "2", default-features = false, features = ["tls"] }
 zip = { version = "2", default-features = false, features = ["deflate"] }
 hmac = "0.12"
 getrandom = "0.2"
+regex = "1"
 
 [features]
 seal-stand-in = []

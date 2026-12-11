@@ -185,7 +185,7 @@
     "topics": [
       {
         "title": "Where it runs",
-        "text": "The web UI is at http://localhost:5290 and the engine listens on 127.0.0.1:8290, loopback only."
+        "text": "The web UI is at http://localhost:5400 and the engine listens on 127.0.0.1:8400, loopback only."
       },
       {
         "title": "Environment variables",

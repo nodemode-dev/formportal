@@ -28,7 +28,7 @@ export const assistant: Extension = {
     engine.on("assistant", ({ agents }) => {
       const present = agents.filter((a) => a.path);
       loaded = present.length > 0;
-      const missing = t("FormPortal did not find Claude Code, Codex, Cursor's agent or Antigravity on this computer. It looked on your PATH, in the PATH your shell reports and in the usual install folders. Install one, sign in to it, then open this again.");
+      const missing = t("FormPortal did not find Claude Code, Codex, Cursor's agent, Antigravity or Grok on this computer. It looked on your PATH, in the PATH your shell reports and in the usual install folders. Install one, sign in to it, then open this again.");
       if (none.textContent !== missing) none.textContent = missing;
       agentsBox.replaceChildren(
         ...present.map((a, i) => {
@@ -56,9 +56,9 @@ export const assistant: Extension = {
     engine.on("answer", ({ pending, answer: text, error }) => {
       busy = pending;
       dialog.toggleAttribute("data-busy", pending);
-      say(pending ? "Asking. An agent can take a minute." : "");
+      say(pending ? t("Asking. An agent can take a minute.") : "");
       if (!pending) {
-        answer.textContent = text ?? (error ? `It could not answer: ${error}` : "");
+        answer.textContent = text ?? (error ? t("It could not answer: {error}", { error }) : "");
         answer.toggleAttribute("data-fault", Boolean(error));
       }
       ready();

@@ -1,3 +1,4 @@
+import { bootScale, scaleChord } from "./ui-scale.ts";
 import { pickBridge } from "./bridge/index.ts";
 import { Engine, versionNewer } from "./engine/index.ts";
 import type { Channel, InstallRecord, NoticeCategory, Preferences, SelfUpdate, SyncReport } from "./engine/types.ts";
@@ -37,6 +38,13 @@ import { revealApp } from "./bridge/reveal.ts";
 import { templates } from "./extensions/templates/index.ts";
 import { keys } from "./extensions/keys/index.ts";
 import { places } from "./extensions/places/index.ts";
+import { menuEntry } from "./extensions/menu-entry/index.ts";
+import { scale } from "./extensions/scale/index.ts";
+
+bootScale();
+document.addEventListener("keydown", (event) => {
+  if (scaleChord(event)) event.preventDefault();
+});
 
 const revealLate = window.setTimeout(revealApp, 900);
 
@@ -51,6 +59,8 @@ register(templates);
 register(progress);
 register(keys);
 register(places);
+register(menuEntry);
+register(scale);
 activateAll(engine);
 
 interface Target {
@@ -165,7 +175,7 @@ engine.command("app.install", (arg) =>
     if (!notes.length) notes.push(t("{app} {version} is installed.", { app: `${label}${channel === "stable" ? "" : ` ${channel}`}`, version: installed }));
     const view = await bridge.appAgents(product, channel).catch(() => null);
     if (view?.surface && !view.clients.some((c) => c.state === "connected")) {
-      notes.push(t("It has its own MCP server: connect it to Claude Code, Codex, Cursor and Antigravity from its page."));
+      notes.push(t("It has its own MCP server: connect it to Claude Code, Codex, Cursor, Antigravity and Grok from its page."));
     }
     engine.setNotice(notes.join(" "), "info", "installs");
   }, "installs"),
@@ -664,7 +674,7 @@ engine.command("agents.connect", (arg) =>
       const done = clients.filter((c) => c.state === "connected").map((c) => c.label);
       engine.setNotice(
         disconnect
-          ? t("{app} was taken out of Claude Code, Codex, Cursor and Antigravity.", { app: engine.name(product) })
+          ? t("{app} was taken out of Claude Code, Codex, Cursor, Antigravity and Grok.", { app: engine.name(product) })
           : t("{app} is connected to {clients}. Restart the client, or reload its MCP servers, to see its tools.", { app: engine.name(product), clients: done.join(", ") || t("no client") }),
         "info",
         "agents",

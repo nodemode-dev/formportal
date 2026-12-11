@@ -197,7 +197,7 @@
     "topics": [
       {
         "title": "Run from source",
-        "text": "./formfabric serves the web UI at http://localhost:5280 and ./formfabric desktop dev opens the desktop window. The backend listens on 127.0.0.1:8280 only, and ./formfabric doctor checks the requirements."
+        "text": "./formfabric serves the web UI at http://localhost:5380 and ./formfabric desktop dev opens the desktop window. The backend listens on 127.0.0.1:8380 only, and ./formfabric doctor checks the requirements."
       },
       {
         "title": "Scripting",

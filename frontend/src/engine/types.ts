@@ -280,7 +280,7 @@ export interface StorageView {
 }
 
 export interface AgentClient {
-  client: "claude" | "codex" | "cursor" | "antigravity";
+  client: "claude" | "codex" | "cursor" | "antigravity" | "grok";
   label: string;
   state: "connected" | "not-connected" | "taken" | "no-client";
   note: string | null;
@@ -290,6 +290,13 @@ export interface AgentsView {
   surface: boolean;
   server_name: string;
   clients: AgentClient[];
+}
+
+export interface DesktopEntry {
+  outcome: "none" | "added" | "updated" | "kept" | "off" | "failed";
+  appimage: boolean;
+  enabled: boolean;
+  path: string;
 }
 
 export interface OwnAgent {

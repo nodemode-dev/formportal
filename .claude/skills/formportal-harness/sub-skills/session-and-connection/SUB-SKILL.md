@@ -19,8 +19,9 @@ description: How an agent reaches FormPortal. Use when the formportal MCP tools 
 | Codex | `.codex/config.toml` (trusted projects) | `./formportal agents install codex` |
 | Cursor | `.cursor/mcp.json` | `./formportal agents install cursor` |
 | Antigravity (Google's `agy` program) | not set up here | `./formportal agents install antigravity` (writes `~/.gemini/config/mcp_config.json`) |
+| Grok (xAI's Grok Build, the `grok` program) | `.mcp.json` (Grok Build reads a project's `.mcp.json`) | `./formportal agents install grok` (writes `~/.grok/config.toml`) |
 
-`./formportal agents install` sets all four up and copies this skill to `~/.claude/skills` and `~/.agents/skills` (Antigravity gets the MCP server only). `--dry-run` shows what it would change. Existing config files are backed up first.
+`./formportal agents install` sets all five up and copies this skill to `~/.claude/skills` and `~/.agents/skills` (Antigravity and Grok get the MCP server only). `--dry-run` shows what it would change. Existing config files are backed up first.
 
 ## When the catalogue is refused or missing
 

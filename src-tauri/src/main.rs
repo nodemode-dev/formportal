@@ -5,9 +5,14 @@ use formportal_core::{Availability, Catalog, Channel, Install, Platform, Portal,
 use std::sync::Mutex;
 
 mod app_icon;
+#[cfg(target_os = "linux")]
+mod desktop_entry;
 mod migrate;
 mod reveal;
+#[cfg(target_os = "linux")]
+mod system_wayland;
 mod traffic_lights;
+mod ui_scale;
 
 use serde::Serialize;
 use tauri::{AppHandle, Emitter, Manager, State};
@@ -985,6 +990,8 @@ fn sync_login() -> Result<(), String> {
 const SCHEME: &str = "formai://";
 #[cfg(target_os = "macos")]
 const PREFERENCES_ITEM: &str = "preferences";
+#[cfg(target_os = "macos")]
+const ZOOM_ITEMS: [(&str, &str); 3] = [("zoom-in", "in"), ("zoom-out", "out"), ("zoom-reset", "reset")];
 
 struct Pending(Mutex<Option<String>>);
 
@@ -1005,6 +1012,39 @@ fn launch_link(pending: State<'_, Pending>) -> Option<String> {
     pending.0.lock().ok().and_then(|mut slot| slot.take())
 }
 
+#[cfg(target_os = "linux")]
+const DESKTOP: desktop_entry::Spec = desktop_entry::Spec {
+    id: "studio.formai.portal",
+    name: "FormPortal",
+    comment: "One place to install, open and update every FormAI app.",
+    categories: "Utility;PackageManager;",
+};
+
+#[cfg(target_os = "linux")]
+#[tauri::command]
+fn desktop_entry_status(app: AppHandle, state: State<'_, desktop_entry::DesktopEntry>) -> serde_json::Value {
+    serde_json::to_value(desktop_entry::status(&app, &state, &DESKTOP)).unwrap_or_default()
+}
+
+#[cfg(target_os = "linux")]
+#[tauri::command]
+fn desktop_entry_set(app: AppHandle, on: bool) -> Result<serde_json::Value, String> {
+    desktop_entry::set_enabled(&app, &DESKTOP, on).map(|outcome| serde_json::to_value(outcome).unwrap_or_default())
+}
+
+#[cfg(not(target_os = "linux"))]
+#[tauri::command]
+fn desktop_entry_status() -> serde_json::Value {
+    serde_json::json!({ "outcome": "none", "appimage": false, "enabled": false, "path": "" })
+}
+
+#[cfg(not(target_os = "linux"))]
+#[tauri::command]
+fn desktop_entry_set(on: bool) -> Result<serde_json::Value, String> {
+    let _ = on;
+    Ok(serde_json::json!("none"))
+}
+
 fn main() {
     reveal::mark_launch();
     if let Some(code) = app_mcp_from_args() {
@@ -1021,6 +1061,8 @@ fn main() {
             }
         });
     }
+    #[cfg(target_os = "linux")]
+    system_wayland::use_system_wayland();
     migrate::webview_data();
     formportal_core::graphics::for_self(hub().preferences().map(|p| p.graphics).unwrap_or_default());
     tauri::Builder::default()
@@ -1039,6 +1081,11 @@ fn main() {
         .manage(Pending(Mutex::new(None)))
         .manage(PendingPackage(Mutex::new(package_arg(std::env::args()))))
         .setup(|app| {
+            #[cfg(target_os = "linux")]
+            {
+                app.manage(desktop_entry::DesktopEntry::default());
+                desktop_entry::sync(app.handle(), &DESKTOP);
+            }
             reveal::round_splash(app.handle());
             if let Some(program_dir) = std::env::current_exe().ok().and_then(|exe| exe.parent().map(std::path::Path::to_path_buf)) {
                 let _ = hub().settle_apps_folder(&program_dir);
@@ -1065,6 +1112,7 @@ fn main() {
                 #[cfg(target_os = "macos")]
                 let builder = builder.title_bar_style(tauri::TitleBarStyle::Overlay).hidden_title(true);
                 let builder = builder.on_page_load(|window, payload| {
+                    ui_scale::apply(window.as_ref());
                     if matches!(payload.event(), tauri::webview::PageLoadEvent::Finished) {
                         traffic_lights::place(&window.as_ref().window());
                     }
@@ -1090,8 +1138,19 @@ fn main() {
                     let settings = tauri::menu::MenuItem::with_id(app.handle(), PREFERENCES_ITEM, "Settings...", true, Some("CmdOrCtrl+,"))?;
                     first.insert_items(&[&tauri::menu::PredefinedMenuItem::separator(app.handle())?, &settings], 1)?;
                 }
+                if let Some(view) = items.iter().filter_map(|item| item.as_submenu()).find(|menu| menu.text().is_ok_and(|text| text == "View")) {
+                    let zoom_in = tauri::menu::MenuItem::with_id(app.handle(), ZOOM_ITEMS[0].0, "Zoom In", true, Some("CmdOrCtrl+="))?;
+                    let zoom_out = tauri::menu::MenuItem::with_id(app.handle(), ZOOM_ITEMS[1].0, "Zoom Out", true, Some("CmdOrCtrl+-"))?;
+                    let actual = tauri::menu::MenuItem::with_id(app.handle(), ZOOM_ITEMS[2].0, "Actual Size", true, Some("CmdOrCtrl+0"))?;
+                    view.prepend_items(&[&zoom_in, &zoom_out, &actual, &tauri::menu::PredefinedMenuItem::separator(app.handle())?])?;
+                }
                 app.set_menu(menu)?;
                 app.on_menu_event(|handle, event| {
+                    if let Some((_, which)) = ZOOM_ITEMS.iter().find(|(id, _)| *id == event.id().0.as_str()) {
+                        if let Some(window) = handle.get_webview_window("main") {
+                            let _ = window.eval(&format!("document.dispatchEvent(new CustomEvent('formportal:zoom', {{ detail: '{which}' }}))"));
+                        }
+                    }
                     if event.id().0.as_str() == PREFERENCES_ITEM {
                         if let Some(window) = handle.get_webview_window("main") {
                             let _ = window.unminimize();
@@ -1134,7 +1193,11 @@ fn main() {
             file_hash,
             file_download,
             file_download_reveal,
-            traffic_lights::set_window_title, reveal::app_ready, app_icon::set_app_icon
+            traffic_lights::set_window_title, reveal::app_ready, app_icon::set_app_icon,
+            desktop_entry_status,
+            desktop_entry_set,
+            ui_scale::ui_scale_get,
+            ui_scale::ui_scale_set
         ])
         .build(tauri::generate_context!())
         .expect("FormPortal could not start")

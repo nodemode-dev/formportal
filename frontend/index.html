@@ -534,6 +534,7 @@
                 <button class="seg-item" type="button" data-open-set="last" aria-pressed="false">Where I left off</button>
               </div>
               <label class="menu-check"><span>Open FormPortal when I log in</span><input type="checkbox" class="switch" data-pref="open_at_login" /></label>
+              <label class="menu-check" data-menu-entry-row hidden><span>Add to the applications menu (AppImage)</span><input type="checkbox" class="switch" data-menu-entry checked /></label>
               <label class="menu-check"><span>Ask formai.tools what is on the way</span><input type="checkbox" class="switch" data-pref="ask_site" /></label>
               <p class="fine">On: once, each time FormPortal starts, and a kept supporter code is checked again then. Off: FormPortal shows the schedule it was built with and asks formai.tools nothing.</p>
             </section>
@@ -580,9 +581,25 @@
               </div>
               <div class="cv-field">
                 <span>Accent colour</span>
-                <span class="cv-field-ctl"><input class="cv-color" type="color" value="#f97316" data-accent aria-label="Accent colour" /><button class="btn" type="button" data-accent-reset>Reset</button></span>
+                <span class="cv-field-ctl"><input class="cv-color" type="color" value="#f97316" data-accent aria-label="Accent colour" /><button class="btn accent-spectrum" type="button" data-accent-spectrum aria-pressed="true"><span class="accent-spectrum-mark" aria-hidden="true"></span><span>Form spectrum</span></button></span>
               </div>
               <p class="fine">Shared with the other Form apps on this computer.</p>
+            </section>
+            <section class="cv-prefs-group">
+              <h3 class="cv-prefs-label">Interface size</h3>
+              <div class="seg seg-scale" role="group" aria-label="Interface size">
+                <button class="seg-item" type="button" data-scale-set="0.75" aria-pressed="false">75%</button>
+                <button class="seg-item" type="button" data-scale-set="0.9" aria-pressed="false">90%</button>
+                <button class="seg-item" type="button" data-scale-set="1" aria-pressed="true">100%</button>
+                <button class="seg-item" type="button" data-scale-set="1.1" aria-pressed="false">110%</button>
+                <button class="seg-item" type="button" data-scale-set="1.25" aria-pressed="false">125%</button>
+                <button class="seg-item" type="button" data-scale-set="1.5" aria-pressed="false">150%</button>
+              </div>
+              <div class="cv-field">
+                <span>Custom size</span>
+                <span class="cv-field-ctl"><input class="field cv-scale" type="number" min="50" max="200" step="5" value="100" inputmode="numeric" data-scale-custom aria-label="Custom size, in percent" /><span class="fine">%</span></span>
+              </div>
+              <p class="fine">From 50 to 200%. Ctrl or Cmd with + or - changes the size, and with 0 goes back to 100%.</p>
             </section>
             <section class="cv-prefs-group">
               <h3 class="cv-prefs-label">Language</h3>
@@ -753,6 +770,10 @@
           <button class="cv-prefs-sechead" type="button" id="prefs-head-about" data-prefs-fold="about" aria-expanded="true" aria-controls="prefs-body-about"><span class="cv-prefs-secicon">%icon:pf-about:ic-m%</span><span class="cv-prefs-seclabel">About</span><span class="cv-prefs-chev">%icon:chevron-down:ic-s%</span></button>
           <div class="cv-prefs-secbody" id="prefs-body-about">
             <section class="cv-prefs-group">
+              <h3 class="cv-prefs-label">Version</h3>
+              <p class="cv-prefs-line">FormPortal %fact:version% <span class="fine" translate="no">by nodemode.ai</span></p>
+            </section>
+            <section class="cv-prefs-group">
               <h3 class="cv-prefs-label">Help</h3>
               <p class="links"><a class="link" href="https://github.com/nodemode-dev/formportal/tree/main/.docs/wiki" data-web>Guide</a><a class="link" href="https://github.com/nodemode-dev/formportal/blob/main/CHANGELOG.md" data-web>What changed</a><a class="link" href="https://github.com/nodemode-dev/formportal/issues/new" data-web>Report a problem</a><a class="link" href="https://github.com/nodemode-dev/formportal/discussions" data-web>Ask the community</a></p>
               <p class="links demo-help"><span class="fine">Demos</span><button class="link-btn" type="button" data-demo-go="install">Installs and files</button><button class="link-btn" type="button" data-demo-go="updates">Updates and trust</button><button class="link-btn" type="button" data-demo-go="library">Fonts, stock and templates</button></p>
@@ -885,7 +906,7 @@
         <header class="ask-head"><h2 id="h-ask" class="prefs-title">Ask your agent</h2><button class="link-btn" type="button" data-ask-close>Close</button></header>
         <p class="fine">Your own agent on this computer answers, with your own account. It can read FormPortal (your apps, installs, updates, disk use, fonts, stock, extensions and tutorials) but cannot install, update or remove anything from here.</p>
         <div class="seg ask-agents" role="group" aria-label="Agent" data-ask-agents></div>
-        <p class="fine" data-ask-none hidden>FormPortal did not find Claude Code, Codex, Cursor's agent or Antigravity on this computer. It looked on your PATH, in the PATH your shell reports and in the usual install folders. Install one, sign in to it, then open this again.</p>
+        <p class="fine" data-ask-none hidden>FormPortal did not find Claude Code, Codex, Cursor's agent, Antigravity or Grok on this computer. It looked on your PATH, in the PATH your shell reports and in the usual install folders. Install one, sign in to it, then open this again.</p>
         <textarea class="ask-input" rows="3" maxlength="4000" data-ask-input placeholder="For example: which of my apps have updates waiting, and what changed?" aria-label="Your question"></textarea>
         <footer class="agent-acts"><button class="btn btn-primary" type="button" data-ask-send disabled>Ask</button><span class="fine" data-ask-state></span></footer>
         <div class="ask-answer" data-ask-answer aria-live="polite"></div>

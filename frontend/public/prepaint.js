@@ -28,16 +28,30 @@
     if (mode === "light" || (mode === "system" && sys)) d.setAttribute("data-theme", "light");
     else if (mode === "amoled") d.setAttribute("data-oled", "");
   } catch (e) {}
+  var spectrum = true;
   try {
     var shared = JSON.parse(localStorage.getItem("nodemode_ui_settings") || "null");
-    var tint = shared && typeof shared.accentColor === "string" ? shared.accentColor : "";
-    if (/^#[0-9a-fA-F]{6}$/.test(tint)) {
+    var tint = shared && typeof shared.accentColor === "string" ? shared.accentColor.toLowerCase() : "";
+    if (localStorage.getItem("formportal-accent") !== "spectrum" && /^#[0-9a-f]{6}$/.test(tint)) {
+      var n = parseInt(tint.slice(1), 16);
+      var lin = function (c) {
+        var s = c / 255;
+        return s <= 0.03928 ? s / 12.92 : Math.pow((s + 0.055) / 1.055, 2.4);
+      };
+      var lum = 0.2126 * lin((n >> 16) & 255) + 0.7152 * lin((n >> 8) & 255) + 0.0722 * lin(n & 255);
       d.style.setProperty("--accent-color", tint);
       d.style.setProperty("--accent-color-dim", tint + "33");
       d.style.setProperty("--accent-color-hover", "color-mix(in srgb, " + tint + " 82%, #ffffff)");
+      d.style.setProperty("--text-on-accent", (lum + 0.05) / 0.05 >= 1.05 / (lum + 0.05) ? "#000000" : "#ffffff");
+      spectrum = false;
     }
   } catch (e) {}
+  if (spectrum) d.setAttribute("data-accent", "spectrum");
   if ("__TAURI_INTERNALS__" in window && navigator.userAgent.indexOf("Mac") >= 0) d.classList.add("has-overlay-titlebar");
+  try {
+    var zoom = Number(localStorage.getItem("formai.uiScale"));
+    if (!("__TAURI_INTERNALS__" in window) && zoom >= 0.5 && zoom <= 2 && zoom !== 1) d.style.setProperty("zoom", String(Math.round(zoom * 100) / 100));
+  } catch (e) {}
   try {
     var side = Number(localStorage.getItem("formportal.side"));
     if (side >= 180 && side <= 360) d.style.setProperty("--side-w", Math.round(side) + "px");
