@@ -833,6 +833,7 @@
     "FormPortal was taken out of your applications menu. You can add it again in Preferences, General.": "FormPortal se ha quitado de tu menú de aplicaciones. Puedes volver a añadirlo en Preferencias, General.",
     "FormPortal could not write its applications menu entry.": "FormPortal no pudo escribir su entrada en el menú de aplicaciones.",
     "The applications menu entry could not be changed: {error}": "No se pudo cambiar la entrada del menú de aplicaciones: {error}",
+    "Form spectrum": "Espectro Form",
     "Interface size": "Tamaño de la interfaz",
     "Custom size": "Tamaño personalizado",
     "Custom size, in percent": "Tamaño personalizado, en porcentaje",

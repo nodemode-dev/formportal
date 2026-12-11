@@ -4,6 +4,10 @@
   --accent-color: #f97316;
   --accent-color-dim: #f9731633;
   --accent-color-hover: color-mix(in srgb, var(--accent-color) 82%, #ffffff);
+  --form-spectrum: linear-gradient(135deg, #6785f3 0%, #8366fe 28%, #fd547a 58%, #fd904e 82%, #f7bc74 100%);
+  --accent-surface: var(--accent-color);
+  --accent-surface-hover: var(--accent-color-hover);
+  --accent-mark: var(--accent-color);
 
   --bg-primary: #111111;
   --bg-secondary: #17151b;
@@ -208,6 +212,25 @@
 
   --hue-hub: #14161b;
   --hue-depth: 42%;
+}
+
+:root[data-accent="spectrum"] {
+  --accent-color: #8366fe;
+  --accent-color-dim: #8366fe33;
+  --accent-color-hover: #9a83fe;
+  --accent-veil: color-mix(in srgb, var(--bg-tertiary) 62%, transparent);
+  --accent-veil-hover: color-mix(in srgb, var(--bg-tertiary) 50%, transparent);
+  --accent-surface: linear-gradient(var(--accent-veil), var(--accent-veil)), var(--form-spectrum);
+  --accent-surface-hover: linear-gradient(var(--accent-veil-hover), var(--accent-veil-hover)), var(--form-spectrum);
+  --accent-mark: var(--form-spectrum);
+  --text-on-accent: #ffffff;
+}
+
+:root[data-accent="spectrum"][data-theme="light"] {
+  --accent-color: #6a4ce6;
+  --accent-color-dim: #6a4ce633;
+  --accent-color-hover: #7d63ea;
+  --text-on-accent: #000000;
 }
 
 [data-product="formai"],

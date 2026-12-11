@@ -527,7 +527,7 @@
   display: block;
   block-size: 100%;
   inline-size: 0;
-  background: var(--accent-color);
+  background: var(--accent-mark);
   transition: inline-size var(--dur-fast) linear;
 }
 

@@ -7,6 +7,15 @@ Last updated: 2026-12-10 · v0.79.1 no design source changed (the version only);
 
 ---
 
+## after v0.79.1 · the Form spectrum accent, a soft tint on surfaces and full strength on small marks {#form-spectrum}
+- refers-to: tokens.css :: `--form-spectrum`, `--accent-surface`, `--accent-surface-hover`, `--accent-mark` (`:root`), `:root[data-accent="spectrum"]` (`--accent-color`, `--accent-color-dim`, `--accent-color-hover`, `--accent-veil`, `--accent-veil-hover`, `--accent-surface`, `--accent-surface-hover`, `--accent-mark`, `--text-on-accent`), `:root[data-accent="spectrum"][data-theme="light"]` · ../frontend/HASHOUT_LOG.md#form-spectrum
+- kind: feature
+- logged: after v0.79.1 · 2026-12-11 EST
+
+FormPortal keeps its four looks (Match the system, Dark, Light, AMOLED Black); the family's 26 themes are for the other apps. What changes is the accent: the Form spectrum, the gradient of the FormAI mark, `linear-gradient(135deg, #6785f3 0%, #8366fe 28%, #fd547a 58%, #fd904e 82%, #f7bc74 100%)` (the family reference's `FORM_SPECTRUM`), is the default for new users and a choice beside the colour picker. FormPortal is the only app with it.
+
+Three variables carry the accent where it fills something: `--accent-surface` for surfaces with text on them (primary buttons, the pressed item of a segmented row, the active Preferences tab), `--accent-surface-hover` for their hover, and `--accent-mark` for small marks with no text (switches that are on, the update dot, the mini rail's busy dot, the side panel's drag edge, the stock progress bar). With a solid accent all three are `--accent-color`, so nothing changes for a saved colour. Under `data-accent="spectrum"` a surface is the spectrum under a veil of the theme's `--bg-tertiary` at 62% (50% on hover), a soft tint, and a mark is the spectrum at full strength. `--accent-color` stays a solid colour for text, borders and focus rings: the spectrum's violet `#8366fe` in Dark and AMOLED, `#6a4ce6` in Light (a darker violet, about 5.5 to 1 on the light panels). `--text-on-accent` is the readable ink for the tint as accentInk works it out: each stop mixed 38% into the dark `--bg-tertiary` (`#222127`, or `#141414` in AMOLED) has a relative luminance under 0.12, so white reads better than black on all of it; mixed into the light `#e2e0d8` each is above 0.4, so black.
+
 ## v0.76.0 · the hues of FormBlocks, FormChem and FormShot {#group-9-hues}
 - refers-to: app-hues.json :: `formblocks`, `formchem`, `formshot` · ../frontend/markup.ts :: `hueRules` (read, unchanged)
 - kind: content, follows #hues-one-source

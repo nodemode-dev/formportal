@@ -52,7 +52,7 @@
 }
 
 .drop-more > .menu .switch:checked {
-  background: var(--accent-color);
+  background: var(--accent-mark);
   box-shadow: none;
 }
 
