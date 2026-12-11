@@ -7,6 +7,8 @@ use std::sync::Mutex;
 mod app_icon;
 mod migrate;
 mod reveal;
+#[cfg(target_os = "linux")]
+mod system_wayland;
 mod traffic_lights;
 
 use serde::Serialize;
@@ -1021,6 +1023,8 @@ fn main() {
             }
         });
     }
+    #[cfg(target_os = "linux")]
+    system_wayland::use_system_wayland();
     migrate::webview_data();
     formportal_core::graphics::for_self(hub().preferences().map(|p| p.graphics).unwrap_or_default());
     tauri::Builder::default()
