@@ -7,7 +7,7 @@ formcompiler (via formpipe)  ->  dl.formai.tools/catalog/apps.json + apps.json.s
                /                \
    src-tauri (window)          cli (commands, MCP server)
         |                             |
-   frontend (interface)        Claude Code, Codex, Cursor, Antigravity
+   frontend (interface)        Claude Code, Codex, Cursor, Antigravity, Grok
 ```
 
 - **core** has no window and no Tauri. Install unpacks into a staging folder and swaps only after success, keeping the previous version for rollback.

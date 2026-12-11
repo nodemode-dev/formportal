@@ -32,8 +32,47 @@ pub fn assistant_agents() -> Vec<AgentCli> {
     AGENTS.iter().map(|(client, label, program)| AgentCli { client: client.to_string(), label: label.to_string(), path: which(program) }).collect()
 }
 
-pub const AGENTS: &[(&str, &str, &str)] = &[("claude", "Claude Code", "claude"), ("codex", "Codex", "codex"), ("cursor", "Cursor", "cursor-agent"), ("antigravity", "Antigravity", "agy")];
-pub const NONE_FOUND: &str = "FormPortal did not find Claude Code, Codex, Cursor's agent or Antigravity on this computer. It looked on your PATH, in the PATH your shell reports and in the usual install folders.";
+pub const AGENTS: &[(&str, &str, &str)] = &[("claude", "Claude Code", "claude"), ("codex", "Codex", "codex"), ("cursor", "Cursor", "cursor-agent"), ("antigravity", "Antigravity", "agy"), ("grok", "Grok", "grok")];
+pub const NONE_FOUND: &str = "FormPortal did not find Claude Code, Codex, Cursor's agent, Antigravity or Grok on this computer. It looked on your PATH, in the PATH your shell reports and in the usual install folders.";
+
+fn server_entry(server: &Server) -> serde_json::Value {
+    serde_json::json!({ "mcpServers": { "formportal": {
+        "command": server.command.to_string_lossy(),
+        "args": server.args,
+        "env": server.env.iter().map(|(k, v)| (k.clone(), serde_json::Value::String(v.clone()))).collect::<serde_json::Map<String, serde_json::Value>>(),
+    } } })
+}
+
+fn private(path: &Path, text: &str) -> Result<()> {
+    let mut options = fs::OpenOptions::new();
+    options.write(true).create(true).truncate(true);
+    #[cfg(unix)]
+    {
+        use std::os::unix::fs::OpenOptionsExt;
+        options.mode(0o600);
+    }
+    let mut file = options.open(path)?;
+    #[cfg(unix)]
+    {
+        use std::os::unix::fs::PermissionsExt;
+        file.set_permissions(fs::Permissions::from_mode(0o600))?;
+    }
+    std::io::Write::write_all(&mut file, text.as_bytes())?;
+    Ok(())
+}
+
+fn grok_args(prompt: &str, server: &Server, workdir: &Path) -> Result<Vec<String>> {
+    private(&workdir.join(".mcp.json"), &serde_json::to_string_pretty(&server_entry(server)).map_err(|e| CoreError::State(e.to_string()))?)?;
+    let question = workdir.join("grok-question.txt");
+    private(&question, &format!("{GUIDE}\n\n{prompt}"))?;
+    let mut args: Vec<String> = ["--no-auto-update", "--trust", "--output-format", "plain", "--permission-mode", "dontAsk", "--prompt-file"].map(String::from).to_vec();
+    args.push(question.to_string_lossy().into_owned());
+    for tool in &server.tools {
+        args.push("--allow".to_string());
+        args.push(format!("MCPTool(formportal__{tool})"));
+    }
+    Ok(args)
+}
 
 fn antigravity_args(prompt: &str, server: &Server, workdir: &Path) -> Result<Vec<String>> {
     let entry = serde_json::json!({ "mcpServers": { "formportal": {
@@ -97,6 +136,7 @@ pub fn ask_agent(client: &str, prompt: &str, server: &Server, workdir: &Path) ->
         "claude" => claude_args(prompt, server),
         "codex" => codex_args(prompt, server),
         "antigravity" => antigravity_args(prompt, server, workdir)?,
+        "grok" => grok_args(prompt, server, workdir)?,
         _ => cursor_args(prompt, server, workdir)?,
     };
     let mut child = crate::programs::command(&exe)
@@ -137,7 +177,7 @@ pub fn ask_agent(client: &str, prompt: &str, server: &Server, workdir: &Path) ->
         let why = crate::programs::last_line(&errors).unwrap_or("it stopped without saying why").to_string();
         return Err(CoreError::Invalid(format!("{} could not answer: {why}", agent.label)));
     }
-    if client == "antigravity" && text.trim().is_empty() {
+    if (client == "antigravity" || client == "grok") && text.trim().is_empty() {
         return Err(CoreError::Invalid(format!("{} finished without writing an answer to its output; FormPortal has nothing to show", agent.label)));
     }
     Ok(text.trim().to_string())

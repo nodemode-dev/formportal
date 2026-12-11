@@ -280,7 +280,7 @@ export interface StorageView {
 }
 
 export interface AgentClient {
-  client: "claude" | "codex" | "cursor" | "antigravity";
+  client: "claude" | "codex" | "cursor" | "antigravity" | "grok";
   label: string;
   state: "connected" | "not-connected" | "taken" | "no-client";
   note: string | null;
