@@ -44,7 +44,7 @@
     "desktop": "./build_app builds the web client, the server and FormSocial.app (a .dmg on macOS, a .deb and an AppImage on Linux); ./build_app --server-only builds bin/formsocial alone.",
     "agents": "./formsocial agents install adds FormSocial's MCP server to the agent programs it finds, and ./formsocial agents skills [folder] writes the formsocial-harness skills pack into a project. An outside agent can read, and can change things only after you allow it in Settings, Agents.",
     "topics": [
-      {"title": "Ports", "text": "The server listens on 127.0.0.1:8760 (FORMSOCIAL_ADDR); the development client is on 5760 and answers this computer only."},
+      {"title": "Ports", "text": "The server listens on 127.0.0.1:8790 (FORMSOCIAL_ADDR); the development client is on 5760 and answers this computer only."},
       {"title": "Your data", "text": "The database, media, audio, renders and secret.key live in the data folder; back it up as one piece, since secret.key seals every stored token."},
       {"title": "First post", "text": "Turn on Dry run in Settings, Publishing to try an account without posting anything."},
       {"title": "Releases", "text": "FormSocial's desktop builds for macOS and Linux are compiled and released from FormCompiler; the repository holds the source."}

@@ -19,11 +19,11 @@
   "facts": [
     {
       "dt": "Window",
-      "dd": "Vanilla TypeScript and Vite, on port 5240 in development"
+      "dd": "Vanilla TypeScript and Vite, on port 5360 in development"
     },
     {
       "dt": "Engine",
-      "dd": "Python and FastAPI on 127.0.0.1:8240, with 8 tool modules registered at start"
+      "dd": "Python and FastAPI on 127.0.0.1:8360, with 8 tool modules registered at start"
     },
     {
       "dt": "Desktop",
@@ -208,7 +208,7 @@
     "topics": [
       {
         "title": "Run in a browser",
-        "text": "The engine listens on 127.0.0.1:8240 (FORMTOOLS_PORT) and the web UI is at http://127.0.0.1:5240."
+        "text": "The engine listens on 127.0.0.1:8360 (FORMTOOLS_PORT) and the web UI is at http://127.0.0.1:5360."
       },
       {
         "title": "Status",

@@ -185,7 +185,7 @@
       },
       {
         "title": "Client development",
-        "text": "cd web && npm ci && npm run dev serves the client on http://localhost:5176, proxied to a running formnet."
+        "text": "cd web && npm ci && npm run dev serves the client on http://localhost:5186, proxied to a running formnet."
       },
       {
         "title": "Status",
