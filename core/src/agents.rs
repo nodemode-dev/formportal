@@ -935,13 +935,15 @@ fn put(client: Client, name: &str, program: &Path, args: &[String], limits: &str
         Client::Claude => {
             let claude = which("claude").ok_or_else(|| CoreError::Invalid("the claude command is not installed".to_string()))?;
             let _ = crate::programs::command(&claude).args(["mcp", "remove", name, "--scope", "user"]).output();
-            let mut command = crate::programs::command(&claude);
-            command.args(["mcp", "add", "--scope", "user", name]);
+            let mut words: Vec<String> = ["mcp", "add", "--scope", "user", name].map(String::from).to_vec();
             if let Some(root) = &root {
-                command.arg("-e").arg(format!("FORMPORTAL_ROOT={root}"));
+                words.push("-e".to_string());
+                words.push(format!("FORMPORTAL_ROOT={root}"));
             }
-            command.args(["--", &exe]).args(args);
-            let out = command.output()?;
+            words.push("--".to_string());
+            words.push(exe.clone());
+            words.extend(args.iter().cloned());
+            let out = crate::programs::start(&claude, &words).map_err(|refused| CoreError::Invalid(format!("claude mcp add was not started: {refused}")))?.output()?;
             if !out.status.success() {
                 return Err(CoreError::Invalid(format!("claude mcp add failed: {}", crate::programs::last_line(&String::from_utf8_lossy(&out.stderr)).unwrap_or("it stopped without saying why"))));
             }
