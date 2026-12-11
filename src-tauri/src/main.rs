@@ -5,6 +5,8 @@ use formportal_core::{Availability, Catalog, Channel, Install, Platform, Portal,
 use std::sync::Mutex;
 
 mod app_icon;
+#[cfg(target_os = "linux")]
+mod desktop_entry;
 mod migrate;
 mod reveal;
 #[cfg(target_os = "linux")]
@@ -1007,6 +1009,39 @@ fn launch_link(pending: State<'_, Pending>) -> Option<String> {
     pending.0.lock().ok().and_then(|mut slot| slot.take())
 }
 
+#[cfg(target_os = "linux")]
+const DESKTOP: desktop_entry::Spec = desktop_entry::Spec {
+    id: "studio.formai.portal",
+    name: "FormPortal",
+    comment: "One place to install, open and update every FormAI app.",
+    categories: "Utility;PackageManager;",
+};
+
+#[cfg(target_os = "linux")]
+#[tauri::command]
+fn desktop_entry_status(app: AppHandle, state: State<'_, desktop_entry::DesktopEntry>) -> serde_json::Value {
+    serde_json::to_value(desktop_entry::status(&app, &state, &DESKTOP)).unwrap_or_default()
+}
+
+#[cfg(target_os = "linux")]
+#[tauri::command]
+fn desktop_entry_set(app: AppHandle, on: bool) -> Result<serde_json::Value, String> {
+    desktop_entry::set_enabled(&app, &DESKTOP, on).map(|outcome| serde_json::to_value(outcome).unwrap_or_default())
+}
+
+#[cfg(not(target_os = "linux"))]
+#[tauri::command]
+fn desktop_entry_status() -> serde_json::Value {
+    serde_json::json!({ "outcome": "none", "appimage": false, "enabled": false, "path": "" })
+}
+
+#[cfg(not(target_os = "linux"))]
+#[tauri::command]
+fn desktop_entry_set(on: bool) -> Result<serde_json::Value, String> {
+    let _ = on;
+    Ok(serde_json::json!("none"))
+}
+
 fn main() {
     reveal::mark_launch();
     if let Some(code) = app_mcp_from_args() {
@@ -1043,6 +1078,11 @@ fn main() {
         .manage(Pending(Mutex::new(None)))
         .manage(PendingPackage(Mutex::new(package_arg(std::env::args()))))
         .setup(|app| {
+            #[cfg(target_os = "linux")]
+            {
+                app.manage(desktop_entry::DesktopEntry::default());
+                desktop_entry::sync(app.handle(), &DESKTOP);
+            }
             reveal::round_splash(app.handle());
             if let Some(program_dir) = std::env::current_exe().ok().and_then(|exe| exe.parent().map(std::path::Path::to_path_buf)) {
                 let _ = hub().settle_apps_folder(&program_dir);
@@ -1138,7 +1178,9 @@ fn main() {
             file_hash,
             file_download,
             file_download_reveal,
-            traffic_lights::set_window_title, reveal::app_ready, app_icon::set_app_icon
+            traffic_lights::set_window_title, reveal::app_ready, app_icon::set_app_icon,
+            desktop_entry_status,
+            desktop_entry_set
         ])
         .build(tauri::generate_context!())
         .expect("FormPortal could not start")

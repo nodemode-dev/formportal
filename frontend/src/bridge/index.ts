@@ -87,6 +87,8 @@ export interface Bridge {
   connectAgents(product: string, channel: Channel, disconnect: boolean): Promise<AgentClient[]>;
   ownAgents(): Promise<import("../engine/types.ts").OwnAgent[]>;
   connectOwn(client: string, disconnect: boolean): Promise<import("../engine/types.ts").OwnAgent[]>;
+  desktopEntry(): Promise<import("../engine/types.ts").DesktopEntry>;
+  setDesktopEntry(on: boolean): Promise<string>;
   preferences(): Promise<Preferences>;
   setPreferences(prefs: Preferences): Promise<void>;
   agentAccess(): Promise<AgentAccess>;

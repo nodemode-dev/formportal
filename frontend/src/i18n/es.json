@@ -826,7 +826,13 @@
     "Your {name} key is kept in a file only you can read: this computer has no keychain FormPortal can use.": "Tu clave de {name} se guarda en un archivo que solo tú puedes leer: este equipo no tiene un llavero que FormPortal pueda usar.",
     "Your {name} key is kept in this page's memory only; the demo sends it nowhere.": "Tu clave de {name} se guarda solo en la memoria de esta página; la demo no la envía a ningún sitio.",
     "Your {name} key is removed.": "Tu clave de {name} se ha quitado.",
-    "{name} needs your own free API key: add it in Preferences, Keys.": "{name} necesita tu propia clave de API gratuita: añádela en Preferencias, Claves."
+    "{name} needs your own free API key: add it in Preferences, Keys.": "{name} necesita tu propia clave de API gratuita: añádela en Preferencias, Claves.",
+    "Add to the applications menu (AppImage)": "Añadir al menú de aplicaciones (AppImage)",
+    "FormPortal was added to your applications menu. You can remove it now or turn this off at any time in Preferences.": "FormPortal se ha añadido a tu menú de aplicaciones. Puedes quitarlo ahora o desactivarlo cuando quieras en Preferencias.",
+    "FormPortal is in your applications menu.": "FormPortal está en tu menú de aplicaciones.",
+    "FormPortal was taken out of your applications menu. You can add it again in Preferences, General.": "FormPortal se ha quitado de tu menú de aplicaciones. Puedes volver a añadirlo en Preferencias, General.",
+    "FormPortal could not write its applications menu entry.": "FormPortal no pudo escribir su entrada en el menú de aplicaciones.",
+    "The applications menu entry could not be changed: {error}": "No se pudo cambiar la entrada del menú de aplicaciones: {error}"
   },
   "patterns": [
     ["There is no demo called {id}.", "No hay ninguna demo llamada {id}."],

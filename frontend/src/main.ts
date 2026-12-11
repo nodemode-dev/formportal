@@ -37,6 +37,7 @@ import { revealApp } from "./bridge/reveal.ts";
 import { templates } from "./extensions/templates/index.ts";
 import { keys } from "./extensions/keys/index.ts";
 import { places } from "./extensions/places/index.ts";
+import { menuEntry } from "./extensions/menu-entry/index.ts";
 
 const revealLate = window.setTimeout(revealApp, 900);
 
@@ -51,6 +52,7 @@ register(templates);
 register(progress);
 register(keys);
 register(places);
+register(menuEntry);
 activateAll(engine);
 
 interface Target {

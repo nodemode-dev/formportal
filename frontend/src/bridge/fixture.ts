@@ -631,6 +631,14 @@ export const fixtureBridge: Bridge = {
     if (!disconnect && (before === "open" || before === "stale")) ownSeen.set(client, "connected");
     return agentClients.clients.filter((row) => row.id === client).map(ownFor);
   },
+  desktopEntry: async () => {
+    const seen = params.get("menu");
+    return { outcome: seen === "added" ? "added" : "none", appimage: seen !== null, enabled: seen !== "off", path: seen === null ? "" : "/home/you/.local/share/applications/studio.formai.portal.desktop" };
+  },
+  setDesktopEntry: async (on) => {
+    await pause(200);
+    return on ? "added" : "off";
+  },
   githubStatus: async () => ({ configured: githubMode !== "off", account: github.account }),
   githubStart: async (share) => {
     asked("__githubRequests");

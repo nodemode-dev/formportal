@@ -292,6 +292,13 @@ export interface AgentsView {
   clients: AgentClient[];
 }
 
+export interface DesktopEntry {
+  outcome: "none" | "added" | "updated" | "kept" | "off" | "failed";
+  appimage: boolean;
+  enabled: boolean;
+  path: string;
+}
+
 export interface OwnAgent {
   client: string;
   label: string;
