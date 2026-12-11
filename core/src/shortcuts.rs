@@ -26,6 +26,10 @@ fn install_folder(target: &Path) -> Option<PathBuf> {
 
 pub fn place(target: &Option<PathBuf>, product: &str, channel: Channel) {
     let Some(target) = target else { return };
+    if cfg!(target_os = "linux") {
+        crate::menu::place(target, product, channel);
+        return;
+    }
     if !cfg!(target_os = "windows") || target.extension().is_none_or(|e| !e.eq_ignore_ascii_case("exe")) {
         return;
     }
@@ -42,6 +46,10 @@ pub fn place(target: &Option<PathBuf>, product: &str, channel: Channel) {
 }
 
 pub fn remove(product: &str, channel: Channel) {
+    if cfg!(target_os = "linux") {
+        crate::menu::remove(product, channel);
+        return;
+    }
     if !cfg!(target_os = "windows") {
         return;
     }

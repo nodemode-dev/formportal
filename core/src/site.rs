@@ -435,7 +435,7 @@ pub fn forget(root: &Path) {
 }
 
 const SCHEDULE: &str = include_str!("../../catalog/schedule.json");
-const REGISTRY: &str = include_str!("../../catalog/products.json");
+pub(crate) const REGISTRY: &str = include_str!("../../catalog/products.json");
 const ALIAS: [(&str, &str); 3] = [("formportal", "formai"), ("formdeck", "formslide"), ("formskill", "formskills")];
 
 fn fold(text: &str) -> String {
