@@ -39,6 +39,10 @@
   } catch (e) {}
   if ("__TAURI_INTERNALS__" in window && navigator.userAgent.indexOf("Mac") >= 0) d.classList.add("has-overlay-titlebar");
   try {
+    var zoom = Number(localStorage.getItem("formai.uiScale"));
+    if (!("__TAURI_INTERNALS__" in window) && zoom >= 0.5 && zoom <= 2 && zoom !== 1) d.style.setProperty("zoom", String(Math.round(zoom * 100) / 100));
+  } catch (e) {}
+  try {
     var side = Number(localStorage.getItem("formportal.side"));
     if (side >= 180 && side <= 360) d.style.setProperty("--side-w", Math.round(side) + "px");
     if (localStorage.getItem("formportal.rail") === "mini") d.setAttribute("data-rail", "mini");

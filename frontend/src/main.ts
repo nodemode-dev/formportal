@@ -1,3 +1,4 @@
+import { bootScale, scaleChord } from "./ui-scale.ts";
 import { pickBridge } from "./bridge/index.ts";
 import { Engine, versionNewer } from "./engine/index.ts";
 import type { Channel, InstallRecord, NoticeCategory, Preferences, SelfUpdate, SyncReport } from "./engine/types.ts";
@@ -38,6 +39,11 @@ import { templates } from "./extensions/templates/index.ts";
 import { keys } from "./extensions/keys/index.ts";
 import { places } from "./extensions/places/index.ts";
 import { menuEntry } from "./extensions/menu-entry/index.ts";
+
+bootScale();
+document.addEventListener("keydown", (event) => {
+  if (scaleChord(event)) event.preventDefault();
+});
 
 const revealLate = window.setTimeout(revealApp, 900);
 
