@@ -586,6 +586,22 @@
               <p class="fine">Shared with the other Form apps on this computer.</p>
             </section>
             <section class="cv-prefs-group">
+              <h3 class="cv-prefs-label">Interface size</h3>
+              <div class="seg seg-scale" role="group" aria-label="Interface size">
+                <button class="seg-item" type="button" data-scale-set="0.75" aria-pressed="false">75%</button>
+                <button class="seg-item" type="button" data-scale-set="0.9" aria-pressed="false">90%</button>
+                <button class="seg-item" type="button" data-scale-set="1" aria-pressed="true">100%</button>
+                <button class="seg-item" type="button" data-scale-set="1.1" aria-pressed="false">110%</button>
+                <button class="seg-item" type="button" data-scale-set="1.25" aria-pressed="false">125%</button>
+                <button class="seg-item" type="button" data-scale-set="1.5" aria-pressed="false">150%</button>
+              </div>
+              <div class="cv-field">
+                <span>Custom size</span>
+                <span class="cv-field-ctl"><input class="field cv-scale" type="number" min="50" max="200" step="5" value="100" inputmode="numeric" data-scale-custom aria-label="Custom size, in percent" /><span class="fine">%</span></span>
+              </div>
+              <p class="fine">From 50 to 200%. Ctrl or Cmd with + or - changes the size, and with 0 goes back to 100%.</p>
+            </section>
+            <section class="cv-prefs-group">
               <h3 class="cv-prefs-label">Language</h3>
               <div class="seg" role="group" aria-label="Language" data-langs>
                 <button class="seg-item" type="button" data-lang-set="en" aria-pressed="false" lang="en">English</button>

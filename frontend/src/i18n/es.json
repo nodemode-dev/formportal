@@ -832,7 +832,12 @@
     "FormPortal is in your applications menu.": "FormPortal está en tu menú de aplicaciones.",
     "FormPortal was taken out of your applications menu. You can add it again in Preferences, General.": "FormPortal se ha quitado de tu menú de aplicaciones. Puedes volver a añadirlo en Preferencias, General.",
     "FormPortal could not write its applications menu entry.": "FormPortal no pudo escribir su entrada en el menú de aplicaciones.",
-    "The applications menu entry could not be changed: {error}": "No se pudo cambiar la entrada del menú de aplicaciones: {error}"
+    "The applications menu entry could not be changed: {error}": "No se pudo cambiar la entrada del menú de aplicaciones: {error}",
+    "Interface size": "Tamaño de la interfaz",
+    "Custom size": "Tamaño personalizado",
+    "Custom size, in percent": "Tamaño personalizado, en porcentaje",
+    "From 50 to 200%. Ctrl or Cmd with + or - changes the size, and with 0 goes back to 100%.": "De 50 a 200 %. Ctrl o Cmd con + o - cambia el tamaño, y con 0 vuelve al 100 %.",
+    "The interface size could not be changed: {error}": "No se pudo cambiar el tamaño de la interfaz: {error}"
   },
   "patterns": [
     ["There is no demo called {id}.", "No hay ninguna demo llamada {id}."],

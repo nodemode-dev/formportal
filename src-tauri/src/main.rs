@@ -990,6 +990,8 @@ fn sync_login() -> Result<(), String> {
 const SCHEME: &str = "formai://";
 #[cfg(target_os = "macos")]
 const PREFERENCES_ITEM: &str = "preferences";
+#[cfg(target_os = "macos")]
+const ZOOM_ITEMS: [(&str, &str); 3] = [("zoom-in", "in"), ("zoom-out", "out"), ("zoom-reset", "reset")];
 
 struct Pending(Mutex<Option<String>>);
 
@@ -1136,8 +1138,19 @@ fn main() {
                     let settings = tauri::menu::MenuItem::with_id(app.handle(), PREFERENCES_ITEM, "Settings...", true, Some("CmdOrCtrl+,"))?;
                     first.insert_items(&[&tauri::menu::PredefinedMenuItem::separator(app.handle())?, &settings], 1)?;
                 }
+                if let Some(view) = items.iter().filter_map(|item| item.as_submenu()).find(|menu| menu.text().is_ok_and(|text| text == "View")) {
+                    let zoom_in = tauri::menu::MenuItem::with_id(app.handle(), ZOOM_ITEMS[0].0, "Zoom In", true, Some("CmdOrCtrl+="))?;
+                    let zoom_out = tauri::menu::MenuItem::with_id(app.handle(), ZOOM_ITEMS[1].0, "Zoom Out", true, Some("CmdOrCtrl+-"))?;
+                    let actual = tauri::menu::MenuItem::with_id(app.handle(), ZOOM_ITEMS[2].0, "Actual Size", true, Some("CmdOrCtrl+0"))?;
+                    view.prepend_items(&[&zoom_in, &zoom_out, &actual, &tauri::menu::PredefinedMenuItem::separator(app.handle())?])?;
+                }
                 app.set_menu(menu)?;
                 app.on_menu_event(|handle, event| {
+                    if let Some((_, which)) = ZOOM_ITEMS.iter().find(|(id, _)| *id == event.id().0.as_str()) {
+                        if let Some(window) = handle.get_webview_window("main") {
+                            let _ = window.eval(&format!("document.dispatchEvent(new CustomEvent('formportal:zoom', {{ detail: '{which}' }}))"));
+                        }
+                    }
                     if event.id().0.as_str() == PREFERENCES_ITEM {
                         if let Some(window) = handle.get_webview_window("main") {
                             let _ = window.unminimize();

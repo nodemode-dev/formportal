@@ -2727,6 +2727,15 @@ html[data-launch="included"] .nav-item[data-route-to="included"] {
   cursor: pointer;
 }
 
+.cv-scale {
+  inline-size: 88px;
+  font-variant-numeric: tabular-nums;
+}
+
+.seg-scale {
+  flex-wrap: wrap;
+}
+
 .prefs-title {
   margin-block-end: var(--sp-3);
   padding-inline: var(--sp-3);
