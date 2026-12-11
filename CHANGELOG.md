@@ -2,6 +2,28 @@
 
 FormPortal's own release notes. Each Form app publishes its own; FormPortal shows them under Details.
 
+## v0.80.0 · 2026-12-11
+
+### New
+
+- Grok (xAI's Grok Build) is the fifth agent beside Claude Code, Codex, Cursor and Antigravity: Preferences, FormPortal in your agent and every app's AI tools tab connect it (in `~/.grok/config.toml`), Ask your agent can ask it, and `./formportal agents install grok` sets it up.
+- The Form spectrum, the gradient of the FormAI mark, is FormPortal's new default accent for new users: a soft tint on buttons, pressed choices and the active Preferences tab, and the full gradient on small marks such as switches and dots. It is also a choice beside the colour picker (in place of Reset). FormPortal keeps its four looks: Match the system, Dark, Light and AMOLED Black.
+- Interface size in Preferences, Interface: 75, 90, 100, 110, 125 or 150%, or any size from 50 to 200%. Ctrl or Cmd with +, - and 0 change it anywhere, and on macOS the View menu has Zoom In, Zoom Out and Actual Size. The window applies the size before it shows.
+- Linux: the AppImage adds FormPortal to your applications menu, with its icons, the first time it starts, says so once with a Remove button, and Preferences, General can turn it off at any time.
+- Linux: an app FormPortal installs as an AppImage gets its applications-menu entry and icons, kept pointing at the installed version after updates and going back, and taken out when the app is removed.
+- About shows FormPortal's version.
+
+### Changed
+
+- Text on the accent colour is black or white, whichever reads better, so an orange or yellow accent now has black text. A saved accent colour, and your chosen look, stay exactly as they were; only the default for new users changed, and you can switch at any time.
+- The app pages of FormTools, FormRig, FormFabric, FormCraft, FormBlocks, FormAvatar, FormSocial and FormNET give the new ports those apps moved to so that no two Form apps use the same one: FormTools 5360, 5361 and 8360, FormRig 5370 and 8370, FormFabric 5380 and 8380, FormCraft 5400, 5401 and 8400, FormBlocks 5410, 5411 and 8410, FormAvatar 8420, FormSocial 8790, and FormNET's development client 5186. FormPortal's own ports do not change.
+
+### Fixed
+
+- Linux AppImage no longer crashes at start on Wayland desktops; it uses the system's Wayland libraries when present; FORMPORTAL_BUNDLED_WAYLAND=1 keeps the AppImage's own copies; deb, rpm and Flatpak are not affected.
+- Windows: Ask your agent no longer puts your question on the command line where the command interpreter could change or act on it. Claude Code and Codex read it on standard input and Grok from a private file, Claude Code's settings come from private files, an agent installed with npm starts as its node script, and any other .cmd starts only with words the command interpreter passes unchanged.
+- Ask your agent's "Asking" and "It could not answer" lines are translated in Spanish, and so is the sentence on each app's AI tools tab.
+
 ## v0.79.1 · 2026-12-10
 
 ### Changed
