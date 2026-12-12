@@ -2,6 +2,12 @@
 
 FormPortal's own release notes. Each Form app publishes its own; FormPortal shows them under Details.
 
+## v0.80.1 · 2026-12-11
+
+### Fixed
+
+- FormPortal's own catalogue page said it serves 39 MCP tools, one fewer than the server has listed since 0.64.0. It now names no number, so it cannot fall behind again: `./formportal mcp` lists every tool in `tools/list`, and the README's count is written from it by `./formportal agents sync`.
+
 ## v0.80.0 · 2026-12-11
 
 ### New
