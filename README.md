@@ -26,8 +26,8 @@
 <br>
 
 <p align="center">
-  <img src="docs/images/formportal-hero.png" alt="The FormPortal Apps list: two apps marked installed with their versions and Open buttons, the other Form apps listed with their icons" width="100%">
-  <br><sub>The app library: every Form app with its icon, what it replaces, its install state and one action.</sub>
+  <img src="docs/images/formportal-hero.png" alt="The FormPortal Updates page: installed Form apps in rows with their installed version and size, install progress bars, Update to buttons with What changed, Open buttons and Update all at the top" width="100%">
+  <br><sub>Updates: every installed Form app with its version and size, what has a newer one and what changed, updated one by one or all at once.</sub>
 </p>
 
 <p align="center">
@@ -52,27 +52,27 @@
 <table>
   <tr>
     <td width="50%" valign="top">
-      <img src="docs/images/formportal-home.png" alt="FormPortal Home with two installed apps as cards and the Form family grouped below" width="100%">
+      <img src="docs/images/formportal-home.png" alt="FormPortal Home: the Form family grid with Install every released app, and below it Your apps as cards, each installed with its version and an Open button" width="100%">
       <br><sub>Home shows the apps you have first, then the family.</sub>
       <h3>Home built around your apps</h3>
       Open an installed app in one click and see at a glance whether everything is up to date.
     </td>
     <td width="50%" valign="top">
-      <img src="docs/images/formportal-files.png" alt="The Files page listing four Form projects with their apps, sizes, version counts and Open, Versions and Public link buttons" width="100%">
-      <br><sub>Projects from the folders you choose, opened in the right app.</sub>
-      <h3>Your files, with history</h3>
-      FormPortal lists your Form projects and, while open, keeps a version each time you save, up to 20 to go back to.
+      <img src="docs/images/formportal-hero.png" alt="The Updates page: installed Form apps in rows with their installed version and size, install progress bars, Update to buttons with What changed, Open buttons and Update all at the top" width="100%">
+      <br><sub>Every installed app with its version, what has a newer one and what changed.</sub>
+      <h3>Updates in one place</h3>
+      See what you have, what has a newer version and what changed in it, then update one app or all of them. Automatic updates run while FormPortal is open, and every update keeps the version it replaced.
     </td>
   </tr>
   <tr>
     <td width="50%" valign="top">
-      <img src="docs/images/formportal-fonts.webp" alt="The Fonts page with open-licensed font families and Install family buttons" width="100%">
+      <img src="docs/images/formportal-fonts.webp" alt="The Fonts page: the font library with Inter and Manrope installed and Remove buttons, and DM Sans, Space Grotesk, Fraunces and the other open families each shown in its own typeface with Install family" width="100%">
       <br><sub>Open-licensed fonts, installed for you alone.</sub>
       <h3>Fonts without an account</h3>
       Twelve open families ship inside FormPortal, each shown in its own typeface; the formai.tools store adds more, and Fontsource and Google Fonts (with your own key) add their whole catalogues. Your own TTF and OTF files install the same way, with no administrator.
     </td>
     <td width="50%" valign="top">
-      <img src="docs/images/formportal-stock.webp" alt="The Stock and templates page with openly licensed images and Form app templates" width="100%">
+      <img src="docs/images/formportal-stock.webp" alt="The Stock and templates page: public-domain photographs and a FormCut colour template included with FormPortal, two of them saved in the Library with their credit lines" width="100%">
       <br><sub>Stock and templates, each saved with its credit line.</sub>
       <h3>Stock and templates</h3>
       Public-domain photographs and Form app templates ship inside FormPortal, and the formai.tools store adds more. Search Pexels, Pixabay, Openverse, Freesound and ccMixter for images, video and audio, and get the templates and demos of every public Form app from nodemode-dev/formai-templates. Each saves with its credit line, and a template opens in its app in one step.
