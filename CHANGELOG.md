@@ -2,6 +2,16 @@
 
 FormPortal's own release notes. Each Form app publishes its own; FormPortal shows them under Details.
 
+## v0.81.0 · 2026-12-13
+
+### Changed
+
+- Update all offers to update FormPortal first when a newer FormPortal exists, because FormPortal installs and updates every app and each version brings its own fixes to that.
+  - **Install:** FormPortal updates itself, restarts and then updates the apps.
+  - **Dismiss:** the apps update with the FormPortal you have, and it doesn't ask again for that version until FormPortal restarts.
+  - **Download page instead:** where FormPortal can only open its download page, it opens the page and updates the apps.
+- Automatic updates are unchanged.
+
 ## v0.80.2 · 2026-12-13
 
 ### Fixed
