@@ -128,6 +128,7 @@ engine.command("catalog.load", () =>
     const act = self?.available ? { label: selfLabel(self), command: "self.install" } : undefined;
     if (engine.state.prefs.notices && parts.length) engine.setNotice(parts.join("\n"), "info", "updates", act);
     if (failed.length) engine.setNotice(failed.join("\n"), "fault", "updates");
+    if (takeResume()) void engine.dispatch("app.updateAll", { resumed: true });
   }),
 );
 
@@ -267,11 +268,59 @@ engine.command("web.fetch", (arg) =>
 );
 
 let updatingAll = false;
+let selfDismissed = "";
+const RESUME_ALL = "formportal.updateAll.afterRestart";
 
-engine.command("app.updateAll", async () => {
+function markResume(on: boolean): void {
+  try {
+    if (on) localStorage.setItem(RESUME_ALL, String(Date.now()));
+    else localStorage.removeItem(RESUME_ALL);
+  } catch {
+    return;
+  }
+}
+
+function takeResume(): boolean {
+  try {
+    const at = Number(localStorage.getItem(RESUME_ALL)) || 0;
+    localStorage.removeItem(RESUME_ALL);
+    return at > 0 && Date.now() - at < 30 * 60 * 1000;
+  } catch {
+    return false;
+  }
+}
+
+const askSelfFirst = (s: SelfUpdate): Promise<boolean> =>
+  new Promise((resolve) => {
+    const dialog = document.querySelector<HTMLDialogElement>("[data-selffirst]");
+    const what = document.querySelector<HTMLElement>("[data-selffirst-what]");
+    const go = document.querySelector<HTMLButtonElement>("[data-selffirst-go]");
+    const skip = document.querySelector<HTMLButtonElement>("[data-selffirst-skip]");
+    if (!dialog || !what || !go || !skip) return resolve(false);
+    let first = false;
+    what.textContent = t("FormPortal {version} is available. You have {current}.", { version: s.available ?? "", current: s.current });
+    go.textContent = selfLabel(s);
+    go.onclick = () => {
+      first = true;
+      dialog.close();
+    };
+    skip.onclick = () => dialog.close();
+    dialog.addEventListener("close", () => resolve(first), { once: true });
+    dialog.showModal();
+  });
+
+engine.command("app.updateAll", async (arg) => {
   if (updatingAll) return;
   updatingAll = true;
   try {
+    const self = (arg as { resumed?: boolean } | undefined)?.resumed ? null : await bridge.selfUpdateCheck().catch(() => null);
+    if (self?.available && self.action !== "none" && self.available !== selfDismissed) {
+      if (await askSelfFirst(self)) {
+        markResume(self.action === "install");
+        await engine.dispatch("self.install");
+        markResume(false);
+      } else selfDismissed = self.available;
+    }
     for (const record of Array.from(engine.installs.values())) {
       const view = engine.view(record.product, record.channel);
       if (engine.progress.has(engine.key(record.product, record.channel))) continue;
