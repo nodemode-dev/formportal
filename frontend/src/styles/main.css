@@ -328,18 +328,30 @@ details[open] > .icon-btn {
   inset-block-start: calc(100% + var(--sp-2));
   inset-inline-end: 0;
   z-index: var(--z-popover);
-  display: grid;
+  display: flex;
+  flex-direction: column;
   inline-size: min(24rem, 80vw);
   max-block-size: 60vh;
-  overflow: auto;
+  overflow: hidden;
   border-radius: var(--radius-m);
   background: var(--float);
   box-shadow: 0 0 0 1px var(--edge), var(--shadow-tile);
 }
 
+.bell-head,
+.bell-cats,
+.bell-empty {
+  flex-shrink: 0;
+}
+
+.bell-list {
+  flex: 1 1 auto;
+  min-block-size: 0;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+}
+
 .bell-head {
-  position: sticky;
-  inset-block-start: 0;
   display: flex;
   align-items: center;
   justify-content: space-between;

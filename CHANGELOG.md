@@ -2,6 +2,12 @@
 
 FormPortal's own release notes. Each Form app publishes its own; FormPortal shows them under Details.
 
+## v0.80.2 · 2026-12-13
+
+### Fixed
+
+- A long updates notice in Notifications no longer covers the heading or hides the kinds. The whole panel used to scroll, so the kinds (All, Updates, Installs and the rest) scrolled out of view, and each row's old version and arrow showed over "Notifications". Now only the list scrolls, under a heading and kinds that stay in place.
+
 ## v0.80.1 · 2026-12-11
 
 ### Fixed
