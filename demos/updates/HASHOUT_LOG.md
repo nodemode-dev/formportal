@@ -2,7 +2,14 @@
 
 Living log for demo 2. Source files stay comment-free; what they would have said lives here.
 
-Built against: v0.76.1 · 2026-12-05, for v0.76.2; not rebuilt for v0.77.0, v0.78.0, v0.78.1, v0.79.0, v0.79.1, v0.80.0, v0.80.1, v0.80.2 or v0.81.0, whose release commits moved only the Preferences line, to 0.77.0, 0.78.0, 0.78.1, 0.79.0, 0.79.1, 0.80.0, 0.80.1, 0.80.2 and then 0.81.0 (../../frontend/HASHOUT_LOG.md#apps-folder, #places-graphics-flatpak, #grok, #form-spectrum, #ui-scale-settings, #desktop-entry, #about-version; ../../core/HASHOUT_LOG.md#deb-unpack)
+Built against: v0.81.0 · 2026-12-14, for v0.82.0 (#rebuild-0-82-0); before that v0.76.1, not rebuilt for v0.77.0 to v0.81.0, whose release commits moved only the Preferences line (../../frontend/HASHOUT_LOG.md#apps-folder, #places-graphics-flatpak, #grok, #form-spectrum, #ui-scale-settings, #desktop-entry, #about-version; ../../core/HASHOUT_LOG.md#deb-unpack)
+
+## Rebuilt for v0.82.0 {#rebuild-0-82-0}
+- refers-to: demos/updates/index.html, demos/updates/assets/portal.js, demos/updates/assets/style.css, demos/updates/prepaint.js, demos/updates/apps/formavatar*.webp, formdepth*.webp, formsocial*.webp, formlingo*.webp
+- kind: change
+- logged: v0.82.0 · 2026-12-14 EST
+
+Rebuilt with the command in README.md, after its type check, for FormLingo and the Finale of 13 December with FormMark in FormSplat's place (../../demo/HASHOUT_LOG.md#rebuild-0-82-0). The build copies the icons of the four apps added since 0.76 in, no script names FormSplat any more, and the page now carries the 0.80 and 0.81 interface. It opens from file:// in Chromium with no console error.
 
 ## Rebuilt for v0.76.0 {#rebuild-0-76-0}
 - refers-to: demos/updates/index.html, demos/updates/assets/portal.js, demos/updates/assets/style.css, demos/updates/apps/formblocks*.webp, formchem*.webp, formshot*.webp

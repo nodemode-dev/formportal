@@ -2,6 +2,17 @@
 
 FormPortal's own release notes. Each Form app publishes its own; FormPortal shows them under Details.
 
+## v0.82.0 · 2026-12-14
+
+### Added
+
+- FormLingo is in the family: local first language learning and translation, instead of Duolingo and Google Translate, with its page, icons and yellow green colour, under Tools. It opens in the Finale of 13 December at 11:59 PM Eastern.
+
+### Changed
+
+- The Finale names FormMark, the icon and font design studio, in FormSplat's place. FormSplat is scrapped.
+- The three browser demos are rebuilt, so they show FormLingo, the new Finale and the current interface.
+
 ## v0.81.0 · 2026-12-13
 
 ### Changed

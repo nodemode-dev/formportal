@@ -1,0 +1,151 @@
+{
+  "id": "formlingo",
+  "name": "FormLingo",
+  "version": "0.12.1",
+  "repo": "https://github.com/nodemode-dev/formlingo",
+  "kind": "language learning and translation",
+  "title": "lessons, review, speaking and an offline translator",
+  "summary": "Local first language learning and translator from the FormAI family of apps: short lessons, review timed to your memory, speaking and a tutor, and an offline translator for text, files, voice and pictures, all on your own computer.",
+  "lede": "FormLingo is two things in one window. Learn: a course path of short, varied lessons, review timed to your memory, stories, speaking and a conversation partner that runs on your computer, with no lives, no energy and no paywall. Translate: text, documents, voice, conversations and pictures, offline, with small open translation models and a local Gemma model for the hard cases. Nothing is sent anywhere unless you join formai.quest.",
+  "replaces": "Duolingo and Google Translate",
+  "project": "",
+  "runs_on": "macOS 14 or newer, Windows and Linux",
+  "checks": [
+    "Teaches Spanish in six units and starts French, German, Italian, Portuguese and Japanese, with lessons that mix choosing, typing, building sentences, matching, listening and speaking.",
+    "Brings every word back for review just before you would forget it, scheduled with FSRS, and keeps your streak, daily goal and three quests a day.",
+    "Translates text, .txt, .md, .docx and .pdf files, recordings and pictures offline, with OPUS-MT or M2M100, Whisper for speech and Gemma 4 E2B to read pictures.",
+    "Sends nothing anywhere on its own: no account and no telemetry; each model shows its licence before it downloads and is checked against a pinned fingerprint."
+  ],
+  "facts": [
+    {"dt": "Courses", "dd": "Six courses written for FormLingo, and lesson packs you make from your own texts, recordings and pictures"},
+    {"dt": "Models", "dd": "OPUS-MT and M2M100 on CTranslate2, Whisper, Kokoro voices, a meaning matcher and Gemma 4 E2B through llama.cpp, all optional"},
+    {"dt": "Engine", "dd": "Python and FastAPI on this computer only; every change needs the window's key"},
+    {"dt": "Window", "dd": "Vanilla TypeScript and Vite with no UI framework, in a Tauri 2 desktop shell"}
+  ],
+  "chapters": [
+    {"id": "lesson", "kicker": "Learn", "title": "A course path, one short lesson at a time", "text": "Learn puts the course path on the left, the lesson in the middle and today's progress on the right: your goal, streak, words due and three quests. A lesson mixes kinds of exercise and says straight away whether you were right.", "shot": "lesson"},
+    {"id": "translate", "kicker": "Translate", "title": "Offline translation that keeps your paragraphs", "text": "Pick two languages, type or drop a file, and the translation appears beside the original with its paragraphs kept. Word cards show other meanings, Explain asks the local tutor why, and History and the Phrasebook keep what is worth keeping.", "shot": "translate"},
+    {"id": "words", "kicker": "Words", "title": "Every word, and when it comes back", "text": "Words lists everything you have learned with its meaning, a memory bar and when it comes back for review. Decks follow each course and your phrasebook, and Review takes you through what is due.", "shot": "words"},
+    {"id": "models", "kicker": "Models", "title": "Open models, downloaded only when you want them", "text": "Models lists every open model FormLingo can run, for translation, speech, voices, meaning, the tutor and pictures. Each one shows its size and licence before it downloads, and every file is checked against a pinned SHA-256.", "shot": "models"}
+  ],
+  "features": [
+    {"id": "learn", "icon": "book", "title": "Learn", "text": "Short lessons on a course path, with no lives and no paywall.", "bullets": ["Spanish in six units, and starters in five more languages", "Choosing, typing, building, matching, listening and speaking", "A daily goal, a streak you can pause and three quests a day"], "shot": "lesson"},
+    {"id": "review", "icon": "updates", "title": "Review", "text": "Words come back just before you would forget them.", "bullets": ["Scheduled with FSRS-6", "A deck per course and one for the phrasebook", "Mistakes kept so you can practise them"], "shot": "words"},
+    {"id": "translate", "icon": "globe", "title": "Translate offline", "text": "Text, files, voice and pictures, on this computer.", "bullets": ["OPUS-MT for one pair, M2M100 for any of a hundred languages", ".txt, .md, .docx and .pdf, with paragraphs kept", "A searchable history and a phrasebook you can export"], "shot": "translate"},
+    {"id": "talk", "icon": "captions", "title": "Hear and speak", "text": "Speaking, a conversation view and a tutor that stays in the scene.", "bullets": ["Whisper writes down what is said, on this computer", "A role-play tutor with Gemma 4 E2B, or in Ollama", "Your computer's own voices, or Kokoro"], "shot": ""},
+    {"id": "make", "icon": "layers", "title": "Make your own", "text": "Turn your own material into lessons.", "bullets": ["A text, document, subtitles, web page, voice memo or photo", "Correct the meanings before the pack goes on your path", "Share packs as .flpack files"], "shot": ""},
+    {"id": "agents", "icon": "formai", "title": "Agent-ready", "text": "One command catalogue drives the palette, a command line and an MCP server.", "bullets": ["Claude Code, Codex, Cursor, Antigravity and Grok in the agent dock", "Install buttons for a program that is missing", "Two skill packs for driving and developing FormLingo"], "shot": ""}
+  ],
+  "parity": {"against": "", "summary": ""},
+  "docs": {
+    "requirements": [
+      "Python 3.12",
+      "Node 22.12",
+      "Rust through rustup, only for the desktop app"
+    ],
+    "install": "git clone https://github.com/nodemode-dev/formlingo.git\ncd formlingo\n./formlingo_oc_install\nWindows: formlingo_oc_install.bat",
+    "run": "./formlingo\nWindows: formlingo.bat",
+    "desktop": "./formlingo install-desktop, then ./formlingo desktop dev runs the desktop app and ./build_app builds it.",
+    "agents": "./formlingo mcp serves the command catalogue as MCP tools over stdio, and ./formlingo agents install registers FormLingo with Claude Code, Codex, Cursor, Antigravity and Grok.",
+    "topics": [
+      {
+        "title": "Ports",
+        "text": "The window serves on localhost:5430 and the engine on 127.0.0.1:8430, both for this computer only; ./formlingo serve has the engine serve the built window."
+      },
+      {
+        "title": "Models",
+        "text": "./formlingo install-models installs the runtimes; the models themselves download from Models in the app, each after its licence is shown."
+      },
+      {
+        "title": "formai.quest",
+        "text": "Only if you join: rate, choose or correct translations of real texts people asked for, as practice. The results go into an open, credited corpus."
+      },
+      {
+        "title": "Releases",
+        "text": "All FormLingo builds are compiled and released from FormCompiler; the repository holds the source."
+      }
+    ]
+  },
+  "releases": [
+    {
+      "version": "0.12.1",
+      "date": "2026-12-14",
+      "items": [
+        "FormLingo is released",
+        "A lesson's Continue button no longer disappears on FORM-DARK"
+      ]
+    },
+    {
+      "version": "0.12.0",
+      "date": "2026-12-14",
+      "items": [
+        "Grok in the agent dock, Install buttons, interface size and 26 themes with FORM-DARK",
+        "The AppImage on Wayland and in the applications menu, and safe starts on Windows"
+      ]
+    }
+  ],
+  "shots_wanted": [
+    {
+      "key": "lesson",
+      "what": "A lesson with the path and today's progress",
+      "how": "Do a few Spanish lessons, open the next one from Learn and answer the first exercise."
+    },
+    {
+      "key": "translate",
+      "what": "Translate with a translation and the history",
+      "how": "Download OPUS-MT Spanish to English from Models and translate a Spanish text in Translate."
+    },
+    {
+      "key": "words",
+      "what": "Words after a few lessons",
+      "how": "Switch to Words."
+    },
+    {
+      "key": "models",
+      "what": "Models with one model installed",
+      "how": "Switch to Models."
+    }
+  ],
+  "sources": [
+    "README.md",
+    "CHANGELOG.md",
+    "apps/formlingo.json",
+    "src-tauri/tauri.conf.json",
+    "LICENSE"
+  ],
+  "captures": {
+    "lesson": {
+      "file": "/media/formlingo/ui-lesson-1.webp",
+      "light": "/media/formlingo/ui-lesson-light-1.webp",
+      "width": 2400,
+      "height": 1500,
+      "alt": "A Spanish lesson in FormLingo: the course path with five lessons done on the left, the word a la derecha answered as to the right with Nice! below it, and today's progress, streak and quests on the right",
+      "size": ""
+    },
+    "translate": {
+      "file": "/media/formlingo/ui-translate-1.webp",
+      "light": "/media/formlingo/ui-translate-light-1.webp",
+      "width": 2400,
+      "height": 1500,
+      "alt": "Translate with a two-paragraph Spanish text about a Saturday market on the left, its English translation by OPUS-MT on the right and the translation history beside it",
+      "size": ""
+    },
+    "words": {
+      "file": "/media/formlingo/ui-words-1.webp",
+      "light": "/media/formlingo/ui-words-light-1.webp",
+      "width": 2400,
+      "height": 1500,
+      "alt": "Words with thirty Spanish words learned, each with its meaning, a memory bar and when it comes back, beside the All words and Spanish decks",
+      "size": ""
+    },
+    "models": {
+      "file": "/media/formlingo/ui-models-1.webp",
+      "light": "/media/formlingo/ui-models-light-1.webp",
+      "width": 2400,
+      "height": 1500,
+      "alt": "Models listing the open translation models with their size and licence, OPUS-MT Spanish to English installed and ready, and Download buttons for the rest",
+      "size": ""
+    }
+  },
+  "credit": "The screenshots show FormLingo 0.12.1 running from its production build, after five lessons of its own Spanish course, with three Spanish texts written for them translated offline by OPUS-MT Spanish to English (Apache-2.0, University of Helsinki)."
+}
