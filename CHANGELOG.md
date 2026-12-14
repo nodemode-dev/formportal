@@ -2,6 +2,17 @@
 
 FormPortal's own release notes. Each Form app publishes its own; FormPortal shows them under Details.
 
+## v0.83.0 · 2026-12-14
+
+### Added
+
+- FormAnything is in the family: the app studio that makes, checks and submits a new Form app, with its page and icons. It is the sealed app of the Finale of 13 December, so its tile opens once it is live.
+
+### Changed
+
+- An app's colour may be the Form spectrum, FormPortal's own accent, and FormAnything's is: its name and its progress bars are drawn in the gradient. Every other app looks as before.
+- The three browser demos are rebuilt for FormAnything.
+
 ## v0.82.0 · 2026-12-14
 
 ### Added
