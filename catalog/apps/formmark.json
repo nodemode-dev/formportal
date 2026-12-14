@@ -1,0 +1,152 @@
+{
+  "id": "formmark",
+  "name": "FormMark",
+  "version": "0.14.0",
+  "repo": "https://github.com/nodemode-dev/formmark",
+  "kind": "icon and font studio",
+  "title": "icons, icon fonts and OpenType fonts on one grid",
+  "summary": "Local first icon and font studio from the FormAI family of apps: draw icons and glyphs on one grid, keep every icon in a searchable library, and build icon sets, icon fonts and OpenType fonts, all on your own computer.",
+  "lede": "In FormMark an icon is a glyph and a glyph is an icon: both are drawn on the same grid with the same tools, kept in the same library and built into the same kinds of files, from a single SVG or PNG to an icon font or a variable OpenType font. Projects are .fmark folders that hold UFO 3 masters and a designspace, open formats other font tools read too. Nothing is sent anywhere.",
+  "replaces": "IconJar, Glyphs and FontLab",
+  "project": ".fmark",
+  "runs_on": "macOS 14 or newer, Windows and Linux",
+  "checks": [
+    "Draws icons on their keyline grids and glyphs on their metrics lines with one canvas: pen, curvature and shape tools, smooth and G2 points, path operations with curves kept, and components that follow their parts.",
+    "Keeps 38,971 open icons from ten sets beside your own folders, icon fonts, sprites and projects, searchable as you type, with tags, smart sets and the licence of every icon.",
+    "Builds OTF, TTF, variable fonts, WOFF2 and icon fonts with stable code points through ufo2ft, and exports icons to SVG, PNG, PDF, ICO, ICNS, Xcode, Android and the web.",
+    "Opens and imports UFO, designspace, Glyphs files and OTF, TTF, WOFF and WOFF2 fonts, and saves .fmark projects of UFO 3 masters and a designspace."
+  ],
+  "facts": [
+    {"dt": "Projects", "dd": ".fmark folders of UFO 3 masters and a designspace; imports from UFO, designspace, Glyphs files and font files"},
+    {"dt": "Fonts", "dd": "Built with ufo2ft and fontTools, shaped in the preview with HarfBuzz, hinted with otfautohint or ttfautohint"},
+    {"dt": "Engine", "dd": "Python and FastAPI on this computer only; every change needs the window's key"},
+    {"dt": "Window", "dd": "Vanilla TypeScript and Vite with no UI framework, in a Tauri 2 desktop shell"}
+  ],
+  "chapters": [
+    {"id": "icon", "kicker": "Draw", "title": "Icons and glyphs on one canvas", "text": "Double-click an icon or a glyph and it opens on the canvas, on its keyline grid or between its metrics lines. A live stroke icon is edited as its centre lines, with the width, caps and joins in the inspector, and the same tools draw the letters of a font.", "shot": "icon"},
+    {"id": "library", "kicker": "Library", "title": "Every icon you own, found as you type", "text": "The Icon Library holds 38,971 open icons from ten sets, beside your own folders, icon fonts, sprites and projects. Search by name or tag, filter by style, category and licence, and drag an icon out as SVG, JSX or PNG or place a copy in the open set.", "shot": "library"},
+    {"id": "font", "kicker": "Fonts", "title": "Fonts with masters, axes and real files", "text": "The font view lists every glyph with filters by name, category, script and master. Font Info keeps the OS/2 and hhea metrics in step, character sets add the missing glyphs, and Build Font writes OTF, TTF, variable fonts and WOFF2.", "shot": "font"},
+    {"id": "kerning", "kicker": "Kerning", "title": "Kerning in real words", "text": "Type words in any of twelve languages, click between two glyphs and kern by keys, dragging or typing. Groups, exceptions and locks, a pairs table for tens of thousands of pairs, and feature code that compiles as you type.", "shot": "kerning"}
+  ],
+  "features": [
+    {"id": "draw", "icon": "mark", "title": "One canvas", "text": "Icons and glyphs drawn with the same tools.", "bullets": ["Pen, curvature, rectangle, ellipse, polygon and star tools", "Smooth, tangent and G2 points, snapping and a knife", "Remove overlap, union, offset and outline stroke with curves kept"], "shot": "icon"},
+    {"id": "icons", "icon": "grid", "title": "Icon sets", "text": "A shared grid, padding and stroke style for the whole set.", "bullets": ["Live stroke icons edited as centre lines", "Previews at 12 to 64 pixels and on the pixel grid", "SVG import, bitmap tracing and a consistency check"], "shot": ""},
+    {"id": "library", "icon": "search", "title": "Library", "text": "Every icon you own, with its licence beside it.", "bullets": ["38,971 open icons from ten sets built in", "Your own folders, icon fonts, sprites and projects", "Tags, stars, smart sets and daily backups"], "shot": "library"},
+    {"id": "fonts", "icon": "book", "title": "Fonts", "text": "From the first glyph to a variable font.", "bullets": ["Font Info, character sets, spacing and metrics keys", "Masters, axes and named instances", "A text preview shaped by HarfBuzz, right to left included"], "shot": "font"},
+    {"id": "build", "icon": "export", "title": "Build and export", "text": "Real font files and icons in every format you need.", "bullets": ["OTF, TTF, variable TTF and CFF2, WOFF and WOFF2", "Icon fonts with stable code points, CSS and a cheatsheet", "SVG, PNG, PDF, ICO, ICNS, Xcode, Android and web components"], "shot": ""},
+    {"id": "agents", "icon": "formai", "title": "Agent-ready", "text": "One command catalogue drives the window, a command line and an MCP server.", "bullets": ["Claude Code, Codex, Cursor, Antigravity and Grok in the agent dock", "Batches of up to 500 commands as one undo step", "Your approval before every file an agent writes"], "shot": ""}
+  ],
+  "parity": {"against": "", "summary": ""},
+  "docs": {
+    "requirements": [
+      "Python 3.12",
+      "Node 22.12",
+      "Rust through rustup, only for the desktop app"
+    ],
+    "install": "git clone https://github.com/nodemode-dev/formmark.git\ncd formmark\n./formmark_oc_install\nWindows: formmark_oc_install.bat",
+    "run": "./formmark\nWindows: formmark.bat",
+    "desktop": "./formmark install-desktop, then ./formmark desktop dev runs the desktop app and ./build_app builds it.",
+    "agents": "./formmark mcp serves the command catalogue as MCP tools over stdio, and ./formmark agents install registers FormMark with Claude Code, Codex, Cursor, Antigravity and Grok.",
+    "topics": [
+      {
+        "title": "Ports",
+        "text": "The window serves on localhost:5440 and the engine on 127.0.0.1:8440, both for this computer only; ./formmark serve has the engine serve the built window."
+      },
+      {
+        "title": "Projects",
+        "text": "A .fmark project is a folder of UFO 3 masters and a designspace, so the fonts it holds open in other font tools too."
+      },
+      {
+        "title": "Demos",
+        "text": "Three demo projects open from Home as unsaved copies: an icon set, Demo Sans on a weight axis and Demo Duo."
+      },
+      {
+        "title": "Releases",
+        "text": "All FormMark builds are compiled and released from FormCompiler; the repository holds the source."
+      }
+    ]
+  },
+  "releases": [
+    {
+      "version": "0.14.0",
+      "date": "2026-12-14",
+      "items": [
+        "FormMark is released",
+        "The family's window, with a sidebar of pages and Preferences",
+        "Grok in the agent dock, and safe starts on Windows"
+      ]
+    },
+    {
+      "version": "0.13.0",
+      "date": "2026-12-14",
+      "items": [
+        "Demo projects on the start screen and a browser demo page",
+        "A security policy for the window and checked third-party notices"
+      ]
+    }
+  ],
+  "shots_wanted": [
+    {
+      "key": "icon",
+      "what": "An icon on the canvas",
+      "how": "Open the demo icon set from Home, double-click bell and press Fit."
+    },
+    {
+      "key": "library",
+      "what": "The Icon Library searching",
+      "how": "Open Icon Library and search for arrow."
+    },
+    {
+      "key": "font",
+      "what": "A font in the font view",
+      "how": "Open Demo Sans from Home."
+    },
+    {
+      "key": "kerning",
+      "what": "Kerning in real words",
+      "how": "Open Kerning and type HOOF Moon Fork mark."
+    }
+  ],
+  "sources": [
+    "README.md",
+    "CHANGELOG.md",
+    "apps/formmark.json",
+    "src-tauri/tauri.conf.json",
+    "LICENSE"
+  ],
+  "captures": {
+    "icon": {
+      "file": "/media/formmark/ui-icon-1.webp",
+      "light": "/media/formmark/ui-icon-light-1.webp",
+      "width": 2400,
+      "height": 1500,
+      "alt": "The bell icon of FormMark's demo icon set on the canvas: a live stroke drawn as gold centre lines on the keyline grid, the tool rail at the left and the icon's width, ligature word and stroke settings in the inspector at the right",
+      "size": ""
+    },
+    "library": {
+      "file": "/media/formmark/ui-library-1.webp",
+      "light": "/media/formmark/ui-library-light-1.webp",
+      "width": 2400,
+      "height": 1500,
+      "alt": "The Icon Library searching for arrow, with 4,595 icons found across the ten open sets listed at the left and the selected icon's tags and actions at the right",
+      "size": ""
+    },
+    "font": {
+      "file": "/media/formmark/ui-font-1.webp",
+      "light": "/media/formmark/ui-font-light-1.webp",
+      "width": 2400,
+      "height": 1500,
+      "alt": "Demo Sans in the font view: twelve glyphs from .notdef and space to H, O, F, M and lowercase letters, with filters by name, category, script and master",
+      "size": ""
+    },
+    "kerning": {
+      "file": "/media/formmark/ui-kerning-1.webp",
+      "light": "/media/formmark/ui-kerning-light-1.webp",
+      "width": 2400,
+      "height": 1500,
+      "alt": "Kerning with the words HOOF Moon Fork mark set large in Demo Sans, ready to click between two glyphs and kern them",
+      "size": ""
+    }
+  },
+  "credit": "The screenshots show FormMark 0.14.0 running from source on a scratch data folder, with its own demo icon set and Demo Sans, drawn in FormMark, and in the library icons from the open sets it carries, each under its own licence (Solar icons by 480 Design, CC BY 4.0)."
+}
