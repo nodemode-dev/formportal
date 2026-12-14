@@ -87,6 +87,8 @@ const CATEGORY: Record<string, string> = {
   formdam: "tools", formtools: "tools", formtray: "tools", formbench: "tools",
 };
 const CATEGORY_FALLBACK = "tools";
+const SPECTRUM = "spectrum";
+const SPECTRUM_HUE = "#8366fe";
 const ALIAS: Record<string, string> = { formportal: "formai", formdeck: "formslide", formskill: "formskills" };
 const ICON_FILE: Record<string, string> = { formai: "formportal", formslide: "formdeck" };
 const UPSTREAM: Record<string, string> = Object.fromEntries(Object.entries(ALIAS).map(([theirs, ours]) => [ours, theirs]));
@@ -131,7 +133,8 @@ export function buildPortal(root: string, catalog: string, design: string): Buil
   const hueRules = Object.entries(hues)
     .filter(([id]) => id !== "formai")
     .map(([id, hex]) => {
-      if (!/^[a-z0-9.-]+$/.test(id) || !/^#[0-9a-fA-F]{6}$/.test(hex)) throw new Error(`design/app-hues.json: ${id} ${hex} is not an id and a #rrggbb hue`);
+      if (!/^[a-z0-9.-]+$/.test(id) || !(/^#[0-9a-fA-F]{6}$/.test(hex) || hex === SPECTRUM)) throw new Error(`design/app-hues.json: ${id} ${hex} is not an id and a #rrggbb hue or ${SPECTRUM}`);
+      if (hex === SPECTRUM) return `[data-product="${id}"], [data-hue="${id}"] { --hue: color-mix(in oklab, ${SPECTRUM_HUE} calc(100% - var(--hue-depth)), #000); --hue-fill: var(--form-spectrum); }`;
       return `[data-product="${id}"], [data-hue="${id}"] { --hue: color-mix(in oklab, ${hex} calc(100% - var(--hue-depth)), #000); }`;
     });
   const has = (dir: string, id: string) => existsSync(resolve(root, "public", dir, `${id}.webp`));
