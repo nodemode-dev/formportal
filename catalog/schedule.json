@@ -13,7 +13,7 @@
     { "label": "Group 8", "at": "2026-12-01T17:00:00Z", "apps": ["formrec", "formledger", "formcite"] },
     { "label": "Group 9", "at": "2026-12-05T17:00:00Z", "apps": ["formblocks", "formchem", "formshot"] },
     { "label": "Group 10", "at": "2026-12-10T04:59:00Z", "apps": ["formavatar", "formdepth", "formsocial"] },
-    { "label": "Finale, named", "at": "2026-12-14T04:59:00Z", "apps": [], "names": ["FormSplat", "FormLingo"] },
+    { "label": "Finale, named", "at": "2026-12-14T04:59:00Z", "apps": ["formlingo"], "names": ["FormMark"] },
     { "label": "Finale", "at": "2026-12-14T04:59:00Z", "apps": [], "sealed": true },
     { "label": "Group 11", "at": "2026-12-18T04:59:00Z", "apps": ["formbench"], "names": ["FormField.io"] }
   ],

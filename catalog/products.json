@@ -680,6 +680,23 @@
         "macos": "macOS 12",
         "linux": "glibc 2.35"
       }
+    },
+    {
+      "id": "formlingo",
+      "name": "FormLingo",
+      "alt_of": "Duolingo and Google Translate",
+      "note": "Lessons, review, speaking and an offline translator",
+      "group": "other",
+      "status": "available",
+      "kind": "language",
+      "summary": "Local first language learning and translator: lessons, review, speaking and an offline translator, no account.",
+      "identifier": "ai.nodemode.formlingo",
+      "repository": "https://github.com/nodemode-dev/formlingo",
+      "licence": "Apache-2.0",
+      "minimum_os": {
+        "macos": "macOS 14",
+        "linux": "glibc 2.35"
+      }
     }
   ]
 }
