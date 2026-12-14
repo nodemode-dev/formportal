@@ -2,6 +2,12 @@
 
 FormPortal's own release notes. Each Form app publishes its own; FormPortal shows them under Details.
 
+## v0.84.1 · 2026-12-14
+
+### Fixed
+
+- Buffering... no longer shows a "Dec 13" card with one sealed "?" tile after FormAnything came out. FormAnything is in the Finale beside FormLingo and FormMark, and the sealed card is gone, in the window, the command line and the three browser demos.
+
 ## v0.84.0 · 2026-12-14
 
 ### Added
