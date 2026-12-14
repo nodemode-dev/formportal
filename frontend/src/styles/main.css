@@ -799,7 +799,7 @@ html[data-launch="included"] .nav-item[data-route-to="included"] {
   display: none;
   inline-size: calc(var(--p, 0) * 100%);
   block-size: 2px;
-  background: var(--hue);
+  background: var(--hue-fill, var(--hue));
   transition: inline-size var(--dur) linear;
 }
 

@@ -404,7 +404,7 @@ html:not([data-installed]) .nav-title-mine {
   display: block;
   inline-size: calc(var(--p, 0) * 100%);
   block-size: 100%;
-  background: var(--hue);
+  background: var(--hue-fill, var(--hue));
 }
 
 .side-app[data-install="busy"] .side-bar {
@@ -794,6 +794,14 @@ html[data-rail="mini"] .side-app[data-install="busy"] .nav-item::after {
 
 :root[data-theme="light"] .nm-s {
   color: color-mix(in oklab, var(--hue) 68%, #26241d);
+}
+
+[data-hue="formanything"] .nm-s,
+[data-product="formanything"] .nm-s {
+  background: var(--hue-fill);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
 }
 
 /* actions: one state at a time */

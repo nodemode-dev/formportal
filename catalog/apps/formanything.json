@@ -1,0 +1,152 @@
+{
+  "id": "formanything",
+  "name": "FormAnything",
+  "version": "0.11.0",
+  "repo": "https://github.com/nodemode-dev/formanything",
+  "kind": "app studio",
+  "title": "make, check and submit a new Form app",
+  "summary": "The app studio of the FormAI family of apps: start a Form app from a working template, specify it clean room, check it against the Form App Contract, build it with its own launcher and submit it to the family.",
+  "lede": "You do not need to know how to build software. Say what you want to make, in your own words; an agent asks what matters and writes it down as a brief you read and settle. FormAnything then writes a working app from the family's template, one that boots and already looks and works like the other Form apps, hands each stage to the agent with a text it writes from your brief, checks the app against the Form App Contract clause by clause, builds it and prepares its submission. Nothing changes your files without asking you first.",
+  "replaces": "",
+  "project": "",
+  "runs_on": "macOS 14 or newer, Windows and Linux",
+  "checks": [
+    "Makes a new app from the family's template in one step: it boots, opens with the family's menus, sidebar, Home and 26 themes, has its own hue and ports, and passes its contract check from the first run.",
+    "Checks an app against the Form App Contract, every clause the tool can read, and lists the clauses left to an owner, each with what to change.",
+    "Builds an app with its own launcher, step by step, and says what is missing before a step can start.",
+    "Hands each stage to Claude Code, Codex, Cursor, Antigravity or Grok in its agent dock, and asks you before any step that changes your disk or runs a program."
+  ],
+  "facts": [
+    {"dt": "Template", "dd": "FormStarter: an engine, a window and a list of notes in the family's shell, renamed to your app by the kit's new"},
+    {"dt": "Contract", "dd": "The Form App Contract, version 1, with its checker, schemas and the template's fixes for apps made before them"},
+    {"dt": "Engine", "dd": "Python and FastAPI on this computer only; the window's key never leaves the window, and outside agents have their own"},
+    {"dt": "Window", "dd": "Vanilla TypeScript and Vite with no UI framework, in a Tauri 2 desktop shell"}
+  ],
+  "chapters": [
+    {"id": "home", "kicker": "Home", "title": "From an idea to a Form app", "text": "Home offers the three ways in: start from an idea with an agent, make an app with New, or open a folder you already have. Recent projects are cards, your ideas in progress are listed, and the family's apps are tiles with their own icons.", "shot": "home"},
+    {"id": "project", "kicker": "Overview", "title": "Every app gets a workspace of its own", "text": "An open app has its steps along the top (Overview, Brief, Family, Spec, Check and Build), a guide line that says what is next with one button that hands it to the agent, the app's files and their reader, and its facts: id, ports, licence, kind and icon.", "shot": "project"},
+    {"id": "check", "kicker": "Check", "title": "The contract, clause by clause", "text": "Check runs the kit's checker on the app and lists what it found by severity, explains the chosen clause, where it was found and what to change, and keeps the last result. An app made with New passes from its first run, with the clauses an owner reviews listed for later.", "shot": "check"},
+    {"id": "build", "kicker": "Build", "title": "Built with the app's own launcher", "text": "Build runs the app's launcher one step at a time, the way the family's compiler will: the doctor, the install, the desktop toolchain, the window build, the frozen engine and the desktop build, each with its log, and says what a step still needs before it can start.", "shot": "build"}
+  ],
+  "features": [
+    {"id": "idea", "icon": "book", "title": "Start from an idea", "text": "An agent helps you settle what to make, one question at a time.", "bullets": ["A brief you read, change and settle", "Items proposed by the agent, accepted or dropped by you", "New fills itself from the settled brief"], "shot": "home"},
+    {"id": "new", "icon": "layers", "title": "A working app in one step", "text": "The family's template, renamed to your app, that looks like a Form app from its first boot.", "bullets": ["The menus, sidebar, Home and Preferences of every Form app", "26 themes with FORM-DARK, its own hue and interface size", "A hue, ports and a kind no family app has"], "shot": "project"},
+    {"id": "check", "icon": "updates", "title": "Check the contract", "text": "Every clause the tool can read, with what to change.", "bullets": ["MUST and SHOULD findings by severity", "The clauses an owner reviews, listed", "Fixes for apps made before the latest template"], "shot": "check"},
+    {"id": "build", "icon": "download", "title": "Build and submit", "text": "The app's own launcher, step by step, then its submission folder.", "bullets": ["The steps the family's compiler runs", "A submission checked as the registry will check it", "The commands to push it; FormAnything never pushes for you"], "shot": "build"},
+    {"id": "spec", "icon": "globe", "title": "Clean room", "text": "A functional spec written from public sources only.", "bullets": ["Sources listed beside each section", "What the family's apps may lend, by licence", "No other vendor's name in the app"], "shot": ""},
+    {"id": "agents", "icon": "formai", "title": "Agent-ready", "text": "Every step is also a tool an agent can call.", "bullets": ["Claude Code, Codex, Cursor, Antigravity and Grok in the agent dock", "Install buttons for a program that is missing", "Three skill packs, and a question before any change"], "shot": ""}
+  ],
+  "parity": {"against": "", "summary": ""},
+  "docs": {
+    "requirements": [
+      "Python 3.12",
+      "Node 22.12",
+      "Rust through rustup, only for the desktop app"
+    ],
+    "install": "git clone https://github.com/nodemode-dev/formanything.git\ncd formanything\n./formanything_oc_install\nWindows: formanything_oc_install.bat",
+    "run": "./formanything\nWindows: formanything.bat",
+    "desktop": "./formanything install-desktop, then ./formanything desktop dev runs the desktop app and ./build_app builds it.",
+    "agents": "./formanything mcp serves FormAnything's tools over stdio, and ./formanything agents install registers FormAnything with Claude Code, Codex, Cursor, Antigravity and Grok.",
+    "topics": [
+      {
+        "title": "Ports",
+        "text": "The window serves on localhost:6269 and the engine on 127.0.0.1:8269, both for this computer only. An app made with New gets the first free block from 6300 and 8300."
+      },
+      {
+        "title": "The kit",
+        "text": "The contract, its checker and the template are in kit/ and work on their own with Python: python3 -I kit/tools/formapp.py validate checks any app, and new makes one."
+      },
+      {
+        "title": "Submitting",
+        "text": "Submit prepares the app's folder for formanything-registry, checks it as the registry will and prints the commands; the owners review every app."
+      },
+      {
+        "title": "Releases",
+        "text": "All FormAnything builds are compiled and released from FormCompiler; the repository holds the source."
+      }
+    ]
+  },
+  "releases": [
+    {
+      "version": "0.11.0",
+      "date": "2026-12-14",
+      "items": [
+        "FormAnything is released",
+        "Apps made with New look and work like the family's from their first boot",
+        "Grok and Install buttons in the agent dock, 26 themes with the Form spectrum, interface size",
+        "The window's key stays in the window, and outside agents get their own"
+      ]
+    },
+    {
+      "version": "0.10.0",
+      "date": "2026-12-04",
+      "items": [
+        "The window takes the family's look and layout"
+      ]
+    }
+  ],
+  "shots_wanted": [
+    {
+      "key": "home",
+      "what": "Home with a recent project",
+      "how": "Make FormDemo with New, then go to Home."
+    },
+    {
+      "key": "project",
+      "what": "A made app's Overview with its README open",
+      "how": "Open FormDemo and choose README.md in Files."
+    },
+    {
+      "key": "check",
+      "what": "Check after a passing run",
+      "how": "Run the check on FormDemo."
+    },
+    {
+      "key": "build",
+      "what": "Build with the launcher's steps",
+      "how": "Switch to Build."
+    }
+  ],
+  "sources": [
+    "README.md",
+    "CHANGELOG.md",
+    "apps/formanything.json",
+    "src-tauri/tauri.conf.json",
+    "LICENSE"
+  ],
+  "captures": {
+    "home": {
+      "file": "/media/formanything/ui-home-1.webp",
+      "light": "/media/formanything/ui-home-light-1.webp",
+      "width": 2400,
+      "height": 1500,
+      "alt": "FormAnything's Home: Good morning, the Make a Form app card with Start from an Idea, New App and Open Folder and the family's icons, FormDemo under Recent and no idea in progress",
+      "size": ""
+    },
+    "project": {
+      "file": "/media/formanything/ui-project-1.webp",
+      "light": "/media/formanything/ui-project-light-1.webp",
+      "width": 2400,
+      "height": 1500,
+      "alt": "FormDemo's Overview: the steps along the top with Overview done, the guide line naming the specification as next, the app's files with README.md open in the reader, and its facts: ports 6310 and 8310, Apache-2.0 and the kind charts",
+      "size": ""
+    },
+    "check": {
+      "file": "/media/formanything/ui-check-1.webp",
+      "light": "/media/formanything/ui-check-light-1.webp",
+      "width": 2400,
+      "height": 1500,
+      "alt": "Check on FormDemo after a run that passes: 0 MUST failed, 0 SHOULD not held and 27 clauses for review of 92 checked, the first clause for review explained in the middle",
+      "size": ""
+    },
+    "build": {
+      "file": "/media/formanything/ui-build-1.webp",
+      "light": "/media/formanything/ui-build-light-1.webp",
+      "width": 2400,
+      "height": 1500,
+      "alt": "Build on FormDemo: the launcher's steps from Doctor to Run on the left, the contract passing, and Doctor chosen in the middle with its command and clause",
+      "size": ""
+    }
+  },
+  "credit": "The screenshots show FormAnything 0.11.0 running from source on a scratch data folder, with FormDemo, an app made by its New from the family's template and checked against the Form App Contract."
+}
