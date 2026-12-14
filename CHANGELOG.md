@@ -2,6 +2,16 @@
 
 FormPortal's own release notes. Each Form app publishes its own; FormPortal shows them under Details.
 
+## v0.84.0 · 2026-12-14
+
+### Added
+
+- FormMark is in the family: the icon and font studio, with its page and icons, in Design. It is in the Finale of 13 December beside FormLingo, so its tile shows FormMark until it is live and opens then.
+
+### Changed
+
+- The three browser demos are rebuilt for FormMark.
+
 ## v0.83.0 · 2026-12-14
 
 ### Added
