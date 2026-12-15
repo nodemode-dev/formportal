@@ -796,14 +796,72 @@ pub(crate) fn search(dir: &Path, depth: u32) -> Option<PathBuf> {
     dirs.into_iter().find_map(|d| search(&d, depth - 1))
 }
 
+fn recorded_by_portal(base: &Path, version: &str, product: &str, channel: Channel) -> bool {
+    fs::read_to_string(files_record_path(base, version))
+        .ok()
+        .and_then(|text| serde_json::from_str::<FilesRecord>(&text).ok())
+        .is_some_and(|record| record.format == FILES_FORMAT && record.product == product && record.channel == channel_name(channel) && record.version == version)
+}
+
+fn kept_versions(base: &Path, product: &str, channel: Channel) -> Vec<PathBuf> {
+    let Ok(entries) = fs::read_dir(base) else { return Vec::new() };
+    let mut found: Vec<(String, PathBuf)> = entries
+        .flatten()
+        .map(|e| e.path())
+        .filter(|p| p.is_dir())
+        .filter_map(|p| p.file_name().map(|n| n.to_string_lossy().into_owned()).map(|n| (n, p)))
+        .filter(|(version, _)| crate::plain_name(version) && !version.ends_with(".tmp") && recorded_by_portal(base, version, product, channel))
+        .collect();
+    found.sort_by(|(a, _), (b, _)| if crate::version_newer(a, b) { std::cmp::Ordering::Less } else if crate::version_newer(b, a) { std::cmp::Ordering::Greater } else { a.cmp(b) });
+    found.into_iter().map(|(_, p)| p).collect()
+}
+
 impl Portal {
+    pub fn install_folders(&self, product: &str, channel: Channel) -> Vec<PathBuf> {
+        let root = self.root();
+        let recorded = crate::formportal_paths::install_path_in(root, product, channel);
+        let version = recorded.as_ref().and_then(|p| p.file_name().map(|n| n.to_string_lossy().into_owned()));
+        let base = crate::formportal_paths::channel_folder_in(root, product, channel);
+        let mut out: Vec<PathBuf> = Vec::new();
+        let mut add = |path: PathBuf| {
+            if path.is_dir() && !out.contains(&path) {
+                out.push(path);
+            }
+        };
+        if let Some(path) = recorded.clone() {
+            add(path);
+        }
+        if let Some(version) = &version {
+            add(base.join(version));
+        }
+        if recorded.is_none() {
+            for found in kept_versions(&base, product, channel) {
+                add(found);
+            }
+        }
+        out
+    }
+
     fn app_file(&self, product: &str, channel: Channel) -> Result<Option<(PathBuf, AppFile, PathBuf)>> {
-        let state = self.state()?;
-        let Some(install) = state.get(product, channel) else { return Ok(None) };
-        let Some(file) = search(&install.current.path, 4) else { return Ok(None) };
-        let text = fs::read_to_string(&file)?;
-        let app = parse_app(&file, &text)?;
-        Ok(Some((file, app, install.current.path.clone())))
+        for folder in self.install_folders(product, channel) {
+            let Some(file) = search(&folder, 4) else { continue };
+            let text = fs::read_to_string(&file)?;
+            let app = parse_app(&file, &text)?;
+            return Ok(Some((file, app, folder)));
+        }
+        Ok(None)
+    }
+
+    fn no_server(&self, product: &str, channel: Channel) -> CoreError {
+        let label = format!("{product} ({})", channel_name(channel));
+        let looked = crate::formportal_paths::channel_folder_in(self.root(), product, channel);
+        match self.app_file(product, channel) {
+            Ok(Some((file, app, _))) if mcp_available(&app) => CoreError::Invalid(format!("{label} says it has an MCP server, but its {} names no program to start (agents.mcp has no command or binary); an update of the app adds it", file.display())),
+            Ok(Some((file, _, _))) => CoreError::Invalid(format!("{label} has no MCP server: its {} declares none", file.display())),
+            Ok(None) if self.install_folders(product, channel).is_empty() => CoreError::Invalid(format!("{label} is not installed: FormPortal's record has no install of it, and {} holds none", looked.display())),
+            Ok(None) => CoreError::Invalid(format!("{label} has no MCP server: its install has no {APP_FILE}")),
+            Err(e) => e,
+        }
     }
 
     pub fn agent_manifest(&self, product: &str, channel: Channel) -> Result<Option<AppManifest>> {
@@ -839,7 +897,7 @@ impl Portal {
     }
 
     pub fn run_app_mcp(&self, product: &str, channel: Channel) -> Result<i32> {
-        let surface = self.agent_surface(product, channel)?.ok_or_else(|| CoreError::Invalid(format!("{product} ({}) has no MCP server, or is not installed", channel_name(channel))))?;
+        let surface = self.agent_surface(product, channel)?.ok_or_else(|| self.no_server(product, channel))?;
         let mut command = Command::new(&surface.command);
         crate::launch::outside(&mut command);
         command.args(&surface.args).stdin(Stdio::inherit()).stdout(Stdio::inherit()).stderr(Stdio::inherit());
@@ -857,7 +915,7 @@ impl Portal {
 
     pub fn connect_agents(&self, product: &str, channel: Channel, clients: &[Client], launcher: &Launcher, connect: bool) -> Result<Vec<ClientState>> {
         if connect && self.agent_surface(product, channel)?.is_none() {
-            return Err(CoreError::Invalid(format!("{product} ({}) ships no MCP server FormPortal can find, or is not installed", channel_name(channel))));
+            return Err(self.no_server(product, channel));
         }
         let name = server_name(product, channel);
         let args = launcher.args(product, channel);
