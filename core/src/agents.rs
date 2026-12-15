@@ -898,6 +898,11 @@ impl Portal {
 
     fn no_server(&self, product: &str, channel: Channel) -> CoreError {
         let label = format!("{product} ({})", channel_name(channel));
+        if let Some(why) = crate::formportal_paths::preferences_error_in(self.root()) {
+            if self.install_folders(product, channel).is_empty() {
+                return CoreError::Invalid(format!("{label} was not found where FormPortal's record says, and {why}; fix or remove that file"));
+            }
+        }
         let looked = crate::formportal_paths::channel_folder_in(self.root(), product, channel);
         match self.app_file(product, channel) {
             Ok(Some((file, app, _))) if mcp_available(&app) => CoreError::Invalid(format!("{label} says it has an MCP server, but its {} names no program to start (agents.mcp has no command or binary); an update of the app adds it", file.display())),

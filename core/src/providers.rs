@@ -37,19 +37,25 @@ pub fn preset(id: &str) -> Option<&'static Preset> {
 
 #[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
 pub struct Provider {
+    #[serde(default)]
     pub id: String,
+    #[serde(default)]
     pub kind: String,
+    #[serde(default)]
     pub name: String,
+    #[serde(default)]
     pub base_url: String,
     #[serde(default)]
     pub model: String,
+    #[serde(default)]
     pub key_ref: String,
 }
 
 #[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
 pub struct Providers {
-    pub active: String,
     #[serde(default)]
+    pub active: String,
+    #[serde(default, deserialize_with = "crate::prefs::lenient_list")]
     pub list: Vec<Provider>,
 }
 

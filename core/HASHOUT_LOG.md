@@ -20,6 +20,15 @@ Keys go through the same store as the stock keys (`keys::put`, `fetch`, `forget`
 
 Contract C3's entries for FormPortal's Ask your agent: Claude Code, Codex, OpenCode, Grok Build, Cursor and Antigravity as programs; Ollama when `ollama` is on the PATH or its address answers; and the chosen provider. Grok's label is "Grok Build" everywhere (the client table, `Client::label`, the assistant list); Grok Bot never appears. OpenCode is asked with `opencode run` in FormPortal's assistant folder, with an `opencode.json` there that adds FormPortal's reading server as a local MCP server and turns off writing, editing, shell and web tools; the file is removed after the answer. Each agent not found carries its install line (`hint`) from `INSTALL_LINES`, which gains OpenCode's and Ollama's.
 
+## after v0.84.1 · a bad provider setting never resets the apps folder; an unreadable preferences file is reported {#prefs-lenient}
+- refers-to: src/prefs.rs :: `lenient` (new), `lenient_list` (new), `Preferences::providers`, `Preferences::assistant` · src/providers.rs :: `Provider`, `Providers` (every field defaulted) · src/formportal_paths.rs :: `preferences_error_in` (new), `apps_folder_checked_in` (new), `apps_folder` (now a `Result`) · src/agents.rs :: `no_server` · follows #providers, #formportal-paths
+- kind: fix (review of the sprint)
+- logged: after v0.84.1 · 2026-12-15 EST
+
+`Preferences::load` parses the whole file, so a `providers` or `assistant` value of the wrong shape would have failed it, and every caller that falls back to the defaults would then have used `[root]/apps` instead of the person's apps folder. Every field of `Provider` and `Providers` now has a default, and `providers` and `assistant` go through `lenient`: a value that does not fit becomes the default, and in `list` only the entries that do not fit are dropped (`lenient_list`). Checked by hand: `"providers": "oops"` with an `apps_folder` set keeps the folder and gives the default providers.
+
+A `preferences.json` that exists but is not valid JSON is a different case: the apps folder chosen there cannot be known. `apps_folder(product)` (the contract's public function) now returns that as an error instead of answering `[root]/apps`, through `apps_folder_checked_in`; `preferences_error_in` names the file and the parse error. `app-mcp` puts that sentence in its answer when it finds nothing where the record says. FormPortal's own `Portal::apps_dir` keeps its behaviour, because its window already reports an unreadable preferences file when it loads Preferences.
+
 ## after v0.84.1 · Claude Code's entry is never lost on a failed rewrite; no entry points at a temporary copy on macOS {#own-repoint-safe}
 - refers-to: src/agents.rs :: `put` (the Claude branch), `claude_entry` (new), `claude_add` (new), `temporary_place` (new), `repoint_own` · follows #own-repoint
 - kind: fix (review of the sprint)

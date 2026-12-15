@@ -52,12 +52,30 @@ pub struct Preferences {
     pub location_asked: bool,
     #[serde(default)]
     pub graphics: Graphics,
-    #[serde(default)]
+    #[serde(default, deserialize_with = "lenient")]
     pub providers: Providers,
-    #[serde(default)]
+    #[serde(default, deserialize_with = "lenient")]
     pub assistant: Assistant,
     #[serde(default)]
     pub desktop_titlebar: bool,
+}
+
+pub(crate) fn lenient<'de, D, T>(from: D) -> std::result::Result<T, D::Error>
+where
+    D: serde::Deserializer<'de>,
+    T: serde::de::DeserializeOwned + Default,
+{
+    let value = serde_json::Value::deserialize(from)?;
+    Ok(serde_json::from_value(value).unwrap_or_default())
+}
+
+pub(crate) fn lenient_list<'de, D, T>(from: D) -> std::result::Result<Vec<T>, D::Error>
+where
+    D: serde::Deserializer<'de>,
+    T: serde::de::DeserializeOwned,
+{
+    let value = serde_json::Value::deserialize(from)?;
+    Ok(value.as_array().map(|items| items.iter().filter_map(|item| serde_json::from_value(item.clone()).ok()).collect()).unwrap_or_default())
 }
 
 pub const LANGUAGES: [&str; 2] = ["en", "es"];
