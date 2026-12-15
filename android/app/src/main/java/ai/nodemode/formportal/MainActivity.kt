@@ -315,7 +315,7 @@ class MainActivity : AppCompatActivity() {
     private fun termuxAgents(): JSONArray {
         val lock = Object()
         var state: Termux.State? = null
-        runOnUiThread { Termux.probe(this) { s -> synchronized(lock) { state = s; lock.notifyAll() } } }
+        Termux.probe(this) { s -> synchronized(lock) { state = s; lock.notifyAll() } }
         synchronized(lock) { while (state == null) lock.wait() }
         val seen = state!!
         val out = JSONArray()
