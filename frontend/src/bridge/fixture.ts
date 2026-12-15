@@ -172,7 +172,7 @@ const OWN_PROGRAM = "/Applications/FormPortal.app/Contents/MacOS/FormPortal";
 const ownSeen = new Map<string, string>((new URLSearchParams(window.location.search).get("own") ?? "").split(",").filter(Boolean).map((pair) => pair.split(":") as [string, string]));
 const ownFor = (row: { id: string; label: string; programs: string[] }): OwnAgent => {
   const seen = ownSeen.get(row.id) ?? "open";
-  const base = { client: row.id, label: row.label, program: seen === "none" ? null : `/usr/local/bin/${row.programs[0]}`, config: null, command: null, current: false, note: null };
+  const base = { client: row.id, label: row.label, program: seen === "none" ? null : `/usr/local/bin/${row.programs[0]}`, config: null, command: null, current: false, note: null, fixed: null };
   if (seen === "none") return { ...base, state: "no-client", note: `FormPortal did not find ${row.label} on this computer. It looked for ${row.programs.join(" and ")} on your PATH, in the PATH your shell reports and in the usual install folders.` };
   if (seen === "taken") return { ...base, state: "taken", command: "npx", note: "another server named formportal is set up; left alone" };
   if (seen === "stale") return { ...base, state: "connected", command: "/home/you/formportal/formportal", note: `its entry starts /home/you/formportal/formportal, not this FormPortal (${OWN_PROGRAM}); connecting again changes it` };
@@ -622,7 +622,12 @@ export const fixtureBridge: Bridge = {
   },
   ownAgents: async () => {
     await pause(Number(new URLSearchParams(window.location.search).get("ownwait") ?? 0));
-    return agentClients.clients.map(ownFor);
+    return agentClients.clients.map((row) => {
+      if (ownSeen.get(row.id) !== "stale") return ownFor(row);
+      ownSeen.set(row.id, "connected");
+      const old = "/home/you/.local/bin/formportal";
+      return { ...ownFor(row), fixed: old, note: `FormPortal changed this entry: it started ${old}, another copy of FormPortal, and now starts this one (${OWN_PROGRAM})` };
+    });
   },
   connectOwn: async (client, disconnect) => {
     await pause(300);

@@ -308,6 +308,7 @@ export interface OwnAgent {
   command: string | null;
   current: boolean;
   note: string | null;
+  fixed: string | null;
 }
 
 export interface GithubAccount {

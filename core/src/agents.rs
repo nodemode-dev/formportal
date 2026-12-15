@@ -424,6 +424,7 @@ pub struct OwnState {
     pub command: Option<String>,
     pub current: bool,
     pub note: Option<String>,
+    pub fixed: Option<String>,
 }
 
 struct Held {
@@ -728,11 +729,39 @@ pub fn own_state(client: Client, launcher: &Launcher) -> OwnState {
         (None, Some(_)) => (Link::NotConnected, None),
     };
     let note = with_older(only_older(client), note);
-    OwnState { client, label, state, program, config, command: held.and_then(|h| h.command), current, note }
+    OwnState { client, label, state, program, config, command: held.and_then(|h| h.command), current, note, fixed: None }
 }
 
 pub fn own_clients(launcher: &Launcher) -> Vec<OwnState> {
     client_rows().into_iter().map(|(client, _)| own_state(client, launcher)).collect()
+}
+
+fn starts_another_copy(state: &OwnState, launcher: &Launcher) -> bool {
+    state.state == Link::Connected && state.program.is_some() && !state.current && state.command.as_deref().is_some_and(|c| !c.is_empty() && Path::new(c) != launcher.program)
+}
+
+pub fn repoint_own(launcher: &Launcher) -> Vec<OwnState> {
+    let args = vec![OWN_ARG.to_string()];
+    let here = launcher.program.display().to_string();
+    client_rows()
+        .into_iter()
+        .map(|(client, _)| {
+            let before = own_state(client, launcher);
+            if !starts_another_copy(&before, launcher) {
+                return before;
+            }
+            let old = before.command.clone().unwrap_or_default();
+            match put(client, OWN_SERVER, &launcher.program, &args, OWN_LIMITS) {
+                Ok(()) => {
+                    let mut after = own_state(client, launcher);
+                    after.note = Some(format!("FormPortal changed this entry: it started {old}, another copy of FormPortal, and now starts this one ({here})"));
+                    after.fixed = Some(old);
+                    after
+                }
+                Err(e) => OwnState { note: Some(format!("its entry starts {old}, another copy of FormPortal; FormPortal could not change it to this one ({e})")), ..before },
+            }
+        })
+        .collect()
 }
 
 pub fn connect_own(clients: &[Client], launcher: &Launcher, connect: bool) -> Result<Vec<OwnState>> {

@@ -439,7 +439,8 @@ async fn connect_agents(product: String, channel: Channel, disconnect: bool) -> 
 async fn own_agents() -> Result<serde_json::Value, String> {
     tauri::async_runtime::spawn_blocking(move || {
         let launcher = formportal_core::agents::Launcher::installed().map_err(text)?;
-        Ok(serde_json::json!({ "clients": formportal_core::agents::own_clients(&launcher) }))
+        let clients = if cfg!(debug_assertions) { formportal_core::agents::own_clients(&launcher) } else { formportal_core::agents::repoint_own(&launcher) };
+        Ok(serde_json::json!({ "clients": clients }))
     })
     .await
     .map_err(text)?
