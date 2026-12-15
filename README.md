@@ -146,7 +146,7 @@ On Linux and Windows FormPortal draws one titlebar: its icon and menus (File, Ed
 
 ## Your own language model
 
-FormPortal's assistant answers in Ask your agent with a language model you choose, and only reads: your apps, installs, updates, disk use, fonts, stock, extensions and tutorials. It is off until you turn it on in Preferences, Keys, Language model. Pick OpenCode, OpenCode Go, Anthropic, OpenAI, xAI, Google, OpenRouter, Ollama or LM Studio, or add your own OpenAI-compatible provider with its address, key and model; List models fills in what the provider offers. Keys stay in the system keychain (or the user-only file where there is none) and go only to the provider you chose. Ask your agent also lists Claude Code, Codex, OpenCode, Grok Build, Cursor and Antigravity when they are installed, Ollama when it runs, and under Not found the line that installs each of the others.
+FormPortal's assistant answers in Ask your agent with a language model you choose, and only reads: your apps, installs, updates, disk use, fonts, stock, extensions and tutorials. It is off until you turn it on in Preferences, Keys, Language model. Pick OpenCode, OpenCode Go, Anthropic, OpenAI, xAI, Google, OpenRouter, Ollama or LM Studio, or add your own OpenAI-compatible provider with its address, key and model; List models fills in what the provider offers. Keys stay in the system keychain (or the user-only file where there is none) and go only to the provider you chose. Ask your agent also lists Claude Code, Codex, OpenCode, Grok Build, Cursor, Antigravity and Ollama when they are installed (Ollama also when its server answers), and under Not found the line that installs each of the others.
 
 ## Demo
 

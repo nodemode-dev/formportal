@@ -878,12 +878,10 @@ engine.command("assistant.agents", () =>
   guard(async () => {
     const [agents, models, ollama] = await Promise.all([bridge.assistantAgents(), bridge.modelProviders().catch(() => null), bridge.ollamaFound().catch(() => false)]);
     const extra = [];
-    if (models?.assistant.enabled) {
-      const active = models.providers.list.find((p) => p.id === models.providers.active);
-      if (ollama && active?.id !== "ollama") extra.push({ client: "ollama", label: "Ollama", path: "ollama", hint: null });
-      if (active) extra.push({ client: "providers", label: active.name, path: active.base_url, hint: null });
-    }
-    engine.emit("assistant", { agents: [...agents, ...extra] });
+    const active = models?.providers.list.find((p) => p.id === models.providers.active);
+    if (models?.assistant.enabled && active && active.id !== "ollama") extra.push({ client: "providers", label: active.name, path: active.base_url, hint: null });
+    const listed = agents.map((a) => (a.client === "ollama" && ollama && !a.path ? { ...a, path: "ollama", hint: null } : a));
+    engine.emit("assistant", { agents: [...listed, ...extra] });
   }, "agents"),
 );
 

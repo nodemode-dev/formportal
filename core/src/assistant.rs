@@ -39,6 +39,11 @@ pub fn assistant_agents() -> Vec<AgentCli> {
             let hint = path.is_none().then(|| crate::programs::install_line(client, os).map(|line| format!("Install it with: {line}"))).flatten();
             AgentCli { client: client.to_string(), label: label.to_string(), path, hint }
         })
+        .chain(std::iter::once({
+            let path = which("ollama");
+            let hint = path.is_none().then(|| crate::programs::install_line("ollama", os).map(|line| format!("Install it with: {line}"))).flatten();
+            AgentCli { client: "ollama".to_string(), label: "Ollama".to_string(), path, hint }
+        }))
         .collect()
 }
 
@@ -176,6 +181,9 @@ pub fn ask_agent(client: &str, prompt: &str, server: &Server, workdir: &Path) ->
     }
     if prompt.len() > PROMPT_LIMIT {
         return Err(CoreError::Invalid(format!("the question is longer than {PROMPT_LIMIT} characters")));
+    }
+    if client == "ollama" {
+        return Err(CoreError::Invalid("Ollama answers through FormPortal's assistant: turn it on in Preferences, Keys, Language model, with Ollama as the provider".to_string()));
     }
     let agent = assistant_agents().into_iter().find(|a| a.client == client).ok_or_else(|| CoreError::Invalid(format!("{client} is not an agent FormPortal can ask")))?;
     let exe = agent.path.ok_or_else(|| CoreError::Invalid(format!("FormPortal did not find {} on this computer: it looked on your PATH, in the PATH your shell reports and in the usual install folders", agent.label)))?;

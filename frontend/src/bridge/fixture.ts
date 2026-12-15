@@ -561,6 +561,7 @@ export const fixtureBridge: Bridge = {
     { client: "codex", label: "Codex", path: null, hint: "Install it with: npm install -g @openai/codex" },
     { client: "opencode", label: "OpenCode", path: null, hint: "Install it with: curl -fsSL https://opencode.ai/install | bash" },
     { client: "grok", label: "Grok Build", path: null, hint: "Install it with: curl -fsSL https://x.ai/cli/install.sh | bash" },
+    { client: "ollama", label: "Ollama", path: null, hint: "Install it with: curl -fsSL https://ollama.com/install.sh | sh" },
   ],
   modelProviders: async () => structuredClone(modelView),
   modelProvidersSet: async (providers, assistant) => {
