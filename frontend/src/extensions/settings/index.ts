@@ -6,7 +6,7 @@ import type { Extension } from "../registry.ts";
 import { localDay } from "../versions/index.ts";
 import { wireNotices } from "./notices.ts";
 
-const OS: Record<Os, string> = { macos: "macOS", windows: "Windows", linux: "Linux", other: "Unknown" };
+const OS: Record<Os, string> = { macos: "macOS", windows: "Windows", linux: "Linux", android: "Android", other: "Unknown" };
 const ARCH: Record<string, string> = { arm64: "ARM64", x86_64: "x86-64" };
 const SOURCE: Record<Source, string> = {
   none: "Catalogue not loaded",
@@ -38,6 +38,7 @@ export const settings: Extension = {
         macos: "~/Library/Application Support/studio.formai.portal",
         windows: "%LOCALAPPDATA%\\FormPortal",
         linux: "~/.local/share/formportal",
+        android: "Android installs each app itself",
         other: "",
       };
       if (folder && !folder.textContent) folder.textContent = where[p.os];

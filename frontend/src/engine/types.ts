@@ -1,7 +1,7 @@
 export type ProductState = "prelaunch" | "public" | "live";
 export type ProductKind = string;
 export type Channel = "stable" | "beta" | "nightly";
-export type Os = "macos" | "windows" | "linux" | "other";
+export type Os = "macos" | "windows" | "linux" | "android" | "other";
 export type Arch = "arm64" | "x86_64";
 export type Route = string;
 export type Source = "none" | "fixture" | "live";

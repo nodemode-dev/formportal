@@ -29,7 +29,10 @@ export const CATALOG_KEY = "formportal-catalog-url";
 export const UNSIGNED_KEY = "formportal-allow-unsigned";
 export const DEFAULT_CATALOG = "https://dl.formai.tools/catalog/apps.json";
 
-const tauri = (): TauriGlobal => (window as unknown as { __TAURI__: TauriGlobal }).__TAURI__;
+const tauri = (): TauriGlobal => {
+  const host = window as unknown as { __TAURI__?: TauriGlobal; __FORMPORTAL_ANDROID__?: TauriGlobal };
+  return (host.__TAURI__ ?? host.__FORMPORTAL_ANDROID__) as TauriGlobal;
+};
 
 function stored(key: string): string | null {
   try {

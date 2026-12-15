@@ -395,6 +395,25 @@ html[data-titlebar="desktop"] .top .search {
   }
 }
 
+html[data-form="tablet"] .menubar-head,
+html[data-form="tablet"] .menu-item,
+html[data-form="phone"] .menubar-head,
+html[data-form="phone"] .menu-item {
+  min-block-size: 40px;
+}
+
+html[data-form="phone"] .shell {
+  grid-template-columns: 0 0 minmax(0, 1fr);
+}
+
+html[data-form="phone"] .side {
+  display: none;
+}
+
+html[data-form="phone"] .top .search {
+  min-inline-size: 0;
+}
+
 .has-overlay-titlebar .brand {
   padding-inline-start: 8px;
 }

@@ -126,5 +126,5 @@ export interface Bridge {
 }
 
 export function pickBridge(): Bridge {
-  return "__TAURI__" in window ? tauriBridge : fixtureBridge;
+  return "__TAURI__" in window || "__FORMPORTAL_ANDROID__" in window ? tauriBridge : fixtureBridge;
 }
