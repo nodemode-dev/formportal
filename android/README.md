@@ -21,7 +21,7 @@ Android asks once before an app may install other apps. The first time you insta
 
 ## Layouts
 
-The window gets `window.__FORM_PLATFORM__ = {os: "android", form}` before it loads. `desktop` (at least 1024 dp wide with a mouse or touchpad, as in DeX or on a Chromebook) shows the desktop layout with the menu bar; `tablet` (at least 600 dp) the same with touch-sized menus and one Menu button; `phone` a single column, with the side bar's places in the Menu button.
+The window gets `window.__FORM_PLATFORM__ = {os: "android", form}` before it loads. `desktop` (at least 1024 dp wide with a mouse or touchpad, as in DeX or on a Chromebook) shows the desktop layout with the menu bar; `tablet` (at least 600 dp) the same with touch-sized menus; `phone` a single column, with the side bar's places in the Go menu. Every form factor shows the full menu row (File, Edit, View, Go, Window, Help); on a narrow phone it scrolls sideways.
 
 ## What stays on the desktop
 

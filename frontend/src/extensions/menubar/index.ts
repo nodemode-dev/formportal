@@ -6,7 +6,6 @@ import type { Extension } from "../registry.ts";
 const MENU_LABELS: Record<MenuName, string> = { File: "File", Edit: "Edit", View: "View", Go: "Go", Window: "Window", Help: "Help" };
 
 const mode = () => document.documentElement.getAttribute("data-titlebar") ?? "";
-const form = () => (window as unknown as { __FORM_PLATFORM__?: { form?: string } }).__FORM_PLATFORM__?.form ?? "desktop";
 
 export const menubar: Extension = {
   id: "menubar",
@@ -32,8 +31,7 @@ export const menubar: Extension = {
     const controls = document.querySelector<HTMLElement>("[data-winctl]");
     if (!bar || !controls) return;
     const usable = list.filter((c) => !(android && c.desktopOnly));
-    const overflow = android && form() !== "desktop";
-    const groups: [string, Command[]][] = overflow ? [[t("Menu"), usable]] : MENUS.map((m) => [t(MENU_LABELS[m]), usable.filter((c) => c.menu === m)] as [string, Command[]]).filter(([, items]) => items.length > 0);
+    const groups: [string, Command[]][] = MENUS.map((m) => [t(MENU_LABELS[m]), usable.filter((c) => c.menu === m)] as [string, Command[]]).filter(([, items]) => items.length > 0);
 
     const heads: HTMLButtonElement[] = [];
     const pops: HTMLElement[] = [];
@@ -53,6 +51,11 @@ export const menubar: Extension = {
       for (const item of pop.querySelectorAll<HTMLButtonElement>("[data-command]")) {
         const off = !(byId.get(item.dataset.command ?? "")?.enabled?.() ?? true);
         if (item.disabled !== off) item.disabled = off;
+      }
+      if (android) {
+        const at = heads[index].getBoundingClientRect();
+        pop.style.insetBlockStart = `${Math.round(at.bottom + 4)}px`;
+        pop.style.insetInlineStart = `${Math.round(Math.max(4, Math.min(at.left, window.innerWidth - pop.offsetWidth - 4)))}px`;
       }
       pop.hidden = false;
       heads[index].setAttribute("aria-expanded", "true");

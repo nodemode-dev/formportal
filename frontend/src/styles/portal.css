@@ -402,6 +402,25 @@ html[data-form="phone"] .menu-item {
   min-block-size: 40px;
 }
 
+html[data-titlebar="android"] .top-menu {
+  flex: 0 1 auto;
+}
+
+html[data-titlebar="android"] .menubar {
+  min-inline-size: 0;
+  overflow-x: auto;
+  overscroll-behavior-x: contain;
+  scrollbar-width: none;
+}
+
+html[data-titlebar="android"] .menubar-head {
+  flex: 0 0 auto;
+}
+
+html[data-titlebar="android"] .menu-pop {
+  position: fixed;
+}
+
 html[data-form="phone"] .shell {
   grid-template-columns: 0 0 minmax(0, 1fr);
 }
