@@ -11,6 +11,7 @@ pub mod download;
 pub mod error;
 pub mod files;
 pub mod fonts;
+pub mod formportal_paths;
 pub mod github;
 pub mod graphics;
 pub mod host;

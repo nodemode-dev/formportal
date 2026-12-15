@@ -41,10 +41,6 @@ pub struct UpdateOutcome {
     pub error: Option<String>,
 }
 
-fn home() -> PathBuf {
-    std::env::var_os("HOME").or_else(|| std::env::var_os("USERPROFILE")).map(PathBuf::from).unwrap_or_else(|| PathBuf::from("."))
-}
-
 fn now() -> u64 {
     SystemTime::now().duration_since(UNIX_EPOCH).map(|d| d.as_secs()).unwrap_or(0)
 }
@@ -265,7 +261,7 @@ fn leave_link(_at: &Path, _to: &Path) -> io::Result<()> {
     Err(io::Error::new(io::ErrorKind::Unsupported, "no links here"))
 }
 
-fn moved_root(old: &Path, new: &Path) -> PathBuf {
+pub(crate) fn moved_root(old: &Path, new: &Path) -> PathBuf {
     let old_kind = fs::symlink_metadata(old).map(|m| m.file_type()).ok();
     let old_is_folder = old_kind.is_some_and(|k| k.is_dir());
     if old_is_folder && fs::symlink_metadata(new).is_ok_and(|m| m.file_type().is_dir()) {
@@ -350,17 +346,7 @@ fn copy_link(from: &Path, to: &Path) -> io::Result<()> {
 
 impl Portal {
     pub fn default_root() -> PathBuf {
-        if let Some(root) = std::env::var_os("FORMPORTAL_ROOT") {
-            return PathBuf::from(root);
-        }
-        if cfg!(target_os = "macos") {
-            let support = home().join("Library").join("Application Support");
-            moved_root(&support.join("dev.formai.portal"), &support.join("studio.formai.portal"))
-        } else if cfg!(target_os = "windows") {
-            std::env::var_os("LOCALAPPDATA").map(PathBuf::from).unwrap_or_else(|| home().join("AppData").join("Local")).join("FormPortal")
-        } else {
-            std::env::var_os("XDG_DATA_HOME").map(PathBuf::from).unwrap_or_else(|| home().join(".local").join("share")).join("formportal")
-        }
+        crate::formportal_paths::portal_root()
     }
 
     pub fn new(root: impl Into<PathBuf>) -> Self {
@@ -374,16 +360,16 @@ impl Portal {
     }
 
     pub fn apps_dir(&self) -> PathBuf {
-        Preferences::load(&self.root).ok().and_then(|p| p.apps_folder).filter(|f| !f.trim().is_empty()).map(PathBuf::from).unwrap_or_else(|| self.root.join("apps"))
+        crate::formportal_paths::default_apps_folder_in(&self.root)
     }
 
     pub fn app_base(&self, product: &str, channel: Channel) -> PathBuf {
         let recorded = self.state().ok().and_then(|s| s.get(product, channel).and_then(|i| i.current.path.parent().map(Path::to_path_buf)));
-        recorded.unwrap_or_else(|| self.app_dir(product).join(product).join(channel_name(channel)))
+        recorded.unwrap_or_else(|| crate::formportal_paths::channel_folder_in(&self.root, product, channel))
     }
 
     pub fn app_dir(&self, product: &str) -> PathBuf {
-        Preferences::load(&self.root).ok().and_then(|p| p.app_folders.get(product).cloned()).filter(|f| !f.trim().is_empty()).map(PathBuf::from).unwrap_or_else(|| self.apps_dir())
+        crate::formportal_paths::apps_folder_in(&self.root, product)
     }
 
     pub fn downloads_dir(&self, product: &str) -> PathBuf {
