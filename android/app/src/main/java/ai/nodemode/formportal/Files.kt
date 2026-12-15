@@ -38,14 +38,23 @@ object Files {
             setInstallReason(PackageManager.INSTALL_REASON_USER)
         }
         val id = installer.createSession(params)
-        installer.openSession(id).use { session ->
-            FileInputStream(apk).use { input ->
-                session.openWrite("base.apk", 0, apk.length()).use { out ->
-                    input.copyTo(out)
-                    session.fsync(out)
+        val session = runCatching { installer.openSession(id) }.getOrElse {
+            runCatching { installer.abandonSession(id) }
+            throw it
+        }
+        session.use {
+            try {
+                FileInputStream(apk).use { input ->
+                    session.openWrite("base.apk", 0, apk.length()).use { out ->
+                        input.copyTo(out)
+                        session.fsync(out)
+                    }
                 }
+                session.commit(receiver(context, token).intentSender)
+            } catch (failed: Exception) {
+                runCatching { session.abandon() }
+                throw failed
             }
-            session.commit(receiver(context, token).intentSender)
         }
     }
 

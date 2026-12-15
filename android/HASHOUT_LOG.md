@@ -26,4 +26,6 @@ Engine discovery (C9): `EngineProvider.kt` and the manifest lines are the shared
 
 The round 2 `Termux.kt` calls back on the main thread in every case and keeps only the application Context, so `termuxAgents` calls `Termux.probe` straight from its worker thread and waits for the answer.
 
+A session that fails to open, to take the APK or to commit is abandoned (`abandonSession`, `session.abandon()`) before the error goes back to the window, so no half-written session stays with Android's installer.
+
 Signing follows the contract: `FORMAI_ANDROID_KEYSTORE`, `FORMAI_ANDROID_KEYSTORE_PASSWORD`, `FORMAI_ANDROID_KEY_ALIAS`, `FORMAI_ANDROID_KEY_PASSWORD`, else the debug key. The launcher icon is FormPortal's own icon, resized.
