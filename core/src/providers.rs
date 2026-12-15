@@ -20,7 +20,7 @@ pub struct Preset {
 }
 
 pub const PRESETS: [Preset; 9] = [
-    Preset { id: "opencode-zen", name: "OpenCode Zen", base_url: "https://opencode.ai/zen/v1", local: false },
+    Preset { id: "opencode-zen", name: "OpenCode", base_url: "https://opencode.ai/inference/openai/v1", local: false },
     Preset { id: "opencode-go", name: "OpenCode Go", base_url: "https://opencode.ai/zen/go/v1", local: false },
     Preset { id: "anthropic", name: "Anthropic", base_url: "https://api.anthropic.com/v1", local: false },
     Preset { id: "openai", name: "OpenAI", base_url: "https://api.openai.com/v1", local: false },
@@ -98,7 +98,8 @@ impl Providers {
             if let Some(known) = preset(&p.id) {
                 p.kind = "preset".into();
                 p.name = known.name.into();
-                if !known.local || p.base_url.is_empty() {
+                let kept_old = p.id == "opencode-zen" && p.base_url == OPENCODE_OLD;
+                if (!known.local && !kept_old) || p.base_url.is_empty() {
                     p.base_url = known.base_url.into();
                 }
             }
@@ -183,6 +184,22 @@ fn anthropic(p: &Provider) -> bool {
     p.id == "anthropic"
 }
 
+const OPENCODE_OPENAI: &str = "https://opencode.ai/inference/openai/v1";
+const OPENCODE_OLD: &str = "https://opencode.ai/zen/v1";
+const OPENCODE_MODELS: &str = "https://opencode.ai/inference/v1/models";
+const OPENCODE_MESSAGES: &str = "https://opencode.ai/inference/anthropic/v1/messages";
+
+fn address(p: &Provider, path: &str) -> String {
+    if p.id == "opencode-zen" && p.base_url == OPENCODE_OPENAI {
+        match path {
+            "/models" => return OPENCODE_MODELS.to_string(),
+            "/messages" => return OPENCODE_MESSAGES.to_string(),
+            _ => {}
+        }
+    }
+    format!("{}{path}", p.base_url)
+}
+
 fn request(p: &Provider, method: &str, path: &str) -> Result<ureq::Request> {
     let local = p.kind == "custom" || preset(&p.id).is_some_and(|k| k.local);
     if p.base_url.is_empty() || !address_allowed(&p.base_url, local) {
@@ -192,7 +209,7 @@ fn request(p: &Provider, method: &str, path: &str) -> Result<ureq::Request> {
     if key.is_some() && !p.base_url.starts_with("https://") && !loopback(&p.base_url) {
         return Err(CoreError::Invalid(format!("FormPortal sends {}'s key only over https or to this computer; change the address to https://", p.name)));
     }
-    let mut req = agent().request(method, &format!("{}{path}", p.base_url));
+    let mut req = agent().request(method, &address(p, path));
     if anthropic(p) {
         req = req.set("anthropic-version", ANTHROPIC_VERSION);
         if let Some(key) = &key {

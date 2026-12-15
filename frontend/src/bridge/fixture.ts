@@ -172,7 +172,7 @@ const linked = new Set<string>();
 const titlebarParam = params.get("titlebar");
 if (titlebarParam && !("__TAURI__" in window)) document.documentElement.setAttribute("data-titlebar", titlebarParam);
 const PRESET_ROWS: [string, string, string][] = [
-  ["opencode-zen", "OpenCode Zen", "https://opencode.ai/zen/v1"],
+  ["opencode-zen", "OpenCode", "https://opencode.ai/inference/openai/v1"],
   ["opencode-go", "OpenCode Go", "https://opencode.ai/zen/go/v1"],
   ["anthropic", "Anthropic", "https://api.anthropic.com/v1"],
   ["openai", "OpenAI", "https://api.openai.com/v1"],
