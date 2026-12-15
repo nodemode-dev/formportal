@@ -167,7 +167,7 @@ fn tools() -> Value {
           "inputSchema": { "type": "object", "properties": props(json!({ "fix": { "type": "boolean" } })) },
           "annotations": { "readOnlyHint": false, "destructiveHint": true, "idempotentHint": true, "openWorldHint": true } },
         { "name": "demo", "title": "Open a demo in FormPortal",
-          "description": "Lists FormPortal's three demos (install: installs and files; updates: updates and trust; library: fonts, stock and templates). With id, opens formai://demo/<id>, so the FormPortal window shows that demo over itself, clearly labelled, with sample apps and files that never touch the person's real installs, settings or files; End demo returns.",
+          "description": "Lists FormPortal's three demos (install: installs and files; updates: updates and trust; library: fonts, stock and templates). With id, opens formai://demo/[id], so the FormPortal window shows that demo over itself, clearly labelled, with sample apps and files that never touch the person's real installs, settings or files; End demo returns.",
           "inputSchema": { "type": "object", "properties": { "id": { "type": "string", "enum": ["install", "updates", "library"], "description": "The demo to open. Leave out to list them." } } },
           "annotations": { "readOnlyHint": false, "destructiveHint": false, "idempotentHint": true, "openWorldHint": false } },
         { "name": "learn", "title": "Tutorials and progress",

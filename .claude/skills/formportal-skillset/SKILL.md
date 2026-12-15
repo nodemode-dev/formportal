@@ -1,6 +1,6 @@
 ---
 name: formportal-skillset
-description: Use for any change to FormPortal's own code, the Form family's app portal. Covers the Rust engine in core (catalogue types, signature check, download and SHA-256 verify, per-user install, rollback, uninstall, launch), the command line and MCP server in cli, the Tauri 2 shell in src-tauri (commands, deep links, single instance, bundling), the vanilla TypeScript interface in frontend (registry-built panes, sidebar, top bar, Apps list, Preferences dialog, app pages, zero-flash rules), the vendored catalogue contract and design tokens, release packaging and CI, and the agent wiring (.mcp.json, Codex, Cursor, the formportal-harness skill and its sync). Trigger on FormPortal source files, a new tool, pane, command or catalogue field, an install or update bug, a desktop build, or ./formportal scripts. Not for using FormPortal to install apps (use formportal-harness).
+description: Use for any change to FormPortal's own code, the Form family's app portal. Covers the Rust engine in core (catalogue types, signature check, download and SHA-256 verify, per-user install, rollback, uninstall, launch), the command line and MCP server in cli, the Tauri 2 shell in src-tauri (commands, deep links, single instance, bundling), the vanilla TypeScript interface in frontend (registry-built panes, sidebar, top bar, Apps list, Preferences dialog, app pages, zero-flash rules), the vendored catalogue contract and design tokens, release packaging and CI, and the agent wiring (.mcp.json, Codex, Cursor, the formportal-harness skill and its sync), the Android app in android, the shared apps folder definition, model providers and the menus and titlebar. Trigger on FormPortal source files, a new tool, pane, command or catalogue field, an install or update bug, a desktop build, or ./formportal scripts. Not for using FormPortal to install apps (use formportal-harness).
 ---
 
 # formportal-skillset
@@ -16,6 +16,13 @@ Route every change to FormPortal's code through this file. It maps the subsystem
 | Interface | `frontend/` (`vite.config.ts` builds every pane from `catalog/products.json`; `src/engine` state and commands, no DOM; `src/bridge` fixture or Tauri; `src/extensions` one module per behaviour) | `sub-skills/interface/SUB-SKILL.md` |
 | Shell and release | `src-tauri/`, `setup/build_*`, `setup/package_release.py` (releases are built by formcompiler) | `sub-skills/shell-and-release/SUB-SKILL.md` |
 | Contract and design | `catalog/` (a copy of formai_dev's) and `design/` (FormPortal's own, following formvis) | `sub-skills/contract-and-design/SUB-SKILL.md` |
+| Android | `android/` (Kotlin shell, `PackageInstaller`), `setup/build_android`, the CLI's `catalog` and `fetch` | `sub-skills/android/SUB-SKILL.md` |
+
+## Shared shapes other Form apps read
+
+- **Apps folder (contract C1):** `core/src/formportal_paths.rs` is the one definition. `portal_root()`, `apps_folder(product)` (`app_folders[product]`, else `apps_folder`, else `[root]/apps`) and `install_path(product, channel)` (what `installed.json` records). `Portal::apps_dir`, `app_dir` and `app_base` call it; never resolve the folder another way, and never check an install against `[root]/apps` alone.
+- **Providers (contract C2):** `core/src/providers.rs`; `preferences.json` `providers` and `assistant` (off by default); keys in the keychain as `provider:[id]`; the assistant's tools are the reading MCP tools.
+- **Menus (contract C4):** `frontend/src/commands.ts` is the one command list; the Linux and Windows titlebar, the Android menu and the macOS global menu (`src-tauri/src/titlebar.rs`) all read it. No menu inside a window on macOS, ever.
 
 ## How the pieces depend
 
@@ -24,8 +31,9 @@ formcompiler (via formpipe) publishes dl.formai.studio/catalog/apps.json + .sig 
 formportal-core (core/)            no window, no Tauri
   -> src-tauri (Tauri commands: platform, catalog, installs, install, open, rollback, remove, launch_link)
        -> frontend (bridge/tauri.ts) -> engine -> extensions -> DOM
-  -> cli (formportal-cli): commands, and mcp (stdio JSON-RPC) -> Claude Code, Codex, Cursor, Antigravity, Grok
-frontend in a browser: bridge/fixture.ts reads catalog/fixtures (./formportal is the window; npm run dev is the browser mode)
+  -> cli (formportal-cli): commands, and mcp (stdio JSON-RPC) -> Claude Code, Codex, Cursor, Antigravity, Grok Build
+  -> cli built for aarch64-linux-android -> android/ (Engine.kt runs it; MainActivity answers the window's commands)
+frontend in a browser: bridge/fixture.ts reads catalog/fixtures (./formportal is the window; npm run dev is the browser mode; ?titlebar=own|desktop|android previews the bars)
 ```
 
 ## Rules that hold everywhere
