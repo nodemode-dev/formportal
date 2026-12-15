@@ -2,6 +2,28 @@
 
 FormPortal's own release notes. Each Form app publishes its own; FormPortal shows them under Details.
 
+## v0.85.0 · 2026-12-15
+
+### Added
+
+- FormPortal for Android, on Android 14 or newer with 64-bit Arm: tablets, Samsung DeX, Chromebooks and phones. It lists the Form family from the same signed catalogue, installs each app's Android build, updates it when a newer version is out, opens it and removes it. Each file's SHA-256 is checked before Android's own installer takes it, and each install ends on Android's confirm screen. The first time, FormPortal walks you through Android's "Install unknown apps" setting, which Android asks for once.
+- On Linux and Windows, FormPortal draws one titlebar with its menus inside: File, Edit, View, Go, Window and Help at the left, the title in the middle, and minimise, maximise and close at the right. Drag it by any empty space, double-click it to maximise, and resize from any edge.
+  - **Linux:** Preferences, Interface, Use the desktop's titlebar gives the window your desktop's own titlebar, with the menus in a row under it.
+  - **macOS:** the same menus are in the menu bar at the top of the screen, and none is drawn inside the window.
+- Your own language model for FormPortal's assistant, in Preferences, Keys, Language model. It is off until you turn it on, and it only reads. Choose OpenCode, OpenCode Go, Anthropic, OpenAI, xAI, Google, OpenRouter, Ollama or LM Studio, or add your own OpenAI-compatible provider; List models fills in what the provider offers. Keys stay in the system keychain and go only to the provider you chose.
+- Ask your agent lists OpenCode and Ollama beside the agents it knew, and a Not found list with the line that installs each missing one.
+
+### Changed
+
+- When an agent's formportal entry starts another copy of FormPortal, FormPortal points it at the copy you are running and tells you in Preferences, Apps and in Notifications. Before, it showed "Connected to another copy" and left the agent talking to the old copy.
+- Grok is named Grok Build everywhere, as xAI names its coding agent.
+- The three browser demos are rebuilt.
+
+### Fixed
+
+- `formportal app-mcp` finds an app in the apps folder you chose, or in an app's own folder, when FormPortal's record of it went stale. When it still cannot start the app's server it says why: the app is not installed, it has no server, or its release names no program to start.
+- On KDE and other Linux desktops, FormPortal no longer shows the desktop's titlebar above its own bar.
+
 ## v0.84.1 · 2026-12-14
 
 ### Fixed
