@@ -740,6 +740,14 @@ fn starts_another_copy(state: &OwnState, launcher: &Launcher) -> bool {
     state.state == Link::Connected && state.program.is_some() && !state.current && state.command.as_deref().is_some_and(|c| !c.is_empty() && Path::new(c) != launcher.program)
 }
 
+pub fn temporary_place(program: &Path) -> bool {
+    if !cfg!(target_os = "macos") {
+        return false;
+    }
+    let text = program.to_string_lossy();
+    text.contains("/AppTranslocation/") || text.starts_with("/private/var/folders/") || text.starts_with("/var/folders/") || text.starts_with("/Volumes/") || text.starts_with("/private/tmp/") || text.starts_with("/tmp/")
+}
+
 pub fn repoint_own(launcher: &Launcher) -> Vec<OwnState> {
     let args = vec![OWN_ARG.to_string()];
     let here = launcher.program.display().to_string();
@@ -751,6 +759,9 @@ pub fn repoint_own(launcher: &Launcher) -> Vec<OwnState> {
                 return before;
             }
             let old = before.command.clone().unwrap_or_default();
+            if temporary_place(&launcher.program) {
+                return OwnState { note: Some(format!("its entry starts {old}, another copy of FormPortal; this FormPortal runs from a temporary place ({here}), so the entry was left alone. Move FormPortal to Applications and open it from there")), ..before };
+            }
             match put(client, OWN_SERVER, &launcher.program, &args, OWN_LIMITS) {
                 Ok(()) => {
                     let mut after = own_state(client, launcher);
@@ -758,7 +769,11 @@ pub fn repoint_own(launcher: &Launcher) -> Vec<OwnState> {
                     after.fixed = Some(old);
                     after
                 }
-                Err(e) => OwnState { note: Some(format!("its entry starts {old}, another copy of FormPortal; FormPortal could not change it to this one ({e})")), ..before },
+                Err(e) => {
+                    let mut after = own_state(client, launcher);
+                    after.note = Some(format!("FormPortal could not point this entry at this copy ({here}): {e}"));
+                    after
+                }
             }
         })
         .collect()
@@ -1015,24 +1030,58 @@ fn write(client: Client, name: &str, program: &Path, args: &[String], limits: &s
     Ok(client_state(client, name))
 }
 
+struct ClaudeEntry {
+    command: String,
+    args: Vec<String>,
+    root: Option<String>,
+}
+
+fn claude_entry(claude: &Path, name: &str) -> Option<ClaudeEntry> {
+    let out = crate::programs::command(claude).args(["mcp", "get", name]).current_dir(home()).output().ok()?;
+    let text = String::from_utf8_lossy(&out.stdout).to_string();
+    if !out.status.success() || !text.contains("Scope: User") {
+        return None;
+    }
+    let command = labelled(&text, "Command:")?.to_string();
+    let args = labelled(&text, "Args:").map(|a| a.split_whitespace().map(str::to_string).collect()).unwrap_or_default();
+    let root = text.lines().find_map(|line| line.trim().strip_prefix("FORMPORTAL_ROOT=").map(str::to_string));
+    Some(ClaudeEntry { command, args, root })
+}
+
+fn claude_add(claude: &Path, name: &str, exe: &str, args: &[String], root: Option<&str>) -> std::result::Result<(), String> {
+    let mut words: Vec<String> = ["mcp", "add", "--scope", "user", name].map(String::from).to_vec();
+    if let Some(root) = root {
+        words.push("-e".to_string());
+        words.push(format!("FORMPORTAL_ROOT={root}"));
+    }
+    words.push("--".to_string());
+    words.push(exe.to_string());
+    words.extend(args.iter().cloned());
+    let out = crate::programs::start(claude, &words).map_err(|refused| format!("claude mcp add was not started: {refused}"))?.output().map_err(|e| format!("claude mcp add could not run: {e}"))?;
+    if out.status.success() {
+        Ok(())
+    } else {
+        Err(format!("claude mcp add failed: {}", crate::programs::last_line(&String::from_utf8_lossy(&out.stderr)).unwrap_or("it stopped without saying why")))
+    }
+}
+
 fn put(client: Client, name: &str, program: &Path, args: &[String], limits: &str) -> Result<()> {
     let exe = program.to_string_lossy().to_string();
     let root = root_env();
     match client {
         Client::Claude => {
             let claude = which("claude").ok_or_else(|| CoreError::Invalid("the claude command is not installed".to_string()))?;
+            let before = claude_entry(&claude, name);
             let _ = crate::programs::command(&claude).args(["mcp", "remove", name, "--scope", "user"]).output();
-            let mut words: Vec<String> = ["mcp", "add", "--scope", "user", name].map(String::from).to_vec();
-            if let Some(root) = &root {
-                words.push("-e".to_string());
-                words.push(format!("FORMPORTAL_ROOT={root}"));
-            }
-            words.push("--".to_string());
-            words.push(exe.clone());
-            words.extend(args.iter().cloned());
-            let out = crate::programs::start(&claude, &words).map_err(|refused| CoreError::Invalid(format!("claude mcp add was not started: {refused}")))?.output()?;
-            if !out.status.success() {
-                return Err(CoreError::Invalid(format!("claude mcp add failed: {}", crate::programs::last_line(&String::from_utf8_lossy(&out.stderr)).unwrap_or("it stopped without saying why"))));
+            if let Err(why) = claude_add(&claude, name, &exe, args, root.as_deref()) {
+                let state = match &before {
+                    None => "Claude Code had no entry of that name before, and has none now".to_string(),
+                    Some(old) => match claude_add(&claude, name, &old.command, &old.args, old.root.as_deref()) {
+                        Ok(()) => format!("the entry was put back as it was: it starts {} again", old.command),
+                        Err(again) => format!("the earlier entry could not be put back either ({again}), so Claude Code has no {name} entry now; Connect in Preferences, Apps adds it"),
+                    },
+                };
+                return Err(CoreError::Invalid(format!("{why}; {state}")));
             }
         }
         Client::Codex | Client::Grok => {

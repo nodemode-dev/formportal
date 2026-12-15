@@ -20,6 +20,15 @@ Keys go through the same store as the stock keys (`keys::put`, `fetch`, `forget`
 
 Contract C3's entries for FormPortal's Ask your agent: Claude Code, Codex, OpenCode, Grok Build, Cursor and Antigravity as programs; Ollama when `ollama` is on the PATH or its address answers; and the chosen provider. Grok's label is "Grok Build" everywhere (the client table, `Client::label`, the assistant list); Grok Bot never appears. OpenCode is asked with `opencode run` in FormPortal's assistant folder, with an `opencode.json` there that adds FormPortal's reading server as a local MCP server and turns off writing, editing, shell and web tools; the file is removed after the answer. Each agent not found carries its install line (`hint`) from `INSTALL_LINES`, which gains OpenCode's and Ollama's.
 
+## after v0.84.1 · Claude Code's entry is never lost on a failed rewrite; no entry points at a temporary copy on macOS {#own-repoint-safe}
+- refers-to: src/agents.rs :: `put` (the Claude branch), `claude_entry` (new), `claude_add` (new), `temporary_place` (new), `repoint_own` · follows #own-repoint
+- kind: fix (review of the sprint)
+- logged: after v0.84.1 · 2026-12-15 EST
+
+Claude Code changes an entry only by `mcp remove` and then `mcp add`, so an add that failed left no entry at all. `put` now reads the user-scope entry first (`claude_entry`: command, args and a `FORMPORTAL_ROOT` line), and when the new add fails it adds the earlier entry back. The error says which state the entry is in: put back as it was (naming its program), there was none before and there is none now, or it could not be put back either and Connect adds it. This covers Connect and the automatic rewrite alike. Checked by hand with a stand-in `claude` whose add fails for the new program: the earlier entry was added back and the message said so.
+
+On macOS a FormPortal opened from a disk image, from Downloads under App Translocation, or from a temporary folder runs from a path that goes away (`/Volumes/...`, `.../AppTranslocation/...`, `/private/var/folders/...`, `/tmp`). `repoint_own` leaves the entry alone then, and the row says FormPortal runs from a temporary place and should be moved to Applications. A failed rewrite now reads the entry's state again, so the row shows what Claude Code actually holds.
+
 ## after v0.84.1 · FormPortal points its own agent entry back at the copy that is running, and says so {#own-repoint}
 - refers-to: src/agents.rs :: `repoint_own` (new), `starts_another_copy` (new), `OwnState::fixed` (new), `own_state`, `put` · ../src-tauri/src/main.rs :: `own_agents` · ../frontend/src/extensions/own-agents/index.ts :: `FIXED`, `show`
 - kind: feature (plan Q19, formVFX #57 screenshot `741226260`)
