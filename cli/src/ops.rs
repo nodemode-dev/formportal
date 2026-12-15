@@ -592,25 +592,49 @@ pub fn versions(ctx: &Ctx, args: &Value) -> Result<Value, CoreError> {
     Ok(json!({ "source": source, "product": id, "channel": formportal_core::portal::channel_name(ch), "installed": installed.as_ref().map(|i| &i.0), "kept_for_rollback": installed.and_then(|i| i.1), "versions": list }))
 }
 
+fn pick<'a>(catalog: &'a Catalog, id: &'a str, ch: Channel, args: &Value, platform: Platform) -> Result<(&'a str, &'a formportal_core::Artifact), CoreError> {
+    match text(args, "version") {
+        Some(wanted) => {
+            let release = catalog.release_of(id, ch, &wanted).ok_or_else(|| fail(format!("{id} {wanted} is not in the catalogue for that channel; versions lists what is")))?;
+            let artifact = release.artifact_for(platform).ok_or_else(|| CoreError::Unavailable(format!("{id} {wanted} on this computer")))?;
+            Ok((release.version.as_str(), artifact))
+        }
+        None => {
+            let view = catalog.view(id, ch, platform);
+            let (Availability::Available, Some(version), Some(artifact)) = (view.availability, view.version, view.artifact) else {
+                return Err(CoreError::Unavailable(format!("{id} on {} ({})", formportal_core::portal::channel_name(ch), word(view.availability))));
+            };
+            Ok((version, artifact))
+        }
+    }
+}
+
+pub fn catalog_json(ctx: &Ctx, args: &Value) -> Result<Value, CoreError> {
+    let catalog = if flag(args, "kept") == Some(true) {
+        let source = text(args, "source").unwrap_or_else(|| ctx.source.clone());
+        ctx.portal.catalog_kept(&source, flag(args, "allow_unsigned").unwrap_or(ctx.allow_unsigned))?
+    } else {
+        load(ctx, args)?.0
+    };
+    serde_json::to_value(catalog).map_err(|e| CoreError::State(e.to_string()))
+}
+
+pub fn fetch(ctx: &Ctx, args: &Value, progress: &mut dyn FnMut(u64, u64)) -> Result<Value, CoreError> {
+    let id = product(args)?;
+    let ch = channel(args)?;
+    let to = text(args, "to").map(std::path::PathBuf::from).ok_or_else(|| fail("give --to FOLDER, where the file goes"))?;
+    let (catalog, _) = load(ctx, args)?;
+    let (version, artifact) = pick(&catalog, &id, ch, args, Platform::current())?;
+    let file = formportal_core::download::download_stepped(artifact, &to, progress, &mut |_, _| {})?;
+    Ok(json!({ "product": id, "channel": formportal_core::portal::channel_name(ch), "version": version, "file": file, "kind": artifact.kind, "bytes": artifact.bytes, "verified_sha256": artifact.sha256 }))
+}
+
 pub fn install(ctx: &Ctx, args: &Value, progress: &mut dyn FnMut(u64, u64)) -> Result<Value, CoreError> {
     let id = product(args)?;
     let ch = channel(args)?;
     let (catalog, _) = load(ctx, args)?;
     let platform = Platform::current();
-    let view = catalog.view(&id, ch, platform);
-    let (version, artifact) = match text(args, "version") {
-        Some(wanted) => {
-            let release = catalog.release_of(&id, ch, &wanted).ok_or_else(|| fail(format!("{id} {wanted} is not in the catalogue for that channel; versions lists what is")))?;
-            let artifact = release.artifact_for(platform).ok_or_else(|| CoreError::Unavailable(format!("{id} {wanted} on this computer")))?;
-            (release.version.as_str(), artifact)
-        }
-        None => {
-            let (Availability::Available, Some(version), Some(artifact)) = (view.availability, view.version, view.artifact) else {
-                return Err(CoreError::Unavailable(format!("{id} on {} ({})", formportal_core::portal::channel_name(ch), word(view.availability))));
-            };
-            (version, artifact)
-        }
-    };
+    let (version, artifact) = pick(&catalog, &id, ch, args, platform)?;
     let done = ctx.portal.install_from(&catalog, &id, ch, version, artifact, progress)?;
     let held = text(args, "version").is_some() && ctx.portal.hold_if_older(&catalog, &id, ch, &done.current.version)?;
     let opens = ctx.portal.launch_target(&id, ch).ok();

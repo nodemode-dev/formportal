@@ -13,6 +13,9 @@ const USAGE: &str = "formportal-cli: FormPortal without the window
   installs                        what is installed
   install <product> [--channel C] [--version V] [--source S] [--allow-unsigned]
   versions <product> [--channel C] [--source S]
+  catalog [--source S] [--kept]   the checked catalogue itself, as JSON (--kept: the copy kept from the last fetch)
+  fetch <product> --to DIR [--channel C] [--version V]   download this system's file for the app into DIR, checking its SHA-256, without installing
+                                  (FormPortal on Android installs the APK it fetches through Android's own installer)
   extensions [--extensions-source S]   form.ext-registry's signed index (or S, or FORMPORTAL_EXTENSIONS), checked
                                   with registry keys (registry_keys.txt, FORMEXT_REGISTRY_PUBKEY) and its block list
   extension-install --id ID | --path FILE.formpkg [--allow-unsigned]
@@ -186,6 +189,8 @@ fn main() -> ExitCode {
         "info" => ops::info(&ctx, &args),
         "installs" => ops::installs(&ctx),
         "install" => ops::install(&ctx, &args, &mut progress),
+        "catalog" => ops::catalog_json(&ctx, &args),
+        "fetch" => ops::fetch(&ctx, &args, &mut progress),
         "updates" => ops::updates(&ctx, &args),
         "versions" => ops::versions(&ctx, &args),
         "extensions" => ops::extensions(&ctx, &args),

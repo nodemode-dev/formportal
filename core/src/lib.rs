@@ -390,6 +390,8 @@ impl Platform {
                 Os::Macos
             } else if cfg!(target_os = "windows") {
                 Os::Windows
+            } else if cfg!(target_os = "android") {
+                Os::Android
             } else if cfg!(target_os = "linux") {
                 Os::Linux
             } else {
