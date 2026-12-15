@@ -294,6 +294,27 @@ pub fn read_only_tools() -> Vec<String> {
         .unwrap_or_default()
 }
 
+pub fn provider_tools() -> Vec<formportal_core::providers::Tool> {
+    let allowed = read_only_tools();
+    tools()
+        .as_array()
+        .cloned()
+        .unwrap_or_default()
+        .into_iter()
+        .filter_map(|t| {
+            let name = t.get("name").and_then(Value::as_str)?.to_string();
+            allowed.contains(&name).then(|| formportal_core::providers::Tool { description: t.get("description").and_then(Value::as_str).unwrap_or_default().to_string(), schema: t.get("inputSchema").cloned().unwrap_or_else(|| json!({ "type": "object" })), name })
+        })
+        .collect()
+}
+
+pub fn call_read(ctx: &Ctx, name: &str, args: &Value) -> Result<Value, String> {
+    if !read_only_tools().iter().any(|t| t == name) {
+        return Err(format!("{name} changes this computer, and the assistant only reads; use FormPortal itself to do it"));
+    }
+    call(ctx, name, args)
+}
+
 fn answer(ctx: &Ctx, msg: &Value, read_only: bool) -> Option<Value> {
     let id = msg.get("id").cloned();
     let method = msg.get("method").and_then(Value::as_str).unwrap_or_default();

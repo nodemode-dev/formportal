@@ -481,6 +481,45 @@ pub fn ask(ctx: &Ctx, args: &Value, command: std::path::PathBuf, prefix: Vec<Str
     Ok(json!({ "client": client, "answer": answer }))
 }
 
+const PROVIDER_ROUNDS: usize = 8;
+const PROVIDER_GUIDE: &str = "You are FormPortal's assistant, inside FormPortal, the Form family's app portal. Use the tools to answer about the person's Form apps, installs, updates, disk use, fonts, stock, extensions and tutorials. You can only read: if the person wants something installed, updated, rolled back or removed, tell them which button in FormPortal does it. Answer in a few plain sentences.";
+
+pub fn ask_provider(ctx: &Ctx, args: &Value) -> Result<Value, CoreError> {
+    let question = text(args, "question").or_else(|| text(args, "product")).ok_or_else(|| fail("give the question"))?;
+    if question.trim().is_empty() || question.len() > 4000 {
+        return Err(fail("the question is empty or longer than 4000 characters"));
+    }
+    let prefs = ctx.portal.preferences()?;
+    if !prefs.assistant.enabled {
+        return Err(fail("the assistant is off; turn it on in Preferences, Keys, Language model"));
+    }
+    let providers = prefs.providers.clone().normalised();
+    let wanted = text(args, "provider").unwrap_or_else(|| providers.active.clone());
+    let provider = providers.get(&wanted).cloned().ok_or_else(|| fail(format!("there is no provider {wanted:?}")))?;
+    let mut talk = formportal_core::providers::Conversation::new(&provider, PROVIDER_GUIDE, question.trim(), &crate::mcp::provider_tools())?;
+    let mut used: Vec<String> = Vec::new();
+    for _ in 0..PROVIDER_ROUNDS {
+        match talk.step()? {
+            formportal_core::providers::Turn::Text(answer) => return Ok(json!({ "client": "providers", "provider": provider.id, "model": provider.model, "wire": talk.wire(), "tools": used, "answer": answer.trim() })),
+            formportal_core::providers::Turn::Calls(calls) => {
+                let results = calls
+                    .into_iter()
+                    .map(|call| {
+                        used.push(call.name.clone());
+                        let out = match crate::mcp::call_read(ctx, &call.name, &call.args) {
+                            Ok(value) => serde_json::to_string(&value).unwrap_or_default(),
+                            Err(e) => format!("error: {e}"),
+                        };
+                        (call, out)
+                    })
+                    .collect();
+                talk.answer(results);
+            }
+        }
+    }
+    Err(fail(format!("{} kept calling tools without answering; ask a narrower question", provider.name)))
+}
+
 pub fn app_agents(ctx: &Ctx, args: &Value) -> Result<Value, CoreError> {
     let id = product(args)?;
     let ch = channel(args)?;

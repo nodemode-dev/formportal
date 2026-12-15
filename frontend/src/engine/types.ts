@@ -597,9 +597,37 @@ export interface WebPlan {
 }
 
 export interface AssistantAgent {
-  client: "claude" | "codex";
+  client: string;
   label: string;
   path: string | null;
+  hint?: string | null;
+}
+
+export interface ModelProvider {
+  id: string;
+  kind: "preset" | "custom";
+  name: string;
+  base_url: string;
+  model: string;
+  key_ref: string;
+}
+
+export interface ModelKey {
+  id: string;
+  present: boolean;
+  last4: string | null;
+  kept: string | null;
+}
+
+export interface ModelProvidersView {
+  providers: { active: string; list: ModelProvider[] };
+  assistant: { enabled: boolean };
+  keys: ModelKey[];
+}
+
+export interface ModelEntry {
+  id: string;
+  messages: boolean;
 }
 
 export interface UpdateOutcome {

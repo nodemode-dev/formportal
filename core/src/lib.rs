@@ -33,6 +33,7 @@ pub mod portal;
 pub mod prefs;
 pub mod process;
 pub mod programs;
+pub mod providers;
 pub mod releases;
 pub mod repair;
 pub mod selfupdate;

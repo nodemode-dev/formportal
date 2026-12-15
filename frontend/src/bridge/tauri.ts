@@ -246,6 +246,13 @@ export const tauriBridge: Bridge = {
   },
   assistantAgents: () => tauri().core.invoke<AssistantAgent[]>("assistant_agents"),
   assistantAsk: (client, question) => tauri().core.invoke<{ client: string; answer: string }>("assistant_ask", { client, question, url: catalogUrl(), allowUnsigned: allowUnsigned() }),
+  modelProviders: () => tauri().core.invoke("model_providers"),
+  modelProvidersSet: (providers, assistant) => tauri().core.invoke("model_providers_set", { providers, assistant }),
+  modelKeySet: (id, key) => tauri().core.invoke("model_key_set", { id, key }),
+  modelKeyClear: (id) => tauri().core.invoke("model_key_clear", { id }),
+  modelList: (id) => tauri().core.invoke("model_list", { id }),
+  modelAsk: (question, provider) => tauri().core.invoke<{ client: string; answer: string }>("model_ask", { question, provider, url: catalogUrl(), allowUnsigned: allowUnsigned() }),
+  ollamaFound: () => tauri().core.invoke<boolean>("ollama_found"),
   fonts: () => tauri().core.invoke<FontsView>("fonts_view", { url: catalogUrl(), allowUnsigned: allowUnsigned() }),
   fontInstall: async (id, style) => {
     await tauri().core.invoke("font_install", { id, style: style ?? null, url: catalogUrl(), allowUnsigned: allowUnsigned() });

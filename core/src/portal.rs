@@ -800,6 +800,8 @@ impl Portal {
         next.apps_folder = own.apps_folder.clone();
         next.app_folders = own.app_folders.clone();
         next.places = own.places.clone();
+        next.providers = own.providers.clone();
+        next.assistant = own.assistant.clone();
         let Some(managed) = self.policy()? else { return next.save(&self.root) };
         let locked = managed.policy.locked();
         if locked.contains(&"auto_update") {

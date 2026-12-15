@@ -408,6 +408,85 @@ async fn assistant_ask(client: String, question: String, url: String, allow_unsi
     .map_err(text)?
 }
 
+fn providers_view() -> Result<serde_json::Value, String> {
+    let prefs = hub().preferences().map_err(text)?;
+    let providers = prefs.providers.clone().normalised();
+    Ok(serde_json::json!({ "providers": providers, "assistant": prefs.assistant, "keys": formportal_core::providers::key_views(&providers) }))
+}
+
+#[tauri::command]
+async fn model_providers() -> Result<serde_json::Value, String> {
+    tauri::async_runtime::spawn_blocking(providers_view).await.map_err(text)?
+}
+
+#[tauri::command]
+async fn model_providers_set(providers: formportal_core::providers::Providers, assistant: formportal_core::providers::Assistant) -> Result<serde_json::Value, String> {
+    tauri::async_runtime::spawn_blocking(move || {
+        let providers = providers.normalised();
+        providers.check().map_err(text)?;
+        let hub = hub();
+        let mut own = Preferences::load(hub.root()).map_err(text)?;
+        own.providers = providers;
+        own.assistant = assistant;
+        own.save(hub.root()).map_err(text)?;
+        providers_view()
+    })
+    .await
+    .map_err(text)?
+}
+
+#[tauri::command]
+async fn model_key_set(id: String, key: String) -> Result<serde_json::Value, String> {
+    tauri::async_runtime::spawn_blocking(move || {
+        formportal_core::providers::key_set(&id, &key).map_err(text)?;
+        providers_view()
+    })
+    .await
+    .map_err(text)?
+}
+
+#[tauri::command]
+async fn model_key_clear(id: String) -> Result<serde_json::Value, String> {
+    tauri::async_runtime::spawn_blocking(move || {
+        formportal_core::providers::key_clear(&id).map_err(text)?;
+        providers_view()
+    })
+    .await
+    .map_err(text)?
+}
+
+#[tauri::command]
+async fn model_list(id: String) -> Result<Vec<formportal_core::providers::Model>, String> {
+    tauri::async_runtime::spawn_blocking(move || {
+        let providers = hub().preferences().map_err(text)?.providers.normalised();
+        let provider = providers.get(&id).cloned().ok_or_else(|| format!("there is no provider {id:?}"))?;
+        formportal_core::providers::models(&provider).map_err(text)
+    })
+    .await
+    .map_err(text)?
+}
+
+#[tauri::command]
+async fn model_ask(question: String, provider: Option<String>, url: String, allow_unsigned: bool) -> Result<serde_json::Value, String> {
+    tauri::async_runtime::spawn_blocking(move || {
+        let args = serde_json::json!({ "question": question, "provider": provider });
+        formportal_cli::ops::ask_provider(&ctx(url, allow_unsigned), &args).map_err(text)
+    })
+    .await
+    .map_err(text)?
+}
+
+#[tauri::command]
+async fn ollama_found() -> Result<bool, String> {
+    tauri::async_runtime::spawn_blocking(|| {
+        let on_path = formportal_core::programs::find("ollama").is_some();
+        let providers = hub().preferences().map(|p| p.providers.normalised()).unwrap_or_default();
+        Ok(on_path || providers.get("ollama").is_some_and(formportal_core::providers::ollama_answers))
+    })
+    .await
+    .map_err(text)?
+}
+
 #[tauri::command]
 async fn storage() -> Result<formportal_core::files::Storage, String> {
     tauri::async_runtime::spawn_blocking(|| hub().storage().map_err(text)).await.map_err(text)?
@@ -1171,6 +1250,13 @@ fn main() {
         .invoke_handler(tauri::generate_handler![
             platform, notices, catalog, catalog_kept, installs, install, open, rollback, remove, launch_link, updates, auto_update, preferences, set_preferences, agent_access, set_agent_access,
             extensions, extension_install, extension_remove, extension_enable, launch_package, self_update_check, self_update_install, still_open, open_web, policy, app_agents, connect_agents, own_agents, connect_own, files_scan, folder_pick, folder_add, apps_folder, apps_folder_pick, apps_folder_move, places, place_check, place_set, place_pick, app_folder, app_folder_move, graphics,folder_remove, file_open, file_versions, storage, fonts_view, font_install, font_pick, font_add, font_remove, media_view, media_save, media_remove, media_thumb, learn_view, learn_mark, assistant_agents, assistant_ask, repair, later_list, update_later, web_plan, web_fetch, file_preview, github_status, github_start, github_poll, github_sign_out, shares_view, share_folder, share_send, share_accept, share_pull, publish_file, site_upcoming, supporter_check,
+            model_providers,
+            model_providers_set,
+            model_key_set,
+            model_key_clear,
+            model_list,
+            model_ask,
+            ollama_found,
             provider_keys,
             provider_key_set,
             provider_key_clear,

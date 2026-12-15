@@ -74,6 +74,13 @@ export interface Bridge {
   learnMark(id: string, step: number | null, done: boolean, reset: boolean): Promise<void>;
   assistantAgents(): Promise<AssistantAgent[]>;
   assistantAsk(client: string, question: string): Promise<{ client: string; answer: string }>;
+  modelProviders(): Promise<import("../engine/types.ts").ModelProvidersView>;
+  modelProvidersSet(providers: import("../engine/types.ts").ModelProvidersView["providers"], assistant: { enabled: boolean }): Promise<import("../engine/types.ts").ModelProvidersView>;
+  modelKeySet(id: string, key: string): Promise<import("../engine/types.ts").ModelProvidersView>;
+  modelKeyClear(id: string): Promise<import("../engine/types.ts").ModelProvidersView>;
+  modelList(id: string): Promise<import("../engine/types.ts").ModelEntry[]>;
+  modelAsk(question: string, provider: string | null): Promise<{ client: string; answer: string }>;
+  ollamaFound(): Promise<boolean>;
   fonts(): Promise<FontsView>;
   fontInstall(id: string, style?: string): Promise<void>;
   fontPick(): Promise<string | null>;

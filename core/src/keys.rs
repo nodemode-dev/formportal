@@ -258,7 +258,7 @@ pub(crate) fn summary(name: &str) -> (bool, Option<String>, Option<String>) {
     }
 }
 
-fn clean(key: &str) -> Result<&str> {
+pub(crate) fn clean(key: &str) -> Result<&str> {
     let key = key.trim();
     if key.is_empty() {
         return Err(CoreError::Invalid("there is no key to keep".to_string()));

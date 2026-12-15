@@ -47,6 +47,7 @@ const USAGE: &str = "formportal-cli: FormPortal without the window
   learn-step ID --step N [--done false]   mark a step finished (or not); steps count from 1
   learn-reset ID                  clear a tutorial's progress
   ask \"QUESTION\" [--client claude|codex|cursor|antigravity|grok]   ask your own agent about your Form apps; it can only read
+  ask-model \"QUESTION\" [--provider ID]   ask the language model provider chosen in Preferences, Keys (when the assistant is on); it can only read
   policy                         the organisation's policy, if this computer has one
   account                        whether you are signed in to GitHub, and as whom (optional; nothing needs it to install)
   sign-in [--share true]         sign in to GitHub with a code you enter on github.com; --share also asks for repository access
@@ -277,6 +278,7 @@ fn main() -> ExitCode {
             Ok(exe) => ops::ask(&ctx, &args, exe, vec!["mcp".to_string(), "--read-only".to_string()], mcp::read_only_tools()),
             Err(e) => Err(formportal_core::CoreError::Io(e)),
         },
+        "ask-model" => ops::ask_provider(&ctx, &args),
         "app-agents" if args.get("product").is_none() => ops::own_agents(),
         "app-agents" => ops::app_agents(&ctx, &args),
         "connect" if args.get("product").is_none() => ops::connect_own(&args),

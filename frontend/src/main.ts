@@ -40,6 +40,7 @@ import { keys } from "./extensions/keys/index.ts";
 import { places } from "./extensions/places/index.ts";
 import { menuEntry } from "./extensions/menu-entry/index.ts";
 import { scale } from "./extensions/scale/index.ts";
+import { providers } from "./extensions/providers/index.ts";
 
 bootScale();
 document.addEventListener("keydown", (event) => {
@@ -58,6 +59,7 @@ engine.setNames(Object.fromEntries(registry.products.map((p) => [p.id, p.id === 
 register(templates);
 register(progress);
 register(keys);
+register(providers);
 register(places);
 register(menuEntry);
 register(scale);
@@ -872,7 +874,14 @@ engine.command("learn.mark", (arg) =>
 
 engine.command("assistant.agents", () =>
   guard(async () => {
-    engine.emit("assistant", { agents: await bridge.assistantAgents() });
+    const [agents, models, ollama] = await Promise.all([bridge.assistantAgents(), bridge.modelProviders().catch(() => null), bridge.ollamaFound().catch(() => false)]);
+    const extra = [];
+    if (models?.assistant.enabled) {
+      const active = models.providers.list.find((p) => p.id === models.providers.active);
+      if (ollama && active?.id !== "ollama") extra.push({ client: "ollama", label: "Ollama", path: "ollama", hint: null });
+      if (active) extra.push({ client: "providers", label: active.name, path: active.base_url, hint: null });
+    }
+    engine.emit("assistant", { agents: [...agents, ...extra] });
   }, "agents"),
 );
 
@@ -880,7 +889,7 @@ engine.command("assistant.ask", async (arg) => {
   const { client, question } = arg as { client: string; question: string };
   engine.emit("answer", { pending: true, answer: null, error: null });
   try {
-    const done = await bridge.assistantAsk(client, question);
+    const done = client === "providers" || client === "ollama" ? await bridge.modelAsk(question, client === "ollama" ? "ollama" : null) : await bridge.assistantAsk(client, question);
     engine.emit("answer", { pending: false, answer: done.answer, error: null });
   } catch (e) {
     const why = e instanceof Error ? e.message : String(e);

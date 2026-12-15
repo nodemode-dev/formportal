@@ -257,7 +257,7 @@ impl Client {
             Client::Codex => "Codex",
             Client::Cursor => "Cursor",
             Client::Antigravity => "Antigravity",
-            Client::Grok => "Grok",
+            Client::Grok => "Grok Build",
         }
     }
 
