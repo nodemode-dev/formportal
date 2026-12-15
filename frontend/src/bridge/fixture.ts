@@ -169,6 +169,8 @@ const repairFindings: RepairFinding[] = params.has("repair")
 const credit = (m: MediaItem) => (m.licence === "CC0-1.0" ? `${m.title} by ${m.creator}, public domain (CC0 1.0), ${m.source_url}` : `${m.title} by ${m.creator}, licensed ${m.licence}, ${m.source_url}`);
 const LABELS: Record<AgentClient["client"], string> = { claude: "Claude Code", codex: "Codex", cursor: "Cursor", antigravity: "Antigravity", grok: "Grok Build" };
 const linked = new Set<string>();
+const titlebarParam = params.get("titlebar");
+if (titlebarParam && !("__TAURI__" in window)) document.documentElement.setAttribute("data-titlebar", titlebarParam);
 const PRESET_ROWS: [string, string, string][] = [
   ["opencode-zen", "OpenCode Zen", "https://opencode.ai/zen/v1"],
   ["opencode-go", "OpenCode Go", "https://opencode.ai/zen/go/v1"],

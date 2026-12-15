@@ -178,6 +178,223 @@ html[data-side-drag] .shell {
   --traffic-w: 64px;
 }
 
+/* titlebar and menus: one row on Linux and Windows, none inside the window on macOS */
+
+.top-menu,
+.top-name,
+.winctl {
+  display: none;
+}
+
+html[data-titlebar="own"] .top,
+html[data-titlebar="desktop"] .top,
+html[data-titlebar="android"] .top {
+  position: relative;
+  z-index: var(--z-chrome);
+}
+
+html[data-titlebar] .top:has(.menu-pop:not([hidden])) {
+  z-index: var(--z-dropdown);
+}
+
+html[data-titlebar="own"] .top {
+  padding-inline-end: 0;
+}
+
+html[data-titlebar="own"] .top-menu,
+html[data-titlebar="desktop"] .top-menu,
+html[data-titlebar="android"] .top-menu {
+  display: flex;
+  flex: 0 0 auto;
+  align-items: center;
+  gap: 6px;
+  min-inline-size: 0;
+  block-size: 100%;
+}
+
+html[data-titlebar="own"] .top .search {
+  order: 2;
+  flex: 0 1 260px;
+  min-inline-size: 120px;
+}
+
+html[data-titlebar="own"] .top-lead {
+  order: 1;
+}
+
+html[data-titlebar="own"] .top-tools {
+  order: 3;
+  flex: 0 0 auto;
+}
+
+html[data-titlebar="own"] .top-name {
+  position: absolute;
+  inset-inline-start: 50%;
+  display: block;
+  color: var(--fp-ink-2);
+  font-size: var(--fs-s);
+  font-weight: 600;
+  white-space: nowrap;
+  pointer-events: none;
+  transform: translateX(-50%);
+}
+
+html[data-titlebar="own"] .winctl {
+  order: 4;
+  display: flex;
+  align-self: stretch;
+}
+
+html[data-titlebar="desktop"] {
+  --menu-h: 30px;
+  --top-h: calc(44px + var(--menu-h));
+}
+
+html[data-titlebar="desktop"] .top {
+  flex-wrap: wrap;
+  align-content: stretch;
+  row-gap: 0;
+}
+
+html[data-titlebar="desktop"] .top-menu {
+  flex-basis: 100%;
+  block-size: var(--menu-h);
+  border-block-end: 1px solid var(--fp-edge);
+}
+
+html[data-titlebar="desktop"] .top-lead,
+html[data-titlebar="desktop"] .top-tools,
+html[data-titlebar="desktop"] .top .search {
+  align-self: center;
+}
+
+.top-icon {
+  display: inline-grid;
+  place-items: center;
+  inline-size: 22px;
+  block-size: 22px;
+}
+
+.top-icon img {
+  inline-size: 18px;
+  block-size: 18px;
+}
+
+.menubar {
+  display: flex;
+  align-items: center;
+  gap: 2px;
+}
+
+.menubar-menu {
+  position: relative;
+}
+
+.menubar-head {
+  block-size: 26px;
+  padding: 0 8px;
+  border: 0;
+  border-radius: 6px;
+  background: transparent;
+  color: var(--fp-ink-2);
+  font: inherit;
+  font-size: var(--fs-s);
+}
+
+.menubar-head:hover,
+.menubar-head[aria-expanded="true"] {
+  background: var(--fp-raise);
+  color: var(--fp-ink);
+}
+
+.menu-pop {
+  position: absolute;
+  inset-block-start: calc(100% + 4px);
+  inset-inline-start: 0;
+  z-index: var(--z-dropdown);
+  display: grid;
+  min-inline-size: 232px;
+  padding: 4px;
+  border: 1px solid var(--fp-edge-2);
+  border-radius: 8px;
+  background: var(--fp-bar);
+  box-shadow: var(--shadow-md);
+}
+
+.menu-pop[hidden] {
+  display: none;
+}
+
+.menu-item {
+  display: flex;
+  justify-content: space-between;
+  gap: 24px;
+  padding: 6px 10px;
+  border: 0;
+  border-radius: 6px;
+  background: transparent;
+  color: var(--fp-ink);
+  font: inherit;
+  font-size: var(--fs-s);
+  text-align: start;
+}
+
+.menu-item:hover:not(:disabled),
+.menu-item:focus-visible {
+  background: var(--fp-raise);
+  outline: none;
+}
+
+.menu-item:disabled {
+  color: var(--fp-ink-3);
+}
+
+.menu-keys {
+  color: var(--fp-ink-3);
+  font: 11px var(--fp-mono);
+}
+
+.menu-sep {
+  margin: 4px 6px;
+  border: 0;
+  border-block-start: 1px solid var(--fp-edge);
+}
+
+.winctl-btn {
+  display: grid;
+  place-items: center;
+  inline-size: 46px;
+  block-size: 100%;
+  border: 0;
+  background: transparent;
+  color: var(--fp-ink-2);
+}
+
+.winctl-btn:hover {
+  background: var(--fp-raise);
+  color: var(--fp-ink);
+}
+
+.winctl-close:hover {
+  background: var(--danger-fill);
+  color: var(--fp-ink);
+}
+
+.winctl-restore,
+.winctl[data-maximized="true"] .winctl-max {
+  display: none;
+}
+
+.winctl[data-maximized="true"] .winctl-restore {
+  display: block;
+}
+
+@media (max-width: 1099px) {
+  html[data-titlebar="own"] .top-name {
+    display: none;
+  }
+}
+
 .has-overlay-titlebar .brand {
   padding-inline-start: 8px;
 }

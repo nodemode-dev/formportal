@@ -253,6 +253,13 @@ export const tauriBridge: Bridge = {
   modelList: (id) => tauri().core.invoke("model_list", { id }),
   modelAsk: (question, provider) => tauri().core.invoke<{ client: string; answer: string }>("model_ask", { question, provider, url: catalogUrl(), allowUnsigned: allowUnsigned() }),
   ollamaFound: () => tauri().core.invoke<boolean>("ollama_found"),
+  titlebarSet: (desktop) => tauri().core.invoke<string>("titlebar_set", { desktop }),
+  menuSet: async (entries) => {
+    await tauri().core.invoke("menu_set", { entries });
+  },
+  onMenu: (handler) => {
+    void tauri().event.listen<string>("menu-command", ({ payload }) => handler(payload));
+  },
   fonts: () => tauri().core.invoke<FontsView>("fonts_view", { url: catalogUrl(), allowUnsigned: allowUnsigned() }),
   fontInstall: async (id, style) => {
     await tauri().core.invoke("font_install", { id, style: style ?? null, url: catalogUrl(), allowUnsigned: allowUnsigned() });

@@ -11,6 +11,7 @@ mod migrate;
 mod reveal;
 #[cfg(target_os = "linux")]
 mod system_wayland;
+mod titlebar;
 mod traffic_lights;
 mod ui_scale;
 
@@ -1068,10 +1069,6 @@ fn sync_login() -> Result<(), String> {
 }
 
 const SCHEME: &str = "formai://";
-#[cfg(target_os = "macos")]
-const PREFERENCES_ITEM: &str = "preferences";
-#[cfg(target_os = "macos")]
-const ZOOM_ITEMS: [(&str, &str); 3] = [("zoom-in", "in"), ("zoom-out", "out"), ("zoom-reset", "reset")];
 
 struct Pending(Mutex<Option<String>>);
 
@@ -1188,7 +1185,9 @@ fn main() {
                 config.url = tauri::WebviewUrl::App(page.into());
                 let builder = tauri::WebviewWindowBuilder::from_config(app.handle(), &config)?
                     .visible(reveal::BUILD_VISIBLE)
-                    .background_color(reveal::BACKGROUND);
+                    .background_color(reveal::BACKGROUND)
+                    .decorations(titlebar::decorated())
+                    .initialization_script(titlebar::script(titlebar::mode()));
                 #[cfg(target_os = "macos")]
                 let builder = builder.title_bar_style(tauri::TitleBarStyle::Overlay).hidden_title(true);
                 let builder = builder.on_page_load(|window, payload| {
@@ -1212,32 +1211,13 @@ fn main() {
             }
             #[cfg(target_os = "macos")]
             {
-                let menu = tauri::menu::Menu::default(app.handle())?;
-                let items = menu.items()?;
-                if let Some(first) = items.first().and_then(|item| item.as_submenu()) {
-                    let settings = tauri::menu::MenuItem::with_id(app.handle(), PREFERENCES_ITEM, "Settings...", true, Some("CmdOrCtrl+,"))?;
-                    first.insert_items(&[&tauri::menu::PredefinedMenuItem::separator(app.handle())?, &settings], 1)?;
-                }
-                if let Some(view) = items.iter().filter_map(|item| item.as_submenu()).find(|menu| menu.text().is_ok_and(|text| text == "View")) {
-                    let zoom_in = tauri::menu::MenuItem::with_id(app.handle(), ZOOM_ITEMS[0].0, "Zoom In", true, Some("CmdOrCtrl+="))?;
-                    let zoom_out = tauri::menu::MenuItem::with_id(app.handle(), ZOOM_ITEMS[1].0, "Zoom Out", true, Some("CmdOrCtrl+-"))?;
-                    let actual = tauri::menu::MenuItem::with_id(app.handle(), ZOOM_ITEMS[2].0, "Actual Size", true, Some("CmdOrCtrl+0"))?;
-                    view.prepend_items(&[&zoom_in, &zoom_out, &actual, &tauri::menu::PredefinedMenuItem::separator(app.handle())?])?;
-                }
-                app.set_menu(menu)?;
+                app.set_menu(tauri::menu::Menu::default(app.handle())?)?;
                 app.on_menu_event(|handle, event| {
-                    if let Some((_, which)) = ZOOM_ITEMS.iter().find(|(id, _)| *id == event.id().0.as_str()) {
-                        if let Some(window) = handle.get_webview_window("main") {
-                            let _ = window.eval(&format!("document.dispatchEvent(new CustomEvent('formportal:zoom', {{ detail: '{which}' }}))"));
-                        }
+                    if let Some(window) = handle.get_webview_window("main") {
+                        let _ = window.unminimize();
+                        let _ = window.set_focus();
                     }
-                    if event.id().0.as_str() == PREFERENCES_ITEM {
-                        if let Some(window) = handle.get_webview_window("main") {
-                            let _ = window.unminimize();
-                            let _ = window.set_focus();
-                        }
-                        let _ = handle.emit("deep-link", PREFERENCES_ITEM);
-                    }
+                    titlebar::forward(handle, event.id().0.as_str());
                 });
             }
             std::thread::spawn(formportal_core::programs::warm);
@@ -1281,6 +1261,8 @@ fn main() {
             file_download,
             file_download_reveal,
             traffic_lights::set_window_title, reveal::app_ready, app_icon::set_app_icon,
+            titlebar::titlebar_set,
+            titlebar::menu_set,
             desktop_entry_status,
             desktop_entry_set,
             ui_scale::ui_scale_get,

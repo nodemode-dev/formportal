@@ -41,6 +41,7 @@ import { places } from "./extensions/places/index.ts";
 import { menuEntry } from "./extensions/menu-entry/index.ts";
 import { scale } from "./extensions/scale/index.ts";
 import { providers } from "./extensions/providers/index.ts";
+import { menubar } from "./extensions/menubar/index.ts";
 
 bootScale();
 document.addEventListener("keydown", (event) => {
@@ -60,6 +61,7 @@ register(templates);
 register(progress);
 register(keys);
 register(providers);
+register(menubar);
 register(places);
 register(menuEntry);
 register(scale);

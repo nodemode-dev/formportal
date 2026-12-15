@@ -802,6 +802,7 @@ impl Portal {
         next.places = own.places.clone();
         next.providers = own.providers.clone();
         next.assistant = own.assistant.clone();
+        next.desktop_titlebar = own.desktop_titlebar;
         let Some(managed) = self.policy()? else { return next.save(&self.root) };
         let locked = managed.policy.locked();
         if locked.contains(&"auto_update") {

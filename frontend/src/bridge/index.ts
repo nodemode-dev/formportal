@@ -81,6 +81,9 @@ export interface Bridge {
   modelList(id: string): Promise<import("../engine/types.ts").ModelEntry[]>;
   modelAsk(question: string, provider: string | null): Promise<{ client: string; answer: string }>;
   ollamaFound(): Promise<boolean>;
+  titlebarSet?(desktop: boolean): Promise<string>;
+  menuSet?(entries: { id: string; label: string; menu: string; menu_label: string; accelerator: string | null; enabled: boolean; separator: boolean }[]): Promise<void>;
+  onMenu?(handler: (id: string) => void): void;
   fonts(): Promise<FontsView>;
   fontInstall(id: string, style?: string): Promise<void>;
   fontPick(): Promise<string | null>;
