@@ -11,6 +11,7 @@ pub mod download;
 pub mod error;
 pub mod files;
 pub mod fonts;
+pub mod formportal_paths;
 pub mod github;
 pub mod graphics;
 pub mod host;
@@ -32,6 +33,7 @@ pub mod portal;
 pub mod prefs;
 pub mod process;
 pub mod programs;
+pub mod providers;
 pub mod releases;
 pub mod repair;
 pub mod selfupdate;
@@ -388,6 +390,8 @@ impl Platform {
                 Os::Macos
             } else if cfg!(target_os = "windows") {
                 Os::Windows
+            } else if cfg!(target_os = "android") {
+                Os::Android
             } else if cfg!(target_os = "linux") {
                 Os::Linux
             } else {

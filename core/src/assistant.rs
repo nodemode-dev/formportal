@@ -18,6 +18,8 @@ pub struct AgentCli {
     pub client: String,
     pub label: String,
     pub path: Option<PathBuf>,
+    #[serde(default)]
+    pub hint: Option<String>,
 }
 
 #[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
@@ -29,11 +31,24 @@ pub struct Server {
 }
 
 pub fn assistant_agents() -> Vec<AgentCli> {
-    AGENTS.iter().map(|(client, label, program)| AgentCli { client: client.to_string(), label: label.to_string(), path: which(program) }).collect()
+    let os = crate::Platform::current().os;
+    AGENTS
+        .iter()
+        .map(|(client, label, program)| {
+            let path = which(program);
+            let hint = path.is_none().then(|| crate::programs::install_line(client, os).map(|line| format!("Install it with: {line}"))).flatten();
+            AgentCli { client: client.to_string(), label: label.to_string(), path, hint }
+        })
+        .chain(std::iter::once({
+            let path = which("ollama");
+            let hint = path.is_none().then(|| crate::programs::install_line("ollama", os).map(|line| format!("Install it with: {line}"))).flatten();
+            AgentCli { client: "ollama".to_string(), label: "Ollama".to_string(), path, hint }
+        }))
+        .collect()
 }
 
-pub const AGENTS: &[(&str, &str, &str)] = &[("claude", "Claude Code", "claude"), ("codex", "Codex", "codex"), ("cursor", "Cursor", "cursor-agent"), ("antigravity", "Antigravity", "agy"), ("grok", "Grok", "grok")];
-pub const NONE_FOUND: &str = "FormPortal did not find Claude Code, Codex, Cursor's agent, Antigravity or Grok on this computer. It looked on your PATH, in the PATH your shell reports and in the usual install folders.";
+pub const AGENTS: &[(&str, &str, &str)] = &[("claude", "Claude Code", "claude"), ("codex", "Codex", "codex"), ("opencode", "OpenCode", "opencode"), ("grok", "Grok Build", "grok"), ("cursor", "Cursor", "cursor-agent"), ("antigravity", "Antigravity", "agy")];
+pub const NONE_FOUND: &str = "FormPortal did not find Claude Code, Codex, OpenCode, Grok Build, Cursor's agent or Antigravity on this computer. It looked on your PATH, in the PATH your shell reports and in the usual install folders.";
 
 fn server_entry(server: &Server) -> serde_json::Value {
     serde_json::json!({ "mcpServers": { "formportal": {
@@ -92,6 +107,20 @@ fn antigravity_plan(prompt: &str, server: &Server, workdir: &Path) -> Result<Pla
     let args = ["-p".to_string(), question.clone()].into_iter().chain(rest.iter().cloned()).collect();
     let quiet = std::iter::once("-p".to_string()).chain(rest).collect();
     Ok(Plan { args, stdin: None, otherwise: Some((quiet, question)) })
+}
+
+fn opencode_plan(prompt: &str, server: &Server, workdir: &Path) -> Result<Plan> {
+    let mut command = vec![server.command.to_string_lossy().into_owned()];
+    command.extend(server.args.iter().cloned());
+    let environment: serde_json::Map<String, serde_json::Value> = server.env.iter().map(|(k, v)| (k.clone(), serde_json::Value::String(v.clone()))).collect();
+    let config = serde_json::json!({
+        "$schema": "https://opencode.ai/config.json",
+        "mcp": { "formportal": { "type": "local", "command": command, "enabled": true, "environment": environment } },
+        "permission": { "edit": "deny", "bash": "deny", "webfetch": "deny" },
+        "tools": { "write": false, "edit": false, "bash": false, "webfetch": false, "patch": false }
+    });
+    private(&workdir.join("opencode.json"), &serde_json::to_string_pretty(&config).map_err(|e| CoreError::State(e.to_string()))?)?;
+    Ok(Plan { args: vec!["run".to_string(), format!("{GUIDE}\n\n{prompt}")], stdin: None, otherwise: None })
 }
 
 fn cursor_plan(prompt: &str, server: &Server, workdir: &Path) -> Result<Plan> {
@@ -153,6 +182,9 @@ pub fn ask_agent(client: &str, prompt: &str, server: &Server, workdir: &Path) ->
     if prompt.len() > PROMPT_LIMIT {
         return Err(CoreError::Invalid(format!("the question is longer than {PROMPT_LIMIT} characters")));
     }
+    if client == "ollama" {
+        return Err(CoreError::Invalid("Ollama answers through FormPortal's assistant: turn it on in Preferences, Keys, Language model, with Ollama as the provider".to_string()));
+    }
     let agent = assistant_agents().into_iter().find(|a| a.client == client).ok_or_else(|| CoreError::Invalid(format!("{client} is not an agent FormPortal can ask")))?;
     let exe = agent.path.ok_or_else(|| CoreError::Invalid(format!("FormPortal did not find {} on this computer: it looked on your PATH, in the PATH your shell reports and in the usual install folders", agent.label)))?;
     fs::create_dir_all(workdir)?;
@@ -161,10 +193,12 @@ pub fn ask_agent(client: &str, prompt: &str, server: &Server, workdir: &Path) ->
         "codex" => codex_plan(prompt, server),
         "antigravity" => antigravity_plan(prompt, server, workdir)?,
         "grok" => grok_plan(prompt, server, workdir)?,
+        "opencode" => opencode_plan(prompt, server, workdir)?,
         _ => cursor_plan(prompt, server, workdir)?,
     };
     let asked = ask_with(&agent.label, &exe, plan, workdir);
     let _ = fs::remove_file(workdir.join("grok-question.txt"));
+    let _ = fs::remove_file(workdir.join("opencode.json"));
     let text = asked?;
     if (client == "antigravity" || client == "grok") && text.trim().is_empty() {
         return Err(CoreError::Invalid(format!("{} finished without writing an answer to its output; FormPortal has nothing to show", agent.label)));

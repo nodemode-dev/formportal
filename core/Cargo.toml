@@ -1,6 +1,6 @@
 [package]
 name = "formportal-core"
-version = "0.84.1"
+version = "0.85.0"
 description = "FormPortal's core: the catalogue, what it offers a computer, and installing, opening, rolling back and removing apps. No window, no interface."
 authors = ["nodemode-ai"]
 license = "GPL-3.0-only"
@@ -30,3 +30,6 @@ keyring = { version = "3.6.3", features = ["windows-native"] }
 
 [target.'cfg(target_os = "linux")'.dependencies]
 keyring = { version = "3.6.3", features = ["sync-secret-service", "crypto-rust"] }
+
+[target.'cfg(target_os = "android")'.dependencies]
+keyring = { version = "3.6.3", default-features = false }

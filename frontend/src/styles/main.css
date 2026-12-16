@@ -2257,8 +2257,29 @@ html[data-launch="included"] .nav-item[data-route-to="included"] {
   justify-content: space-between;
 }
 
-.ask-agents[hidden] {
+.ask-agents[hidden],
+.ask-missing[hidden] {
   display: none;
+}
+
+.ask-missing {
+  color: var(--ink-soft);
+  font-size: var(--fs-s);
+}
+
+.ask-missing-list {
+  display: grid;
+  gap: var(--sp-1);
+  margin: var(--sp-2) 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.ask-missing-list code {
+  color: var(--ink-faint);
+  font-size: var(--fs-xs);
+  user-select: text;
+  -webkit-user-select: text;
 }
 
 .ask-input {

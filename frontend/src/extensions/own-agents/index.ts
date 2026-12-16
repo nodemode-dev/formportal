@@ -10,6 +10,7 @@ const WORDS: Record<OwnAgent["state"], string> = {
   "no-client": "Not found on this computer",
 };
 const ELSEWHERE = "Connected to another copy";
+const FIXED = "Changed to this FormPortal";
 const BLANK = " ";
 
 const sentence = (note: string) => {
@@ -37,7 +38,8 @@ export const ownAgents: Extension = {
       const act = row.querySelector<HTMLButtonElement>("[data-own-act]");
       const elsewhere = agent.state === "connected" && !agent.current;
       const can = agent.state === "not-connected" || elsewhere ? "connect" : agent.state === "connected" ? "disconnect" : "";
-      const words = t(elsewhere ? ELSEWHERE : WORDS[agent.state]);
+      const words = t(agent.fixed ? FIXED : elsewhere ? ELSEWHERE : WORDS[agent.state]);
+      if (agent.fixed && agent.note) engine.setNotice(sentence(agent.note), "info", "agents");
       const said = agent.note ? sentence(agent.note) : BLANK;
       const label = t(can === "disconnect" ? "Disconnect" : "Connect");
       if (row.dataset.state !== agent.state) row.dataset.state = agent.state;

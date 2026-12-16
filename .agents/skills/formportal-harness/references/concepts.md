@@ -20,6 +20,10 @@ Product ids are lowercase and come from the registry (`apps`): `formcut`, `formv
 
 Inside: `apps/[product]/[channel]/[version]/`, `downloads/`, `catalog/apps.json` (the last good catalogue, with its signature) and `installed.json` (the record `installs` reads). `FORMPORTAL_ROOT` moves all of it; use a scratch folder for experiments.
 
+The apps themselves can live elsewhere: `preferences.json` `app_folders[product]` (one app's own folder) wins, then `apps_folder` (the person's chosen apps folder), then `apps/` inside the root. `installed.json` records where each install really is. `core/src/formportal_paths.rs` (`portal_root`, `apps_folder`, `install_path`) is the one definition the other Form apps follow; `app-mcp` looks in the recorded folder, then in the resolved one.
+
+On Android, FormPortal installs each app's APK through Android's own installer, and what is installed is what Android reports; there is no apps folder, no beta beside stable and no going back a version.
+
 ## Trust
 
 - The catalogue must carry a detached Ed25519 signature (`apps.json.sig`) made with a key FormPortal trusts. Without one it is refused with "it is not signed". A catalogue given as a file path is checked the same way, against `apps.json.sig` beside it. `FORMPORTAL_ALLOW_UNSIGNED=1`, set by the person, or `--allow-unsigned` on the command line accepts an unsigned catalogue; it exists for local development catalogues only, and the MCP tools ignore an `allow_unsigned` argument.
@@ -41,7 +45,7 @@ Inside: `apps/[product]/[channel]/[version]/`, `downloads/`, `catalog/apps.json`
 | [file] does not match the catalogue: expected SHA-256 | the download differs from the release | stop; report it; do not retry from elsewhere |
 | the catalogue offers this computer nothing for | unreleased, no release on that channel, or no file for this system | read `apps` for which one, and the registry status |
 | refused address | not https and not this computer | use the https address |
-| this build cannot install a [kind] file yet | the release is a phone package (apk, ipa); zip, AppImage, dmg, deb, rpm, msi and NSIS all install | tell the person |
+| this build cannot install a [kind] file yet | the release is a phone package (apk, ipa) on a computer; zip, AppImage, dmg, deb, rpm, msi and NSIS all install. An APK installs through FormPortal's Android app | tell the person |
 | unpacking a [kind] needs [tool], which this computer does not have | rpm needs bsdtar or rpm2cpio and cpio; deb needs dpkg-deb | name the tool to the person |
 | [app] is open (process ...); close it first | remove, or reinstalling the version that is running | ask the person to close the app; never end the process yourself |
 | ... It was not installed (an extension) | a package's signature, manifest or native-code rule failed | report the sentence; see `sub-skills/extensions/SUB-SKILL.md` |
@@ -54,6 +58,8 @@ Inside: `apps/[product]/[channel]/[version]/`, `downloads/`, `catalog/apps.json`
 | ... The saved agent permission was changed outside FormPortal, so it is back to Ask. / ... The system keychain is not available | a refusal that carries this sentence: the saved choice was edited, has no valid seal, or Allowed cannot be checked without the keychain | the choice reads as Ask; the person sets it again in the window |
 | the organisation's policy at ... is not valid | a broken policy file; every install is refused until it is fixed | tell the person to contact whoever manages the computer |
 | no product was given, or there is no channel | a parameter is missing or wrong | fix the call from `apps` |
+| [app] ([channel]) says it has an MCP server, but its form-app.json names no program to start | the app's release declares a server without a command or binary | tell the person; the app's next release names it; nothing to fix in FormPortal |
+| [app] ([channel]) is not installed: FormPortal's record has no install of it, and [folder] holds none | `app-mcp` or `connect_agents` found the app neither where the record says nor in the apps folder | check `installs`; install it, or ask the person where they put it |
 | a file could not be read or written | disk or permission problem in the install folder | report the path |
 
 ## Environment variables

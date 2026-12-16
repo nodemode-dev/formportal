@@ -1,7 +1,7 @@
 export type ProductState = "prelaunch" | "public" | "live";
 export type ProductKind = string;
 export type Channel = "stable" | "beta" | "nightly";
-export type Os = "macos" | "windows" | "linux" | "other";
+export type Os = "macos" | "windows" | "linux" | "android" | "other";
 export type Arch = "arm64" | "x86_64";
 export type Route = string;
 export type Source = "none" | "fixture" | "live";
@@ -308,6 +308,7 @@ export interface OwnAgent {
   command: string | null;
   current: boolean;
   note: string | null;
+  fixed: string | null;
 }
 
 export interface GithubAccount {
@@ -596,9 +597,37 @@ export interface WebPlan {
 }
 
 export interface AssistantAgent {
-  client: "claude" | "codex";
+  client: string;
   label: string;
   path: string | null;
+  hint?: string | null;
+}
+
+export interface ModelProvider {
+  id: string;
+  kind: "preset" | "custom";
+  name: string;
+  base_url: string;
+  model: string;
+  key_ref: string;
+}
+
+export interface ModelKey {
+  id: string;
+  present: boolean;
+  last4: string | null;
+  kept: string | null;
+}
+
+export interface ModelProvidersView {
+  providers: { active: string; list: ModelProvider[] };
+  assistant: { enabled: boolean };
+  keys: ModelKey[];
+}
+
+export interface ModelEntry {
+  id: string;
+  messages: boolean;
 }
 
 export interface UpdateOutcome {

@@ -7,6 +7,7 @@ use serde::{Deserialize, Serialize};
 use crate::error::{CoreError, Result};
 use crate::graphics::Graphics;
 use crate::places::Places;
+use crate::providers::{Assistant, Providers};
 use crate::{Channel, LinuxPackage};
 
 pub const PREFS_FILE: &str = "preferences.json";
@@ -51,6 +52,30 @@ pub struct Preferences {
     pub location_asked: bool,
     #[serde(default)]
     pub graphics: Graphics,
+    #[serde(default, deserialize_with = "lenient")]
+    pub providers: Providers,
+    #[serde(default, deserialize_with = "lenient")]
+    pub assistant: Assistant,
+    #[serde(default)]
+    pub desktop_titlebar: bool,
+}
+
+pub(crate) fn lenient<'de, D, T>(from: D) -> std::result::Result<T, D::Error>
+where
+    D: serde::Deserializer<'de>,
+    T: serde::de::DeserializeOwned + Default,
+{
+    let value = serde_json::Value::deserialize(from)?;
+    Ok(serde_json::from_value(value).unwrap_or_default())
+}
+
+pub(crate) fn lenient_list<'de, D, T>(from: D) -> std::result::Result<Vec<T>, D::Error>
+where
+    D: serde::Deserializer<'de>,
+    T: serde::de::DeserializeOwned,
+{
+    let value = serde_json::Value::deserialize(from)?;
+    Ok(value.as_array().map(|items| items.iter().filter_map(|item| serde_json::from_value(item.clone()).ok()).collect()).unwrap_or_default())
 }
 
 pub const LANGUAGES: [&str; 2] = ["en", "es"];
@@ -66,7 +91,7 @@ impl Preferences {
 
 impl Default for Preferences {
     fn default() -> Self {
-        Preferences { auto_update: true, auto_update_beta: false, only_when_closed: true, notices: true, per_app: BTreeMap::new(), keep_previous: true, quiet: Vec::new(), language: None, open_at_login: false, supporter_code: None, ask_site: false, linux_package: LinuxPackage::Auto, apps_folder: None, app_folders: BTreeMap::new(), places: Places::default(), location_asked: false, graphics: Graphics::Auto }
+        Preferences { auto_update: true, auto_update_beta: false, only_when_closed: true, notices: true, per_app: BTreeMap::new(), keep_previous: true, quiet: Vec::new(), language: None, open_at_login: false, supporter_code: None, ask_site: false, linux_package: LinuxPackage::Auto, apps_folder: None, app_folders: BTreeMap::new(), places: Places::default(), location_asked: false, graphics: Graphics::Auto, providers: Providers::default(), assistant: Assistant::default(), desktop_titlebar: false }
     }
 }
 

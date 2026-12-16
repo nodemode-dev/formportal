@@ -12,7 +12,9 @@ export const assistant: Extension = {
     const send = document.querySelector<HTMLButtonElement>("[data-ask-send]");
     const state = document.querySelector<HTMLElement>("[data-ask-state]");
     const answer = document.querySelector<HTMLElement>("[data-ask-answer]");
-    if (!dialog || !openButton || !agentsBox || !none || !input || !send || !state || !answer) return;
+    const missingBox = document.querySelector<HTMLDetailsElement>("[data-ask-missing]");
+    const missingList = document.querySelector<HTMLElement>("[data-ask-missing-list]");
+    if (!dialog || !openButton || !agentsBox || !none || !input || !send || !state || !answer || !missingBox || !missingList) return;
     let client = "";
     let busy = false;
     let loaded = false;
@@ -28,8 +30,24 @@ export const assistant: Extension = {
     engine.on("assistant", ({ agents }) => {
       const present = agents.filter((a) => a.path);
       loaded = present.length > 0;
-      const missing = t("FormPortal did not find Claude Code, Codex, Cursor's agent, Antigravity or Grok on this computer. It looked on your PATH, in the PATH your shell reports and in the usual install folders. Install one, sign in to it, then open this again.");
+      const missing = t("FormPortal did not find Claude Code, Codex, OpenCode, Grok Build, Cursor's agent or Antigravity on this computer. It looked on your PATH, in the PATH your shell reports and in the usual install folders. Install one and sign in to it, or turn on FormPortal's assistant in Preferences, Keys, then open this again.");
       if (none.textContent !== missing) none.textContent = missing;
+      const absent = agents.filter((a) => !a.path);
+      missingList.replaceChildren(
+        ...absent.map((a) => {
+          const row = document.createElement("li");
+          const label = document.createElement("b");
+          label.textContent = a.label;
+          row.append(label);
+          if (a.hint) {
+            const hint = document.createElement("code");
+            hint.textContent = a.hint.replace(/^Install it with: /, "");
+            row.append(" ", hint);
+          }
+          return row;
+        }),
+      );
+      if (missingBox.hidden !== (absent.length === 0)) missingBox.hidden = absent.length === 0;
       agentsBox.replaceChildren(
         ...present.map((a, i) => {
           const b = document.createElement("button");

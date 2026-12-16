@@ -29,7 +29,10 @@ export const CATALOG_KEY = "formportal-catalog-url";
 export const UNSIGNED_KEY = "formportal-allow-unsigned";
 export const DEFAULT_CATALOG = "https://dl.formai.tools/catalog/apps.json";
 
-const tauri = (): TauriGlobal => (window as unknown as { __TAURI__: TauriGlobal }).__TAURI__;
+const tauri = (): TauriGlobal => {
+  const host = window as unknown as { __TAURI__?: TauriGlobal; __FORMPORTAL_ANDROID__?: TauriGlobal };
+  return (host.__TAURI__ ?? host.__FORMPORTAL_ANDROID__) as TauriGlobal;
+};
 
 function stored(key: string): string | null {
   try {
@@ -246,6 +249,20 @@ export const tauriBridge: Bridge = {
   },
   assistantAgents: () => tauri().core.invoke<AssistantAgent[]>("assistant_agents"),
   assistantAsk: (client, question) => tauri().core.invoke<{ client: string; answer: string }>("assistant_ask", { client, question, url: catalogUrl(), allowUnsigned: allowUnsigned() }),
+  modelProviders: () => tauri().core.invoke("model_providers"),
+  modelProvidersSet: (providers, assistant) => tauri().core.invoke("model_providers_set", { providers, assistant }),
+  modelKeySet: (id, key) => tauri().core.invoke("model_key_set", { id, key }),
+  modelKeyClear: (id) => tauri().core.invoke("model_key_clear", { id }),
+  modelList: (id) => tauri().core.invoke("model_list", { id }),
+  modelAsk: (question, provider) => tauri().core.invoke<{ client: string; answer: string }>("model_ask", { question, provider, url: catalogUrl(), allowUnsigned: allowUnsigned() }),
+  ollamaFound: () => tauri().core.invoke<boolean>("ollama_found"),
+  titlebarSet: (desktop) => tauri().core.invoke<string>("titlebar_set", { desktop }),
+  menuSet: async (entries) => {
+    await tauri().core.invoke("menu_set", { entries });
+  },
+  onMenu: (handler) => {
+    void tauri().event.listen<string>("menu-command", ({ payload }) => handler(payload));
+  },
   fonts: () => tauri().core.invoke<FontsView>("fonts_view", { url: catalogUrl(), allowUnsigned: allowUnsigned() }),
   fontInstall: async (id, style) => {
     await tauri().core.invoke("font_install", { id, style: style ?? null, url: catalogUrl(), allowUnsigned: allowUnsigned() });

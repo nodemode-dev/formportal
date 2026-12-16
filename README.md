@@ -9,12 +9,12 @@
 </p>
 
 <p align="center">
-  <img alt="version 0.84.1" src="https://img.shields.io/badge/version-0.84.1-eef0f4?style=flat-square">
+  <img alt="version 0.85.0" src="https://img.shields.io/badge/version-0.85.0-eef0f4?style=flat-square">
   <img alt="Rust" src="https://img.shields.io/badge/Rust-stable-B7410E?style=flat-square&logo=rust&logoColor=white">
   <img alt="Tauri 2" src="https://img.shields.io/badge/Tauri-2-24C8DB?style=flat-square">
   <img alt="macOS, Windows, Linux" src="https://img.shields.io/badge/macOS%20%C2%B7%20Windows%20%C2%B7%20Linux-native-2f7bf5?style=flat-square">
   <img alt="License: GPL-3.0" src="https://img.shields.io/badge/license-GPL--3.0-3a3a3a?style=flat-square">
-  <img alt="Status: Live - v0.84.1" src="https://img.shields.io/badge/status-Live%20--%20v0.84.1-2ea043?style=flat-square">
+  <img alt="Status: Live - v0.85.0" src="https://img.shields.io/badge/status-Live%20--%20v0.85.0-2ea043?style=flat-square">
 </p>
 
 <p align="center">
@@ -41,7 +41,7 @@
     <td width="25%" valign="top"><h3>Rollback built in</h3>Every update keeps the version it replaced, so one step back is always there. Betas install beside the stable build.</td>
     <td width="25%" valign="top"><h3>Checked before unpacking</h3>The catalogue is Ed25519-signed and every download's SHA-256 must match before anything is unpacked.</td>
     <td width="25%" valign="top"><h3>Nothing resident</h3>No account and no tray process. FormPortal checks when it is open and stops when you close it.</td>
-    <td width="25%" valign="top"><h3>Agent-ready</h3>The same engine runs the window, a command line and an MCP server, so Claude Code, Codex, Cursor, Antigravity and Grok can manage the family.</td>
+    <td width="25%" valign="top"><h3>Agent-ready</h3>The same engine runs the window, a command line and an MCP server, so Claude Code, Codex, Cursor, Antigravity and Grok Build can manage the family.</td>
   </tr>
 </table>
 
@@ -94,7 +94,7 @@ No account and no telemetry: FormPortal sends no usage data and no identifiers. 
   <tr>
     <td width="33%" valign="top"><h4>40 MCP tools</h4>status · apps · install · update · rollback · remove · open · files · fonts · media · learn · repair · policy</td>
     <td width="33%" valign="top"><h4>In the window</h4>Home · Apps · Updates · Files · Fonts · Stock &amp; templates · Extensions · Learn, and a page for every Form app</td>
-    <td width="33%" valign="top"><h4>Install formats</h4>zip · AppImage · deb · rpm · dmg · msi · NSIS, per user, with no administrator</td>
+    <td width="33%" valign="top"><h4>Install formats</h4>zip · AppImage · deb · rpm · dmg · msi · NSIS, per user, with no administrator; APK through Android's own installer</td>
   </tr>
 </table>
 
@@ -106,8 +106,8 @@ The window, the command line and the MCP server call one engine in `core/`, so a
 ./formportal cli apps                             # the family and what this computer is offered
 ./formportal cli status                           # what is installed, and outside_agents: the choice described below
 ./formportal cli install formcut --channel beta   # install the beta beside the stable build (see "Outside agents" first)
-./formportal agents install                       # add FormPortal to Claude Code, Codex, Cursor, Antigravity and Grok (and its skill to the first three)
-./formportal mcp                                  # MCP server on stdio for Claude Code, Codex, Cursor, Antigravity and Grok
+./formportal agents install                       # add FormPortal to Claude Code, Codex, Cursor, Antigravity and Grok Build (and its skill to the first three)
+./formportal mcp                                  # MCP server on stdio for Claude Code, Codex, Cursor, Antigravity and Grok Build
 ```
 
 `.mcp.json`, `.codex/config.toml` and `.cursor/mcp.json` are already wired in this repo. See [`AGENTS.md`](AGENTS.md).
@@ -135,6 +135,18 @@ FormPortal also looks at each app's own GitHub release, so an app can be updated
 - **Install record:** after each install FormPortal records every installed file's SHA-256, which FormMCP checks before it starts the app.
 - **Built from a registry:** every app's row and card is written at build time from `catalog/products.json`.
 - **Tested:** Rust tests for catalogue trust, install lifecycle, version order, extension trust, open links, the choice for outside agents, machine architecture, the agents manifest and the CLI.
+
+## Android
+
+FormPortal has an Android build for Android 14 or newer on 64-bit Arm: tablets, Samsung DeX, Chromebooks and phones. It does on Android what it does on a computer: it lists the Form family from the same signed catalogue, installs an app's Android build, updates it when a newer version is out, opens it and removes it. Its Rust engine runs inside the APK and checks the catalogue's signature and each APK's SHA-256; Android's own installer does the installing, and each install and update ends on Android's confirm screen. The first time, FormPortal walks you through Android's "Install unknown apps" setting, which Android asks for once. Files, Fonts, Stock, Extensions, going back a version and the agent features stay on the desktop. Build it with `setup/build_android`; [`android/README.md`](android/README.md) has the details.
+
+## Menus and the titlebar
+
+On Linux and Windows FormPortal draws one titlebar: its icon and menus (File, Edit, View, Go, Window, Help) at the left, the title in the middle, the search and tools, and minimise, maximise and close at the right. Drag it by any empty space, double-click it to maximise, and resize the window from any edge. On Linux, Preferences, Interface, Use the desktop's titlebar gives the window your desktop's own titlebar instead, with the menus in a row under it. On macOS the menus are in the menu bar at the top of the screen and nowhere in the window. The same list of commands feeds every one of them, with the same shortcuts.
+
+## Your own language model
+
+FormPortal's assistant answers in Ask your agent with a language model you choose, and only reads: your apps, installs, updates, disk use, fonts, stock, extensions and tutorials. It is off until you turn it on in Preferences, Keys, Language model. Pick OpenCode, OpenCode Go, Anthropic, OpenAI, xAI, Google, OpenRouter, Ollama or LM Studio, or add your own OpenAI-compatible provider with its address, key and model; List models fills in what the provider offers. Keys stay in the system keychain (or the user-only file where there is none) and go only to the provider you chose. Ask your agent also lists Claude Code, Codex, OpenCode, Grok Build, Cursor, Antigravity and Ollama when they are installed (Ollama also when its server answers), and under Not found the line that installs each of the others.
 
 ## Demo
 
@@ -171,7 +183,7 @@ npm run dev         # web UI at http://localhost:3250, on the sample catalogue
 `./formportal_oc_install` then `./formportal` opens the desktop window instead (`.bat` files on Windows). The first start compiles the shell. The web UI runs on localhost:3250 only; `npm run preview` serves it on 3251.
 
 > [!IMPORTANT]
-> **Status:** live. FormPortal is built and released for macOS, Windows and Linux. The browser preview runs on a bundled sample catalogue, so installs there are simulated. See [`.docs/wiki/Releasing.md`](.docs/wiki/Releasing.md).
+> **Status:** live. FormPortal is built and released for macOS, Windows and Linux; the Android build is new in 0.85.0 and starts as an experimental release from formcompiler. The browser preview runs on a bundled sample catalogue, so installs there are simulated. See [`.docs/wiki/Releasing.md`](.docs/wiki/Releasing.md).
 
 **Contributing:** branch from `main`, keep changes to source here, and leave packaging and releases to formcompiler. See [`.docs/BRANCHING.md`](.docs/BRANCHING.md) and [`AGENTS.md`](AGENTS.md).
 
@@ -195,6 +207,7 @@ For the owners. Home counts the family as "X of N out", where N is the size in [
 | `cli/` | `formportal-cli`, commands and the MCP server |
 | `src-tauri/` | the Tauri 2 shell |
 | `frontend/` | the interface (vanilla TypeScript and Vite) |
+| `android/` | the Android app: the same window and engine, Android's installer |
 | `catalog/`, `design/`, `setup/` | catalogue contract, design tokens, build and agent scripts |
 
 Docs: [`.docs/wiki`](.docs/wiki) · Agents: [`CLAUDE.md`](CLAUDE.md), [`AGENTS.md`](AGENTS.md)

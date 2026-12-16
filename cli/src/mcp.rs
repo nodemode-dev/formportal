@@ -167,7 +167,7 @@ fn tools() -> Value {
           "inputSchema": { "type": "object", "properties": props(json!({ "fix": { "type": "boolean" } })) },
           "annotations": { "readOnlyHint": false, "destructiveHint": true, "idempotentHint": true, "openWorldHint": true } },
         { "name": "demo", "title": "Open a demo in FormPortal",
-          "description": "Lists FormPortal's three demos (install: installs and files; updates: updates and trust; library: fonts, stock and templates). With id, opens formai://demo/<id>, so the FormPortal window shows that demo over itself, clearly labelled, with sample apps and files that never touch the person's real installs, settings or files; End demo returns.",
+          "description": "Lists FormPortal's three demos (install: installs and files; updates: updates and trust; library: fonts, stock and templates). With id, opens formai://demo/[id], so the FormPortal window shows that demo over itself, clearly labelled, with sample apps and files that never touch the person's real installs, settings or files; End demo returns.",
           "inputSchema": { "type": "object", "properties": { "id": { "type": "string", "enum": ["install", "updates", "library"], "description": "The demo to open. Leave out to list them." } } },
           "annotations": { "readOnlyHint": false, "destructiveHint": false, "idempotentHint": true, "openWorldHint": false } },
         { "name": "learn", "title": "Tutorials and progress",
@@ -292,6 +292,27 @@ pub fn read_only_tools() -> Vec<String> {
                 .collect()
         })
         .unwrap_or_default()
+}
+
+pub fn provider_tools() -> Vec<formportal_core::providers::Tool> {
+    let allowed = read_only_tools();
+    tools()
+        .as_array()
+        .cloned()
+        .unwrap_or_default()
+        .into_iter()
+        .filter_map(|t| {
+            let name = t.get("name").and_then(Value::as_str)?.to_string();
+            allowed.contains(&name).then(|| formportal_core::providers::Tool { description: t.get("description").and_then(Value::as_str).unwrap_or_default().to_string(), schema: t.get("inputSchema").cloned().unwrap_or_else(|| json!({ "type": "object" })), name })
+        })
+        .collect()
+}
+
+pub fn call_read(ctx: &Ctx, name: &str, args: &Value) -> Result<Value, String> {
+    if !read_only_tools().iter().any(|t| t == name) {
+        return Err(format!("{name} changes this computer, and the assistant only reads; use FormPortal itself to do it"));
+    }
+    call(ctx, name, args)
 }
 
 fn answer(ctx: &Ctx, msg: &Value, read_only: bool) -> Option<Value> {

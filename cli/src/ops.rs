@@ -471,7 +471,7 @@ pub fn learn_progress(ctx: &Ctx, args: &Value) -> Result<Value, CoreError> {
 pub fn ask(ctx: &Ctx, args: &Value, command: std::path::PathBuf, prefix: Vec<String>, tools: Vec<String>) -> Result<Value, CoreError> {
     let question = text(args, "question").or_else(|| text(args, "product")).ok_or_else(|| fail("give the question"))?;
     let agents = formportal_core::assistant::assistant_agents();
-    let client = text(args, "client").or_else(|| agents.iter().find(|a| a.path.is_some()).map(|a| a.client.clone())).ok_or_else(|| fail(formportal_core::assistant::NONE_FOUND))?;
+    let client = text(args, "client").or_else(|| agents.iter().find(|a| a.path.is_some() && a.client != "ollama").map(|a| a.client.clone())).ok_or_else(|| fail(formportal_core::assistant::NONE_FOUND))?;
     let mut env = vec![("FORMPORTAL_ROOT".to_string(), ctx.portal.root().to_string_lossy().to_string()), ("FORMPORTAL_CATALOG".to_string(), ctx.source.clone())];
     if ctx.allow_unsigned {
         env.push(("FORMPORTAL_ALLOW_UNSIGNED".to_string(), "1".to_string()));
@@ -479,6 +479,45 @@ pub fn ask(ctx: &Ctx, args: &Value, command: std::path::PathBuf, prefix: Vec<Str
     let server = formportal_core::assistant::Server { command, args: prefix, env, tools };
     let answer = formportal_core::assistant::ask_agent(&client, &question, &server, &ctx.portal.root().join("assistant"))?;
     Ok(json!({ "client": client, "answer": answer }))
+}
+
+const PROVIDER_ROUNDS: usize = 8;
+const PROVIDER_GUIDE: &str = "You are FormPortal's assistant, inside FormPortal, the Form family's app portal. Use the tools to answer about the person's Form apps, installs, updates, disk use, fonts, stock, extensions and tutorials. You can only read: if the person wants something installed, updated, rolled back or removed, tell them which button in FormPortal does it. Answer in a few plain sentences.";
+
+pub fn ask_provider(ctx: &Ctx, args: &Value) -> Result<Value, CoreError> {
+    let question = text(args, "question").or_else(|| text(args, "product")).ok_or_else(|| fail("give the question"))?;
+    if question.trim().is_empty() || question.len() > 4000 {
+        return Err(fail("the question is empty or longer than 4000 characters"));
+    }
+    let prefs = ctx.portal.preferences()?;
+    if !prefs.assistant.enabled {
+        return Err(fail("the assistant is off; turn it on in Preferences, Keys, Language model"));
+    }
+    let providers = prefs.providers.clone().normalised();
+    let wanted = text(args, "provider").unwrap_or_else(|| providers.active.clone());
+    let provider = providers.get(&wanted).cloned().ok_or_else(|| fail(format!("there is no provider {wanted:?}")))?;
+    let mut talk = formportal_core::providers::Conversation::new(&provider, PROVIDER_GUIDE, question.trim(), &crate::mcp::provider_tools())?;
+    let mut used: Vec<String> = Vec::new();
+    for _ in 0..PROVIDER_ROUNDS {
+        match talk.step()? {
+            formportal_core::providers::Turn::Text(answer) => return Ok(json!({ "client": "providers", "provider": provider.id, "model": provider.model, "wire": talk.wire(), "tools": used, "answer": answer.trim() })),
+            formportal_core::providers::Turn::Calls(calls) => {
+                let results = calls
+                    .into_iter()
+                    .map(|call| {
+                        used.push(call.name.clone());
+                        let out = match crate::mcp::call_read(ctx, &call.name, &call.args) {
+                            Ok(value) => serde_json::to_string(&value).unwrap_or_default(),
+                            Err(e) => format!("error: {e}"),
+                        };
+                        (call, out)
+                    })
+                    .collect();
+                talk.answer(results);
+            }
+        }
+    }
+    Err(fail(format!("{} kept calling tools without answering; ask a narrower question", provider.name)))
 }
 
 pub fn app_agents(ctx: &Ctx, args: &Value) -> Result<Value, CoreError> {
@@ -553,25 +592,49 @@ pub fn versions(ctx: &Ctx, args: &Value) -> Result<Value, CoreError> {
     Ok(json!({ "source": source, "product": id, "channel": formportal_core::portal::channel_name(ch), "installed": installed.as_ref().map(|i| &i.0), "kept_for_rollback": installed.and_then(|i| i.1), "versions": list }))
 }
 
+fn pick<'a>(catalog: &'a Catalog, id: &'a str, ch: Channel, args: &Value, platform: Platform) -> Result<(&'a str, &'a formportal_core::Artifact), CoreError> {
+    match text(args, "version") {
+        Some(wanted) => {
+            let release = catalog.release_of(id, ch, &wanted).ok_or_else(|| fail(format!("{id} {wanted} is not in the catalogue for that channel; versions lists what is")))?;
+            let artifact = release.artifact_for(platform).ok_or_else(|| CoreError::Unavailable(format!("{id} {wanted} on this computer")))?;
+            Ok((release.version.as_str(), artifact))
+        }
+        None => {
+            let view = catalog.view(id, ch, platform);
+            let (Availability::Available, Some(version), Some(artifact)) = (view.availability, view.version, view.artifact) else {
+                return Err(CoreError::Unavailable(format!("{id} on {} ({})", formportal_core::portal::channel_name(ch), word(view.availability))));
+            };
+            Ok((version, artifact))
+        }
+    }
+}
+
+pub fn catalog_json(ctx: &Ctx, args: &Value) -> Result<Value, CoreError> {
+    let catalog = if flag(args, "kept") == Some(true) {
+        let source = text(args, "source").unwrap_or_else(|| ctx.source.clone());
+        ctx.portal.catalog_kept(&source, flag(args, "allow_unsigned").unwrap_or(ctx.allow_unsigned))?
+    } else {
+        load(ctx, args)?.0
+    };
+    serde_json::to_value(catalog).map_err(|e| CoreError::State(e.to_string()))
+}
+
+pub fn fetch(ctx: &Ctx, args: &Value, progress: &mut dyn FnMut(u64, u64)) -> Result<Value, CoreError> {
+    let id = product(args)?;
+    let ch = channel(args)?;
+    let to = text(args, "to").map(std::path::PathBuf::from).ok_or_else(|| fail("give --to FOLDER, where the file goes"))?;
+    let (catalog, _) = load(ctx, args)?;
+    let (version, artifact) = pick(&catalog, &id, ch, args, Platform::current())?;
+    let file = formportal_core::download::download_stepped(artifact, &to, progress, &mut |_, _| {})?;
+    Ok(json!({ "product": id, "channel": formportal_core::portal::channel_name(ch), "version": version, "file": file, "kind": artifact.kind, "bytes": artifact.bytes, "verified_sha256": artifact.sha256 }))
+}
+
 pub fn install(ctx: &Ctx, args: &Value, progress: &mut dyn FnMut(u64, u64)) -> Result<Value, CoreError> {
     let id = product(args)?;
     let ch = channel(args)?;
     let (catalog, _) = load(ctx, args)?;
     let platform = Platform::current();
-    let view = catalog.view(&id, ch, platform);
-    let (version, artifact) = match text(args, "version") {
-        Some(wanted) => {
-            let release = catalog.release_of(&id, ch, &wanted).ok_or_else(|| fail(format!("{id} {wanted} is not in the catalogue for that channel; versions lists what is")))?;
-            let artifact = release.artifact_for(platform).ok_or_else(|| CoreError::Unavailable(format!("{id} {wanted} on this computer")))?;
-            (release.version.as_str(), artifact)
-        }
-        None => {
-            let (Availability::Available, Some(version), Some(artifact)) = (view.availability, view.version, view.artifact) else {
-                return Err(CoreError::Unavailable(format!("{id} on {} ({})", formportal_core::portal::channel_name(ch), word(view.availability))));
-            };
-            (version, artifact)
-        }
-    };
+    let (version, artifact) = pick(&catalog, &id, ch, args, platform)?;
     let done = ctx.portal.install_from(&catalog, &id, ch, version, artifact, progress)?;
     let held = text(args, "version").is_some() && ctx.portal.hold_if_older(&catalog, &id, ch, &done.current.version)?;
     let opens = ctx.portal.launch_target(&id, ch).ok();

@@ -5,6 +5,10 @@ src-tauri/gen/
 src-tauri/binaries/
 release-dist/
 release-updater.json
+/DEV_PLAN.md
+/BUILD_NOTES.md
+/HASHOUT_LOG.md
+/TEST_PLAN.md
 .DS_Store
 .env
 __pycache__/

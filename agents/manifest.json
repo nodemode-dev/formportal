@@ -91,6 +91,7 @@
       "name": "formportal-skillset",
       "sub_skills": [
         "agent-substrate",
+        "android",
         "contract-and-design",
         "engine-core",
         "interface",

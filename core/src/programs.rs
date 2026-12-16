@@ -80,6 +80,8 @@ const INSTALL_LINES: &[(&str, &str, &str)] = &[
     ("cursor", "curl https://cursor.com/install -fsS | bash", "irm 'https://cursor.com/install?win32=true' | iex"),
     ("antigravity", "curl -fsSL https://antigravity.google/cli/install.sh | bash", "irm https://antigravity.google/cli/install.ps1 | iex"),
     ("grok", "curl -fsSL https://x.ai/cli/install.sh | bash", "irm https://x.ai/cli/install.ps1 | iex"),
+    ("opencode", "curl -fsSL https://opencode.ai/install | bash", "npm install -g opencode-ai"),
+    ("ollama", "curl -fsSL https://ollama.com/install.sh | sh", "irm https://ollama.com/install.ps1 | iex"),
 ];
 
 pub fn install_line(client: &str, os: Os) -> Option<&'static str> {

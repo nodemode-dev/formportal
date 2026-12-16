@@ -9,6 +9,7 @@ import storeMedia from "../../../core/data/store-media.json";
 import { DEFAULT_PREFS, versionNewer } from "../engine/index.ts";
 import type { AgentAccess, RepairFinding, AgentClient, OwnAgent, MediaItem, SavedMedia, FontFamilyEntry, InstalledFont, WebFontSource, WebFontFamily,FileVersion, FolderView, ProjectFile, Catalog, Channel, ExtensionBlocked, ExtensionIndex, ExtensionTurnedOff, InstalledExtension, InstallRecord, Os, Platform, Preferences, UpdateOutcome, GithubAccount, SharesView } from "../engine/types.ts";
 import type { KeyState } from "../engine/types.ts";
+import type { ModelProvidersView } from "../engine/types.ts";
 import type { StepReport } from "../engine/types.ts";
 import type { AppFolderView, PlaceName, PlaceView } from "../engine/types.ts";
 import type { Bridge } from "./index.ts";
@@ -166,13 +167,31 @@ const repairFindings: RepairFinding[] = params.has("repair")
     ]
   : [];
 const credit = (m: MediaItem) => (m.licence === "CC0-1.0" ? `${m.title} by ${m.creator}, public domain (CC0 1.0), ${m.source_url}` : `${m.title} by ${m.creator}, licensed ${m.licence}, ${m.source_url}`);
-const LABELS: Record<AgentClient["client"], string> = { claude: "Claude Code", codex: "Codex", cursor: "Cursor", antigravity: "Antigravity", grok: "Grok" };
+const LABELS: Record<AgentClient["client"], string> = { claude: "Claude Code", codex: "Codex", cursor: "Cursor", antigravity: "Antigravity", grok: "Grok Build" };
 const linked = new Set<string>();
+const titlebarParam = params.get("titlebar");
+if (titlebarParam && !("__TAURI__" in window)) document.documentElement.setAttribute("data-titlebar", titlebarParam);
+const PRESET_ROWS: [string, string, string][] = [
+  ["opencode-zen", "OpenCode", "https://opencode.ai/inference/openai/v1"],
+  ["opencode-go", "OpenCode Go", "https://opencode.ai/zen/go/v1"],
+  ["anthropic", "Anthropic", "https://api.anthropic.com/v1"],
+  ["openai", "OpenAI", "https://api.openai.com/v1"],
+  ["xai", "xAI", "https://api.x.ai/v1"],
+  ["google", "Google", "https://generativelanguage.googleapis.com/v1beta/openai"],
+  ["openrouter", "OpenRouter", "https://openrouter.ai/api/v1"],
+  ["ollama", "Ollama", "http://127.0.0.1:11434/v1"],
+  ["lmstudio", "LM Studio", "http://127.0.0.1:1234/v1"],
+];
+const modelView: ModelProvidersView = {
+  providers: { active: "opencode-zen", list: PRESET_ROWS.map(([id, name, base_url]) => ({ id, kind: "preset", name, base_url, model: "", key_ref: `provider:${id}` })) },
+  assistant: { enabled: params.get("assistant") === "on" },
+  keys: PRESET_ROWS.map(([id]) => ({ id, present: false, last4: null, kept: null })),
+};
 const OWN_PROGRAM = "/Applications/FormPortal.app/Contents/MacOS/FormPortal";
 const ownSeen = new Map<string, string>((new URLSearchParams(window.location.search).get("own") ?? "").split(",").filter(Boolean).map((pair) => pair.split(":") as [string, string]));
 const ownFor = (row: { id: string; label: string; programs: string[] }): OwnAgent => {
   const seen = ownSeen.get(row.id) ?? "open";
-  const base = { client: row.id, label: row.label, program: seen === "none" ? null : `/usr/local/bin/${row.programs[0]}`, config: null, command: null, current: false, note: null };
+  const base = { client: row.id, label: row.label, program: seen === "none" ? null : `/usr/local/bin/${row.programs[0]}`, config: null, command: null, current: false, note: null, fixed: null };
   if (seen === "none") return { ...base, state: "no-client", note: `FormPortal did not find ${row.label} on this computer. It looked for ${row.programs.join(" and ")} on your PATH, in the PATH your shell reports and in the usual install folders.` };
   if (seen === "taken") return { ...base, state: "taken", command: "npx", note: "another server named formportal is set up; left alone" };
   if (seen === "stale") return { ...base, state: "connected", command: "/home/you/formportal/formportal", note: `its entry starts /home/you/formportal/formportal, not this FormPortal (${OWN_PROGRAM}); connecting again changes it` };
@@ -538,9 +557,39 @@ export const fixtureBridge: Bridge = {
     progress.set(id, set);
   },
   assistantAgents: async () => [
-    { client: "claude", label: "Claude Code", path: params.get("assistant") === "none" ? null : "/usr/local/bin/claude" },
-    { client: "codex", label: "Codex", path: null },
+    { client: "claude", label: "Claude Code", path: params.get("assistant") === "none" ? null : "/usr/local/bin/claude", hint: null },
+    { client: "codex", label: "Codex", path: null, hint: "Install it with: npm install -g @openai/codex" },
+    { client: "opencode", label: "OpenCode", path: null, hint: "Install it with: curl -fsSL https://opencode.ai/install | bash" },
+    { client: "grok", label: "Grok Build", path: null, hint: "Install it with: curl -fsSL https://x.ai/cli/install.sh | bash" },
+    { client: "ollama", label: "Ollama", path: null, hint: "Install it with: curl -fsSL https://ollama.com/install.sh | sh" },
   ],
+  modelProviders: async () => structuredClone(modelView),
+  modelProvidersSet: async (providers, assistant) => {
+    await pause(150);
+    modelView.providers = structuredClone(providers);
+    modelView.assistant = { ...assistant };
+    return structuredClone(modelView);
+  },
+  modelKeySet: async (id, key) => {
+    await pause(150);
+    modelView.keys = modelView.keys.map((k) => (k.id === id ? { ...k, present: true, last4: key.slice(-4), kept: "system" } : k));
+    return structuredClone(modelView);
+  },
+  modelKeyClear: async (id) => {
+    modelView.keys = modelView.keys.map((k) => (k.id === id ? { ...k, present: false, last4: null, kept: null } : k));
+    return structuredClone(modelView);
+  },
+  modelList: async (id) => {
+    await pause(300);
+    if (id === "ollama" || id === "lmstudio") throw new Error(`${id === "ollama" ? "Ollama" : "LM Studio"} could not be reached: nothing answers at that address (browser preview)`);
+    return [{ id: "big-pickle", messages: false }, { id: "claude-sonnet-5", messages: true }, { id: "gpt-5.5", messages: false }];
+  },
+  modelAsk: async (question, provider) => {
+    await pause(700);
+    const name = modelView.providers.list.find((p) => p.id === (provider ?? modelView.providers.active))?.name ?? "The provider";
+    return { client: "providers", answer: `This is the browser preview, so no model ran. In the app, ${name} would answer "${question.slice(0, 80)}" with FormPortal's reading tools.` };
+  },
+  ollamaFound: async () => params.get("ollama") === "yes",
   assistantAsk: async (client, question) => {
     await pause(900);
     if (params.get("assistant") === "fail") throw new Error("Claude Code could not answer: not signed in");
@@ -622,7 +671,12 @@ export const fixtureBridge: Bridge = {
   },
   ownAgents: async () => {
     await pause(Number(new URLSearchParams(window.location.search).get("ownwait") ?? 0));
-    return agentClients.clients.map(ownFor);
+    return agentClients.clients.map((row) => {
+      if (ownSeen.get(row.id) !== "stale") return ownFor(row);
+      ownSeen.set(row.id, "connected");
+      const old = "/home/you/.local/bin/formportal";
+      return { ...ownFor(row), fixed: old, note: `FormPortal changed this entry: it started ${old}, another copy of FormPortal, and now starts this one (${OWN_PROGRAM})` };
+    });
   },
   connectOwn: async (client, disconnect) => {
     await pause(300);

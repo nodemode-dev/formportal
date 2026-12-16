@@ -257,7 +257,7 @@ impl Client {
             Client::Codex => "Codex",
             Client::Cursor => "Cursor",
             Client::Antigravity => "Antigravity",
-            Client::Grok => "Grok",
+            Client::Grok => "Grok Build",
         }
     }
 
@@ -424,6 +424,7 @@ pub struct OwnState {
     pub command: Option<String>,
     pub current: bool,
     pub note: Option<String>,
+    pub fixed: Option<String>,
 }
 
 struct Held {
@@ -728,11 +729,54 @@ pub fn own_state(client: Client, launcher: &Launcher) -> OwnState {
         (None, Some(_)) => (Link::NotConnected, None),
     };
     let note = with_older(only_older(client), note);
-    OwnState { client, label, state, program, config, command: held.and_then(|h| h.command), current, note }
+    OwnState { client, label, state, program, config, command: held.and_then(|h| h.command), current, note, fixed: None }
 }
 
 pub fn own_clients(launcher: &Launcher) -> Vec<OwnState> {
     client_rows().into_iter().map(|(client, _)| own_state(client, launcher)).collect()
+}
+
+fn starts_another_copy(state: &OwnState, launcher: &Launcher) -> bool {
+    state.state == Link::Connected && state.program.is_some() && !state.current && state.command.as_deref().is_some_and(|c| !c.is_empty() && Path::new(c) != launcher.program)
+}
+
+pub fn temporary_place(program: &Path) -> bool {
+    if !cfg!(target_os = "macos") {
+        return false;
+    }
+    let text = program.to_string_lossy();
+    text.contains("/AppTranslocation/") || text.starts_with("/private/var/folders/") || text.starts_with("/var/folders/") || text.starts_with("/Volumes/") || text.starts_with("/private/tmp/") || text.starts_with("/tmp/")
+}
+
+pub fn repoint_own(launcher: &Launcher) -> Vec<OwnState> {
+    let args = vec![OWN_ARG.to_string()];
+    let here = launcher.program.display().to_string();
+    client_rows()
+        .into_iter()
+        .map(|(client, _)| {
+            let before = own_state(client, launcher);
+            if !starts_another_copy(&before, launcher) {
+                return before;
+            }
+            let old = before.command.clone().unwrap_or_default();
+            if temporary_place(&launcher.program) {
+                return OwnState { note: Some(format!("its entry starts {old}, another copy of FormPortal; this FormPortal runs from a temporary place ({here}), so the entry was left alone. Move FormPortal to Applications and open it from there")), ..before };
+            }
+            match put(client, OWN_SERVER, &launcher.program, &args, OWN_LIMITS) {
+                Ok(()) => {
+                    let mut after = own_state(client, launcher);
+                    after.note = Some(format!("FormPortal changed this entry: it started {old}, another copy of FormPortal, and now starts this one ({here})"));
+                    after.fixed = Some(old);
+                    after
+                }
+                Err(e) => {
+                    let mut after = own_state(client, launcher);
+                    after.note = Some(format!("FormPortal could not point this entry at this copy ({here}): {e}"));
+                    after
+                }
+            }
+        })
+        .collect()
 }
 
 pub fn connect_own(clients: &[Client], launcher: &Launcher, connect: bool) -> Result<Vec<OwnState>> {
@@ -796,14 +840,77 @@ pub(crate) fn search(dir: &Path, depth: u32) -> Option<PathBuf> {
     dirs.into_iter().find_map(|d| search(&d, depth - 1))
 }
 
+fn recorded_by_portal(base: &Path, version: &str, product: &str, channel: Channel) -> bool {
+    fs::read_to_string(files_record_path(base, version))
+        .ok()
+        .and_then(|text| serde_json::from_str::<FilesRecord>(&text).ok())
+        .is_some_and(|record| record.format == FILES_FORMAT && record.product == product && record.channel == channel_name(channel) && record.version == version)
+}
+
+fn kept_versions(base: &Path, product: &str, channel: Channel) -> Vec<PathBuf> {
+    let Ok(entries) = fs::read_dir(base) else { return Vec::new() };
+    let mut found: Vec<(String, PathBuf)> = entries
+        .flatten()
+        .map(|e| e.path())
+        .filter(|p| p.is_dir())
+        .filter_map(|p| p.file_name().map(|n| n.to_string_lossy().into_owned()).map(|n| (n, p)))
+        .filter(|(version, _)| crate::plain_name(version) && !version.ends_with(".tmp") && recorded_by_portal(base, version, product, channel))
+        .collect();
+    found.sort_by(|(a, _), (b, _)| if crate::version_newer(a, b) { std::cmp::Ordering::Less } else if crate::version_newer(b, a) { std::cmp::Ordering::Greater } else { a.cmp(b) });
+    found.into_iter().map(|(_, p)| p).collect()
+}
+
 impl Portal {
+    pub fn install_folders(&self, product: &str, channel: Channel) -> Vec<PathBuf> {
+        let root = self.root();
+        let recorded = crate::formportal_paths::install_path_in(root, product, channel);
+        let version = recorded.as_ref().and_then(|p| p.file_name().map(|n| n.to_string_lossy().into_owned()));
+        let base = crate::formportal_paths::channel_folder_in(root, product, channel);
+        let mut out: Vec<PathBuf> = Vec::new();
+        let mut add = |path: PathBuf| {
+            if path.is_dir() && !out.contains(&path) {
+                out.push(path);
+            }
+        };
+        if let Some(path) = recorded.clone() {
+            add(path);
+        }
+        if let Some(version) = &version {
+            add(base.join(version));
+        }
+        if recorded.is_none() {
+            for found in kept_versions(&base, product, channel) {
+                add(found);
+            }
+        }
+        out
+    }
+
     fn app_file(&self, product: &str, channel: Channel) -> Result<Option<(PathBuf, AppFile, PathBuf)>> {
-        let state = self.state()?;
-        let Some(install) = state.get(product, channel) else { return Ok(None) };
-        let Some(file) = search(&install.current.path, 4) else { return Ok(None) };
-        let text = fs::read_to_string(&file)?;
-        let app = parse_app(&file, &text)?;
-        Ok(Some((file, app, install.current.path.clone())))
+        for folder in self.install_folders(product, channel) {
+            let Some(file) = search(&folder, 4) else { continue };
+            let text = fs::read_to_string(&file)?;
+            let app = parse_app(&file, &text)?;
+            return Ok(Some((file, app, folder)));
+        }
+        Ok(None)
+    }
+
+    fn no_server(&self, product: &str, channel: Channel) -> CoreError {
+        let label = format!("{product} ({})", channel_name(channel));
+        if let Some(why) = crate::formportal_paths::preferences_error_in(self.root()) {
+            if self.install_folders(product, channel).is_empty() {
+                return CoreError::Invalid(format!("{label} was not found where FormPortal's record says, and {why}; fix or remove that file"));
+            }
+        }
+        let looked = crate::formportal_paths::channel_folder_in(self.root(), product, channel);
+        match self.app_file(product, channel) {
+            Ok(Some((file, app, _))) if mcp_available(&app) => CoreError::Invalid(format!("{label} says it has an MCP server, but its {} names no program to start (agents.mcp has no command or binary); an update of the app adds it", file.display())),
+            Ok(Some((file, _, _))) => CoreError::Invalid(format!("{label} has no MCP server: its {} declares none", file.display())),
+            Ok(None) if self.install_folders(product, channel).is_empty() => CoreError::Invalid(format!("{label} is not installed: FormPortal's record has no install of it, and {} holds none", looked.display())),
+            Ok(None) => CoreError::Invalid(format!("{label} has no MCP server: its install has no {APP_FILE}")),
+            Err(e) => e,
+        }
     }
 
     pub fn agent_manifest(&self, product: &str, channel: Channel) -> Result<Option<AppManifest>> {
@@ -839,7 +946,7 @@ impl Portal {
     }
 
     pub fn run_app_mcp(&self, product: &str, channel: Channel) -> Result<i32> {
-        let surface = self.agent_surface(product, channel)?.ok_or_else(|| CoreError::Invalid(format!("{product} ({}) has no MCP server, or is not installed", channel_name(channel))))?;
+        let surface = self.agent_surface(product, channel)?.ok_or_else(|| self.no_server(product, channel))?;
         let mut command = Command::new(&surface.command);
         crate::launch::outside(&mut command);
         command.args(&surface.args).stdin(Stdio::inherit()).stdout(Stdio::inherit()).stderr(Stdio::inherit());
@@ -857,7 +964,7 @@ impl Portal {
 
     pub fn connect_agents(&self, product: &str, channel: Channel, clients: &[Client], launcher: &Launcher, connect: bool) -> Result<Vec<ClientState>> {
         if connect && self.agent_surface(product, channel)?.is_none() {
-            return Err(CoreError::Invalid(format!("{product} ({}) ships no MCP server FormPortal can find, or is not installed", channel_name(channel))));
+            return Err(self.no_server(product, channel));
         }
         let name = server_name(product, channel);
         let args = launcher.args(product, channel);
@@ -928,24 +1035,58 @@ fn write(client: Client, name: &str, program: &Path, args: &[String], limits: &s
     Ok(client_state(client, name))
 }
 
+struct ClaudeEntry {
+    command: String,
+    args: Vec<String>,
+    root: Option<String>,
+}
+
+fn claude_entry(claude: &Path, name: &str) -> Option<ClaudeEntry> {
+    let out = crate::programs::command(claude).args(["mcp", "get", name]).current_dir(home()).output().ok()?;
+    let text = String::from_utf8_lossy(&out.stdout).to_string();
+    if !out.status.success() || !text.contains("Scope: User") {
+        return None;
+    }
+    let command = labelled(&text, "Command:")?.to_string();
+    let args = labelled(&text, "Args:").map(|a| a.split_whitespace().map(str::to_string).collect()).unwrap_or_default();
+    let root = text.lines().find_map(|line| line.trim().strip_prefix("FORMPORTAL_ROOT=").map(str::to_string));
+    Some(ClaudeEntry { command, args, root })
+}
+
+fn claude_add(claude: &Path, name: &str, exe: &str, args: &[String], root: Option<&str>) -> std::result::Result<(), String> {
+    let mut words: Vec<String> = ["mcp", "add", "--scope", "user", name].map(String::from).to_vec();
+    if let Some(root) = root {
+        words.push("-e".to_string());
+        words.push(format!("FORMPORTAL_ROOT={root}"));
+    }
+    words.push("--".to_string());
+    words.push(exe.to_string());
+    words.extend(args.iter().cloned());
+    let out = crate::programs::start(claude, &words).map_err(|refused| format!("claude mcp add was not started: {refused}"))?.output().map_err(|e| format!("claude mcp add could not run: {e}"))?;
+    if out.status.success() {
+        Ok(())
+    } else {
+        Err(format!("claude mcp add failed: {}", crate::programs::last_line(&String::from_utf8_lossy(&out.stderr)).unwrap_or("it stopped without saying why")))
+    }
+}
+
 fn put(client: Client, name: &str, program: &Path, args: &[String], limits: &str) -> Result<()> {
     let exe = program.to_string_lossy().to_string();
     let root = root_env();
     match client {
         Client::Claude => {
             let claude = which("claude").ok_or_else(|| CoreError::Invalid("the claude command is not installed".to_string()))?;
+            let before = claude_entry(&claude, name);
             let _ = crate::programs::command(&claude).args(["mcp", "remove", name, "--scope", "user"]).output();
-            let mut words: Vec<String> = ["mcp", "add", "--scope", "user", name].map(String::from).to_vec();
-            if let Some(root) = &root {
-                words.push("-e".to_string());
-                words.push(format!("FORMPORTAL_ROOT={root}"));
-            }
-            words.push("--".to_string());
-            words.push(exe.clone());
-            words.extend(args.iter().cloned());
-            let out = crate::programs::start(&claude, &words).map_err(|refused| CoreError::Invalid(format!("claude mcp add was not started: {refused}")))?.output()?;
-            if !out.status.success() {
-                return Err(CoreError::Invalid(format!("claude mcp add failed: {}", crate::programs::last_line(&String::from_utf8_lossy(&out.stderr)).unwrap_or("it stopped without saying why"))));
+            if let Err(why) = claude_add(&claude, name, &exe, args, root.as_deref()) {
+                let state = match &before {
+                    None => "Claude Code had no entry of that name before, and has none now".to_string(),
+                    Some(old) => match claude_add(&claude, name, &old.command, &old.args, old.root.as_deref()) {
+                        Ok(()) => format!("the entry was put back as it was: it starts {} again", old.command),
+                        Err(again) => format!("the earlier entry could not be put back either ({again}), so Claude Code has no {name} entry now; Connect in Preferences, Apps adds it"),
+                    },
+                };
+                return Err(CoreError::Invalid(format!("{why}; {state}")));
             }
         }
         Client::Codex | Client::Grok => {

@@ -14,7 +14,12 @@
   <body>
     <div id="app" class="shell">
         <header class="top" data-tauri-drag-region>
+          <div class="top-menu" data-top-menu data-tauri-drag-region>
+            <span class="top-icon" aria-hidden="true" data-tauri-drag-region><img class="ic-dark" src="./apps/formportal.webp" alt="" width="18" height="18" /><img class="ic-light" src="./apps/formportal-light.webp" alt="" width="18" height="18" /></span>
+            <nav class="menubar" role="menubar" aria-label="Menu" data-menubar></nav>
+          </div>
           <span class="top-lead" data-tauri-drag-region></span>
+          <span class="top-name" data-top-name data-tauri-drag-region>FormPortal</span>
           <label class="search">
             <svg class="ic" viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><circle cx="10.5" cy="10.5" r="6"/><path d="m15 15 5 5"/></svg>
             <input type="search" data-search placeholder="Search Form apps" aria-label="Search Form apps" autocomplete="off" spellcheck="false" />
@@ -42,6 +47,11 @@
             </section>
             <a class="icon-btn" href="https://github.com/nodemode-dev/formportal/tree/main/.docs/wiki" data-web aria-label="Help" title="Help"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><circle cx="12" cy="12" r="8.5"/><path d="M9.7 9.5a2.4 2.4 0 1 1 3.3 2.2c-.6.3-1 .8-1 1.5v.5M12 16.8v.2"/></svg></a>
             <button class="icon-btn" type="button" data-prefs-open aria-label="Preferences" title="Preferences" aria-haspopup="dialog" aria-expanded="false"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path fill="currentColor" stroke="none" d="M19.14 12.94c.04-.31.06-.63.06-.94 0-.31-.02-.63-.06-.94l2.03-1.58c.18-.14.23-.41.12-.61l-1.92-3.32c-.12-.22-.37-.29-.59-.22l-2.39.96c-.5-.38-1.03-.7-1.62-.94l-.36-2.54c-.04-.24-.24-.41-.48-.41h-3.84c-.24 0-.43.17-.47.41l-.36 2.54c-.59.24-1.13.57-1.62.94l-2.39-.96c-.22-.08-.47 0-.59.22L2.74 8.87c-.12.21-.08.47.12.61l2.03 1.58c-.04.31-.06.63-.06.94s.02.63.06.94l-2.03 1.58c-.18.14-.23.41-.12.61l1.92 3.32c.12.22.37.29.59.22l2.39-.96c.5.38 1.03.7 1.62.94l.36 2.54c.05.24.24.41.48.41h3.84c.24 0 .44-.17.47-.41l.36-2.54c.59-.24 1.13-.56 1.62-.94l2.39.96c.22.08.47 0 .59-.22l1.92-3.32c.12-.22.07-.47-.12-.61l-2.01-1.58zM12 15.6c-1.98 0-3.6-1.62-3.6-3.6s1.62-3.6 3.6-3.6 3.6 1.62 3.6 3.6-1.62 3.6-3.6 3.6z"/></svg></button>
+          </div>
+          <div class="winctl" data-winctl>
+            <button class="winctl-btn" type="button" data-win="minimize" aria-label="Minimise" title="Minimise"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><path d="M6 12h12"/></svg></button>
+            <button class="winctl-btn" type="button" data-win="maximize" aria-label="Maximise" title="Maximise"><svg class="ic winctl-max" viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="6.5" y="6.5" width="11" height="11" rx="1"/></svg><svg class="ic winctl-restore" viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="5.5" y="8.5" width="10" height="10" rx="1"/><path d="M8.5 8.5V6.5a1 1 0 0 1 1-1h8a1 1 0 0 1 1 1v8a1 1 0 0 1-1 1h-2"/></svg></button>
+            <button class="winctl-btn winctl-close" type="button" data-win="close" aria-label="Close" title="Close"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><path d="m7 7 10 10M17 7 7 17"/></svg></button>
           </div>
         </header>
 
@@ -1700,7 +1710,7 @@
             </section>
             <section class="cv-prefs-group">
               <h3 class="cv-prefs-label">Version</h3>
-              <p class="cv-prefs-line">FormPortal 0.84.1 <span class="fine" translate="no">by nodemode.ai</span></p>
+              <p class="cv-prefs-line">FormPortal 0.85.0 <span class="fine" translate="no">by nodemode.ai</span></p>
               <div class="self-update"><button class="btn" type="button" data-self-check>Check for a newer FormPortal</button><button class="btn btn-primary" type="button" data-self-install hidden>Install and restart</button><span class="fine" data-self-status></span></div>
             </section>
             <section class="cv-prefs-group">
@@ -1761,6 +1771,11 @@
               </div>
               <p class="fine">From 50 to 200%. Ctrl or Cmd with + or - changes the size, and with 0 goes back to 100%.</p>
             </section>
+            <section class="cv-prefs-group" data-titlebar-row hidden>
+              <h3 class="cv-prefs-label">Titlebar</h3>
+              <label class="menu-check"><span>Use the desktop's titlebar</span><input type="checkbox" class="switch" data-desktop-titlebar /></label>
+              <p class="fine">Off: FormPortal draws its own titlebar, with the menus, the title and the window buttons in one row. On: your desktop draws the titlebar, and FormPortal's menus sit in a row of their own under it.</p>
+            </section>
             <section class="cv-prefs-group">
               <h3 class="cv-prefs-label">Language</h3>
               <div class="seg" role="group" aria-label="Language" data-langs>
@@ -1805,7 +1820,7 @@
 <li class="own-item" data-own-client="codex"><span class="own-name">Codex</span><span class="own-state" data-own-state aria-live="polite">&nbsp;</span><button class="btn btn-small own-act" type="button" data-own-act disabled>Connect</button><p class="fine own-note" data-own-note>&nbsp;</p></li>
 <li class="own-item" data-own-client="cursor"><span class="own-name">Cursor</span><span class="own-state" data-own-state aria-live="polite">&nbsp;</span><button class="btn btn-small own-act" type="button" data-own-act disabled>Connect</button><p class="fine own-note" data-own-note>&nbsp;</p></li>
 <li class="own-item" data-own-client="antigravity"><span class="own-name">Antigravity</span><span class="own-state" data-own-state aria-live="polite">&nbsp;</span><button class="btn btn-small own-act" type="button" data-own-act disabled>Connect</button><p class="fine own-note" data-own-note>&nbsp;</p></li>
-<li class="own-item" data-own-client="grok"><span class="own-name">Grok</span><span class="own-state" data-own-state aria-live="polite">&nbsp;</span><button class="btn btn-small own-act" type="button" data-own-act disabled>Connect</button><p class="fine own-note" data-own-note>&nbsp;</p></li>
+<li class="own-item" data-own-client="grok"><span class="own-name">Grok Build</span><span class="own-state" data-own-state aria-live="polite">&nbsp;</span><button class="btn btn-small own-act" type="button" data-own-act disabled>Connect</button><p class="fine own-note" data-own-note>&nbsp;</p></li>
               </ul>
             </section>
             <section class="cv-prefs-group">
@@ -1911,6 +1926,20 @@
               </ul>
               <p class="fine">Openverse, ccMixter and Fontsource need no key.</p>
             </section>
+            <section class="cv-prefs-group" data-model>
+              <h3 class="cv-prefs-label">Language model</h3>
+              <p class="fine">FormPortal's own assistant answers in Ask your agent with a language model provider you choose. It is off until you turn it on here. It can only read FormPortal, and your key goes only to the address of the provider you chose.</p>
+              <label class="menu-check"><span>Turn on FormPortal's assistant</span><input type="checkbox" class="switch" data-model-on /></label>
+              <label class="cv-field cv-field-stack"><span>Provider</span><select class="field" data-model-provider aria-label="Provider"></select></label>
+              <label class="cv-field cv-field-stack" data-model-name-row hidden><span>Name</span><input class="field" type="text" maxlength="60" spellcheck="false" autocomplete="off" data-model-name /></label>
+              <label class="cv-field cv-field-stack"><span>Address</span><input class="field" type="url" inputmode="url" spellcheck="false" autocomplete="off" data-model-url /></label>
+              <label class="cv-field cv-field-stack"><span>Model</span><span class="place-paste"><input class="field" type="text" list="model-choices" spellcheck="false" autocomplete="off" data-model-model placeholder="Type a model id, or list the provider's models" /><button class="btn btn-small" type="button" data-model-load>List models</button></span></label>
+              <datalist id="model-choices" data-model-choices></datalist>
+              <form class="stock-src-key" data-model-key-form><input type="password" autocomplete="off" spellcheck="false" maxlength="256" placeholder="Paste this provider's API key" aria-label="API key" data-model-key /><button class="btn" type="submit">Save</button><button class="btn" type="button" data-model-key-remove disabled>Remove</button></form>
+              <p class="fine" data-model-status>&nbsp;</p>
+              <p class="cv-prefs-line links"><button class="link-btn" type="button" data-model-add>Add your own provider</button> <button class="link-btn" type="button" data-model-drop hidden>Remove this provider</button></p>
+              <p class="fine">Your own provider is any service that speaks the OpenAI-compatible API: give it a name, its address and a model. Ollama and LM Studio run on this computer and need no key; their address can point at another computer on your network.</p>
+            </section>
           </div>
         </section>
 
@@ -1981,7 +2010,7 @@
           <div class="cv-prefs-secbody" id="prefs-body-about">
             <section class="cv-prefs-group">
               <h3 class="cv-prefs-label">Version</h3>
-              <p class="cv-prefs-line">FormPortal 0.84.1 <span class="fine" translate="no">by nodemode.ai</span></p>
+              <p class="cv-prefs-line">FormPortal 0.85.0 <span class="fine" translate="no">by nodemode.ai</span></p>
             </section>
             <section class="cv-prefs-group">
               <h3 class="cv-prefs-label">Help</h3>
@@ -2125,7 +2154,8 @@
         <header class="ask-head"><h2 id="h-ask" class="prefs-title">Ask your agent</h2><button class="link-btn" type="button" data-ask-close>Close</button></header>
         <p class="fine">Your own agent on this computer answers, with your own account. It can read FormPortal (your apps, installs, updates, disk use, fonts, stock, extensions and tutorials) but cannot install, update or remove anything from here.</p>
         <div class="seg ask-agents" role="group" aria-label="Agent" data-ask-agents></div>
-        <p class="fine" data-ask-none hidden>FormPortal did not find Claude Code, Codex, Cursor's agent, Antigravity or Grok on this computer. It looked on your PATH, in the PATH your shell reports and in the usual install folders. Install one, sign in to it, then open this again.</p>
+        <p class="fine" data-ask-none hidden>FormPortal did not find Claude Code, Codex, OpenCode, Grok Build, Cursor's agent or Antigravity on this computer. It looked on your PATH, in the PATH your shell reports and in the usual install folders. Install one and sign in to it, or turn on FormPortal's assistant in Preferences, Keys, then open this again.</p>
+        <details class="ask-missing" data-ask-missing hidden><summary>Not found</summary><ul class="ask-missing-list" data-ask-missing-list></ul></details>
         <textarea class="ask-input" rows="3" maxlength="4000" data-ask-input placeholder="For example: which of my apps have updates waiting, and what changed?" aria-label="Your question"></textarea>
         <footer class="agent-acts"><button class="btn btn-primary" type="button" data-ask-send disabled>Ask</button><span class="fine" data-ask-state></span></footer>
         <div class="ask-answer" data-ask-answer aria-live="polite"></div>

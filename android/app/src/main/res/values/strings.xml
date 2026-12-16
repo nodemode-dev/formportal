@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">FormPortal</string>
+    <string name="webview_old">FormPortal needs a newer Android System WebView. Update it from the Play Store, then open FormPortal again.</string>
+    <string name="unknown_title">Let FormPortal install the Form apps</string>
+    <string name="unknown_body">Android asks once before an app may install other apps. On the next screen, turn on Allow from this source for FormPortal, then come back. Every install and update still ends on Android\'s own confirm screen, and FormPortal installs only the Form apps from the signed catalogue, after checking each file\'s SHA-256.</string>
+    <string name="unknown_again">FormPortal may not install apps yet. Turn on Allow from this source for FormPortal in Android\'s settings, then try again.</string>
+    <string name="unknown_open">Open settings</string>
+    <string name="unknown_later">Not now</string>
+    <string name="termux_started">%1$s is open in Termux. Ask it there; FormPortal\'s own tools are not reachable from Termux.</string>
+    <string name="not_on_android">Not available on Android: FormPortal on Android browses, installs, updates, opens and removes the Form apps.</string>
+</resources>
