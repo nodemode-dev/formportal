@@ -2,7 +2,7 @@
 
 ## Interface language
 
-Preferences, General, Language: English, or Español (borrador). The Spanish is a first draft that a Spanish speaker has not reviewed yet, and some messages (the notices in the bell, tutorial text, error messages from the engine) are still in English. The choice is `language` in `preferences.json` (`null` for English, `"es"` for Spanish).
+Preferences, Interface, Language: English, or Español (borrador). The Spanish is a first draft that a Spanish speaker has not reviewed yet, and some messages (the notices in the bell, tutorial text, error messages from the engine) are still in English. The choice is `language` in `preferences.json` (`null` for English, `"es"` for Spanish).
 
 How it works, so the first frame is already in the chosen language:
 

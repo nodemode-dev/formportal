@@ -1,0 +1,40 @@
+# Troubleshooting
+
+Real failure modes from the CHANGELOG, the HASHOUT logs and the feature pages, each with its fix. For extension messages see [[Extensions-Troubleshooting]]; for broken installs see [[Repair-and-Handoff]].
+
+## Android
+
+| Symptom | Cause | Fix |
+| --- | --- | --- |
+| FormPortal for Android v0.85.0 shows no apps | The window asks for the updates held until an app closes (`later_list`) at start; the Android shell had no answer, and that failure stopped the catalogue from loading | Install v0.85.1: the shell answers `later_list`, `update_later` and `auto_update` with an empty list, and the window reads the held list with a fallback |
+| Opening Extensions, Files, Fonts, Learn or Stock & templates on Android shows "not on Android" notices | They work on a computer's folders and fonts | v0.85.1 hides them from the side bar and skips their loaders; the Go menu still lists them (known gap), so use Home, Apps and Updates |
+| An install stops before it starts | Android's "Install unknown apps" is off for FormPortal | FormPortal opens the setting: turn on "Allow from this source" and come back; the install carries on |
+| An app shows as not available for this system | Its release has no `android-arm64` APK yet | Wait for a release whose android extra built |
+| An install over an older copy fails | The installed APK was signed with a different key (debug against release) | Remove the old app first |
+| Ask your agent shows two steps instead of agents | Termux is missing, its Run commands permission is not granted, or `allow-external-apps=true` is not set | Do the steps; then ask again |
+
+## Desktop
+
+| Symptom | Cause | Fix |
+| --- | --- | --- |
+| macOS says FormPortal cannot be opened | The disk image is ad hoc signed until formcompiler's Apple identity is set | System Settings, Privacy and Security, Open Anyway, once |
+| Windows SmartScreen warns | Windows builds are not code signed yet | More info, Run anyway |
+| Preferences says updates are not set up | formcompiler has no updater key for FormPortal | Expected until the keys are set in formcompiler (see [[Releasing]]) |
+| On KDE and other Linux desktops the desktop's titlebar showed above FormPortal's own bar (before v0.85.0) | Both titlebars drawn | Fixed in v0.85.0; or turn on Preferences, Interface, Titlebar, Use the desktop's titlebar |
+| An agent's entry started a second FormPortal ("Connected to another copy") | Before v0.85.0 the agent kept talking to the old copy | Since v0.85.0 FormPortal points the agent at the copy you run and says so in Preferences, Apps and Notifications |
+| `formportal app-mcp` cannot start an app's server | The app is not installed, has no server, or its release names no program | Since v0.85.0 it finds the app in your chosen apps folder and says which of the three it is |
+| An outside agent's install is refused | Preferences, Apps, Outside agents is Ask (the default) or Blocked | Do it in the window, or choose Allowed there; no flag replaces it |
+| The catalogue does not load | No network, or a mirror is down | The last good catalogue is kept for offline use; View, Reload the catalogue (F5) tries again; Preferences, Catalogue shows the address |
+
+## Development
+
+| Symptom | Cause | Fix |
+| --- | --- | --- |
+| CI's `npm audit` fails on Vite | GHSA-p4f5-76q4-ffq7 in Vite 8.3.0 to 8.3.6 | Vite is pinned at 8.3.8 in `frontend/` and `demo/` since v0.85.1 |
+| `./formportal agents sync --check` fails | The skill mirrors or `agents/manifest.json` drift from the MCP server | Run `./formportal agents sync` and commit the result |
+| `./formportal` says to run the install first | `frontend/node_modules` is missing | `./formportal_oc_install` |
+| The Linux build fails for missing libraries | WebKitGTK 4.1 or the D-Bus headers are missing | `./formportal_oc_install` prints the apt line |
+
+## Related
+
+[[Getting-Started]] · [[Android]] · [[Repair-and-Handoff]]
