@@ -57,4 +57,4 @@ Some extensions show Support the maker in their details: it opens the maker's ow
 
 ## Still stuck
 
-Preferences, About, Check and repair finds leftovers from interrupted installs. Then use Report a problem or Ask the community from Learn.
+Preferences, General, Check & repair finds leftovers from interrupted installs. Then use Report a problem or Ask the community from Learn.

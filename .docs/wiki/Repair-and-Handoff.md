@@ -2,7 +2,7 @@
 
 ## Check and repair
 
-Preferences, About, Check and repair (or `formportal cli repair`, or the `repair` MCP tool) checks:
+Preferences, General, Check & repair: Check now, then Repair (or `formportal cli repair`, or the `repair` MCP tool) checks:
 
 | Kind | Found when | Repair |
 | --- | --- | --- |
