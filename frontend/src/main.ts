@@ -86,20 +86,24 @@ async function guard(work: () => Promise<void>, category: NoticeCategory = "syst
 engine.command("catalog.load", () =>
   guard(async () => {
     const root = document.documentElement;
-    const [platform, policy, , prefs, later] = await Promise.all([bridge.platform(), bridge.policy(), refresh(), bridge.preferences(), bridge.laterList()]);
+    const later = (): Promise<string[]> => bridge.laterList().catch(() => []);
+    const [platform, policy, , prefs, held] = await Promise.all([bridge.platform(), bridge.policy(), refresh(), bridge.preferences(), later()]);
     engine.setPlatform(platform);
     engine.setPolicy(policy);
     engine.setPrefs(prefs);
-    engine.setLater(later);
+    engine.setLater(held);
     const kept = await bridge.catalogKept();
     if (kept) {
       engine.setCatalog(kept, bridge.source);
       root.setAttribute("data-loaded", "");
     }
-    void engine.dispatch("ext.load");
-    void engine.dispatch("files.scan");
-    void engine.dispatch("learn.load");
-    void engine.dispatch("fonts.load");
+    const android = platform.os === "android";
+    if (!android) {
+      void engine.dispatch("ext.load");
+      void engine.dispatch("files.scan");
+      void engine.dispatch("learn.load");
+      void engine.dispatch("fonts.load");
+    }
     let catalog;
     try {
       catalog = await bridge.catalog();
@@ -112,10 +116,10 @@ engine.command("catalog.load", () =>
     root.removeAttribute("data-offline");
     engine.setCatalog(catalog, bridge.source);
     root.setAttribute("data-loaded", "");
-    const done = await bridge.autoUpdate((product, channel, fraction) => engine.setProgress(product, channel, fraction));
+    const done = android ? [] : await bridge.autoUpdate((product, channel, fraction) => engine.setProgress(product, channel, fraction));
     for (const d of done) engine.setProgress(d.product, d.channel, null);
     if (done.length) await refresh();
-    engine.setLater(await bridge.laterList());
+    engine.setLater(await later());
     const name = (id: string) => engine.name(id);
     const ok = done.filter((d) => !d.error).map((d) => `${name(d.product)}${d.channel === "stable" ? "" : ` (${d.channel})`} ${d.from} → ${d.to}`);
     const failed = done.filter((d) => d.error).map((d) => `${t("Could not update {list}.", { list: name(d.product) })}\n${d.error}`);
