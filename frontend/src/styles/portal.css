@@ -413,6 +413,10 @@ html[data-titlebar="android"] .menubar {
   scrollbar-width: none;
 }
 
+html[data-titlebar="android"] .nav-item:is([data-route-to="extensions"], [data-route-to="files"], [data-route-to="fonts"], [data-route-to="learn"], [data-route-to="stock"]) {
+  display: none;
+}
+
 html[data-titlebar="android"] .menubar-head {
   flex: 0 0 auto;
 }

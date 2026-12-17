@@ -416,7 +416,7 @@ class MainActivity : AppCompatActivity() {
                             if (!Termux.start(this@MainActivity, client)) throw Engine.Failed(Termux.STEPS.joinToString(" "))
                             JSONObject().put("client", client).put("answer", getString(R.string.termux_started, agent.label))
                         }
-                        "still_open" -> JSONArray()
+                        "still_open", "later_list", "update_later", "auto_update" -> JSONArray()
                         "open_web" -> {
                             val url = Uri.parse(args.optString("url"))
                             if (url.scheme != "https") throw Engine.Failed("FormPortal opens only https pages")

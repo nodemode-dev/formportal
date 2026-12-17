@@ -2,6 +2,14 @@
 
 FormPortal's own release notes. Each Form app publishes its own; FormPortal shows them under Details.
 
+## v0.85.1 · 2026-12-17
+
+### Fixed
+
+- Android: the Form apps now show. FormPortal for Android started with an empty list, because one of the things it asks for at start (the updates held until an app closes) had no answer on Android, and that stopped the catalogue from loading. That question now has an answer on Android, and a missing answer to it no longer stops the start on any platform.
+- Android: Extensions, Files, Fonts, Learn and Stock & templates are no longer offered, since they work with apps and folders on a computer. They stay on macOS, Windows and Linux.
+- The interface's development tools move to Vite 8.3.8, so the dependency check reports no known vulnerabilities again. Vite is not part of the app.
+
 ## v0.85.0 · 2026-12-15
 
 ### Added

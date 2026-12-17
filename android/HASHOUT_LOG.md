@@ -2,8 +2,15 @@
 
 Living log for FormPortal's Android shell. Source files stay comment-free; what they would have said lives here.
 
-Current build version: v0.85.0
-Last updated: 2026-12-15 · v0.85.0 the first Android build (#android-shell)
+Current build version: v0.85.1
+Last updated: 2026-12-17 · v0.85.1 releases the entry headed "after v0.85.0" (heading left as written): the held list and update sweep have answers, so the app list shows (#android-start); 2026-12-15 · v0.85.0 the first Android build (#android-shell)
+
+## after v0.85.0 · the window's held list and update sweep have answers {#android-start}
+- refers-to: app/src/main/java/ai/nodemode/formportal/MainActivity.kt :: `Bridge.invoke` (`later_list`, `update_later`, `auto_update`) · ../frontend/HASHOUT_LOG.md#android-start
+- kind: fix (tester report from Discord, 2026-12-17)
+- logged: after v0.85.0 · 2026-12-17 EST
+
+The window asks for the list of updates held until an app closes (`later_list`) every time it starts. The shell had no branch for it and answered "not on Android", which stopped the window's start before the catalogue was read, so a tester saw no apps. `later_list`, `update_later` and `auto_update` now answer an empty list, as `still_open` already did: on Android nothing is held for later and nothing updates on its own, because every install and update goes through the system installer, which asks the person each time. The window also no longer depends on these answers (../frontend/HASHOUT_LOG.md#android-start), so an older shell with a newer window, or the reverse, still lists the apps.
 
 ## after v0.84.1 · FormPortal on Android browses, installs, updates and removes the Form APKs {#android-shell}
 - refers-to: app/build.gradle.kts · app/src/main/AndroidManifest.xml · app/src/main/java/ai/nodemode/formportal/{MainActivity,Engine,Files,FormportalApp}.kt · app/src/main/res · ../setup/build_android · ../cli/src/ops.rs :: `catalog_json`, `fetch`, `pick` · ../core/src/lib.rs :: `Platform::current` · ../frontend/src/bridge/tauri.ts, index.ts · ../frontend/src/engine/types.ts :: `Os`
