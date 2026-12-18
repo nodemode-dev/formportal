@@ -126,13 +126,13 @@ No parameters.
 ### extension_remove
 
 - `id`: string. 
-- `product`: formvis|formcut|formwav|formpdf|formdeck|formlit|formmd|formencoder|formvfx|formmcp|formtray|formskills|formportal. The app the extension is for, by its extension product id (formdeck and formportal, not the catalogue's formslide and formai).
+- `product`: formvis|formcut|formwav|formpdf|formdeck|formlit|formmd|formencoder|formvfx|formmcp|formtray|formskills|formportal. The app the extension is for, by its extension product id (formportal, not the catalogue's formai).
 
 ### extension_enable
 
 - `enabled`: boolean. 
 - `id`: string. 
-- `product`: formvis|formcut|formwav|formpdf|formdeck|formlit|formmd|formencoder|formvfx|formmcp|formtray|formskills|formportal. The app the extension is for, by its extension product id (formdeck and formportal, not the catalogue's formslide and formai).
+- `product`: formvis|formcut|formwav|formpdf|formdeck|formlit|formmd|formencoder|formvfx|formmcp|formtray|formskills|formportal. The app the extension is for, by its extension product id (formportal, not the catalogue's formai).
 
 ### account
 
