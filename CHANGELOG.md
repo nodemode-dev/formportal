@@ -2,6 +2,16 @@
 
 FormPortal's own release notes. Each Form app publishes its own; FormPortal shows them under Details.
 
+## v0.86.0 · 2026-12-18
+
+### Fixed
+
+- FormDeck opens on Windows. After FormDeck 0.51.0 was installed, Open said "anything to open in ...\apps\formslide\stable\0.51.0 is not installed", because FormPortal did not look inside the FormDeck folder its Windows download unpacks to. It does now, and it also knows an app's program by the name the app's release gives it.
+
+### Changed
+
+- FormDeck is called `formdeck` everywhere in FormPortal, its own name, instead of the old `formslide`. A FormDeck already installed moves over by itself the first time this FormPortal starts: its folder becomes `apps\formdeck`, and its update settings, "update later" choice and shortcut follow. If FormDeck is open at that moment, its folder moves at a later start. `formslide` still works on the command line.
+
 ## v0.85.1 · 2026-12-17
 
 ### Fixed
