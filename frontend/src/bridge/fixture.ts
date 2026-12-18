@@ -230,7 +230,7 @@ const HOST_NAMES: Record<string, string> = { formportal: "FormPortal", formdeck:
 const hostName = (product: string) => HOST_NAMES[product] ?? registry.products.find((p) => p.id === product)?.name ?? product;
 
 const SUPPORTER_FIXTURE_CODE = "d1.0.00000000000000000000000000000000.AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA";
-const SITE_ALIAS: Record<string, string> = { formportal: "formai", formdeck: "formslide", formskill: "formskills" };
+const SITE_ALIAS: Record<string, string> = { formportal: "formai", formskill: "formskills" };
 const SITE_UNDATED = 9;
 const SITE_SUPPORTERS = 11;
 const SITE_RELEASES = schedule.releases as { at: string; apps: string[]; names?: string[]; sealed?: boolean }[];

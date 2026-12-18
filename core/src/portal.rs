@@ -355,7 +355,9 @@ impl Portal {
     pub fn new(root: impl Into<PathBuf>) -> Self {
         let root = root.into();
         Preferences::load(&root).map(|p| p.places).unwrap_or_default().apply();
-        Portal { root }
+        let portal = Portal { root };
+        portal.migrate_renamed();
+        portal
     }
 
     pub fn root(&self) -> &Path {

@@ -30,7 +30,7 @@ fn target() -> Value {
 
 fn ext_product() -> Value {
     let ids: Vec<&str> = formportal_core::extensions::HOSTS.iter().map(|(id, _, _)| *id).collect();
-    json!({ "type": "string", "enum": ids, "description": "The app the extension is for, by its extension product id (formdeck and formportal, not the catalogue's formslide and formai)." })
+    json!({ "type": "string", "enum": ids, "description": "The app the extension is for, by its extension product id (formportal, not the catalogue's formai)." })
 }
 
 fn tools() -> Value {

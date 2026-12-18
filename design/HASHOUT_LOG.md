@@ -7,6 +7,13 @@ Last updated: 2026-12-17 · v0.85.1 no design file changed (the version only); 2
 
 ---
 
+## after v0.85.1 · FormDeck's hue is keyed formdeck {#formdeck-id}
+- refers-to: app-hues.json :: `formdeck` (was `formslide`) · ../core/HASHOUT_LOG.md#formdeck-id
+- kind: fix
+- logged: after v0.85.1 · 2026-12-18 EST
+
+The key follows the product id; the colour `#c8ee4f` is unchanged.
+
 ## v0.83.0 · an app's hue may be the Form spectrum, and FormAnything's is {#hue-spectrum}
 - refers-to: app-hues.json :: `formanything`; tokens.css :: `--hue-fill` in `:root, [data-product], [data-hue]`; ../frontend/markup.ts :: `SPECTRUM`, `SPECTRUM_HUE`, `hueRules`; ../frontend/src/styles/portal.css :: `.side-bar > i`, `[data-hue="formanything"] .nm-s`; ../frontend/src/styles/main.css :: the progress line's `background`
 - kind: feature

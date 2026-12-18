@@ -159,7 +159,6 @@ pub fn app_name(product: &str) -> &str {
 pub fn catalogue_id(product: &str) -> &str {
     match product {
         "formportal" => "formai",
-        "formdeck" => "formslide",
         other => other,
     }
 }

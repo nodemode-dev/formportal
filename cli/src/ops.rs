@@ -6,7 +6,7 @@ pub const DEFAULT_SOURCE: &str = "https://dl.formai.tools/catalog/apps.json";
 const REGISTRY: &str = include_str!("../../catalog/products.json");
 const SCHEDULE: &str = include_str!("../../catalog/schedule.json");
 const EXT_PRODUCT: &str = "give the product the extension is for: formvis, formcut, formwav, formpdf, formdeck, formlit, formmd, formencoder, formvfx, formmcp, formtray, formskills or formportal";
-const ALIAS: [(&str, &str); 3] = [("formportal", "formai"), ("formdeck", "formslide"), ("formskill", "formskills")];
+const ALIAS: [(&str, &str); 2] = [("formportal", "formai"), ("formskill", "formskills")];
 
 fn released(catalog: &Catalog, id: &str) -> bool {
     [Channel::Stable, Channel::Beta].iter().any(|ch| matches!(catalog.view(id, *ch, Platform::current()).availability, Availability::Available | Availability::OtherPlatform))
@@ -107,7 +107,7 @@ pub fn channel(args: &Value) -> Result<Channel, CoreError> {
 }
 
 fn product(args: &Value) -> Result<String, CoreError> {
-    text(args, "product").ok_or_else(|| fail("no product was given; pass a product id such as formcut, formvis or formencoder (apps lists them)"))
+    text(args, "product").map(|p| formportal_core::renamed::current(&p).to_string()).ok_or_else(|| fail("no product was given; pass a product id such as formcut, formvis or formencoder (apps lists them)"))
 }
 
 fn load(ctx: &Ctx, args: &Value) -> Result<(Catalog, String), CoreError> {

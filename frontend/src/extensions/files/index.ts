@@ -11,7 +11,7 @@ const when = (seconds: number) => {
   return date.toLocaleString([], { year: "numeric", month: "short", day: "numeric", hour: "2-digit", minute: "2-digit" });
 };
 
-const ICON_FILE: Record<string, string> = { formai: "formportal", formslide: "formdeck" };
+const ICON_FILE: Record<string, string> = { formai: "formportal" };
 const iconFile = (product: string) => ICON_FILE[product] ?? product;
 
 const appIcon = (tile: HTMLElement, product: string, name: string) => {

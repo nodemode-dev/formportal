@@ -5,7 +5,7 @@ import type { Extension } from "../registry.ts";
 import { onTheWay } from "./soon.ts";
 
 const KEY = "formportal.live";
-const ALIAS: Record<string, string> = { formportal: "formai", formdeck: "formslide", formskill: "formskills" };
+const ALIAS: Record<string, string> = { formportal: "formai", formskill: "formskills" };
 const IDS = registry.products.map((p) => p.id).filter((id) => id !== "formai");
 const LISTED: { at: string | null; apps: string[]; names?: string[]; sealed?: boolean }[] = schedule.releases;
 const RELEASES = LISTED.filter((g): g is typeof g & { at: string } => typeof g.at === "string");

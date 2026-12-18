@@ -35,6 +35,7 @@ pub mod process;
 pub mod programs;
 pub mod providers;
 pub mod releases;
+pub mod renamed;
 pub mod repair;
 pub mod selfupdate;
 pub mod shortcuts;
@@ -443,6 +444,7 @@ impl Catalog {
     pub fn from_json(text: &str) -> Result<Self, CatalogError> {
         let mut raw: serde_json::Value = serde_json::from_str(text).map_err(CatalogError::Parse)?;
         packages::fold(&mut raw);
+        renamed::catalogue(&mut raw);
         let mut catalog: Catalog = serde_json::from_value(raw).map_err(CatalogError::Parse)?;
         if catalog.format != CATALOG_FORMAT {
             return Err(CatalogError::Format(catalog.format));

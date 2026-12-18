@@ -23,7 +23,7 @@ const APPS: [(&str, &str, &[&str], &str); 23] = [
     ("formpdf", "formpdf", &["formpdf-engine.exe", "formpdf.exe"], "formpdf.exe"),
     ("formref", "formref", &["formref-core.exe", "formref-desktop.exe", "formref-engine.exe"], "formref-desktop.exe"),
     ("formskills", "formskills", &["formskills.exe"], "formskills.exe"),
-    ("formslide", "formdeck", &["formdeck-engine.exe", "formdeck.exe"], "formdeck.exe"),
+    ("formdeck", "formdeck", &["formdeck-engine.exe", "formdeck.exe"], "formdeck.exe"),
     ("formtools", "formtools", &["formtools.exe"], "formtools.exe"),
     ("formtray", "formtray", &["formtray.exe"], "formtray.exe"),
     ("formtxt", "formtxt", &["formtxt-engine.exe", "formtxt.exe"], "formtxt.exe"),
