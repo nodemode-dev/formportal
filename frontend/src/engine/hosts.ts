@@ -16,7 +16,7 @@ export const HOSTS: Record<string, string> = {
 
 export const EXT_PRODUCTS = Object.keys(HOSTS);
 
-const CATALOGUE: Record<string, string> = { formportal: "formai", formdeck: "formslide" };
+const CATALOGUE: Record<string, string> = { formportal: "formai" };
 
 export function catalogueId(product: string): string {
   return CATALOGUE[product] ?? product;

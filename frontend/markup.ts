@@ -74,7 +74,7 @@ const CATEGORIES: [string, string][] = [
 const CATEGORY: Record<string, string> = {
   formvis: "image", formlit: "image", formref: "image", formcraft: "image",
   formdesign: "design", formpath: "design", formchem: "design",
-  formmd: "document", formtxt: "document", formcel: "document", formpdf: "document", formslide: "document", formledger: "document", formcite: "document",
+  formmd: "document", formtxt: "document", formcel: "document", formpdf: "document", formdeck: "document", formledger: "document", formcite: "document",
   formcut: "video", formvfx: "video", formencoder: "video",
   formwav: "audio",
   formsculpt: "3d", formsurface: "3d", formfabric: "3d",
@@ -89,8 +89,8 @@ const CATEGORY: Record<string, string> = {
 const CATEGORY_FALLBACK = "tools";
 const SPECTRUM = "spectrum";
 const SPECTRUM_HUE = "#8366fe";
-const ALIAS: Record<string, string> = { formportal: "formai", formdeck: "formslide", formskill: "formskills" };
-const ICON_FILE: Record<string, string> = { formai: "formportal", formslide: "formdeck" };
+const ALIAS: Record<string, string> = { formportal: "formai", formskill: "formskills" };
+const ICON_FILE: Record<string, string> = { formai: "formportal" };
 const UPSTREAM: Record<string, string> = Object.fromEntries(Object.entries(ALIAS).map(([theirs, ours]) => [ours, theirs]));
 
 const COMMON: Record<string, string> = {
@@ -98,7 +98,7 @@ const COMMON: Record<string, string> = {
   dng: "formlit", cr2: "formlit", cr3: "formlit", nef: "formlit", arw: "formlit", raf: "formlit", orf: "formlit", rw2: "formlit", jpg: "formlit", jpeg: "formlit",
   aep: "formvfx", lottie: "formvfx", mp4: "formcut", mov: "formcut", mkv: "formcut", webm: "formcut", avi: "formcut", prproj: "formcut",
   wav: "formwav", mp3: "formwav", flac: "formwav", aif: "formwav", aiff: "formwav", ogg: "formwav", m4a: "formwav",
-  md: "formmd", markdown: "formmd", pptx: "formslide", ppt: "formslide", key: "formslide", odp: "formslide",
+  md: "formmd", markdown: "formmd", pptx: "formdeck", ppt: "formdeck", key: "formdeck", odp: "formdeck",
   pdf: "formpdf", svg: "formpath", ai: "formpath", eps: "formpath", indd: "formdesign", idml: "formdesign",
   xlsx: "formcel", xls: "formcel", csv: "formcel", ods: "formcel", docx: "formtxt", doc: "formtxt", odt: "formtxt", rtf: "formtxt",
   obj: "formsculpt", fbx: "formsculpt", glb: "formsculpt", gltf: "formsculpt", stl: "formsculpt", ztl: "formsculpt",

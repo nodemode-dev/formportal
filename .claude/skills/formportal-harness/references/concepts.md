@@ -4,7 +4,7 @@ Read once per session.
 
 ## Ids and names
 
-Product ids are lowercase and come from the registry (`apps`): `formcut`, `formvis`, `formlit`, `formdesign`, `formpath`, `formvfx`, `formencoder`, `formwav`, `formmd` (form.md), `formdam`, `formslide` (FormDeck), `formpdf`, `formtxt`, `formcel`, `formref`, `formsculpt`, `format` (FormAT), `formsurface`, `formweb`, `formmcp` (FormMCP), `formskills` (FormSkills), `formtray`, and `formai` (FormPortal itself, the id the family catalogue uses). Display names keep the owner's spelling: FormCut, form.md.
+Product ids are lowercase and come from the registry (`apps`): `formcut`, `formvis`, `formlit`, `formdesign`, `formpath`, `formvfx`, `formencoder`, `formwav`, `formmd` (form.md), `formdam`, `formdeck` (FormDeck; `formslide` before 0.86.0 still works), `formpdf`, `formtxt`, `formcel`, `formref`, `formsculpt`, `format` (FormAT), `formsurface`, `formweb`, `formmcp` (FormMCP), `formskills` (FormSkills), `formtray`, and `formai` (FormPortal itself, the id the family catalogue uses). Display names keep the owner's spelling: FormCut, form.md.
 
 ## Channels
 

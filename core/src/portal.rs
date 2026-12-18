@@ -208,7 +208,7 @@ fn executable(path: &Path) -> bool {
 
 fn find_target(dir: &Path, product: &str) -> Result<Option<PathBuf>> {
     let Ok(listing) = fs::read_dir(dir) else { return Ok(None) };
-    let mut entries: Vec<PathBuf> = listing.filter_map(|e| e.ok().map(|e| e.path())).collect();
+    let mut entries: Vec<PathBuf> = listing.filter_map(|e| e.ok().map(|e| e.path())).filter(|p| !(p.is_file() && p.file_name().is_some_and(|n| n == agents::APP_FILE))).collect();
     entries.sort();
     if entries.len() == 1 && entries[0].is_dir() && !has_extension(&entries[0], "app") {
         return find_target(&entries[0], product);
@@ -248,7 +248,10 @@ fn deep_find(dir: &Path, product: &str, depth: u32) -> Option<PathBuf> {
     }
     let stem = |p: &PathBuf| p.file_stem().map(|s| s.to_string_lossy().to_lowercase()).unwrap_or_default();
     found.sort();
-    found.iter().find(|p| stem(p) == product).or_else(|| found.iter().find(|p| stem(p).contains(product))).or_else(|| found.iter().find(|p| p.parent().map(|d| d.ends_with("bin")).unwrap_or(false))).cloned()
+    let file: serde_json::Value = fs::read_to_string(dir.join(agents::APP_FILE)).ok().and_then(|t| serde_json::from_str(&t).ok()).unwrap_or_default();
+    let mut names = vec![product.to_lowercase()];
+    names.extend(launch::aliases(file.get("app").and_then(|v| v.as_str()), file.get("name").and_then(|v| v.as_str())));
+    found.iter().find(|p| names.contains(&stem(p))).or_else(|| found.iter().find(|p| names.iter().any(|n| stem(p).contains(n.as_str())))).or_else(|| found.iter().find(|p| p.parent().map(|d| d.ends_with("bin")).unwrap_or(false))).cloned()
 }
 
 #[cfg(unix)]
@@ -352,7 +355,9 @@ impl Portal {
     pub fn new(root: impl Into<PathBuf>) -> Self {
         let root = root.into();
         Preferences::load(&root).map(|p| p.places).unwrap_or_default().apply();
-        Portal { root }
+        let portal = Portal { root };
+        portal.migrate_renamed();
+        portal
     }
 
     pub fn root(&self) -> &Path {

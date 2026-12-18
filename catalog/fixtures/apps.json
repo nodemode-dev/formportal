@@ -530,7 +530,7 @@
    }
   },
   {
-   "id": "formslide",
+   "id": "formdeck",
    "name": "FormDeck",
    "kind": "slides",
    "summary": "Presentations: build slides, present and export.",
