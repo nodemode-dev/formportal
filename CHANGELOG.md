@@ -2,6 +2,21 @@
 
 FormPortal's own release notes. Each Form app publishes its own; FormPortal shows them under Details.
 
+## v0.87.0 · 2026-12-19
+
+### Added
+
+- Star the apps you use, a new tile in Buffering..., first of the three tiles, followed by Leave a Review and then Request a new Form App. It opens a list of the Form apps that are out; pick one and its GitHub repository opens in your browser, where you can give it a star.
+
+### Changed
+
+- Buffering... shows when each app opens, not only the day: FormBench at 11:59 PM EST on Monday, December 21, and FormField.io at 11:59 PM EST on Wednesday, December 23. Both had been due on December 17 and showed "Being prepared". Times appear in your own time zone, and each card's title stays on one line at any window size.
+- Leave a Review has a review icon; the star now marks Star the apps you use.
+
+### Fixed
+
+- The "Sun, Dec 13" card no longer stays at the bottom of Buffering.... It came from the formai.tools schedule after that day had passed; FormPortal now leaves out any day from the website that is already over.
+
 ## v0.86.1 · 2026-12-18
 
 ### Fixed
