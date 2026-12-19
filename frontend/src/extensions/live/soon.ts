@@ -5,6 +5,8 @@ import { language, t } from "../../i18n/index.ts";
 
 const KEY = "formportal.soon";
 const HOUR = 3600 * 1000;
+const OPENS: Intl.DateTimeFormatOptions = { month: "short", day: "numeric", hour: "numeric", minute: "2-digit", timeZoneName: "short" };
+export const opening = (at: string | number): string => new Date(at).toLocaleString(language(), OPENS);
 export const REQUEST = "https://github.com/orgs/nodemode-dev/discussions/new?category=replicate-app-request";
 
 export function requestAddress(name: string, use: string, link: string): string {
@@ -41,7 +43,7 @@ export function onTheWay(engine: Engine, bundled: number[]): void {
   const bridge = pickBridge();
   const root = document.documentElement;
   const list = document.querySelector<HTMLElement>("[data-soon] .waves");
-  const askTile = document.querySelector<HTMLElement>("[data-soon-ask-tile]");
+  const askTile = list?.querySelector<HTMLElement>(":scope > .wave-ask") ?? null;
   const sealedAt = Array.from(document.querySelectorAll<HTMLElement>("[data-soon-sealed]")).map((el) => Date.parse(el.dataset.soonAt ?? ""));
   const shown = new Map<string, HTMLElement>();
 
@@ -62,7 +64,7 @@ export function onTheWay(engine: Engine, bundled: number[]): void {
     if (heading) heading.dataset.state = title;
   };
   const apps = (n: number) => (n === 1 ? t("1 app") : t("{n} apps", { n }));
-  const day = (at: string) => new Date(at).toLocaleDateString(language(), { weekday: "short", day: "numeric", month: "short" });
+  const day = (at: string) => opening(at);
 
   const tile = (d: UpcomingDay): HTMLElement => {
     const li = document.createElement("li");
@@ -113,8 +115,10 @@ export function onTheWay(engine: Engine, bundled: number[]): void {
   };
 
   const siteDays = (view: UpcomingView) => {
+    const now = Date.now();
     const extra = view.dated.filter((d) => {
       const at = Date.parse(d.at);
+      if (!(at > now)) return false;
       return d.sealed ? !sealedAt.includes(at) : d.count > 0 && !bundled.includes(at);
     });
     const keys = new Set(extra.map((d) => `${d.sealed ? "s" : "d"}${d.at}`));
@@ -192,6 +196,14 @@ export function onTheWay(engine: Engine, bundled: number[]): void {
   review?.addEventListener("click", () => {
     const address = review.dataset.soonReview ?? "";
     if (address) void bridge.openWeb(address).catch(() => undefined);
+  });
+  const starMenu = document.querySelector<HTMLDetailsElement>("[data-soon-star-tile] details");
+  starMenu?.addEventListener("click", (event) => {
+    const pick = event.target instanceof Element ? event.target.closest<HTMLButtonElement>("[data-star]") : null;
+    const address = pick?.dataset.star ?? "";
+    if (!address) return;
+    starMenu.open = false;
+    void bridge.openWeb(address).catch(() => undefined);
   });
 
   const dialog = document.querySelector<HTMLDialogElement>("[data-request]");

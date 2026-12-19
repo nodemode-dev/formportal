@@ -1757,6 +1757,12 @@ html:not([data-installed]) .ucards-empty {
   font-weight: 600;
 }
 
+.wave-head > *,
+.wave-head b {
+  min-inline-size: 0;
+  white-space: nowrap;
+}
+
 .wave:not([data-due]) .soon-due,
 .wave[data-due] .soon-date {
   display: none;

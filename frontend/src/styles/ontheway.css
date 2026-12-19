@@ -192,6 +192,48 @@
   font-size: 12px;
 }
 
+.drop-star {
+  display: flex;
+  flex: 1;
+}
+
+.drop-star > summary {
+  list-style: none;
+}
+
+.drop-star .ask-text {
+  min-inline-size: 0;
+}
+
+.drop-star .ask-name {
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+
+.drop-star > summary::-webkit-details-marker {
+  display: none;
+}
+
+.drop-star[open] > summary,
+.drop-star > summary:focus-visible {
+  border-color: color-mix(in srgb, var(--accent-color) 60%, var(--fp-edge-2));
+}
+
+.drop-star > .star-menu {
+  inline-size: 16rem;
+  max-block-size: min(22rem, calc(100vh - 2 * var(--popout-edge)));
+}
+
+.star-item {
+  gap: 10px;
+}
+
+.star-name {
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
 .prefs.request {
   inline-size: min(520px, 92vw);
 }

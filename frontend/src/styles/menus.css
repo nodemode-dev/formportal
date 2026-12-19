@@ -1,4 +1,5 @@
-.drop-more > .menu {
+.drop-more > .menu,
+.drop-star > .menu {
   --popout-gap: 6px;
   min-inline-size: 0;
   inline-size: 15.5rem;
@@ -13,7 +14,8 @@
   line-height: 1.3;
 }
 
-.drop-more > .menu .drop-item {
+.drop-more > .menu .drop-item,
+.drop-star > .menu .drop-item {
   min-block-size: 30px;
   padding-inline: 10px;
   border-radius: 6px;
@@ -24,6 +26,8 @@
 
 .drop-more > .menu .drop-item:hover,
 .drop-more > .menu .drop-item:focus-visible,
+.drop-star > .menu .drop-item:hover,
+.drop-star > .menu .drop-item:focus-visible,
 .drop-more > .menu .menu-check:focus-within {
   outline: none;
   background: var(--fp-ctl);

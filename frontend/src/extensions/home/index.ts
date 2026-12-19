@@ -2,6 +2,7 @@ import { t } from "../../i18n/index.ts";
 import type { Channel } from "../../engine/types.ts";
 import type { Extension } from "../registry.ts";
 import { liveNow } from "../live/index.ts";
+import { opening } from "../live/soon.ts";
 
 const write = (node: Element | null, text: string) => {
   if (node && node.textContent !== text) node.textContent = text;
@@ -33,7 +34,7 @@ export const home: Extension = {
     write(greet, hour < 5 ? t("Good evening") : hour < 12 ? t("Good morning") : hour < 18 ? t("Good afternoon") : t("Good evening"));
     for (const node of document.querySelectorAll<HTMLElement>("[data-soon-at] > .wave-head > .soon-date")) {
       const at = Date.parse(node.closest<HTMLElement>("[data-soon-at]")?.dataset.soonAt ?? "");
-      if (!Number.isNaN(at)) write(node, new Date(at).toLocaleDateString("en-GB", { weekday: "short", day: "numeric", month: "short" }));
+      if (!Number.isNaN(at)) write(node, opening(at));
     }
 
     const apps = (n: number) => (n === 1 ? t("1 app") : t("{n} apps", { n }));
