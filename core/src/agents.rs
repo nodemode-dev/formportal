@@ -183,7 +183,8 @@ pub(crate) fn fetch_app_file(asset: &crate::AgentAsset, product: &str, version: 
     }
     let text = String::from_utf8(body.clone()).map_err(|_| CoreError::Invalid(format!("{} is not text", asset.file)))?;
     let app = parse_app(Path::new(&asset.file), &text)?;
-    if app.id().is_some_and(|id| id != product) || app.version().is_some_and(|v| v != version) {
+    let same = |id: &str| crate::renamed::current(id) == crate::renamed::current(product);
+    if app.id().is_some_and(|id| !same(id)) || app.version().is_some_and(|v| v != version) {
         return Err(CoreError::Invalid(format!("{} describes {} {}, not {product} {version}", asset.file, app.id().unwrap_or("?"), app.version().unwrap_or("?"))));
     }
     Ok(body)
