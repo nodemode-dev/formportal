@@ -2,6 +2,12 @@
 
 FormPortal's own release notes. Each Form app publishes its own; FormPortal shows them under Details.
 
+## v0.86.1 · 2026-12-18
+
+### Fixed
+
+- Updating or installing FormDeck works again. In 0.86.0 it stopped at "Unpack into a staging folder" with "form-app.json describes formslide 0.51.0, not formdeck 0.51.0", because FormDeck's releases so far still call it by its old name inside. FormPortal now treats the old name and the new one as the same app, so every published FormDeck release installs.
+
 ## v0.86.0 · 2026-12-18
 
 ### Fixed
