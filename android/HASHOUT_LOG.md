@@ -2,8 +2,8 @@
 
 Living log for FormPortal's Android shell. Source files stay comment-free; what they would have said lives here.
 
-Current build version: v0.86.1
-Last updated: 2026-12-18 · v0.86.1 no Android shell source changed (the version only); 2026-12-18 · v0.86.0 no Android shell source changed (the version only); 2026-12-17 · v0.85.1 releases the entry headed "after v0.85.0" (heading left as written): the held list and update sweep have answers, so the app list shows (#android-start); 2026-12-15 · v0.85.0 the first Android build (#android-shell)
+Current build version: v0.87.0
+Last updated: 2026-12-19 · v0.87.0 no Android shell source changed (the version only); 2026-12-18 · v0.86.1 no Android shell source changed (the version only); 2026-12-18 · v0.86.0 no Android shell source changed (the version only); 2026-12-17 · v0.85.1 releases the entry headed "after v0.85.0" (heading left as written): the held list and update sweep have answers, so the app list shows (#android-start); 2026-12-15 · v0.85.0 the first Android build (#android-shell)
 
 ## after v0.85.0 · the window's held list and update sweep have answers {#android-start}
 - refers-to: app/src/main/java/ai/nodemode/formportal/MainActivity.kt :: `Bridge.invoke` (`later_list`, `update_later`, `auto_update`) · ../frontend/HASHOUT_LOG.md#android-start

@@ -185,8 +185,9 @@ export function buildPortal(root: string, catalog: string, design: string): Buil
   );
 
   const sealTile = '<li class="seal soon-tile"><span class="soon-mark" aria-hidden="true">?</span><span class="soon-name">Form?</span></li>';
-  const opens = (at: string) => new Date(at).toLocaleDateString("en-GB", { weekday: "short", day: "numeric", month: "short", timeZone: "UTC" });
+  const opens = (at: string) => new Date(at).toLocaleString("en-US", { month: "short", day: "numeric", hour: "numeric", minute: "2-digit", timeZoneName: "short", timeZone: "America/New_York" });
   const MORE = 40;
+  const starred = all.filter((p) => repo(p)).sort((a, b) => a.name.localeCompare(b.name, "en"));
   const soon = [
     ...schedule.map(
       (g, i) =>
@@ -198,8 +199,9 @@ export function buildPortal(root: string, catalog: string, design: string): Buil
     ),
     `<template data-soon-faces>${apps.filter((p) => has("apps", ICON_FILE[p.id] ?? p.id)).map((p) => `<span class="soon-face" data-face="${p.id}"${style(p)}>${icon(p.id, 28, "app-ic soon-ic")}</span>`).join("")}</template>`,
     `<li class="wave soon-group" data-soon-extra><p class="wave-head"><b class="soon-date">Date to come</b><span class="wave-n" data-wave-n></span></p><ul class="wave-tiles soon-tiles">${Array.from({ length: MORE }, () => sealTile).join("")}</ul></li>`,
+    `<li class="wave-ask" data-soon-star-tile><details class="drop drop-star"><summary class="ask-tile"><svg class="ask-mark" viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4.2l2.4 4.9 5.4.8-3.9 3.8.9 5.4L12 16.6l-4.8 2.5.9-5.4-3.9-3.8 5.4-.8z"/></svg><span class="ask-text"><b class="ask-name">Star the apps you use</b><span class="ask-sub">Pick an app to open its GitHub repository and give it a star.</span></span></summary><div class="drop-panel menu star-menu" role="group" aria-label="Star the apps you use">${starred.map((p) => `<button class="drop-item star-item" type="button" data-star="${esc(repo(p) ?? "")}"${p.id === "formai" ? "" : ` data-product="${p.id}"`}${style(p)}>${icon(p.id, 18, "app-ic app-ic-xs")}<span class="star-name">${esc(p.name)}</span></button>`).join("")}</div></details></li>`,
+    `<li class="wave-ask" data-soon-review-tile><button class="ask-tile" type="button" data-soon-review="https://formai.tools/reviews/?utm_source=formportal"><svg class="ask-mark" viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5.5 5h13A1.5 1.5 0 0 1 20 6.5v9a1.5 1.5 0 0 1-1.5 1.5H10.5L6.5 20v-3h-1A1.5 1.5 0 0 1 4 15.5v-9A1.5 1.5 0 0 1 5.5 5z"/><path d="M8 9.5h8"/><path d="M8 12.75h5"/></svg><span class="ask-text"><b class="ask-name">Leave a Review</b><span class="ask-sub">Say what you think of the Form apps on formai.tools.</span></span></button></li>`,
     `<li class="wave-ask" data-soon-ask-tile><button class="ask-tile" type="button" data-soon-ask-open><svg class="ask-mark" viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="3.5" width="17" height="17" rx="4.5"/><path d="M12 8v8M8 12h8"/></svg><span class="ask-text"><b class="ask-name">Request a new Form App</b><span class="ask-sub">Name an app for the Form family to take on next.</span></span></button></li>`,
-    `<li class="wave-ask" data-soon-review-tile><button class="ask-tile" type="button" data-soon-review="https://formai.tools/reviews/?utm_source=formportal"><svg class="ask-mark" viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4.2l2.4 4.9 5.4.8-3.9 3.8.9 5.4L12 16.6l-4.8 2.5.9-5.4-3.9-3.8 5.4-.8z"/></svg><span class="ask-text"><b class="ask-name">Leave a Review</b><span class="ask-sub">Say what you think of the Form apps on formai.tools.</span></span></button></li>`,
   ];
 
   const changed = '<span class="st-more"><span class="mono" data-field="update-size"></span><button class="fold-head" type="button" data-notes-toggle aria-expanded="false">What changed</button></span>';
