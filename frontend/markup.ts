@@ -2,6 +2,7 @@ import { existsSync } from "node:fs";
 import { resolve } from "node:path";
 import { loadJson } from "../design/markers.ts";
 import { EXT_PRODUCTS, catalogueId } from "./src/engine/hosts.ts";
+import { LAUNCH_DAY, dayOf, levels, type Shipped } from "./src/extensions/updatemap/days.ts";
 
 export interface App {
   id: string;
@@ -55,12 +56,9 @@ export const svg = (name: string, cls = "ic") =>
 
 const esc = (text: string) => text.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
 
-const GROUPS: [string, string][] = [
-  ["adobe", "Instead of Adobe"],
-  ["canvas", "A tool for every canvas"],
-];
 const CATEGORIES: [string, string][] = [
   ["image", "Image Editor Apps"],
+  ["media", "Media Apps"],
   ["design", "Design Editor Apps"],
   ["document", "Document Editor Apps"],
   ["video", "Video Editor Apps"],
@@ -69,10 +67,13 @@ const CATEGORIES: [string, string][] = [
   ["web", "Web Editor Apps"],
   ["code", "Code Editor Apps"],
   ["agentic", "Agentic Apps"],
+  ["language", "Language Apps"],
   ["tools", "Tooling & Utilities Apps"],
+  ["extensions", "Extensions"],
 ];
 const CATEGORY: Record<string, string> = {
-  formvis: "image", formlit: "image", formref: "image", formcraft: "image",
+  formvis: "image", formlit: "image", formcraft: "image",
+  formdam: "media", formref: "media",
   formdesign: "design", formpath: "design", formchem: "design",
   formmd: "document", formtxt: "document", formcel: "document", formpdf: "document", formdeck: "document", formledger: "document", formcite: "document",
   formcut: "video", formvfx: "video", formencoder: "video",
@@ -82,11 +83,14 @@ const CATEGORY: Record<string, string> = {
   formmorpheus: "video", formpromo: "video", formrec: "video",
   formweb: "web",
   formpublisher: "web",
-  formext: "code", formsubstrate: "code", formnet: "code",
+  formsubstrate: "code", formnet: "code",
   format: "agentic", formmcp: "agentic", formskills: "agentic", formslot: "agentic",
-  formdam: "tools", formtools: "tools", formtray: "tools", formbench: "tools",
+  formtools: "tools", formtray: "tools", formbench: "tools",
+  formext: "extensions",
 };
 const CATEGORY_FALLBACK = "tools";
+const MAP_WEEKS = 53;
+const MONTH_NAMES = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
 const SPECTRUM = "spectrum";
 const SPECTRUM_HUE = "#8366fe";
 const ALIAS: Record<string, string> = { formportal: "formai", formskill: "formskills" };
@@ -204,22 +208,48 @@ export function buildPortal(root: string, catalog: string, design: string): Buil
     `<li class="wave-ask" data-soon-ask-tile><button class="ask-tile" type="button" data-soon-ask-open><svg class="ask-mark" viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="3.5" width="17" height="17" rx="4.5"/><path d="M12 8v8M8 12h8"/></svg><span class="ask-text"><b class="ask-name">Request a new Form App</b><span class="ask-sub">Name an app for the Form family to take on next.</span></span></button></li>`,
   ];
 
+  const DAY = 86_400_000;
+  const launchDay = Date.UTC(2026, 10, 5);
+  const launchWeek = launchDay - new Date(launchDay).getUTCDay() * DAY;
+  const today = Date.now() - (Date.now() % DAY);
+  const mapStart = Math.max(launchWeek, today - new Date(today).getUTCDay() * DAY - (MAP_WEEKS - 1) * 7 * DAY);
+  const weekStarts = Array.from({ length: MAP_WEEKS }, (_, w) => mapStart + w * 7 * DAY);
+  const monthOf = (at: number) => new Date(at).getUTCMonth();
+  const monthHeads = weekStarts.map((at, w) => (w === 0 || monthOf(at) !== monthOf(weekStarts[w - 1]) ? w : -1)).filter((w) => w >= 0);
+  const months = monthHeads.map((w, i) => `<span class="um-month" data-span="${(monthHeads[i + 1] ?? MAP_WEEKS) - w}">${MONTH_NAMES[monthOf(weekStarts[w])]}</span>`);
+  const shipped = loadJson<{ releases: Shipped[] }>(resolve(root, "shipped.json")).releases.filter((r) => apps.some((p) => p.id === r.app) || r.app === "formai");
+  const perDay = new Map<string, number>();
+  for (const r of shipped) {
+    const day = dayOf(r.at, "America/New_York");
+    if (day && day >= LAUNCH_DAY) perDay.set(day, (perDay.get(day) ?? 0) + 1);
+  }
+  const level = levels(perDay);
+  const builtDay = dayOf(Date.now(), "America/New_York") ?? LAUNCH_DAY;
+  const days = weekStarts.flatMap((start) => Array.from({ length: 7 }, (_, d) => start + d * DAY)).map((at) => {
+    const day = new Date(at).toISOString().slice(0, 10);
+    const state = at < launchDay ? " data-pre" : day > builtDay ? " data-future" : level.has(day) ? ` data-level="${level.get(day)}"` : "";
+    return `<span class="um-day" data-day="${day}"${state}></span>`;
+  });
+  const releasedCount = [...perDay.values()].reduce((a, b) => a + b, 0);
+  const updatemap = [
+    `<div class="um-months" aria-hidden="true">${months.join("")}</div>`,
+    `<div class="um-week" aria-hidden="true"><span></span><span>Mon</span><span></span><span>Wed</span><span></span><span>Fri</span><span></span></div>`,
+    `<div class="um-grid" data-um-grid tabindex="0" role="group" aria-label="App releases by day since the launch on November 5" aria-describedby="um-say">${days.join("")}</div>`,
+  ];
+
   const changed = '<span class="st-more"><span class="mono" data-field="update-size"></span><button class="fold-head" type="button" data-notes-toggle aria-expanded="false">What changed</button></span>';
   const category = (p: App) => placedIn[p.id] ?? CATEGORY_FALLBACK;
   const placed = Object.keys(placedIn);
   const rank = (p: App) => (placed.includes(p.id) ? placed.indexOf(p.id) : placed.length);
-  const section = (p: App) => (group(p) === "adobe" ? "adobe" : "canvas");
   const pill = '<span class="row-pill" data-field="pill"><span class="pill-in"><span data-pill="lead"></span><span class="pill-ver" data-pill="ver"></span><span data-pill="tail"></span></span></span>';
   const rows = (p: App, channel: "stable" | "beta") =>
-    `<li class="row app-row" data-row="${channel}" data-product="${p.id}" data-group="${section(p) === "adobe" ? "adobe" : `canvas ${category(p)}`}" data-search="${searchable(p)}"${style(p)}>${icon(p.id, 40)}<div class="row-id"><button class="row-name" type="button" data-route-to="app-${p.id}">${name(p)}${channel === "beta" ? ' <span class="chip">BETA</span>' : ""}</button><p class="sub" title="${line(p)}">${line(p)}</p></div><p class="row-sum" title="${esc(p.summary)}">${esc(p.summary)}</p><p class="row-state">${state}${changed}${bar}</p>${acts(true, pill)}<div class="row-notes"><div class="row-notes-in notes-text" data-field="notes"></div></div></li>`;
+    `<li class="row app-row" data-row="${channel}" data-product="${p.id}" data-group="${category(p)}" data-search="${searchable(p)}"${style(p)}>${icon(p.id, 40)}<div class="row-id"><button class="row-name" type="button" data-route-to="app-${p.id}">${name(p)}${channel === "beta" ? ' <span class="chip">BETA</span>' : ""}</button><p class="sub" title="${line(p)}">${line(p)}</p></div><p class="row-sum" title="${esc(p.summary)}">${esc(p.summary)}</p><p class="row-state">${state}${changed}${bar}</p>${acts(true, pill)}<div class="row-notes"><div class="row-notes-in notes-text" data-field="notes"></div></div></li>`;
 
   const sorted = [...apps].sort((a, b) => rank(a) - rank(b));
-  const filled = CATEGORIES.filter(([c]) => sorted.some((p) => section(p) === "canvas" && category(p) === c));
-  const list = [
-    `<section class="group" data-group-head="adobe"><h2 class="group-title">${GROUPS[0][1]}</h2><ul class="rows">${apps.filter((p) => section(p) === "adobe").map((p) => rows(p, "stable")).join("")}</ul></section>`,
-    `<section class="group canvas" data-group-head="canvas"><h2 class="group-title canvas-title">${GROUPS[1][1]}</h2>${filled.map(([c, title]) => `<section class="canvas-cat" data-group-head="${c}"><h3 class="group-title canvas-cat-title">${esc(title)}</h3><ul class="rows">${sorted.filter((p) => section(p) === "canvas" && category(p) === c).map((p) => rows(p, "stable")).join("")}</ul></section>`).join("")}</section>`,
-  ];
-  const updates = apps.flatMap((p) => (["stable", "beta"] as const).map((channel) => rows(p, channel)));
+  const filled = CATEGORIES.filter(([c]) => sorted.some((p) => category(p) === c));
+  const list = filled.map(([c, title]) => `<section class="group" data-group-head="${c}"><h2 class="group-title">${esc(title)}</h2><ul class="rows">${sorted.filter((p) => category(p) === c).map((p) => rows(p, "stable")).join("")}</ul></section>`);
+  const byName = [...apps].sort((a, b) => Number(a.id === "formext") - Number(b.id === "formext") || a.name.localeCompare(b.name, "en", { sensitivity: "base" }));
+  const updates = byName.flatMap((p) => (["stable", "beta"] as const).map((channel) => rows(p, channel)));
 
   const pages = apps.map((p) => {
     const c = caps(p);
@@ -243,7 +273,7 @@ export function buildPortal(root: string, catalog: string, design: string): Buil
 <div class="tab" data-tab-pane="overview"><div class="ov"><div class="ov-main"><p class="lede">${esc(c.lede ?? p.summary)}</p>${does ? `<h3 class="h3">What it does</h3><ul class="does">${does}</ul>` : ""}${chapters ? `<h3 class="h3">How it works</h3><ul class="chapters">${chapters}</ul>` : ""}</div>
 <aside class="facts" data-row="stable" data-product="${p.id}"><dl><div><dt>Released</dt><dd data-field="date"></dd></div>${opensList.length ? `<div><dt>Opens</dt><dd class="chips">${opensList.map((e) => `<span>${esc(e.toUpperCase())}</span>`).join("")}</dd></div>` : ""}<div><dt>Runs on</dt><dd>${esc(c.runs_on ?? "macOS, Windows and Linux")}</dd></div><div><dt>Licence</dt><dd>${esc(p.licence ?? "")} · free</dd></div><div><dt>Agent skills</dt><dd class="facts-skills" data-skills><button class="link-btn skills-yes" type="button" data-route-to="app-formskills">Read them in FormSkills ${svg("arrow")}</button><span class="skills-no">None published yet</span></dd></div><div><dt>Download</dt><dd class="mono" data-field="file"></dd></div><div class="facts-size"><dt>Download size</dt><dd><span class="mono" data-field="size"></span><span class="fine facts-size-note">${sizeNote}</span></dd></div><div><dt>SHA-256</dt><dd class="mono facts-hash" data-field="sha256"></dd></div><div class="facts-held"><dt>Newer on GitHub</dt><dd data-field="held"></dd></div><div><dt>Installed in</dt><dd class="mono facts-hash facts-path" data-field="path"></dd></div><div><dt>Installed SHA-256</dt><dd class="mono facts-hash facts-own" data-field="installed-sha256"></dd></div></dl></aside></div><p class="links">${links}</p></div>
 <div class="tab" data-tab-pane="new"><div class="notes" data-row="stable" data-product="${p.id}"><p class="sub"><span data-field="version" class="mono"></span> · <span data-field="date"></span></p><div class="notes-text" data-field="notes"></div></div></div>
-<div class="tab" data-tab-pane="versions"><section class="vers" data-row="stable" data-product="${p.id}" aria-label="Versions of ${esc(p.name)}"><h3 class="h3">Versions</h3><p class="fine vers-size-note">Each size is the download size, not the space the app takes once installed.</p><p class="vers-kept"><span>Kept to go back to: <b class="mono" data-field="previous"></b></span><button class="btn btn-small" type="button" data-act="rollback">Go back to the version before</button></p><ul class="ver-list" data-ver-list aria-label="Versions of ${esc(p.name)}"></ul></section><section class="place-box" data-app-place="${p.id}" aria-label="Where ${esc(p.name)} goes"><h3 class="h3">Where it goes</h3><p class="place-path mono" data-place-path>&nbsp;</p><p class="cv-prefs-line links"><button class="link-btn" type="button" data-place-browse>Change folder...</button> <button class="link-btn" type="button" data-place-default hidden>Use the apps folder</button></p><div class="place-paste"><input class="field" type="text" spellcheck="false" autocomplete="off" data-place-input aria-label="Folder path" placeholder="Paste a folder path" /><button class="btn btn-small" type="button" data-place-use>Use</button></div><p class="fine" data-place-status>Every version of ${esc(p.name)}, and the one kept to go back to, goes here. Changing it moves them; close ${esc(p.name)} first.</p></section>${beta}</div>
+<div class="tab" data-tab-pane="versions"><section class="vers" data-row="stable" data-product="${p.id}" aria-label="Versions of ${esc(p.name)}"><h3 class="h3">Versions</h3><p class="fine vers-size-note">Each size is the download size, not the space the app takes once installed.</p><p class="vers-kept"><span>Kept to go back to: <b class="mono" data-field="previous"></b></span><button class="btn btn-small" type="button" data-act="rollback">Go back to the version before</button></p><ul class="ver-list" data-ver-list aria-label="Versions of ${esc(p.name)}"></ul>${r ? `<p class="links vers-older">${web(`${r}/releases`, "Older versions on GitHub")}</p>` : ""}</section><section class="place-box" data-app-place="${p.id}" aria-label="Where ${esc(p.name)} goes"><h3 class="h3">Where it goes</h3><p class="place-path mono" data-place-path>&nbsp;</p><p class="cv-prefs-line links"><button class="link-btn" type="button" data-place-browse>Change folder...</button> <button class="link-btn" type="button" data-place-default hidden>Use the apps folder</button></p><div class="place-paste"><input class="field" type="text" spellcheck="false" autocomplete="off" data-place-input aria-label="Folder path" placeholder="Paste a folder path" /><button class="btn btn-small" type="button" data-place-use>Use</button></div><p class="fine" data-place-status>Every version of ${esc(p.name)}, and the one kept to go back to, goes here. Changing it moves them; close ${esc(p.name)} first.</p></section>${beta}</div>
 <div class="tab" data-tab-pane="ai">${agents}<p class="sub ai-none">${esc(p.name)} has no MCP server of its own yet. <button class="link-btn" type="button" data-route-to="app-formmcp">FormMCP</button> connects your AI tools to every Form app at once.</p></div>
 </div></section>`;
   });
@@ -272,6 +302,8 @@ export function buildPortal(root: string, catalog: string, design: string): Buil
     cards,
     tiles,
     soon,
+    updatemap,
+    umsay: [releasedCount === 1 ? "1 release since the launch on November 5" : `${releasedCount} releases since the launch on November 5`],
     all: list,
     updates,
     pages,
@@ -287,6 +319,8 @@ export function buildPortal(root: string, catalog: string, design: string): Buil
 
   const liveRules = [
     ...hueRules,
+    `.um-months, .um-grid { grid-template-columns: repeat(${MAP_WEEKS}, minmax(0, 1fr)); }`,
+    ...[...new Set(monthHeads.map((w, i) => (monthHeads[i + 1] ?? MAP_WEEKS) - w))].map((n) => `.um-month[data-span="${n}"] { grid-column-end: span ${n}; }`),
     ...apps.map((p) => `html:not([data-live~="${p.id}"]) [data-product="${p.id}"]:not([data-path]) { display: none !important; }`),
     ...apps.map((p) => `html[data-live~="${p.id}"] .dk[data-slot="${p.id}"] { order: 0; } html[data-live~="${p.id}"] .dk[data-slot="${p.id}"] .dk-hit { display: grid; } html[data-live~="${p.id}"] .dk[data-slot="${p.id}"] .dk-seal { display: none; }`),
     ...schedule.flatMap((g, i) => [
@@ -297,12 +331,8 @@ export function buildPortal(root: string, catalog: string, design: string): Buil
     ...Array.from({ length: MORE - 1 }, (_, k) => `html[data-soon-more="${k + 1}"] [data-soon-extra] .soon-tile:nth-child(n + ${k + 2}) { display: none; }`),
     `html[data-soon-unsealed] [data-soon-sealed], html[data-soon-ask] [data-soon-sealed], html[data-soon-ask] [data-soon-group] { display: none; }`,
     ...extIds.map((id) => `[data-pane="extensions"][data-filter="${id}"] .ext:not([data-product="${id}"]) { display: none; }`),
-    ...GROUPS.map(([g]) => {
-      const none = apps.filter((p) => section(p) === g).map((p) => `:not([data-live~="${p.id}"])`).join("");
-      return `html${none} [data-group-head="${g}"] { display: none; }`;
-    }),
     ...CATEGORIES.map(([c]) => {
-      const none = apps.filter((p) => section(p) === "canvas" && category(p) === c).map((p) => `:not([data-live~="${p.id}"])`).join("");
+      const none = apps.filter((p) => category(p) === c).map((p) => `:not([data-live~="${p.id}"])`).join("");
       return `html${none} [data-group-head="${c}"] { display: none; }`;
     }),
   ].join("\n");

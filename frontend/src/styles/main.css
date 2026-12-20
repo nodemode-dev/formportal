@@ -1386,11 +1386,6 @@ html[data-launch="included"] .nav-item[data-route-to="included"] {
   display: grid;
 }
 
-.list-updates .row[data-install="update"],
-.list-updates .row[data-install="busy"] {
-  order: -1;
-}
-
 .list-updates:not(:has(.row[data-install])) {
   display: none;
 }

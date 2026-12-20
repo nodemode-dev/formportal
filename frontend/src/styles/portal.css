@@ -2370,8 +2370,16 @@ html:not([data-installed]) .list-updates {
 }
 
 .ver[data-installed] .ver-head > .btn,
-.ver:not([data-file]) .ver-head > .btn {
+.ver:not([data-file]):not([data-older]) .ver-head > .btn {
   visibility: hidden;
+}
+
+.ver-older .ver-mark {
+  color: var(--fp-ink-3);
+}
+
+.ver-older .ver-head > a.btn {
+  text-decoration: none;
 }
 
 .ver-head > .btn:disabled {

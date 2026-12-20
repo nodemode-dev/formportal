@@ -42,6 +42,7 @@ import { menuEntry } from "./extensions/menu-entry/index.ts";
 import { scale } from "./extensions/scale/index.ts";
 import { providers } from "./extensions/providers/index.ts";
 import { menubar } from "./extensions/menubar/index.ts";
+import { updatemap } from "./extensions/updatemap/index.ts";
 
 bootScale();
 document.addEventListener("keydown", (event) => {
@@ -56,7 +57,7 @@ const shownName = (id: string) => (liveNow(id) ? engine.name(id) : t("a Form app
 
 engine.state.light = document.documentElement.getAttribute("data-theme") === "light";
 engine.setNames(Object.fromEntries(registry.products.map((p) => [p.id, p.id === "formai" ? "FormPortal" : p.name])));
-[live, appIcon, side, route, theme, apps, home, library, settings, notices, prefs, search, agents, ownAgents, files, fonts, stock, learn, assistant, launch, repair, account, share, supporter, demos, popout, versions].forEach(register);
+[live, appIcon, side, route, theme, apps, home, library, settings, notices, prefs, search, agents, ownAgents, files, fonts, stock, learn, assistant, launch, repair, account, share, supporter, demos, popout, versions, updatemap].forEach(register);
 register(templates);
 register(progress);
 register(keys);

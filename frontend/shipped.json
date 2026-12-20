@@ -1,0 +1,3224 @@
+{
+ "format": "formportal-shipped",
+ "format_version": 1,
+ "since": "2026-11-05T05:00:00Z",
+ "generated": "2026-12-20T03:18:48Z",
+ "releases": [
+  {
+   "app": "formtray",
+   "version": "0.9.8",
+   "at": "2026-11-02T16:17:55Z",
+   "page": false
+  },
+  {
+   "app": "formmd",
+   "version": "0.47.7",
+   "at": "2026-11-03T13:48:56Z",
+   "page": false
+  },
+  {
+   "app": "formai",
+   "version": "0.53.5",
+   "at": "2026-11-03T16:17:44Z",
+   "page": false
+  },
+  {
+   "app": "formmd",
+   "version": "0.48.0",
+   "at": "2026-11-05T22:18:05Z",
+   "page": false
+  },
+  {
+   "app": "formtray",
+   "version": "0.10.2",
+   "at": "2026-11-05T22:18:07Z",
+   "page": false
+  },
+  {
+   "app": "formskills",
+   "version": "0.7.7",
+   "at": "2026-11-05T22:18:08Z",
+   "page": true
+  },
+  {
+   "app": "formmcp",
+   "version": "0.7.8",
+   "at": "2026-11-05T22:19:11Z",
+   "page": true
+  },
+  {
+   "app": "formai",
+   "version": "0.54.3",
+   "at": "2026-11-05T22:19:12Z",
+   "page": false
+  },
+  {
+   "app": "formpdf",
+   "version": "0.57.3",
+   "at": "2026-11-05T22:35:43Z",
+   "page": true
+  },
+  {
+   "app": "formvfx",
+   "version": "0.52.8",
+   "at": "2026-11-05T22:35:44Z",
+   "page": true
+  },
+  {
+   "app": "formdeck",
+   "version": "0.30.7",
+   "at": "2026-11-05T23:34:12Z",
+   "page": true
+  },
+  {
+   "app": "formvis",
+   "version": "1.99.7",
+   "at": "2026-11-06T02:44:44Z",
+   "page": true
+  },
+  {
+   "app": "formlit",
+   "version": "0.48.0",
+   "at": "2026-11-06T02:44:46Z",
+   "page": true
+  },
+  {
+   "app": "formwav",
+   "version": "2.22.3",
+   "at": "2026-11-06T02:44:47Z",
+   "page": true
+  },
+  {
+   "app": "formencoder",
+   "version": "0.5.5",
+   "at": "2026-11-06T11:38:42Z",
+   "page": true
+  },
+  {
+   "app": "formai",
+   "version": "0.59.0",
+   "at": "2026-11-06T12:05:37Z",
+   "page": false
+  },
+  {
+   "app": "formcut",
+   "version": "2.12.1",
+   "at": "2026-11-06T13:53:15Z",
+   "page": false
+  },
+  {
+   "app": "formtray",
+   "version": "0.13.0",
+   "at": "2026-11-06T23:18:34Z",
+   "page": true
+  },
+  {
+   "app": "formcut",
+   "version": "2.12.5",
+   "at": "2026-11-07T01:32:15Z",
+   "page": true
+  },
+  {
+   "app": "formwav",
+   "version": "2.22.4",
+   "at": "2026-11-07T01:32:17Z",
+   "page": true
+  },
+  {
+   "app": "formdeck",
+   "version": "0.30.8",
+   "at": "2026-11-07T01:32:19Z",
+   "page": true
+  },
+  {
+   "app": "formai",
+   "version": "0.60.0",
+   "at": "2026-11-07T01:32:20Z",
+   "page": true
+  },
+  {
+   "app": "formai",
+   "version": "0.61.0",
+   "at": "2026-11-07T13:57:53Z",
+   "page": true
+  },
+  {
+   "app": "formai",
+   "version": "0.63.2",
+   "at": "2026-11-09T00:51:47Z",
+   "page": true
+  },
+  {
+   "app": "formlit",
+   "version": "0.50.1",
+   "at": "2026-11-09T00:52:45Z",
+   "page": true
+  },
+  {
+   "app": "formtray",
+   "version": "0.15.1",
+   "at": "2026-11-09T01:09:26Z",
+   "page": true
+  },
+  {
+   "app": "formencoder",
+   "version": "0.7.0",
+   "at": "2026-11-09T01:15:04Z",
+   "page": true
+  },
+  {
+   "app": "formvis",
+   "version": "2.1.0",
+   "at": "2026-11-09T01:15:20Z",
+   "page": true
+  },
+  {
+   "app": "formmd",
+   "version": "0.50.1",
+   "at": "2026-11-09T01:15:37Z",
+   "page": true
+  },
+  {
+   "app": "formvfx",
+   "version": "0.54.0",
+   "at": "2026-11-09T01:15:50Z",
+   "page": true
+  },
+  {
+   "app": "formpdf",
+   "version": "0.59.0",
+   "at": "2026-11-09T01:15:59Z",
+   "page": true
+  },
+  {
+   "app": "formskills",
+   "version": "0.9.1",
+   "at": "2026-11-09T01:16:10Z",
+   "page": true
+  },
+  {
+   "app": "formcut",
+   "version": "2.14.1",
+   "at": "2026-11-09T01:16:23Z",
+   "page": true
+  },
+  {
+   "app": "formmcp",
+   "version": "0.9.1",
+   "at": "2026-11-09T01:16:33Z",
+   "page": true
+  },
+  {
+   "app": "formdeck",
+   "version": "0.32.0",
+   "at": "2026-11-09T01:16:43Z",
+   "page": true
+  },
+  {
+   "app": "formwav",
+   "version": "2.26.0",
+   "at": "2026-11-09T01:16:53Z",
+   "page": true
+  },
+  {
+   "app": "formext",
+   "version": "0.2.2",
+   "at": "2026-11-09T02:00:44Z",
+   "page": true
+  },
+  {
+   "app": "formai",
+   "version": "0.63.3",
+   "at": "2026-11-09T04:37:20Z",
+   "page": true
+  },
+  {
+   "app": "formvis",
+   "version": "2.1.1",
+   "at": "2026-11-09T04:49:38Z",
+   "page": true
+  },
+  {
+   "app": "formext",
+   "version": "0.2.3",
+   "at": "2026-11-09T07:34:39Z",
+   "page": true
+  },
+  {
+   "app": "formai",
+   "version": "0.63.4",
+   "at": "2026-11-09T07:35:25Z",
+   "page": true
+  },
+  {
+   "app": "formext",
+   "version": "0.3.0",
+   "at": "2026-11-09T09:09:21Z",
+   "page": true
+  },
+  {
+   "app": "formskills",
+   "version": "0.10.0",
+   "at": "2026-11-09T09:21:46Z",
+   "page": true
+  },
+  {
+   "app": "formtray",
+   "version": "0.16.0",
+   "at": "2026-11-09T09:22:01Z",
+   "page": true
+  },
+  {
+   "app": "formpdf",
+   "version": "0.60.0",
+   "at": "2026-11-09T09:22:37Z",
+   "page": true
+  },
+  {
+   "app": "formmcp",
+   "version": "0.10.0",
+   "at": "2026-11-09T09:22:46Z",
+   "page": true
+  },
+  {
+   "app": "formdeck",
+   "version": "0.33.0",
+   "at": "2026-11-09T09:23:15Z",
+   "page": true
+  },
+  {
+   "app": "formvfx",
+   "version": "0.55.0",
+   "at": "2026-11-09T10:31:52Z",
+   "page": true
+  },
+  {
+   "app": "formlit",
+   "version": "0.51.0",
+   "at": "2026-11-09T10:32:10Z",
+   "page": true
+  },
+  {
+   "app": "formencoder",
+   "version": "0.8.0",
+   "at": "2026-11-09T10:32:21Z",
+   "page": true
+  },
+  {
+   "app": "formdeck",
+   "version": "0.34.0",
+   "at": "2026-11-09T11:31:52Z",
+   "page": true
+  },
+  {
+   "app": "formvis",
+   "version": "2.2.0",
+   "at": "2026-11-09T11:32:40Z",
+   "page": true
+  },
+  {
+   "app": "formmd",
+   "version": "0.52.2",
+   "at": "2026-11-09T12:19:47Z",
+   "page": true
+  },
+  {
+   "app": "formcut",
+   "version": "2.15.0",
+   "at": "2026-11-09T17:22:30Z",
+   "page": true
+  },
+  {
+   "app": "formmcp",
+   "version": "0.10.1",
+   "at": "2026-11-10T02:25:56Z",
+   "page": true
+  },
+  {
+   "app": "formskills",
+   "version": "0.10.1",
+   "at": "2026-11-10T02:25:58Z",
+   "page": true
+  },
+  {
+   "app": "formai",
+   "version": "0.63.5",
+   "at": "2026-11-10T02:25:59Z",
+   "page": true
+  },
+  {
+   "app": "formcut",
+   "version": "2.15.1",
+   "at": "2026-11-10T04:04:22Z",
+   "page": true
+  },
+  {
+   "app": "formcut",
+   "version": "2.15.2",
+   "at": "2026-11-10T10:36:45Z",
+   "page": true
+  },
+  {
+   "app": "formpath",
+   "version": "0.53.0",
+   "at": "2026-11-11T03:07:30Z",
+   "page": true
+  },
+  {
+   "app": "formdesign",
+   "version": "0.85.4",
+   "at": "2026-11-11T03:07:32Z",
+   "page": true
+  },
+  {
+   "app": "formlit",
+   "version": "0.51.2",
+   "at": "2026-11-11T11:46:48Z",
+   "page": true
+  },
+  {
+   "app": "formwav",
+   "version": "2.26.2",
+   "at": "2026-11-11T11:47:06Z",
+   "page": true
+  },
+  {
+   "app": "formvfx",
+   "version": "0.55.2",
+   "at": "2026-11-11T11:47:26Z",
+   "page": true
+  },
+  {
+   "app": "formdesign",
+   "version": "0.85.5",
+   "at": "2026-11-11T11:47:38Z",
+   "page": true
+  },
+  {
+   "app": "formpdf",
+   "version": "0.60.2",
+   "at": "2026-11-11T11:47:54Z",
+   "page": true
+  },
+  {
+   "app": "formencoder",
+   "version": "0.8.2",
+   "at": "2026-11-11T11:48:06Z",
+   "page": true
+  },
+  {
+   "app": "formdeck",
+   "version": "0.38.0",
+   "at": "2026-11-11T11:48:19Z",
+   "page": true
+  },
+  {
+   "app": "formskills",
+   "version": "0.10.3",
+   "at": "2026-11-11T11:48:31Z",
+   "page": true
+  },
+  {
+   "app": "formai",
+   "version": "0.64.0",
+   "at": "2026-11-11T11:48:43Z",
+   "page": true
+  },
+  {
+   "app": "formmcp",
+   "version": "0.10.3",
+   "at": "2026-11-11T11:48:58Z",
+   "page": true
+  },
+  {
+   "app": "formcut",
+   "version": "2.15.4",
+   "at": "2026-11-11T11:49:09Z",
+   "page": true
+  },
+  {
+   "app": "formtray",
+   "version": "0.16.2",
+   "at": "2026-11-11T11:49:23Z",
+   "page": true
+  },
+  {
+   "app": "formext",
+   "version": "0.4.0",
+   "at": "2026-11-11T11:49:38Z",
+   "page": true
+  },
+  {
+   "app": "formdam",
+   "version": "1.28.9",
+   "at": "2026-11-11T13:47:15Z",
+   "page": true
+  },
+  {
+   "app": "formcut",
+   "version": "2.15.5",
+   "at": "2026-11-12T12:35:10Z",
+   "page": true
+  },
+  {
+   "app": "formdesign",
+   "version": "0.85.6",
+   "at": "2026-11-12T13:38:41Z",
+   "page": true
+  },
+  {
+   "app": "formvfx",
+   "version": "0.55.3",
+   "at": "2026-11-12T13:54:15Z",
+   "page": true
+  },
+  {
+   "app": "formdam",
+   "version": "1.29.0",
+   "at": "2026-11-12T23:53:54Z",
+   "page": true
+  },
+  {
+   "app": "formwav",
+   "version": "2.26.3",
+   "at": "2026-11-13T05:20:21Z",
+   "page": true
+  },
+  {
+   "app": "formpdf",
+   "version": "0.60.3",
+   "at": "2026-11-13T06:26:51Z",
+   "page": true
+  },
+  {
+   "app": "formcel",
+   "version": "0.43.0",
+   "at": "2026-11-13T19:19:08Z",
+   "page": true
+  },
+  {
+   "app": "formtools",
+   "version": "0.8.0",
+   "at": "2026-11-13T19:19:14Z",
+   "page": true
+  },
+  {
+   "app": "formtxt",
+   "version": "0.32.0",
+   "at": "2026-11-13T19:44:44Z",
+   "page": true
+  },
+  {
+   "app": "formtxt",
+   "version": "0.32.1",
+   "at": "2026-11-15T05:16:05Z",
+   "page": true
+  },
+  {
+   "app": "formtools",
+   "version": "0.8.1",
+   "at": "2026-11-15T05:16:20Z",
+   "page": true
+  },
+  {
+   "app": "formweb",
+   "version": "0.21.3",
+   "at": "2026-11-16T19:59:43Z",
+   "page": true
+  },
+  {
+   "app": "formref",
+   "version": "0.39.2",
+   "at": "2026-11-16T20:18:42Z",
+   "page": true
+  },
+  {
+   "app": "format",
+   "version": "0.26.3",
+   "at": "2026-11-16T20:19:04Z",
+   "page": true
+  },
+  {
+   "app": "formdesign",
+   "version": "0.87.0",
+   "at": "2026-11-17T04:29:31Z",
+   "page": true
+  },
+  {
+   "app": "formai",
+   "version": "0.64.1",
+   "at": "2026-11-17T04:31:47Z",
+   "page": true
+  },
+  {
+   "app": "formmcp",
+   "version": "0.10.4",
+   "at": "2026-11-17T04:31:54Z",
+   "page": true
+  },
+  {
+   "app": "formskills",
+   "version": "0.10.4",
+   "at": "2026-11-17T04:32:00Z",
+   "page": true
+  },
+  {
+   "app": "formmd",
+   "version": "0.53.0",
+   "at": "2026-11-17T04:32:07Z",
+   "page": true
+  },
+  {
+   "app": "formext",
+   "version": "0.4.1",
+   "at": "2026-11-17T04:32:17Z",
+   "page": true
+  },
+  {
+   "app": "formcut",
+   "version": "2.15.8",
+   "at": "2026-11-17T04:33:13Z",
+   "page": true
+  },
+  {
+   "app": "formvis",
+   "version": "2.3.5",
+   "at": "2026-11-17T04:33:24Z",
+   "page": true
+  },
+  {
+   "app": "formsculpt",
+   "version": "1.21.0",
+   "at": "2026-11-17T04:33:35Z",
+   "page": false
+  },
+  {
+   "app": "formvfx",
+   "version": "0.55.4",
+   "at": "2026-11-17T04:33:44Z",
+   "page": true
+  },
+  {
+   "app": "formdeck",
+   "version": "0.39.0",
+   "at": "2026-11-17T04:33:52Z",
+   "page": true
+  },
+  {
+   "app": "formpath",
+   "version": "0.54.1",
+   "at": "2026-11-17T04:34:02Z",
+   "page": true
+  },
+  {
+   "app": "formsurface",
+   "version": "0.62.1",
+   "at": "2026-11-17T04:51:40Z",
+   "page": false
+  },
+  {
+   "app": "formfabric",
+   "version": "0.25.1",
+   "at": "2026-11-17T05:00:20Z",
+   "page": false
+  },
+  {
+   "app": "formtxt",
+   "version": "0.33.0",
+   "at": "2026-11-17T18:40:46Z",
+   "page": true
+  },
+  {
+   "app": "formai",
+   "version": "0.65.0",
+   "at": "2026-11-19T20:24:43Z",
+   "page": true
+  },
+  {
+   "app": "formtools",
+   "version": "0.9.1",
+   "at": "2026-11-19T22:10:13Z",
+   "page": true
+  },
+  {
+   "app": "formtray",
+   "version": "0.16.4",
+   "at": "2026-11-19T23:24:03Z",
+   "page": true
+  },
+  {
+   "app": "formtxt",
+   "version": "0.34.0",
+   "at": "2026-11-19T23:24:24Z",
+   "page": true
+  },
+  {
+   "app": "formcel",
+   "version": "0.44.0",
+   "at": "2026-11-19T23:24:35Z",
+   "page": true
+  },
+  {
+   "app": "formcut",
+   "version": "2.15.9",
+   "at": "2026-11-19T23:25:20Z",
+   "page": true
+  },
+  {
+   "app": "formai",
+   "version": "0.66.0",
+   "at": "2026-11-20T01:06:54Z",
+   "page": true
+  },
+  {
+   "app": "formmcp",
+   "version": "0.11.0",
+   "at": "2026-11-20T01:07:15Z",
+   "page": true
+  },
+  {
+   "app": "formskills",
+   "version": "0.11.0",
+   "at": "2026-11-20T01:07:24Z",
+   "page": true
+  },
+  {
+   "app": "formmd",
+   "version": "0.54.0",
+   "at": "2026-11-20T01:07:36Z",
+   "page": true
+  },
+  {
+   "app": "formext",
+   "version": "0.5.0",
+   "at": "2026-11-20T01:07:59Z",
+   "page": true
+  },
+  {
+   "app": "formref",
+   "version": "0.41.0",
+   "at": "2026-11-20T01:09:35Z",
+   "page": true
+  },
+  {
+   "app": "formweb",
+   "version": "0.23.1",
+   "at": "2026-11-20T01:09:44Z",
+   "page": true
+  },
+  {
+   "app": "formtray",
+   "version": "0.17.0",
+   "at": "2026-11-20T01:10:06Z",
+   "page": true
+  },
+  {
+   "app": "formdam",
+   "version": "1.30.0",
+   "at": "2026-11-20T01:10:51Z",
+   "page": true
+  },
+  {
+   "app": "formpath",
+   "version": "0.55.0",
+   "at": "2026-11-20T01:13:05Z",
+   "page": true
+  },
+  {
+   "app": "formweb",
+   "version": "0.24.0",
+   "at": "2026-11-20T04:33:09Z",
+   "page": true
+  },
+  {
+   "app": "formsculpt",
+   "version": "1.21.1",
+   "at": "2026-11-20T05:00:57Z",
+   "page": true
+  },
+  {
+   "app": "formsurface",
+   "version": "0.62.2",
+   "at": "2026-11-20T05:01:45Z",
+   "page": true
+  },
+  {
+   "app": "formfabric",
+   "version": "0.25.3",
+   "at": "2026-11-20T05:02:18Z",
+   "page": true
+  },
+  {
+   "app": "formext",
+   "version": "0.6.0",
+   "at": "2026-11-20T07:29:25Z",
+   "page": true
+  },
+  {
+   "app": "formext",
+   "version": "0.8.0",
+   "at": "2026-11-20T07:30:09Z",
+   "page": true
+  },
+  {
+   "app": "formai",
+   "version": "0.67.0",
+   "at": "2026-11-20T07:32:08Z",
+   "page": true
+  },
+  {
+   "app": "formfabric",
+   "version": "0.26.0",
+   "at": "2026-11-20T09:42:39Z",
+   "page": true
+  },
+  {
+   "app": "formpdf",
+   "version": "0.63.0",
+   "at": "2026-11-20T09:42:41Z",
+   "page": true
+  },
+  {
+   "app": "formcut",
+   "version": "2.18.0",
+   "at": "2026-11-20T09:42:42Z",
+   "page": true
+  },
+  {
+   "app": "formcel",
+   "version": "0.46.0",
+   "at": "2026-11-20T09:42:44Z",
+   "page": true
+  },
+  {
+   "app": "formmcp",
+   "version": "0.12.0",
+   "at": "2026-11-20T09:42:45Z",
+   "page": true
+  },
+  {
+   "app": "formencoder",
+   "version": "0.11.0",
+   "at": "2026-11-20T09:42:47Z",
+   "page": true
+  },
+  {
+   "app": "formdeck",
+   "version": "0.42.0",
+   "at": "2026-11-20T09:42:49Z",
+   "page": true
+  },
+  {
+   "app": "formmd",
+   "version": "0.57.0",
+   "at": "2026-11-20T09:42:51Z",
+   "page": true
+  },
+  {
+   "app": "formtools",
+   "version": "0.11.0",
+   "at": "2026-11-20T09:42:52Z",
+   "page": true
+  },
+  {
+   "app": "formref",
+   "version": "0.43.0",
+   "at": "2026-11-20T09:42:54Z",
+   "page": true
+  },
+  {
+   "app": "formpath",
+   "version": "0.57.0",
+   "at": "2026-11-20T09:42:55Z",
+   "page": true
+  },
+  {
+   "app": "formvis",
+   "version": "2.5.0",
+   "at": "2026-11-20T09:42:58Z",
+   "page": true
+  },
+  {
+   "app": "formai",
+   "version": "0.68.0",
+   "at": "2026-11-20T10:44:07Z",
+   "page": true
+  },
+  {
+   "app": "formlit",
+   "version": "0.54.0",
+   "at": "2026-11-20T10:44:09Z",
+   "page": true
+  },
+  {
+   "app": "formsurface",
+   "version": "0.63.0",
+   "at": "2026-11-20T10:44:10Z",
+   "page": true
+  },
+  {
+   "app": "formvis",
+   "version": "2.6.0",
+   "at": "2026-11-20T10:44:11Z",
+   "page": true
+  },
+  {
+   "app": "formsculpt",
+   "version": "1.22.0",
+   "at": "2026-11-20T10:44:13Z",
+   "page": true
+  },
+  {
+   "app": "formweb",
+   "version": "0.25.1",
+   "at": "2026-11-20T10:44:14Z",
+   "page": true
+  },
+  {
+   "app": "formvfx",
+   "version": "0.58.0",
+   "at": "2026-11-20T10:44:15Z",
+   "page": true
+  },
+  {
+   "app": "format",
+   "version": "0.30.1",
+   "at": "2026-11-20T11:54:13Z",
+   "page": true
+  },
+  {
+   "app": "formtxt",
+   "version": "0.36.0",
+   "at": "2026-11-20T11:54:15Z",
+   "page": true
+  },
+  {
+   "app": "formwav",
+   "version": "2.28.0",
+   "at": "2026-11-20T11:54:18Z",
+   "page": true
+  },
+  {
+   "app": "formsculpt",
+   "version": "1.25.0",
+   "at": "2026-11-21T01:43:48Z",
+   "page": true
+  },
+  {
+   "app": "formvfx",
+   "version": "0.60.0",
+   "at": "2026-11-21T01:43:50Z",
+   "page": true
+  },
+  {
+   "app": "formtxt",
+   "version": "0.38.0",
+   "at": "2026-11-21T01:43:51Z",
+   "page": true
+  },
+  {
+   "app": "formdesign",
+   "version": "0.93.0",
+   "at": "2026-11-21T01:43:52Z",
+   "page": true
+  },
+  {
+   "app": "formsurface",
+   "version": "0.67.0",
+   "at": "2026-11-21T01:43:53Z",
+   "page": true
+  },
+  {
+   "app": "formai",
+   "version": "0.70.0",
+   "at": "2026-11-21T01:43:55Z",
+   "page": true
+  },
+  {
+   "app": "formvis",
+   "version": "2.8.0",
+   "at": "2026-11-21T01:43:56Z",
+   "page": true
+  },
+  {
+   "app": "formlit",
+   "version": "0.56.0",
+   "at": "2026-11-21T01:43:57Z",
+   "page": true
+  },
+  {
+   "app": "formdeck",
+   "version": "0.46.0",
+   "at": "2026-11-21T01:43:59Z",
+   "page": true
+  },
+  {
+   "app": "formtools",
+   "version": "0.13.0",
+   "at": "2026-11-21T01:44:00Z",
+   "page": true
+  },
+  {
+   "app": "formcel",
+   "version": "0.48.0",
+   "at": "2026-11-21T01:44:01Z",
+   "page": true
+  },
+  {
+   "app": "formref",
+   "version": "0.46.0",
+   "at": "2026-11-21T01:44:02Z",
+   "page": true
+  },
+  {
+   "app": "formfabric",
+   "version": "0.29.0",
+   "at": "2026-11-21T01:44:03Z",
+   "page": true
+  },
+  {
+   "app": "formpdf",
+   "version": "0.66.0",
+   "at": "2026-11-21T01:44:05Z",
+   "page": true
+  },
+  {
+   "app": "formmd",
+   "version": "0.60.0",
+   "at": "2026-11-21T01:44:06Z",
+   "page": true
+  },
+  {
+   "app": "formweb",
+   "version": "0.27.0",
+   "at": "2026-11-21T01:44:08Z",
+   "page": true
+  },
+  {
+   "app": "formpath",
+   "version": "0.59.0",
+   "at": "2026-11-21T01:44:09Z",
+   "page": true
+  },
+  {
+   "app": "formcut",
+   "version": "2.20.0",
+   "at": "2026-11-21T01:44:10Z",
+   "page": true
+  },
+  {
+   "app": "formmcp",
+   "version": "0.14.0",
+   "at": "2026-11-21T01:44:11Z",
+   "page": true
+  },
+  {
+   "app": "formext",
+   "version": "0.10.0",
+   "at": "2026-11-21T01:44:13Z",
+   "page": true
+  },
+  {
+   "app": "formskills",
+   "version": "0.13.0",
+   "at": "2026-11-21T01:44:14Z",
+   "page": true
+  },
+  {
+   "app": "formdam",
+   "version": "1.31.0",
+   "at": "2026-11-21T01:44:17Z",
+   "page": true
+  },
+  {
+   "app": "formdam",
+   "version": "1.32.0",
+   "at": "2026-11-21T03:52:09Z",
+   "page": true
+  },
+  {
+   "app": "format",
+   "version": "0.31.0",
+   "at": "2026-11-21T03:52:11Z",
+   "page": true
+  },
+  {
+   "app": "formencoder",
+   "version": "0.13.1",
+   "at": "2026-11-21T05:17:15Z",
+   "page": true
+  },
+  {
+   "app": "formwav",
+   "version": "2.31.1",
+   "at": "2026-11-21T05:17:16Z",
+   "page": true
+  },
+  {
+   "app": "formsculpt",
+   "version": "1.26.0",
+   "at": "2026-11-21T05:17:18Z",
+   "page": true
+  },
+  {
+   "app": "formdeck",
+   "version": "0.46.1",
+   "at": "2026-11-21T05:17:20Z",
+   "page": true
+  },
+  {
+   "app": "formdesign",
+   "version": "0.93.1",
+   "at": "2026-11-21T05:17:24Z",
+   "page": true
+  },
+  {
+   "app": "formvis",
+   "version": "2.8.1",
+   "at": "2026-11-21T05:17:25Z",
+   "page": true
+  },
+  {
+   "app": "formref",
+   "version": "0.46.1",
+   "at": "2026-11-21T05:17:26Z",
+   "page": true
+  },
+  {
+   "app": "format",
+   "version": "0.32.0",
+   "at": "2026-11-21T17:30:14Z",
+   "page": true
+  },
+  {
+   "app": "formdeck",
+   "version": "0.46.3",
+   "at": "2026-11-21T17:30:15Z",
+   "page": true
+  },
+  {
+   "app": "formfabric",
+   "version": "0.30.0",
+   "at": "2026-11-21T17:30:17Z",
+   "page": true
+  },
+  {
+   "app": "formai",
+   "version": "0.70.2",
+   "at": "2026-11-21T17:30:18Z",
+   "page": true
+  },
+  {
+   "app": "formsculpt",
+   "version": "1.27.0",
+   "at": "2026-11-21T17:30:20Z",
+   "page": true
+  },
+  {
+   "app": "formmd",
+   "version": "0.61.0",
+   "at": "2026-11-21T17:30:21Z",
+   "page": true
+  },
+  {
+   "app": "formcut",
+   "version": "2.20.1",
+   "at": "2026-11-21T17:30:23Z",
+   "page": true
+  },
+  {
+   "app": "formmcp",
+   "version": "0.14.1",
+   "at": "2026-11-21T17:30:24Z",
+   "page": true
+  },
+  {
+   "app": "formsurface",
+   "version": "0.68.0",
+   "at": "2026-11-21T17:30:25Z",
+   "page": true
+  },
+  {
+   "app": "formtray",
+   "version": "0.17.2",
+   "at": "2026-11-22T08:45:17Z",
+   "page": true
+  },
+  {
+   "app": "formai",
+   "version": "0.71.3",
+   "at": "2026-11-22T08:45:18Z",
+   "page": true
+  },
+  {
+   "app": "formmd",
+   "version": "0.61.1",
+   "at": "2026-11-22T23:39:46Z",
+   "page": true
+  },
+  {
+   "app": "formcad",
+   "version": "0.28.0",
+   "at": "2026-11-22T23:39:47Z",
+   "page": true
+  },
+  {
+   "app": "formcad",
+   "version": "0.30.0",
+   "at": "2026-11-23T02:07:56Z",
+   "page": true
+  },
+  {
+   "app": "formpublisher",
+   "version": "0.10.1",
+   "at": "2026-11-23T02:07:57Z",
+   "page": true
+  },
+  {
+   "app": "formmorpheus",
+   "version": "0.23.3",
+   "at": "2026-11-23T02:07:58Z",
+   "page": true
+  },
+  {
+   "app": "formweb",
+   "version": "0.28.0",
+   "at": "2026-11-23T02:08:00Z",
+   "page": true
+  },
+  {
+   "app": "formai",
+   "version": "0.71.4",
+   "at": "2026-11-23T19:58:48Z",
+   "page": true
+  },
+  {
+   "app": "formmorpheus",
+   "version": "0.30.0",
+   "at": "2026-11-25T20:01:00Z",
+   "page": true
+  },
+  {
+   "app": "formpublisher",
+   "version": "0.11.0",
+   "at": "2026-11-25T20:01:02Z",
+   "page": true
+  },
+  {
+   "app": "formtools",
+   "version": "0.14.0",
+   "at": "2026-11-25T20:06:24Z",
+   "page": true
+  },
+  {
+   "app": "formweb",
+   "version": "0.31.1",
+   "at": "2026-11-25T20:06:27Z",
+   "page": true
+  },
+  {
+   "app": "formtray",
+   "version": "0.18.0",
+   "at": "2026-11-25T20:06:28Z",
+   "page": true
+  },
+  {
+   "app": "formnet",
+   "version": "0.10.3",
+   "at": "2026-11-25T20:39:10Z",
+   "page": true
+  },
+  {
+   "app": "formslot",
+   "version": "0.18.3",
+   "at": "2026-11-25T20:39:12Z",
+   "page": true
+  },
+  {
+   "app": "formweb",
+   "version": "0.31.2",
+   "at": "2026-11-25T21:09:51Z",
+   "page": true
+  },
+  {
+   "app": "formai",
+   "version": "0.71.7",
+   "at": "2026-11-25T21:09:52Z",
+   "page": true
+  },
+  {
+   "app": "formext",
+   "version": "0.11.0",
+   "at": "2026-11-25T21:09:55Z",
+   "page": true
+  },
+  {
+   "app": "formmorpheus",
+   "version": "0.31.0",
+   "at": "2026-11-25T21:09:56Z",
+   "page": true
+  },
+  {
+   "app": "formsubstrate",
+   "version": "0.25.4",
+   "at": "2026-11-25T22:29:23Z",
+   "page": true
+  },
+  {
+   "app": "formcad",
+   "version": "0.31.0",
+   "at": "2026-11-25T23:18:56Z",
+   "page": true
+  },
+  {
+   "app": "formfabric",
+   "version": "0.31.0",
+   "at": "2026-11-25T23:18:57Z",
+   "page": true
+  },
+  {
+   "app": "formai",
+   "version": "0.71.8",
+   "at": "2026-11-26T01:48:36Z",
+   "page": true
+  },
+  {
+   "app": "formai",
+   "version": "0.72.0",
+   "at": "2026-11-26T03:10:38Z",
+   "page": true
+  },
+  {
+   "app": "formslot",
+   "version": "0.18.4",
+   "at": "2026-11-26T04:18:23Z",
+   "page": true
+  },
+  {
+   "app": "formai",
+   "version": "0.73.0",
+   "at": "2026-11-26T23:01:35Z",
+   "page": true
+  },
+  {
+   "app": "formvis",
+   "version": "2.8.2",
+   "at": "2026-11-27T00:19:08Z",
+   "page": true
+  },
+  {
+   "app": "formai",
+   "version": "0.73.1",
+   "at": "2026-11-27T00:19:10Z",
+   "page": true
+  },
+  {
+   "app": "formpath",
+   "version": "0.63.0",
+   "at": "2026-11-27T02:11:17Z",
+   "page": true
+  },
+  {
+   "app": "formdam",
+   "version": "1.32.1",
+   "at": "2026-11-27T04:47:50Z",
+   "page": false
+  },
+  {
+   "app": "formai",
+   "version": "0.73.2",
+   "at": "2026-11-27T04:47:52Z",
+   "page": true
+  },
+  {
+   "app": "formdam",
+   "version": "1.32.2",
+   "at": "2026-11-27T05:51:55Z",
+   "page": true
+  },
+  {
+   "app": "formdam",
+   "version": "1.32.4",
+   "at": "2026-11-27T13:51:21Z",
+   "page": true
+  },
+  {
+   "app": "formweb",
+   "version": "0.33.0",
+   "at": "2026-11-27T13:51:23Z",
+   "page": true
+  },
+  {
+   "app": "formcut",
+   "version": "2.20.2",
+   "at": "2026-11-27T22:43:04Z",
+   "page": true
+  },
+  {
+   "app": "formweb",
+   "version": "0.34.0",
+   "at": "2026-11-27T23:41:07Z",
+   "page": true
+  },
+  {
+   "app": "formmorpheus",
+   "version": "0.36.0",
+   "at": "2026-11-28T05:35:49Z",
+   "page": true
+  },
+  {
+   "app": "formweb",
+   "version": "0.36.0",
+   "at": "2026-11-28T05:35:50Z",
+   "page": true
+  },
+  {
+   "app": "formrig",
+   "version": "0.14.4",
+   "at": "2026-11-29T00:13:37Z",
+   "page": true
+  },
+  {
+   "app": "formpromo",
+   "version": "2.10.4",
+   "at": "2026-11-29T00:13:38Z",
+   "page": true
+  },
+  {
+   "app": "formcraft",
+   "version": "0.9.4",
+   "at": "2026-11-29T00:13:39Z",
+   "page": true
+  },
+  {
+   "app": "formmorpheus",
+   "version": "0.38.0",
+   "at": "2026-11-29T00:13:41Z",
+   "page": true
+  },
+  {
+   "app": "formvis",
+   "version": "2.8.3",
+   "at": "2026-11-29T02:35:34Z",
+   "page": true
+  },
+  {
+   "app": "formcraft",
+   "version": "0.11.0",
+   "at": "2026-11-29T06:03:09Z",
+   "page": true
+  },
+  {
+   "app": "formvis",
+   "version": "2.8.4",
+   "at": "2026-11-29T06:03:10Z",
+   "page": true
+  },
+  {
+   "app": "formext",
+   "version": "0.12.2",
+   "at": "2026-11-29T06:51:12Z",
+   "page": true
+  },
+  {
+   "app": "formmd",
+   "version": "0.62.0",
+   "at": "2026-11-29T21:21:10Z",
+   "page": true
+  },
+  {
+   "app": "formcraft",
+   "version": "0.12.0",
+   "at": "2026-12-01T02:15:10Z",
+   "page": true
+  },
+  {
+   "app": "formskills",
+   "version": "0.14.0",
+   "at": "2026-12-01T02:15:13Z",
+   "page": true
+  },
+  {
+   "app": "formmorpheus",
+   "version": "0.39.0",
+   "at": "2026-12-01T02:15:14Z",
+   "page": true
+  },
+  {
+   "app": "formdam",
+   "version": "1.33.0",
+   "at": "2026-12-01T02:15:15Z",
+   "page": true
+  },
+  {
+   "app": "formdeck",
+   "version": "0.47.0",
+   "at": "2026-12-01T02:15:22Z",
+   "page": true
+  },
+  {
+   "app": "formwav",
+   "version": "2.32.0",
+   "at": "2026-12-01T02:15:24Z",
+   "page": true
+  },
+  {
+   "app": "formcut",
+   "version": "2.21.0",
+   "at": "2026-12-01T02:15:25Z",
+   "page": true
+  },
+  {
+   "app": "formpublisher",
+   "version": "0.12.0",
+   "at": "2026-12-01T02:15:27Z",
+   "page": true
+  },
+  {
+   "app": "formweb",
+   "version": "0.37.0",
+   "at": "2026-12-01T04:11:55Z",
+   "page": true
+  },
+  {
+   "app": "formsubstrate",
+   "version": "0.26.1",
+   "at": "2026-12-01T04:11:56Z",
+   "page": true
+  },
+  {
+   "app": "formsculpt",
+   "version": "1.28.0",
+   "at": "2026-12-01T04:11:57Z",
+   "page": true
+  },
+  {
+   "app": "formvfx",
+   "version": "0.61.0",
+   "at": "2026-12-01T04:11:59Z",
+   "page": true
+  },
+  {
+   "app": "formslot",
+   "version": "0.18.5",
+   "at": "2026-12-01T04:12:01Z",
+   "page": true
+  },
+  {
+   "app": "formdesign",
+   "version": "0.94.0",
+   "at": "2026-12-01T04:12:04Z",
+   "page": true
+  },
+  {
+   "app": "formfabric",
+   "version": "0.32.0",
+   "at": "2026-12-01T04:12:05Z",
+   "page": true
+  },
+  {
+   "app": "formpath",
+   "version": "0.64.0",
+   "at": "2026-12-01T04:12:07Z",
+   "page": true
+  },
+  {
+   "app": "formcel",
+   "version": "0.49.0",
+   "at": "2026-12-01T04:12:10Z",
+   "page": true
+  },
+  {
+   "app": "formencoder",
+   "version": "0.14.0",
+   "at": "2026-12-01T04:12:12Z",
+   "page": true
+  },
+  {
+   "app": "formvis",
+   "version": "2.9.0",
+   "at": "2026-12-01T04:12:14Z",
+   "page": true
+  },
+  {
+   "app": "formmd",
+   "version": "0.63.0",
+   "at": "2026-12-01T04:12:15Z",
+   "page": true
+  },
+  {
+   "app": "formpdf",
+   "version": "0.67.0",
+   "at": "2026-12-01T04:12:17Z",
+   "page": true
+  },
+  {
+   "app": "formtxt",
+   "version": "0.39.1",
+   "at": "2026-12-01T05:47:37Z",
+   "page": true
+  },
+  {
+   "app": "formcad",
+   "version": "0.32.1",
+   "at": "2026-12-01T05:47:38Z",
+   "page": true
+  },
+  {
+   "app": "formsurface",
+   "version": "0.69.1",
+   "at": "2026-12-01T05:47:40Z",
+   "page": true
+  },
+  {
+   "app": "formnet",
+   "version": "0.11.0",
+   "at": "2026-12-01T05:47:41Z",
+   "page": true
+  },
+  {
+   "app": "formpromo",
+   "version": "2.11.0",
+   "at": "2026-12-01T05:47:42Z",
+   "page": true
+  },
+  {
+   "app": "formref",
+   "version": "0.47.1",
+   "at": "2026-12-01T05:47:44Z",
+   "page": true
+  },
+  {
+   "app": "formlit",
+   "version": "0.57.1",
+   "at": "2026-12-01T05:47:45Z",
+   "page": true
+  },
+  {
+   "app": "formmcp",
+   "version": "0.15.1",
+   "at": "2026-12-01T05:47:46Z",
+   "page": true
+  },
+  {
+   "app": "format",
+   "version": "0.33.1",
+   "at": "2026-12-01T05:47:48Z",
+   "page": true
+  },
+  {
+   "app": "formrig",
+   "version": "0.15.1",
+   "at": "2026-12-01T05:47:49Z",
+   "page": true
+  },
+  {
+   "app": "formtools",
+   "version": "0.15.1",
+   "at": "2026-12-01T05:47:50Z",
+   "page": true
+  },
+  {
+   "app": "formext",
+   "version": "0.13.0",
+   "at": "2026-12-01T05:47:52Z",
+   "page": true
+  },
+  {
+   "app": "formcut",
+   "version": "2.21.1",
+   "at": "2026-12-01T05:47:53Z",
+   "page": true
+  },
+  {
+   "app": "formcut",
+   "version": "2.22.0",
+   "at": "2026-12-01T17:49:53Z",
+   "page": true
+  },
+  {
+   "app": "formledger",
+   "version": "0.15.0",
+   "at": "2026-12-01T21:16:46Z",
+   "page": false
+  },
+  {
+   "app": "formledger",
+   "version": "0.15.1",
+   "at": "2026-12-02T04:11:38Z",
+   "page": true
+  },
+  {
+   "app": "formcite",
+   "version": "0.15.2",
+   "at": "2026-12-02T04:11:40Z",
+   "page": true
+  },
+  {
+   "app": "formai",
+   "version": "0.75.0",
+   "at": "2026-12-02T04:11:41Z",
+   "page": true
+  },
+  {
+   "app": "formrec",
+   "version": "0.11.0",
+   "at": "2026-12-02T05:17:40Z",
+   "page": true
+  },
+  {
+   "app": "formdeck",
+   "version": "0.49.0",
+   "at": "2026-12-02T23:50:26Z",
+   "page": true
+  },
+  {
+   "app": "formwav",
+   "version": "2.33.0",
+   "at": "2026-12-02T23:50:29Z",
+   "page": true
+  },
+  {
+   "app": "formcut",
+   "version": "2.23.0",
+   "at": "2026-12-02T23:50:31Z",
+   "page": true
+  },
+  {
+   "app": "formcite",
+   "version": "0.16.0",
+   "at": "2026-12-03T17:34:49Z",
+   "page": true
+  },
+  {
+   "app": "formrig",
+   "version": "0.15.2",
+   "at": "2026-12-03T17:34:50Z",
+   "page": true
+  },
+  {
+   "app": "formtray",
+   "version": "0.19.0",
+   "at": "2026-12-03T17:34:52Z",
+   "page": true
+  },
+  {
+   "app": "formcut",
+   "version": "2.24.0",
+   "at": "2026-12-04T19:16:13Z",
+   "page": true
+  },
+  {
+   "app": "formvfx",
+   "version": "0.61.1",
+   "at": "2026-12-04T19:16:16Z",
+   "page": true
+  },
+  {
+   "app": "formrec",
+   "version": "0.12.0",
+   "at": "2026-12-04T19:16:18Z",
+   "page": true
+  },
+  {
+   "app": "formledger",
+   "version": "0.16.0",
+   "at": "2026-12-04T19:16:19Z",
+   "page": true
+  },
+  {
+   "app": "formai",
+   "version": "0.76.2",
+   "at": "2026-12-06T04:49:20Z",
+   "page": true
+  },
+  {
+   "app": "formblocks",
+   "version": "0.7.0",
+   "at": "2026-12-06T04:49:21Z",
+   "page": true
+  },
+  {
+   "app": "formchem",
+   "version": "0.14.1",
+   "at": "2026-12-06T04:49:21Z",
+   "page": true
+  },
+  {
+   "app": "formshot",
+   "version": "0.15.1",
+   "at": "2026-12-06T04:49:22Z",
+   "page": true
+  },
+  {
+   "app": "formwav",
+   "version": "2.34.0",
+   "at": "2026-12-07T02:09:09Z",
+   "page": true
+  },
+  {
+   "app": "formvfx",
+   "version": "0.62.1",
+   "at": "2026-12-07T02:09:10Z",
+   "page": true
+  },
+  {
+   "app": "formshot",
+   "version": "0.15.2",
+   "at": "2026-12-07T02:09:11Z",
+   "page": true
+  },
+  {
+   "app": "formfabric",
+   "version": "0.33.0",
+   "at": "2026-12-07T02:09:12Z",
+   "page": true
+  },
+  {
+   "app": "formpath",
+   "version": "0.64.1",
+   "at": "2026-12-07T02:09:14Z",
+   "page": true
+  },
+  {
+   "app": "formcut",
+   "version": "2.33.0",
+   "at": "2026-12-07T18:33:05Z",
+   "page": true
+  },
+  {
+   "app": "formpath",
+   "version": "0.64.2",
+   "at": "2026-12-07T18:33:06Z",
+   "page": true
+  },
+  {
+   "app": "formwav",
+   "version": "2.39.0",
+   "at": "2026-12-07T18:33:07Z",
+   "page": true
+  },
+  {
+   "app": "formvfx",
+   "version": "0.63.0",
+   "at": "2026-12-07T18:33:09Z",
+   "page": true
+  },
+  {
+   "app": "formvis",
+   "version": "2.10.0",
+   "at": "2026-12-07T18:33:11Z",
+   "page": true
+  },
+  {
+   "app": "formcad",
+   "version": "0.32.2",
+   "at": "2026-12-08T00:08:49Z",
+   "page": true
+  },
+  {
+   "app": "formwav",
+   "version": "2.40.0",
+   "at": "2026-12-08T06:48:50Z",
+   "page": true
+  },
+  {
+   "app": "formvfx",
+   "version": "0.64.0",
+   "at": "2026-12-08T06:48:51Z",
+   "page": true
+  },
+  {
+   "app": "formpath",
+   "version": "0.64.3",
+   "at": "2026-12-08T06:48:53Z",
+   "page": true
+  },
+  {
+   "app": "formcut",
+   "version": "2.34.0",
+   "at": "2026-12-08T23:19:29Z",
+   "page": true
+  },
+  {
+   "app": "formwav",
+   "version": "2.41.0",
+   "at": "2026-12-08T23:19:31Z",
+   "page": true
+  },
+  {
+   "app": "formmorpheus",
+   "version": "0.40.0",
+   "at": "2026-12-08T23:19:32Z",
+   "page": true
+  },
+  {
+   "app": "formai",
+   "version": "0.78.0",
+   "at": "2026-12-08T23:19:33Z",
+   "page": true
+  },
+  {
+   "app": "formvfx",
+   "version": "0.64.1",
+   "at": "2026-12-08T23:19:35Z",
+   "page": true
+  },
+  {
+   "app": "formcite",
+   "version": "0.16.1",
+   "at": "2026-12-08T23:19:36Z",
+   "page": true
+  },
+  {
+   "app": "formshot",
+   "version": "0.16.0",
+   "at": "2026-12-09T05:09:12Z",
+   "page": true
+  },
+  {
+   "app": "formpath",
+   "version": "0.69.0",
+   "at": "2026-12-09T05:09:14Z",
+   "page": true
+  },
+  {
+   "app": "formcut",
+   "version": "2.34.1",
+   "at": "2026-12-09T05:09:15Z",
+   "page": true
+  },
+  {
+   "app": "formblocks",
+   "version": "0.11.0",
+   "at": "2026-12-09T05:09:16Z",
+   "page": true
+  },
+  {
+   "app": "formmorpheus",
+   "version": "0.45.1",
+   "at": "2026-12-09T06:08:18Z",
+   "page": true
+  },
+  {
+   "app": "formwav",
+   "version": "2.42.0",
+   "at": "2026-12-09T07:50:50Z",
+   "page": true
+  },
+  {
+   "app": "formai",
+   "version": "0.78.1",
+   "at": "2026-12-09T07:50:52Z",
+   "page": true
+  },
+  {
+   "app": "formweb",
+   "version": "0.42.1",
+   "at": "2026-12-09T07:50:54Z",
+   "page": true
+  },
+  {
+   "app": "formshot",
+   "version": "0.16.1",
+   "at": "2026-12-09T07:50:56Z",
+   "page": true
+  },
+  {
+   "app": "formmorpheus",
+   "version": "0.45.3",
+   "at": "2026-12-09T08:37:41Z",
+   "page": true
+  },
+  {
+   "app": "formmorpheus",
+   "version": "0.46.0",
+   "at": "2026-12-09T11:42:52Z",
+   "page": true
+  },
+  {
+   "app": "formshot",
+   "version": "0.21.0",
+   "at": "2026-12-09T11:42:53Z",
+   "page": true
+  },
+  {
+   "app": "formsculpt",
+   "version": "1.36.0",
+   "at": "2026-12-09T11:42:54Z",
+   "page": true
+  },
+  {
+   "app": "formchem",
+   "version": "0.15.0",
+   "at": "2026-12-10T08:40:28Z",
+   "page": true
+  },
+  {
+   "app": "formpath",
+   "version": "0.70.0",
+   "at": "2026-12-10T08:40:30Z",
+   "page": true
+  },
+  {
+   "app": "formcite",
+   "version": "0.17.0",
+   "at": "2026-12-10T08:40:31Z",
+   "page": true
+  },
+  {
+   "app": "formdepth",
+   "version": "0.8.2",
+   "at": "2026-12-10T08:40:32Z",
+   "page": true
+  },
+  {
+   "app": "formavatar",
+   "version": "0.15.3",
+   "at": "2026-12-10T08:40:34Z",
+   "page": true
+  },
+  {
+   "app": "formsocial",
+   "version": "0.6.0",
+   "at": "2026-12-10T08:40:35Z",
+   "page": true
+  },
+  {
+   "app": "formai",
+   "version": "0.79.1",
+   "at": "2026-12-10T08:40:37Z",
+   "page": true
+  },
+  {
+   "app": "formmorpheus",
+   "version": "0.49.0",
+   "at": "2026-12-10T08:40:47Z",
+   "page": true
+  },
+  {
+   "app": "formvis",
+   "version": "2.10.2",
+   "at": "2026-12-10T20:24:51Z",
+   "page": true
+  },
+  {
+   "app": "formsculpt",
+   "version": "1.36.1",
+   "at": "2026-12-10T20:24:53Z",
+   "page": true
+  },
+  {
+   "app": "formsculpt",
+   "version": "1.36.2",
+   "at": "2026-12-10T22:52:56Z",
+   "page": true
+  },
+  {
+   "app": "formdepth",
+   "version": "0.8.3",
+   "at": "2026-12-10T22:52:57Z",
+   "page": true
+  },
+  {
+   "app": "formpdf",
+   "version": "0.69.0",
+   "at": "2026-12-10T22:52:58Z",
+   "page": true
+  },
+  {
+   "app": "formencoder",
+   "version": "0.15.1",
+   "at": "2026-12-12T02:42:09Z",
+   "page": true
+  },
+  {
+   "app": "formsurface",
+   "version": "0.70.0",
+   "at": "2026-12-12T02:42:10Z",
+   "page": true
+  },
+  {
+   "app": "formmorpheus",
+   "version": "0.51.0",
+   "at": "2026-12-12T02:42:11Z",
+   "page": true
+  },
+  {
+   "app": "formsubstrate",
+   "version": "0.27.0",
+   "at": "2026-12-12T02:42:12Z",
+   "page": true
+  },
+  {
+   "app": "formtray",
+   "version": "0.20.0",
+   "at": "2026-12-12T02:42:13Z",
+   "page": true
+  },
+  {
+   "app": "formwav",
+   "version": "2.43.0",
+   "at": "2026-12-12T02:42:15Z",
+   "page": true
+  },
+  {
+   "app": "formrec",
+   "version": "0.13.0",
+   "at": "2026-12-12T02:42:16Z",
+   "page": true
+  },
+  {
+   "app": "formvfx",
+   "version": "0.65.0",
+   "at": "2026-12-12T02:42:17Z",
+   "page": true
+  },
+  {
+   "app": "formweb",
+   "version": "0.43.0",
+   "at": "2026-12-12T02:42:18Z",
+   "page": true
+  },
+  {
+   "app": "formcut",
+   "version": "2.35.0",
+   "at": "2026-12-12T02:42:20Z",
+   "page": true
+  },
+  {
+   "app": "formrig",
+   "version": "0.16.1",
+   "at": "2026-12-12T02:42:21Z",
+   "page": true
+  },
+  {
+   "app": "formpath",
+   "version": "0.71.0",
+   "at": "2026-12-12T02:42:22Z",
+   "page": true
+  },
+  {
+   "app": "formsculpt",
+   "version": "1.37.0",
+   "at": "2026-12-12T02:42:23Z",
+   "page": true
+  },
+  {
+   "app": "formfabric",
+   "version": "0.34.0",
+   "at": "2026-12-12T02:42:24Z",
+   "page": true
+  },
+  {
+   "app": "formpdf",
+   "version": "0.70.0",
+   "at": "2026-12-12T02:42:25Z",
+   "page": true
+  },
+  {
+   "app": "formdepth",
+   "version": "0.9.0",
+   "at": "2026-12-12T02:42:26Z",
+   "page": true
+  },
+  {
+   "app": "formcite",
+   "version": "0.18.0",
+   "at": "2026-12-12T02:42:27Z",
+   "page": true
+  },
+  {
+   "app": "formblocks",
+   "version": "0.12.0",
+   "at": "2026-12-12T02:42:28Z",
+   "page": true
+  },
+  {
+   "app": "formavatar",
+   "version": "0.16.0",
+   "at": "2026-12-12T02:42:29Z",
+   "page": true
+  },
+  {
+   "app": "formcraft",
+   "version": "0.13.0",
+   "at": "2026-12-12T02:42:30Z",
+   "page": true
+  },
+  {
+   "app": "formnet",
+   "version": "0.12.0",
+   "at": "2026-12-12T02:42:31Z",
+   "page": true
+  },
+  {
+   "app": "formmd",
+   "version": "0.65.0",
+   "at": "2026-12-12T02:42:33Z",
+   "page": true
+  },
+  {
+   "app": "formcad",
+   "version": "0.33.0",
+   "at": "2026-12-12T02:42:34Z",
+   "page": true
+  },
+  {
+   "app": "formpromo",
+   "version": "2.12.0",
+   "at": "2026-12-12T02:42:34Z",
+   "page": true
+  },
+  {
+   "app": "formsocial",
+   "version": "0.7.0",
+   "at": "2026-12-12T02:42:35Z",
+   "page": true
+  },
+  {
+   "app": "formtools",
+   "version": "0.16.1",
+   "at": "2026-12-12T02:42:36Z",
+   "page": true
+  },
+  {
+   "app": "formdam",
+   "version": "1.34.0",
+   "at": "2026-12-12T02:42:38Z",
+   "page": true
+  },
+  {
+   "app": "formpublisher",
+   "version": "0.13.0",
+   "at": "2026-12-12T02:42:39Z",
+   "page": true
+  },
+  {
+   "app": "formslot",
+   "version": "0.19.0",
+   "at": "2026-12-12T02:42:39Z",
+   "page": true
+  },
+  {
+   "app": "formai",
+   "version": "0.80.0",
+   "at": "2026-12-12T02:42:41Z",
+   "page": true
+  },
+  {
+   "app": "formcel",
+   "version": "0.50.0",
+   "at": "2026-12-12T02:42:42Z",
+   "page": true
+  },
+  {
+   "app": "formvis",
+   "version": "2.11.0",
+   "at": "2026-12-12T02:42:43Z",
+   "page": true
+  },
+  {
+   "app": "formskills",
+   "version": "0.15.0",
+   "at": "2026-12-12T02:42:44Z",
+   "page": true
+  },
+  {
+   "app": "formledger",
+   "version": "0.17.0",
+   "at": "2026-12-12T02:42:45Z",
+   "page": true
+  },
+  {
+   "app": "formmcp",
+   "version": "0.16.0",
+   "at": "2026-12-12T02:42:46Z",
+   "page": true
+  },
+  {
+   "app": "formtxt",
+   "version": "0.40.0",
+   "at": "2026-12-12T02:42:48Z",
+   "page": true
+  },
+  {
+   "app": "formext",
+   "version": "0.14.0",
+   "at": "2026-12-12T02:42:49Z",
+   "page": true
+  },
+  {
+   "app": "formshot",
+   "version": "0.22.0",
+   "at": "2026-12-12T02:42:50Z",
+   "page": true
+  },
+  {
+   "app": "formref",
+   "version": "0.48.0",
+   "at": "2026-12-12T02:42:51Z",
+   "page": true
+  },
+  {
+   "app": "formdesign",
+   "version": "0.95.0",
+   "at": "2026-12-12T02:42:52Z",
+   "page": true
+  },
+  {
+   "app": "formlit",
+   "version": "0.58.0",
+   "at": "2026-12-12T02:42:53Z",
+   "page": true
+  },
+  {
+   "app": "formdeck",
+   "version": "0.50.0",
+   "at": "2026-12-12T02:42:54Z",
+   "page": true
+  },
+  {
+   "app": "formchem",
+   "version": "0.16.0",
+   "at": "2026-12-12T02:42:55Z",
+   "page": true
+  },
+  {
+   "app": "format",
+   "version": "0.34.0",
+   "at": "2026-12-12T02:42:56Z",
+   "page": true
+  },
+  {
+   "app": "formwav",
+   "version": "2.45.2",
+   "at": "2026-12-13T03:20:57Z",
+   "page": true
+  },
+  {
+   "app": "formmorpheus",
+   "version": "0.58.0",
+   "at": "2026-12-13T03:20:59Z",
+   "page": true
+  },
+  {
+   "app": "format",
+   "version": "0.35.0",
+   "at": "2026-12-13T03:21:01Z",
+   "page": true
+  },
+  {
+   "app": "formsubstrate",
+   "version": "0.27.1",
+   "at": "2026-12-13T03:21:02Z",
+   "page": true
+  },
+  {
+   "app": "formblocks",
+   "version": "0.19.0",
+   "at": "2026-12-13T03:21:03Z",
+   "page": true
+  },
+  {
+   "app": "formvfx",
+   "version": "0.76.1",
+   "at": "2026-12-13T03:21:05Z",
+   "page": true
+  },
+  {
+   "app": "formvis",
+   "version": "2.11.1",
+   "at": "2026-12-13T03:21:06Z",
+   "page": true
+  },
+  {
+   "app": "formai",
+   "version": "0.80.1",
+   "at": "2026-12-13T03:21:08Z",
+   "page": true
+  },
+  {
+   "app": "formavatar",
+   "version": "0.16.1",
+   "at": "2026-12-13T03:21:10Z",
+   "page": true
+  },
+  {
+   "app": "formrec",
+   "version": "0.14.2",
+   "at": "2026-12-13T03:21:11Z",
+   "page": true
+  },
+  {
+   "app": "formmd",
+   "version": "0.66.0",
+   "at": "2026-12-13T03:21:12Z",
+   "page": true
+  },
+  {
+   "app": "formcad",
+   "version": "0.34.0",
+   "at": "2026-12-13T03:21:13Z",
+   "page": true
+  },
+  {
+   "app": "formsurface",
+   "version": "0.71.0",
+   "at": "2026-12-13T03:21:15Z",
+   "page": true
+  },
+  {
+   "app": "formshot",
+   "version": "0.23.0",
+   "at": "2026-12-13T03:21:16Z",
+   "page": true
+  },
+  {
+   "app": "formdesign",
+   "version": "0.95.1",
+   "at": "2026-12-13T03:21:17Z",
+   "page": true
+  },
+  {
+   "app": "formsculpt",
+   "version": "1.38.0",
+   "at": "2026-12-13T03:21:18Z",
+   "page": true
+  },
+  {
+   "app": "formfabric",
+   "version": "0.34.1",
+   "at": "2026-12-13T03:21:19Z",
+   "page": true
+  },
+  {
+   "app": "formref",
+   "version": "0.48.1",
+   "at": "2026-12-13T03:21:21Z",
+   "page": true
+  },
+  {
+   "app": "formlit",
+   "version": "0.59.0",
+   "at": "2026-12-13T03:21:22Z",
+   "page": true
+  },
+  {
+   "app": "formencoder",
+   "version": "0.16.0",
+   "at": "2026-12-13T03:21:23Z",
+   "page": true
+  },
+  {
+   "app": "formslot",
+   "version": "0.19.1",
+   "at": "2026-12-13T03:21:24Z",
+   "page": true
+  },
+  {
+   "app": "formpdf",
+   "version": "0.71.0",
+   "at": "2026-12-13T03:21:25Z",
+   "page": true
+  },
+  {
+   "app": "formskills",
+   "version": "0.15.1",
+   "at": "2026-12-13T03:21:26Z",
+   "page": true
+  },
+  {
+   "app": "formpromo",
+   "version": "2.13.0",
+   "at": "2026-12-13T03:21:28Z",
+   "page": true
+  },
+  {
+   "app": "formpath",
+   "version": "0.71.1",
+   "at": "2026-12-13T03:21:29Z",
+   "page": true
+  },
+  {
+   "app": "formcut",
+   "version": "2.36.0",
+   "at": "2026-12-13T03:21:30Z",
+   "page": true
+  },
+  {
+   "app": "formmcp",
+   "version": "0.16.1",
+   "at": "2026-12-13T03:21:32Z",
+   "page": true
+  },
+  {
+   "app": "formnet",
+   "version": "0.12.1",
+   "at": "2026-12-13T03:21:33Z",
+   "page": true
+  },
+  {
+   "app": "formcraft",
+   "version": "0.13.1",
+   "at": "2026-12-13T03:21:34Z",
+   "page": true
+  },
+  {
+   "app": "formledger",
+   "version": "0.18.0",
+   "at": "2026-12-13T03:21:35Z",
+   "page": true
+  },
+  {
+   "app": "formdepth",
+   "version": "0.9.1",
+   "at": "2026-12-13T03:21:36Z",
+   "page": true
+  },
+  {
+   "app": "formsocial",
+   "version": "0.8.0",
+   "at": "2026-12-13T03:21:37Z",
+   "page": true
+  },
+  {
+   "app": "formai",
+   "version": "0.81.0",
+   "at": "2026-12-13T08:27:44Z",
+   "page": true
+  },
+  {
+   "app": "formsculpt",
+   "version": "1.41.0",
+   "at": "2026-12-13T08:27:45Z",
+   "page": true
+  },
+  {
+   "app": "format",
+   "version": "0.43.0",
+   "at": "2026-12-13T08:27:48Z",
+   "page": true
+  },
+  {
+   "app": "formsubstrate",
+   "version": "0.28.0",
+   "at": "2026-12-13T08:27:49Z",
+   "page": true
+  },
+  {
+   "app": "formcad",
+   "version": "0.64.0",
+   "at": "2026-12-14T05:07:10Z",
+   "page": true
+  },
+  {
+   "app": "formmorpheus",
+   "version": "0.75.0",
+   "at": "2026-12-14T05:07:12Z",
+   "page": true
+  },
+  {
+   "app": "formmd",
+   "version": "0.67.0",
+   "at": "2026-12-14T05:07:13Z",
+   "page": true
+  },
+  {
+   "app": "formvfx",
+   "version": "0.80.0",
+   "at": "2026-12-14T05:07:15Z",
+   "page": true
+  },
+  {
+   "app": "formvis",
+   "version": "2.11.2",
+   "at": "2026-12-14T05:07:16Z",
+   "page": true
+  },
+  {
+   "app": "formblocks",
+   "version": "0.23.0",
+   "at": "2026-12-14T05:07:18Z",
+   "page": true
+  },
+  {
+   "app": "formpdf",
+   "version": "0.72.0",
+   "at": "2026-12-14T08:59:54Z",
+   "page": false
+  },
+  {
+   "app": "formai",
+   "version": "0.83.0",
+   "at": "2026-12-14T09:19:34Z",
+   "page": false
+  },
+  {
+   "app": "formlingo",
+   "version": "0.13.1",
+   "at": "2026-12-14T12:54:39Z",
+   "page": true
+  },
+  {
+   "app": "formpdf",
+   "version": "0.72.1",
+   "at": "2026-12-14T12:54:40Z",
+   "page": true
+  },
+  {
+   "app": "formmark",
+   "version": "0.15.0",
+   "at": "2026-12-14T12:54:42Z",
+   "page": true
+  },
+  {
+   "app": "formai",
+   "version": "0.84.0",
+   "at": "2026-12-14T12:54:43Z",
+   "page": true
+  },
+  {
+   "app": "formanything",
+   "version": "0.12.0",
+   "at": "2026-12-14T12:54:44Z",
+   "page": true
+  },
+  {
+   "app": "formvfx",
+   "version": "0.81.0",
+   "at": "2026-12-14T12:54:46Z",
+   "page": true
+  },
+  {
+   "app": "formlit",
+   "version": "0.60.0",
+   "at": "2026-12-14T12:54:47Z",
+   "page": true
+  },
+  {
+   "app": "formfabric",
+   "version": "0.47.0",
+   "at": "2026-12-14T12:54:49Z",
+   "page": true
+  },
+  {
+   "app": "formcad",
+   "version": "0.65.0",
+   "at": "2026-12-14T12:54:50Z",
+   "page": true
+  },
+  {
+   "app": "formvis",
+   "version": "2.12.1",
+   "at": "2026-12-14T12:54:53Z",
+   "page": true
+  },
+  {
+   "app": "formmd",
+   "version": "0.67.1",
+   "at": "2026-12-14T12:54:55Z",
+   "page": true
+  },
+  {
+   "app": "formblocks",
+   "version": "0.24.0",
+   "at": "2026-12-15T01:18:58Z",
+   "page": true
+  },
+  {
+   "app": "formdesign",
+   "version": "0.96.0",
+   "at": "2026-12-15T01:18:59Z",
+   "page": true
+  },
+  {
+   "app": "formvis",
+   "version": "2.14.0",
+   "at": "2026-12-15T01:19:00Z",
+   "page": true
+  },
+  {
+   "app": "formlingo",
+   "version": "0.14.1",
+   "at": "2026-12-15T01:19:02Z",
+   "page": true
+  },
+  {
+   "app": "formwav",
+   "version": "2.45.4",
+   "at": "2026-12-15T01:19:03Z",
+   "page": true
+  },
+  {
+   "app": "formmark",
+   "version": "0.16.1",
+   "at": "2026-12-15T01:19:04Z",
+   "page": true
+  },
+  {
+   "app": "formanything",
+   "version": "0.12.2",
+   "at": "2026-12-15T01:19:05Z",
+   "page": true
+  },
+  {
+   "app": "formlit",
+   "version": "0.60.1",
+   "at": "2026-12-15T01:19:07Z",
+   "page": true
+  },
+  {
+   "app": "formai",
+   "version": "0.84.1",
+   "at": "2026-12-15T01:19:08Z",
+   "page": true
+  },
+  {
+   "app": "formcad",
+   "version": "0.66.0",
+   "at": "2026-12-15T01:19:10Z",
+   "page": true
+  },
+  {
+   "app": "formmorpheus",
+   "version": "0.76.0",
+   "at": "2026-12-15T04:51:08Z",
+   "page": true
+  },
+  {
+   "app": "format",
+   "version": "0.44.0",
+   "at": "2026-12-16T18:10:41Z",
+   "page": true
+  },
+  {
+   "app": "formtxt",
+   "version": "0.41.0",
+   "at": "2026-12-16T18:10:42Z",
+   "page": true
+  },
+  {
+   "app": "formfabric",
+   "version": "0.48.0",
+   "at": "2026-12-16T18:10:43Z",
+   "page": true
+  },
+  {
+   "app": "formcel",
+   "version": "0.52.0",
+   "at": "2026-12-16T18:10:45Z",
+   "page": true
+  },
+  {
+   "app": "formmcp",
+   "version": "0.17.0",
+   "at": "2026-12-16T18:10:46Z",
+   "page": true
+  },
+  {
+   "app": "formtools",
+   "version": "0.17.1",
+   "at": "2026-12-16T18:10:48Z",
+   "page": true
+  },
+  {
+   "app": "formencoder",
+   "version": "0.17.1",
+   "at": "2026-12-16T18:10:49Z",
+   "page": true
+  },
+  {
+   "app": "formrig",
+   "version": "0.17.0",
+   "at": "2026-12-16T18:10:51Z",
+   "page": true
+  },
+  {
+   "app": "formsculpt",
+   "version": "1.42.0",
+   "at": "2026-12-16T18:10:52Z",
+   "page": true
+  },
+  {
+   "app": "formsurface",
+   "version": "0.72.0",
+   "at": "2026-12-16T18:10:53Z",
+   "page": true
+  },
+  {
+   "app": "formvis",
+   "version": "2.16.0",
+   "at": "2026-12-16T18:10:55Z",
+   "page": true
+  },
+  {
+   "app": "formvfx",
+   "version": "0.82.1",
+   "at": "2026-12-16T18:10:57Z",
+   "page": true
+  },
+  {
+   "app": "formcad",
+   "version": "0.68.0",
+   "at": "2026-12-16T18:10:58Z",
+   "page": true
+  },
+  {
+   "app": "formshot",
+   "version": "0.24.0",
+   "at": "2026-12-16T18:10:59Z",
+   "page": true
+  },
+  {
+   "app": "formweb",
+   "version": "0.45.0",
+   "at": "2026-12-16T18:11:00Z",
+   "page": true
+  },
+  {
+   "app": "formdesign",
+   "version": "0.98.0",
+   "at": "2026-12-16T18:11:02Z",
+   "page": true
+  },
+  {
+   "app": "formpath",
+   "version": "0.73.0",
+   "at": "2026-12-16T18:11:03Z",
+   "page": true
+  },
+  {
+   "app": "formpromo",
+   "version": "2.14.1",
+   "at": "2026-12-16T18:11:05Z",
+   "page": true
+  },
+  {
+   "app": "formtray",
+   "version": "0.21.0",
+   "at": "2026-12-16T18:11:06Z",
+   "page": true
+  },
+  {
+   "app": "formref",
+   "version": "0.49.0",
+   "at": "2026-12-16T18:11:07Z",
+   "page": true
+  },
+  {
+   "app": "formai",
+   "version": "0.85.0",
+   "at": "2026-12-16T18:11:09Z",
+   "page": true
+  },
+  {
+   "app": "formnet",
+   "version": "0.13.0",
+   "at": "2026-12-16T18:11:11Z",
+   "page": true
+  },
+  {
+   "app": "formmorpheus",
+   "version": "0.87.0",
+   "at": "2026-12-16T18:11:12Z",
+   "page": true
+  },
+  {
+   "app": "formdam",
+   "version": "1.35.1",
+   "at": "2026-12-16T18:11:13Z",
+   "page": true
+  },
+  {
+   "app": "formavatar",
+   "version": "0.17.1",
+   "at": "2026-12-16T18:11:14Z",
+   "page": true
+  },
+  {
+   "app": "formlingo",
+   "version": "0.15.0",
+   "at": "2026-12-16T18:11:16Z",
+   "page": true
+  },
+  {
+   "app": "formlit",
+   "version": "0.61.1",
+   "at": "2026-12-16T18:11:17Z",
+   "page": true
+  },
+  {
+   "app": "formslot",
+   "version": "0.20.0",
+   "at": "2026-12-16T18:11:18Z",
+   "page": true
+  },
+  {
+   "app": "formanything",
+   "version": "0.13.0",
+   "at": "2026-12-16T18:11:19Z",
+   "page": true
+  },
+  {
+   "app": "formpublisher",
+   "version": "0.14.0",
+   "at": "2026-12-16T18:11:21Z",
+   "page": true
+  },
+  {
+   "app": "formsocial",
+   "version": "0.9.0",
+   "at": "2026-12-16T18:11:22Z",
+   "page": true
+  },
+  {
+   "app": "formskills",
+   "version": "0.16.0",
+   "at": "2026-12-16T18:11:23Z",
+   "page": true
+  },
+  {
+   "app": "formdepth",
+   "version": "0.10.0",
+   "at": "2026-12-16T18:11:25Z",
+   "page": true
+  },
+  {
+   "app": "formledger",
+   "version": "0.19.0",
+   "at": "2026-12-16T18:11:26Z",
+   "page": true
+  },
+  {
+   "app": "formwav",
+   "version": "2.45.5",
+   "at": "2026-12-16T18:11:27Z",
+   "page": true
+  },
+  {
+   "app": "formcraft",
+   "version": "0.14.0",
+   "at": "2026-12-16T18:11:29Z",
+   "page": true
+  },
+  {
+   "app": "formext",
+   "version": "0.15.0",
+   "at": "2026-12-16T18:11:30Z",
+   "page": true
+  },
+  {
+   "app": "formcite",
+   "version": "0.19.0",
+   "at": "2026-12-16T18:11:31Z",
+   "page": true
+  },
+  {
+   "app": "formmark",
+   "version": "0.19.0",
+   "at": "2026-12-16T18:19:30Z",
+   "page": true
+  },
+  {
+   "app": "formblocks",
+   "version": "0.26.0",
+   "at": "2026-12-16T18:19:31Z",
+   "page": true
+  },
+  {
+   "app": "formpublisher",
+   "version": "0.14.1",
+   "at": "2026-12-16T21:26:00Z",
+   "page": true
+  },
+  {
+   "app": "formtools",
+   "version": "0.17.2",
+   "at": "2026-12-16T21:26:03Z",
+   "page": true
+  },
+  {
+   "app": "formcraft",
+   "version": "0.14.1",
+   "at": "2026-12-16T21:26:04Z",
+   "page": true
+  },
+  {
+   "app": "formwav",
+   "version": "2.48.0",
+   "at": "2026-12-16T21:26:05Z",
+   "page": true
+  },
+  {
+   "app": "formrig",
+   "version": "0.17.1",
+   "at": "2026-12-16T21:26:06Z",
+   "page": true
+  },
+  {
+   "app": "formsubstrate",
+   "version": "0.29.1",
+   "at": "2026-12-16T21:26:08Z",
+   "page": true
+  },
+  {
+   "app": "formcut",
+   "version": "2.37.1",
+   "at": "2026-12-16T21:26:09Z",
+   "page": true
+  },
+  {
+   "app": "formdeck",
+   "version": "0.51.0",
+   "at": "2026-12-16T21:26:11Z",
+   "page": true
+  },
+  {
+   "app": "formmd",
+   "version": "0.68.0",
+   "at": "2026-12-16T21:26:12Z",
+   "page": true
+  },
+  {
+   "app": "formext",
+   "version": "0.15.1",
+   "at": "2026-12-16T21:26:13Z",
+   "page": true
+  },
+  {
+   "app": "formcite",
+   "version": "0.19.1",
+   "at": "2026-12-16T21:27:21Z",
+   "page": true
+  },
+  {
+   "app": "formpdf",
+   "version": "0.73.0",
+   "at": "2026-12-16T22:33:01Z",
+   "page": true
+  },
+  {
+   "app": "formrec",
+   "version": "0.15.1",
+   "at": "2026-12-16T22:33:02Z",
+   "page": true
+  },
+  {
+   "app": "formchem",
+   "version": "0.17.0",
+   "at": "2026-12-16T22:33:03Z",
+   "page": true
+  },
+  {
+   "app": "formsocial",
+   "version": "0.9.1",
+   "at": "2026-12-16T22:33:05Z",
+   "page": true
+  },
+  {
+   "app": "formsurface",
+   "version": "0.72.1",
+   "at": "2026-12-16T22:33:06Z",
+   "page": true
+  },
+  {
+   "app": "format",
+   "version": "0.44.1",
+   "at": "2026-12-17T05:44:39Z",
+   "page": true
+  },
+  {
+   "app": "formfabric",
+   "version": "0.48.1",
+   "at": "2026-12-17T05:44:41Z",
+   "page": true
+  },
+  {
+   "app": "formsculpt",
+   "version": "1.42.1",
+   "at": "2026-12-17T05:44:42Z",
+   "page": true
+  },
+  {
+   "app": "formcel",
+   "version": "0.52.1",
+   "at": "2026-12-17T05:44:43Z",
+   "page": true
+  },
+  {
+   "app": "formvis",
+   "version": "2.16.1",
+   "at": "2026-12-17T05:44:45Z",
+   "page": true
+  },
+  {
+   "app": "formencoder",
+   "version": "0.17.2",
+   "at": "2026-12-17T05:44:46Z",
+   "page": true
+  },
+  {
+   "app": "formtxt",
+   "version": "0.41.1",
+   "at": "2026-12-17T05:44:47Z",
+   "page": true
+  },
+  {
+   "app": "formpdf",
+   "version": "0.73.1",
+   "at": "2026-12-17T05:44:48Z",
+   "page": true
+  },
+  {
+   "app": "formchem",
+   "version": "0.17.1",
+   "at": "2026-12-17T05:44:49Z",
+   "page": true
+  },
+  {
+   "app": "formwav",
+   "version": "2.48.1",
+   "at": "2026-12-17T05:44:51Z",
+   "page": true
+  },
+  {
+   "app": "formmcp",
+   "version": "0.17.1",
+   "at": "2026-12-17T05:44:53Z",
+   "page": true
+  },
+  {
+   "app": "formai",
+   "version": "0.85.1",
+   "at": "2026-12-17T06:59:41Z",
+   "page": true
+  },
+  {
+   "app": "formvfx",
+   "version": "0.82.3",
+   "at": "2026-12-18T09:03:41Z",
+   "page": true
+  },
+  {
+   "app": "formweb",
+   "version": "0.48.1",
+   "at": "2026-12-18T09:03:43Z",
+   "page": true
+  },
+  {
+   "app": "formmark",
+   "version": "0.20.0",
+   "at": "2026-12-18T09:03:44Z",
+   "page": true
+  },
+  {
+   "app": "formdesign",
+   "version": "0.98.1",
+   "at": "2026-12-18T09:03:45Z",
+   "page": true
+  },
+  {
+   "app": "formmorpheus",
+   "version": "0.90.0",
+   "at": "2026-12-18T09:03:46Z",
+   "page": true
+  },
+  {
+   "app": "formlit",
+   "version": "0.62.0",
+   "at": "2026-12-18T09:03:48Z",
+   "page": true
+  },
+  {
+   "app": "formavatar",
+   "version": "0.27.0",
+   "at": "2026-12-18T09:03:49Z",
+   "page": true
+  },
+  {
+   "app": "formwav",
+   "version": "2.48.3",
+   "at": "2026-12-18T09:03:50Z",
+   "page": true
+  },
+  {
+   "app": "formmd",
+   "version": "0.70.0",
+   "at": "2026-12-18T09:03:52Z",
+   "page": true
+  },
+  {
+   "app": "formledger",
+   "version": "0.19.1",
+   "at": "2026-12-18T09:03:53Z",
+   "page": true
+  },
+  {
+   "app": "formblocks",
+   "version": "0.28.0",
+   "at": "2026-12-18T09:03:54Z",
+   "page": true
+  },
+  {
+   "app": "formmorpheus",
+   "version": "0.90.1",
+   "at": "2026-12-19T00:45:56Z",
+   "page": true
+  },
+  {
+   "app": "formai",
+   "version": "0.86.0",
+   "at": "2026-12-19T00:45:58Z",
+   "page": true
+  },
+  {
+   "app": "formwav",
+   "version": "2.48.4",
+   "at": "2026-12-19T00:45:59Z",
+   "page": true
+  },
+  {
+   "app": "formfabric",
+   "version": "0.49.1",
+   "at": "2026-12-19T00:46:01Z",
+   "page": true
+  },
+  {
+   "app": "formai",
+   "version": "0.86.1",
+   "at": "2026-12-19T04:29:59Z",
+   "page": true
+  },
+  {
+   "app": "formmorpheus",
+   "version": "0.91.0",
+   "at": "2026-12-19T05:57:56Z",
+   "page": false
+  },
+  {
+   "app": "formmorpheus",
+   "version": "0.92.0",
+   "at": "2026-12-20T01:00:09Z",
+   "page": true
+  },
+  {
+   "app": "formai",
+   "version": "0.87.0",
+   "at": "2026-12-20T01:00:11Z",
+   "page": true
+  },
+  {
+   "app": "formpath",
+   "version": "0.74.0",
+   "at": "2026-12-20T01:00:13Z",
+   "page": true
+  },
+  {
+   "app": "formlit",
+   "version": "0.63.0",
+   "at": "2026-12-20T01:00:14Z",
+   "page": true
+  }
+ ]
+}

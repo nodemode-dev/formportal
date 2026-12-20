@@ -1,6 +1,17 @@
+import registry from "../../../../catalog/products.json";
 import { t } from "../../i18n/index.ts";
 import type { Channel, Release } from "../../engine/types.ts";
 import type { Extension } from "../registry.ts";
+import { knownReleases } from "../updatemap/index.ts";
+
+const REPOSITORY = new Map(registry.products.map((p) => [p.id, (p.repository ?? "").replace(/\/$/, "")]));
+const parts = (version: string) => version.split(/[.-]/).map((n) => Number.parseInt(n, 10) || 0);
+const older = (a: string, b: string) => {
+  const x = parts(a);
+  const y = parts(b);
+  for (let i = 0; i < Math.max(x.length, y.length); i += 1) if ((x[i] ?? 0) !== (y[i] ?? 0)) return (x[i] ?? 0) < (y[i] ?? 0);
+  return false;
+};
 
 export const sizeText = (bytes: number): string => (bytes >= 1_000_000 ? `${Math.round(bytes / 1_000_000)} MB` : bytes > 0 ? `${Math.max(1, Math.round(bytes / 1000))} KB` : "");
 
@@ -48,6 +59,32 @@ export const versions: Extension = {
       return item;
     };
 
+    const makeOlder = (product: string, version: string, at: number, page: boolean | null): HTMLLIElement => {
+      const item = document.createElement("li");
+      item.className = "ver ver-older";
+      item.dataset.version = version;
+      item.dataset.older = "";
+      const head = document.createElement("div");
+      head.className = "ver-head";
+      const number = part("span", "ver-num mono", "version");
+      number.textContent = version;
+      const date = part("span", "ver-date", "date");
+      date.textContent = localDay(new Date(at).toISOString());
+      const mark = part("span", "ver-mark", "mark");
+      mark.textContent = page === false ? t("No release page") : t("On GitHub only");
+      const end = document.createElement(page === true ? "a" : "span");
+      if (end instanceof HTMLAnchorElement) {
+        end.className = "btn btn-small";
+        end.dataset.web = "";
+        end.href = `${REPOSITORY.get(product)}/releases/tag/v${version}`;
+        end.textContent = t("Release page");
+        end.setAttribute("aria-label", t("Release page for {version}", { version }));
+      }
+      head.append(number, date, part("span", "ver-size mono", "size"), mark, end);
+      item.append(head);
+      return item;
+    };
+
     const fill = (item: HTMLElement, release: Release, installed: string | null, busy: boolean, blocked: boolean) => {
       const artifact = engine.artifactFor(release);
       const here = release.version === installed;
@@ -79,10 +116,27 @@ export const versions: Extension = {
       const busy = engine.progress.has(key);
       const blocked = engine.blocked(product, channel);
       const have = new Map(Array.from(list.children).map((node) => [(node as HTMLElement).dataset.version ?? "", node as HTMLElement]));
+      const listed = new Set(all.map((r) => r.version));
+      const oldest = all.length ? all[all.length - 1].version : null;
+      const repository = REPOSITORY.get(product) ?? "";
+      const earlier = channel === "stable" && oldest && repository.startsWith("https://github.com/nodemode-dev/")
+        ? knownReleases(product).filter((r) => !listed.has(r.version) && older(r.version, oldest)).sort((a, b) => (older(a.version, b.version) ? 1 : -1))
+        : [];
+      const reuse = (version: string, isOlder: boolean) => {
+        const found = have.get(version);
+        have.delete(version);
+        if (found && found.hasAttribute("data-older") === isOlder) return found;
+        found?.remove();
+        return null;
+      };
       all.forEach((r, i) => {
-        const item = have.get(r.version) ?? make(r.version);
-        have.delete(r.version);
+        const item = reuse(r.version, false) ?? make(r.version);
         fill(item, r, installed, busy, blocked);
+        if (list.children[i] !== item) list.insertBefore(item, list.children[i] ?? null);
+      });
+      earlier.forEach((r, k) => {
+        const i = all.length + k;
+        const item = reuse(r.version, true) ?? makeOlder(product, r.version, r.at, r.page);
         if (list.children[i] !== item) list.insertBefore(item, list.children[i] ?? null);
       });
       for (const gone of have.values()) gone.remove();

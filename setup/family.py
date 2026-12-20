@@ -9,7 +9,7 @@
                     group (and takes its name out of the group's names); --grow raises the size by one when no "?"
                     tile is left. Nothing is written when anything is missing.
 
-Categories: image, design, document, video, audio, 3d, web, code, agentic, tools.
+Categories: image, media, design, document, video, audio, 3d, web, code, agentic, language, tools, extensions.
 After add: cd frontend && npm run build, rebuild the three demos (demo/README.md), look at Home, then commit.
 """
 
