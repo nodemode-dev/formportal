@@ -2,6 +2,18 @@
 
 FormPortal's own release notes. Each Form app publishes its own; FormPortal shows them under Details.
 
+## v0.88.0 · 2026-12-19
+
+### Added
+
+- Latest updates, at the top of Updates: a square for every day since the launch on 5 November, coloured from blue to gold as more Form apps were released or updated that day. Hover or arrow to a day to see each release by name, in the app's own colour. It starts with all 533 releases so far and adds new ones as they come.
+- Versions now lists every release of an app. FormPortal installs the five newest, as before; each older one shows its date and a Release page link to it on GitHub, only where GitHub has that page, and Older versions on GitHub opens the full list.
+
+### Changed
+
+- Updates lists the apps A to Z, with form.ext at the bottom, and no longer moves an app to the top when an update arrives.
+- Apps is now one section per kind of app. Instead of Adobe is gone and its apps sit in their own sections; FormDAM and FormRef are in the new Media Apps, FormLingo in the new Language Apps, and form.ext in Extensions at the bottom.
+
 ## v0.87.0 · 2026-12-19
 
 ### Added

@@ -17,6 +17,9 @@ case "${1:-}" in
   family)
     exec python3 setup/family.py "${@:2}"
     ;;
+  shipped)
+    exec python3 setup/shipped.py "${@:2}"
+    ;;
   desktop)
     if [ "${2:-}" = build ]; then
       [ "$(uname -s)" = Darwin ] && exec setup/build_macos_app "${@:3}"

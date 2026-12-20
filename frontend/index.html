@@ -18,6 +18,7 @@
     <link rel="stylesheet" href="/src/styles/progress.css" />
     <link rel="stylesheet" href="/src/styles/notices.css" />
     <link rel="stylesheet" href="/src/styles/ontheway.css" />
+    <link rel="stylesheet" href="/src/styles/updatemap.css" />
     <link rel="stylesheet" href="/src/styles/apppages.css" />
     <link rel="stylesheet" href="/src/styles/stock.css" />
     <link rel="stylesheet" href="/src/styles/fonts.css" />
@@ -200,6 +201,16 @@
                 <div><h1 class="h1">Updates</h1><p class="sub">What FormPortal installed, its version, and what has a newer one. Automatic updates run while FormPortal is open.</p></div>
                 <button class="btn btn-primary" type="button" data-updates-all>Update all</button>
               </header>
+              <section class="block updatemap" data-um aria-labelledby="h-um">
+                <header class="block-head"><h2 class="h2" id="h-um">Latest updates</h2><p class="sub um-say" id="um-say" data-um-say><!-- @portal:umsay --></p></header>
+                <div class="um-frame">
+                  <div class="um-chart">
+                    <!-- @portal:updatemap -->
+                  </div>
+                  <footer class="um-foot"><p class="fine">Each square is a day. Hover a day to see which apps were released or updated.</p><p class="fine um-scale" aria-hidden="true"><span>Less</span><i class="um-day um-key"></i><i class="um-day um-key" data-level="1"></i><i class="um-day um-key" data-level="2"></i><i class="um-day um-key" data-level="3"></i><i class="um-day um-key" data-level="4"></i><i class="um-day um-key" data-level="5"></i><span>More</span></p></footer>
+                </div>
+                <div class="um-tip" data-um-tip popover="manual" role="tooltip" id="um-tip"><p class="um-tip-day" data-um-tip-day>&nbsp;</p><ul class="um-tip-list" data-um-tip-list></ul></div>
+              </section>
               <ul class="rows list-updates">
                 <!-- @portal:updates -->
               </ul>
