@@ -1,5 +1,6 @@
 import { t } from "../../i18n/index.ts";
 import type { Extension } from "../registry.ts";
+import { lookMode, lookOf, LOOKS } from "./looks.ts";
 
 const KEY = "formportal-theme";
 const SHARED = "nodemode_ui_settings";
@@ -33,18 +34,43 @@ export function savedAccent(): string | "spectrum" {
   return "spectrum";
 }
 
-type Mode = "system" | "light" | "dark" | "amoled";
+const modeOf = (value: unknown): string => (value === "light" || value === "system" || value === "amoled" ? value : lookOf(value) ? String(value) : "dark");
 
-const modeOf = (value: unknown): Mode => (value === "light" || value === "system" || value === "amoled" ? value : "dark");
+function swatches(grid: HTMLElement, named: HTMLElement | null): void {
+  for (const look of LOOKS) {
+    const b = document.createElement("button");
+    b.type = "button";
+    b.className = "look";
+    b.dataset.look = look.id;
+    b.dataset.themeSet = lookMode(look);
+    b.title = look.label;
+    b.setAttribute("aria-label", look.label);
+    b.setAttribute("aria-pressed", "false");
+    grid.append(b);
+  }
+  if (!named) return;
+  const name = (from: EventTarget | null) => {
+    const at = (from instanceof Element ? from.closest<HTMLElement>(".look") : null) ?? grid.querySelector<HTMLElement>('.look[aria-pressed="true"]');
+    const text = at?.title ?? "";
+    if (named.textContent !== text) named.textContent = text;
+  };
+  grid.addEventListener("pointerover", (event) => name(event.target));
+  grid.addEventListener("focusin", (event) => name(event.target));
+  grid.addEventListener("pointerleave", () => name(null));
+  grid.addEventListener("focusout", () => name(null));
+}
 
 export const theme: Extension = {
   id: "theme",
   setup(engine) {
     const root = document.documentElement;
+    const grid = document.querySelector<HTMLElement>("[data-looks]");
+    const named = document.querySelector<HTMLElement>("[data-look-name]");
+    if (grid) swatches(grid, named);
     const buttons = Array.from(document.querySelectorAll<HTMLButtonElement>("[data-theme-set]"));
 
     const media = window.matchMedia("(prefers-color-scheme: light)");
-    const read = (): Mode => {
+    const read = (): string => {
       try {
         return modeOf(localStorage.getItem(KEY));
       } catch {
@@ -52,18 +78,23 @@ export const theme: Extension = {
       }
     };
     let mode = read();
-    const effective = () => (mode === "system" ? media.matches : mode === "light");
+    const effective = () => (mode === "system" ? media.matches : mode === "light" || lookOf(mode)?.light === true);
 
     const paint = (light: boolean) => {
+      const look = lookOf(mode);
+      if (!look) {
+        if (root.hasAttribute("data-look")) root.removeAttribute("data-look");
+      } else if (root.getAttribute("data-look") !== look.id) root.setAttribute("data-look", look.id);
       if (light) {
         if (root.getAttribute("data-theme") !== "light") root.setAttribute("data-theme", "light");
       } else if (root.hasAttribute("data-theme")) root.removeAttribute("data-theme");
-      const oled = !light && mode === "amoled";
+      const oled = !light && (mode === "amoled" || look?.black === true);
       if (root.hasAttribute("data-oled") !== oled) root.toggleAttribute("data-oled", oled);
       for (const b of buttons) {
         const on = String(b.dataset.themeSet === mode);
         if (b.getAttribute("aria-pressed") !== on) b.setAttribute("aria-pressed", on);
       }
+      if (named && named.textContent !== (look?.label ?? "")) named.textContent = look?.label ?? "";
     };
 
     engine.command("theme.set", (arg) => {

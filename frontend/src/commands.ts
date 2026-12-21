@@ -1,4 +1,5 @@
 import type { Engine } from "./engine/index.ts";
+import { lookMode, LOOKS } from "./extensions/theme/looks.ts";
 import { t } from "./i18n/index.ts";
 
 export type MenuName = "File" | "Edit" | "View" | "Go" | "Window" | "Help";
@@ -13,7 +14,9 @@ export interface Command {
   bind?: boolean;
   separator?: boolean;
   desktopOnly?: boolean;
+  heading?: boolean;
   enabled?: () => boolean;
+  checked?: () => boolean;
   run: (engine: Engine) => void;
 }
 
@@ -28,6 +31,14 @@ const typing = () => {
   return el instanceof HTMLInputElement || el instanceof HTMLTextAreaElement || (el instanceof HTMLElement && el.isContentEditable);
 };
 const go = (route: string) => (engine: Engine) => void engine.dispatch("route.go", route);
+
+const themed = (label: string, mode: string): Command => ({
+  id: `view.theme.${mode}`,
+  label,
+  menu: "View",
+  checked: () => document.querySelector(`[data-theme-set="${mode}"]`)?.getAttribute("aria-pressed") === "true",
+  run: (e) => void e.dispatch("theme.set", mode),
+});
 
 interface TauriWindow {
   minimize(): Promise<void>;
@@ -57,6 +68,13 @@ export const commands = (): Command[] => [
   { id: "view.zoomOut", label: t("Zoom Out"), menu: "View", keys: "CmdOrCtrl+-", run: (e) => void e.dispatch("view.zoomOut") },
   { id: "view.zoomReset", label: t("Actual Size"), menu: "View", keys: "CmdOrCtrl+0", run: (e) => void e.dispatch("view.zoomReset") },
   { id: "view.reload", label: t("Reload the catalogue"), menu: "View", keys: "F5", bind: true, separator: true, run: (e) => void e.dispatch("catalog.load") },
+  { id: "view.appearance", label: t("Appearance"), menu: "View", separator: true, heading: true, run: () => {} },
+  themed(t("Match the system"), "system"),
+  themed(t("Dark"), "dark"),
+  themed(t("Light"), "light"),
+  themed(t("AMOLED Black"), "amoled"),
+  { id: "view.themes", label: t("Form family themes"), menu: "View", separator: true, heading: true, run: () => {} },
+  ...LOOKS.map((look) => themed(look.label, lookMode(look))),
   { id: "go.home", label: t("Home"), menu: "Go", run: go("home") },
   { id: "go.apps", label: t("Apps"), menu: "Go", run: go("apps") },
   { id: "go.updates", label: t("Updates"), menu: "Go", run: go("updates") },

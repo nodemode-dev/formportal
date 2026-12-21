@@ -19,7 +19,7 @@ export const menubar: Extension = {
     };
 
     if (mac) {
-      void bridge.menuSet?.(list.map((c) => ({ id: c.id, label: c.label, menu: c.menu, menu_label: t(MENU_LABELS[c.menu]), accelerator: c.keys ?? null, enabled: true, separator: Boolean(c.separator) })));
+      void bridge.menuSet?.(list.map((c) => ({ id: c.id, label: c.label, menu: c.menu, menu_label: t(MENU_LABELS[c.menu]), accelerator: c.keys ?? null, enabled: !c.heading, separator: Boolean(c.separator) })));
       bridge.onMenu?.((id) => run(byId.get(id)));
       return;
     }
@@ -73,8 +73,10 @@ export const menubar: Extension = {
       back = kept;
       const pop = pops[index];
       for (const item of pop.querySelectorAll<HTMLButtonElement>("[data-command]")) {
-        const off = !(byId.get(item.dataset.command ?? "")?.enabled?.() ?? true);
+        const command = byId.get(item.dataset.command ?? "");
+        const off = !(command?.enabled?.() ?? true);
         if (item.disabled !== off) item.disabled = off;
+        if (command?.checked) item.setAttribute("aria-checked", String(command.checked()));
       }
       const at = heads[index].getBoundingClientRect();
       const top = Math.round(at.bottom + 4);
@@ -119,10 +121,18 @@ export const menubar: Extension = {
           line.className = "menu-sep";
           rows.append(line);
         }
+        if (command.heading) {
+          const title = document.createElement("div");
+          title.className = "menu-head";
+          title.setAttribute("role", "presentation");
+          title.textContent = command.label;
+          rows.append(title);
+          continue;
+        }
         const item = document.createElement("button");
         item.type = "button";
         item.className = "menu-item";
-        item.setAttribute("role", "menuitem");
+        item.setAttribute("role", command.checked ? "menuitemradio" : "menuitem");
         item.dataset.command = command.id;
         const text = document.createElement("span");
         text.textContent = command.label;
@@ -133,6 +143,7 @@ export const menubar: Extension = {
           keys.textContent = shown(command.keys, false);
           item.append(keys);
         }
+        if (command.checked) item.insertAdjacentHTML("beforeend", '<svg class="menu-tick" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 6.5 4.8 9.2 10 3.2"/></svg>');
         item.addEventListener("click", () => {
           close();
           run(command);

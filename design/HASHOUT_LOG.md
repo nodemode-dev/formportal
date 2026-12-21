@@ -7,6 +7,13 @@ Last updated: 2026-12-19 · v0.88.0 no design source changed (the version only; 
 
 ---
 
+## v0.89.0 · looks.css, the colours of the Form family's 26 themes {#looks}
+- refers-to: looks.css (new) · ../frontend/src/styles/main.css :: the second `@import` · ../frontend/HASHOUT_LOG.md#family-themes
+- kind: feature
+- logged: v0.89.0 · 2026-12-21 EST
+
+One row a theme, eight colours, the family's values unchanged (FormDeck's `ui/themes.ts`). The names are FormVis's, which tokens.css already uses, so nothing had to be mapped: every other token here is built from these eight. Each row is for `:root` and for `.look`, the picker's square, which so paints itself with its own theme and needs no second table. The file comes after tokens.css, because `:root[data-theme="light"]` and `:root[data-oled]` weigh the same and the later rule must win. The Form spectrum entry under v0.79.1 says that the 26 are for the other apps; the owner has changed that.
+
 ## after v0.85.1 · FormDeck's hue is keyed formdeck {#formdeck-id}
 - refers-to: app-hues.json :: `formdeck` (was `formslide`) · ../core/HASHOUT_LOG.md#formdeck-id
 - kind: fix
