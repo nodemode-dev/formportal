@@ -1285,7 +1285,7 @@ dependencies = [
 
 [[package]]
 name = "formportal"
-version = "0.88.0"
+version = "0.89.0"
 dependencies = [
  "formportal-cli",
  "formportal-core",
@@ -1304,7 +1304,7 @@ dependencies = [
 
 [[package]]
 name = "formportal-cli"
-version = "0.88.0"
+version = "0.89.0"
 dependencies = [
  "formportal-core",
  "serde",
@@ -1313,7 +1313,7 @@ dependencies = [
 
 [[package]]
 name = "formportal-core"
-version = "0.88.0"
+version = "0.89.0"
 dependencies = [
  "aes-gcm",
  "base64 0.22.1",
