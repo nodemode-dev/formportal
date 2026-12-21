@@ -10,7 +10,7 @@ Last updated: 2026-12-19 · v0.88.0 releases the entry headed "after v0.87.0" (h
 - kind: change
 - logged: v0.89.0 · 2026-12-21 EST
 
-Rebuilt with the command in README.md, with demos/library and demos/updates (each with the command in its own README.md), after each app's page got Check the MCP server and the menus their keys and largest height (../frontend/HASHOUT_LOG.md#mcp-check, #menus). In the demos the check answers from the interface's browser preview and starts nothing. All three open from file:// with no console errors.
+Rebuilt with the command in README.md, with demos/library and demos/updates (each with the command in its own README.md), after each app's page got Check the MCP server and the menus their keys and largest height (../frontend/HASHOUT_LOG.md#mcp-check, #menus). In the demos the check answers from the interface's browser preview and starts nothing. All three open from file:// with no console errors. Rebuilt once more, all three, for the Form family's 26 themes (../frontend/HASHOUT_LOG.md#family-themes).
 
 ## Rebuilt after v0.87.0: Latest updates, Updates A to Z, Apps by section {#rebuild-0-88-0}
 - refers-to: demo/index.html, demo/assets/portal.js, demo/assets/style.css (and the same in demos/library and demos/updates)
