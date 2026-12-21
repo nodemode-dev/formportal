@@ -307,13 +307,80 @@ html[data-titlebar="desktop"] .top .search {
   color: var(--fp-ink);
 }
 
-.menu-pop {
+[data-mnemonics] .menubar-head::first-letter {
+  text-decoration: underline;
+}
+
+@property --menu-more {
+  syntax: "<number>";
+  inherits: false;
+  initial-value: 0;
+}
+
+.menu-rows {
+  --menu-more: 0;
+  display: grid;
+  flex: 1 1 auto;
+  min-block-size: 0;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  mask-image: linear-gradient(to bottom, #000 calc(100% - min(88px, 40%)), rgb(0 0 0 / calc(1 - var(--menu-more))) calc(100% - min(22px, 10%)));
+  transition: --menu-more 160ms ease-out;
+}
+
+.menu-pill {
   position: absolute;
-  inset-block-start: calc(100% + 4px);
+  inset-inline-start: 50%;
+  inset-block-end: 6px;
+  display: grid;
+  place-items: center;
+  inline-size: 56px;
+  block-size: 12px;
+  margin-inline-start: -28px;
+  border: 1px solid var(--fp-edge-2);
+  border-radius: 999px;
+  background: var(--fp-raise);
+  color: var(--fp-ink-2);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 160ms ease-out;
+}
+
+.menu-pill svg {
+  inline-size: 12px;
+  block-size: 8px;
+}
+
+.menu-pop[data-more] .menu-rows {
+  --menu-more: 1;
+  scroll-padding-block-end: min(88px, 40%);
+  transition-duration: 490ms;
+}
+
+.menu-pop[data-more] .menu-pill {
+  opacity: 1;
+  transition-duration: 490ms;
+}
+
+.menu-pop[data-still] :is(.menu-rows, .menu-pill) {
+  transition: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :is(.menu-rows, .menu-pill) {
+    transition: none;
+  }
+}
+
+.menu-pop {
+  position: fixed;
+  inset-block-start: 0;
   inset-inline-start: 0;
   z-index: var(--z-dropdown);
-  display: grid;
+  display: flex;
+  flex-direction: column;
   min-inline-size: 232px;
+  overflow: hidden;
   padding: 4px;
   border: 1px solid var(--fp-edge-2);
   border-radius: 8px;
@@ -2482,6 +2549,12 @@ html:not([data-installed]) .list-updates {
 .agent-acts {
   display: flex;
   gap: 6px;
+}
+
+.agent-check {
+  min-block-size: 5em;
+  margin-block-start: 10px;
+  overflow-wrap: anywhere;
 }
 
 [data-mcp] .ai-none {

@@ -831,7 +831,7 @@ html[data-launch="included"] .nav-item[data-route-to="included"] {
   display: grid;
   min-inline-size: 17rem;
   max-inline-size: calc(100vw - 2 * var(--popout-edge));
-  max-block-size: calc(100vh - 2 * var(--popout-edge));
+  max-block-size: min(75vh, calc(100vh - 2 * var(--popout-edge)));
   margin: 0;
   padding: var(--sp-2);
   overflow: hidden auto;

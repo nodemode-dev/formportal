@@ -723,6 +723,12 @@ engine.command("agents.check", async (arg) => {
   }
 });
 
+engine.command("agents.mcpcheck", async (arg) => {
+  const product = String(arg);
+  const check = await bridge.appMcpCheck(product, "stable").catch((e: unknown) => ({ ok: false, name: null, version: null, tools: null, says: e instanceof Error ? e.message : String(e) }));
+  engine.emit("mcpcheck", { product, check });
+});
+
 engine.command("agents.connect", (arg) =>
   guard(async () => {
     const { product, disconnect } = arg as { product: string; disconnect: boolean };

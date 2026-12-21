@@ -38,7 +38,7 @@ export interface Product {
   licence: string;
   project_extensions?: string[];
   state: ProductState;
-  agents?: { mcp: boolean; skills: boolean };
+  agents?: { mcp: boolean; mcp_launch?: { binary?: string; command?: string; args: string[] }; skills: boolean };
   channels: Partial<Record<Channel, Release>>;
   held_back?: HeldBack;
 }
@@ -286,8 +286,19 @@ export interface AgentClient {
   note: string | null;
 }
 
+export interface McpCheck {
+  ok: boolean;
+  name: string | null;
+  version: string | null;
+  tools: number | null;
+  says: string;
+  fix?: string;
+  last_lines?: string[];
+}
+
 export interface AgentsView {
   surface: boolean;
+  declared?: boolean;
   server_name: string;
   clients: AgentClient[];
 }

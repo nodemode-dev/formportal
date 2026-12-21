@@ -660,6 +660,12 @@ export const fixtureBridge: Bridge = {
     const surface = installed.has(key(product, channel)) && (new URLSearchParams(window.location.search).get("agents") ?? "").split(",").includes(product);
     return { surface, server_name: channel === "stable" ? product : `${product}-${channel}`, clients: surface ? agentsFor(product, channel) : [] };
   },
+  appMcpCheck: async (product) => {
+    await pause(600);
+    const name = catalog.products.find((p) => p.id === product)?.name ?? product;
+    if (new URLSearchParams(window.location.search).get("mcpcheck") === "bad") return { ok: false, name: null, version: null, tools: null, says: `${name}'s MCP server stopped with code 3 before it answered.`, fix: `Open ${name} once and check again. If it says the same, remove ${name} and install it again in FormPortal, or use Report a problem on its page.`, last_lines: ["the engine could not read its data folder"] };
+    return { ok: true, name, version: "1.0.0", tools: 24, says: `${name} 1.0.0 answered and offers 24 tools. It is ready for your AI tools.` };
+  },
   connectAgents: async (product, channel, disconnect) => {
     await pause(300);
     for (const client of ["claude", "codex", "cursor", "antigravity", "grok"]) {

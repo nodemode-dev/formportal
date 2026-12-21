@@ -1,4 +1,5 @@
 import type { AgentClient } from "../../engine/types.ts";
+import { t } from "../../i18n/index.ts";
 import type { Extension } from "../registry.ts";
 
 const WORDS: Record<AgentClient["state"], string> = {
@@ -27,9 +28,13 @@ export const agents: Extension = {
     engine.on("agents", ({ product, view }) => {
       const section = sections.get(product);
       if (!section) return;
-      if (section.hidden === view.surface) section.hidden = !view.surface;
+      const shown = view.surface || Boolean(view.declared);
+      if (section.hidden === shown) section.hidden = !shown;
       let connected = 0;
       let open = 0;
+      if (!view.surface) {
+        for (const text of section.querySelectorAll<HTMLElement>("[data-agent-state]")) if (text.textContent !== t("Cannot start it yet")) text.textContent = t("Cannot start it yet");
+      }
       for (const client of view.clients) {
         const row = section.querySelector<HTMLElement>(`[data-client='${client.client}']`);
         if (!row) continue;
@@ -47,7 +52,27 @@ export const agents: Extension = {
       section.toggleAttribute("data-busy", false);
     });
 
+    const put = (node: HTMLElement | null, text: string) => {
+      if (node && node.textContent !== text) node.textContent = text;
+    };
+
+    engine.on("mcpcheck", ({ product, check: found }) => {
+      const section = sections.get(product);
+      const button = section?.querySelector<HTMLButtonElement>("[data-agents-check]");
+      if (!section || !button) return;
+      button.disabled = false;
+      const last = found.last_lines?.at(-1);
+      put(section.querySelector("[data-check-says]"), [found.says, found.fix].filter(Boolean).join(" "));
+      put(section.querySelector("[data-check-last]"), last ? `${t("Its last line")}: ${last}` : "");
+    });
+
     for (const [product, section] of sections) {
+      section.querySelector<HTMLButtonElement>("[data-agents-check]")?.addEventListener("click", (event) => {
+        (event.currentTarget as HTMLButtonElement).disabled = true;
+        put(section.querySelector("[data-check-says]"), t("Starting the server and asking for its tools. This takes at most 20 seconds."));
+        put(section.querySelector("[data-check-last]"), "");
+        void engine.dispatch("agents.mcpcheck", product);
+      });
       const run = (disconnect: boolean) => {
         section.toggleAttribute("data-busy", true);
         void engine.dispatch("agents.connect", { product, disconnect });

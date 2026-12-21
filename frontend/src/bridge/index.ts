@@ -94,6 +94,7 @@ export interface Bridge {
   fontWebPreview(source: import("../engine/types.ts").WebFontSource, id: string, weight: number, italic: boolean): Promise<string>;
   fontWebInstall(source: import("../engine/types.ts").WebFontSource, id: string): Promise<void>;
   appAgents(product: string, channel: Channel): Promise<AgentsView>;
+  appMcpCheck(product: string, channel: Channel): Promise<import("../engine/types.ts").McpCheck>;
   connectAgents(product: string, channel: Channel, disconnect: boolean): Promise<AgentClient[]>;
   ownAgents(): Promise<import("../engine/types.ts").OwnAgent[]>;
   connectOwn(client: string, disconnect: boolean): Promise<import("../engine/types.ts").OwnAgent[]>;
