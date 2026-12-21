@@ -33,6 +33,16 @@
           "additionalProperties": false,
           "properties": {
             "mcp": { "type": "boolean" },
+            "mcp_launch": {
+              "type": "object",
+              "additionalProperties": false,
+              "oneOf": [{ "required": ["binary"] }, { "required": ["command"] }],
+              "properties": {
+                "binary": { "type": "string", "pattern": "^[A-Za-z0-9_][A-Za-z0-9._-]{0,127}$" },
+                "command": { "type": "string", "minLength": 1 },
+                "args": { "type": "array", "items": { "type": "string" } }
+              }
+            },
             "skills": { "type": "boolean" }
           }
         },

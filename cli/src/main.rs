@@ -68,13 +68,18 @@ const USAGE: &str = "formportal-cli: FormPortal without the window
   connect [--clients claude,codex,cursor,antigravity,grok]      add FormPortal's own MCP server to them (the entry formportal, this program with mcp)
   disconnect [--clients ...]                   take FormPortal's own entry out again
   app-mcp <product> [--channel C]          run the installed app's MCP server on stdio (what the clients start)
+  mcp-check [<product>] [--channel C]      start the installed app's MCP server, ask it for its tools (20 seconds at most)
+                                  and say what it found or what is wrong and what to do; with no product, every
+                                  installed app that says it has a server. Exits 1 when one does not answer
   org-package --policy FILE --installer FILE --to DIR
                                   one folder for a managed rollout: FormPortal's msi, dmg, deb, rpm or AppImage,
                                   the policy, their SHA-256 sums and an install script that puts the policy first
   mirror --to DIR --base-url URL [--platforms macos,windows,linux] [--channels stable,beta] [--history]
                                   copy the catalogue and its files for an internal server;
                                   FORMPORTAL_MIRROR_KEY (base64 Ed25519 seed) signs it
-  mcp [--read-only]              serve the MCP tools on stdin and stdout (only the reading tools with --read-only)
+  run mcp [--read-only]          serve the MCP tools on stdin and stdout (only the reading tools with --read-only);
+                                  mcp and --mcp do the same. With --check it prints the version and the number of
+                                  tools as one JSON line and stops
 
   C is stable (default), beta or nightly. S is an https catalogue or a local file.
   FORMPORTAL_ROOT moves the install folder; FORMPORTAL_CATALOG sets the default source.";
@@ -131,17 +136,23 @@ fn main() -> ExitCode {
         eprintln!("{USAGE}");
         return ExitCode::from(2);
     };
-    if cmd == "mcp" {
-        return match mcp::serve_with(all.iter().any(|a| a == "--read-only")) {
-            Ok(()) => ExitCode::SUCCESS,
+    if let Some(code) = mcp::run_from(&all) {
+        return ExitCode::from(u8::try_from(code).unwrap_or(1));
+    }
+    let ctx = ops::Ctx::from_env();
+    let args = args_to_json(&all[1..]);
+    if cmd == "mcp-check" {
+        return match ops::mcp_check(&ctx, &args) {
+            Ok((report, good)) => {
+                emit(&serde_json::to_string_pretty(&report).unwrap_or_default());
+                if good { ExitCode::SUCCESS } else { ExitCode::FAILURE }
+            }
             Err(e) => {
-                eprintln!("formportal mcp: {e}");
+                eprintln!("{e}");
                 ExitCode::FAILURE
             }
         };
     }
-    let ctx = ops::Ctx::from_env();
-    let args = args_to_json(&all[1..]);
     if cmd == "app-mcp" {
         let run = ops::channel(&args).and_then(|ch| {
             let id = args.get("product").and_then(Value::as_str).unwrap_or_default().to_string();

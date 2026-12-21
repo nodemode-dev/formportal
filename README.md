@@ -107,7 +107,8 @@ The window, the command line and the MCP server call one engine in `core/`, so a
 ./formportal cli status                           # what is installed, and outside_agents: the choice described below
 ./formportal cli install formcut --channel beta   # install the beta beside the stable build (see "Outside agents" first)
 ./formportal agents install                       # add FormPortal to Claude Code, Codex, Cursor, Antigravity and Grok Build (and its skill to the first three)
-./formportal mcp                                  # MCP server on stdio for Claude Code, Codex, Cursor, Antigravity and Grok Build
+./formportal run mcp                              # MCP server on stdio for Claude Code, Codex, Cursor, Antigravity and Grok Build (--check: version and tool count)
+./formportal cli mcp-check formcut                # start an installed app's own MCP server and say whether it answers
 ```
 
 `.mcp.json`, `.codex/config.toml` and `.cursor/mcp.json` are already wired in this repo. See [`AGENTS.md`](AGENTS.md).

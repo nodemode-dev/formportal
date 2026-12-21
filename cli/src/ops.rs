@@ -542,6 +542,23 @@ pub fn app_agents(ctx: &Ctx, args: &Value) -> Result<Value, CoreError> {
     }))
 }
 
+pub fn mcp_check(ctx: &Ctx, args: &Value) -> Result<(Value, bool), CoreError> {
+    if args.get("product").is_some() {
+        let found = ctx.portal.check_app_mcp(&product(args)?, channel(args)?);
+        return Ok((json!(found), found.ok));
+    }
+    let declares = |id: &str, ch: Channel| matches!(ctx.portal.agent_manifest(id, ch), Ok(Some(m)) if m.mcp);
+    let checked: Vec<_> = ctx.portal.state()?.installs.iter().filter(|i| declares(&i.product, i.channel)).map(|i| ctx.portal.check_app_mcp(&i.product, i.channel)).collect();
+    let good = checked.iter().all(|c| c.ok);
+    let says = match checked.iter().filter(|c| !c.ok).count() {
+        _ if checked.is_empty() => "No installed app says it has an MCP server.".to_string(),
+        0 => "Every installed app that has an MCP server answered.".to_string(),
+        1 => "One app's MCP server did not answer as it should.".to_string(),
+        n => format!("{n} apps' MCP servers did not answer as they should."),
+    };
+    Ok((json!({ "ok": good, "says": says, "apps": checked }), good))
+}
+
 pub fn connect_agents(ctx: &Ctx, args: &Value) -> Result<Value, CoreError> {
     let id = product(args)?;
     let ch = channel(args)?;

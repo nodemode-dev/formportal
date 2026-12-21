@@ -4,6 +4,7 @@ use std::process::{Command, Stdio};
 
 use serde::{Deserialize, Serialize};
 
+use crate::appimage::Mount;
 use crate::error::{CoreError, Result};
 use crate::portal::channel_name;
 use crate::{Channel, Portal};
@@ -93,11 +94,15 @@ pub(crate) fn parse_app(file: &Path, text: &str) -> Result<AppFile> {
             return Err(CoreError::Invalid(format!("{} is not valid (format_version 1 needs agents.mcp.command)", file.display())));
         }
         let b = mcp.binary.as_str();
-        if !b.is_empty() && (b.len() > 128 || b.contains(['/', '\\']) || b.starts_with('.') || b.chars().any(|c| c.is_control())) {
+        if !b.is_empty() && !plain_binary(b) {
             return Err(CoreError::Invalid(format!("{} names the binary {b:?}, which is not a plain file name", file.display())));
         }
     }
     Ok(app)
+}
+
+fn plain_binary(name: &str) -> bool {
+    !name.is_empty() && name.len() <= 128 && !name.contains(['/', '\\']) && !name.starts_with('.') && !name.chars().any(|c| c.is_control())
 }
 
 impl AppFile {
@@ -237,6 +242,8 @@ pub struct Surface {
     pub file: PathBuf,
     pub command: PathBuf,
     pub args: Vec<String>,
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub inside: Option<String>,
 }
 
 #[derive(Debug, Clone, Copy, PartialEq, Eq, Serialize, Deserialize)]
@@ -841,6 +848,20 @@ pub(crate) fn search(dir: &Path, depth: u32) -> Option<PathBuf> {
     dirs.into_iter().find_map(|d| search(&d, depth - 1))
 }
 
+fn start_line(file: &Path, root: &Path, binary: &str, named: &str, args: Vec<String>) -> Result<Surface> {
+    if !binary.is_empty() {
+        let command = resolve_binary(root, binary).ok_or_else(|| CoreError::Invalid(format!("{} names the program {binary:?}, which FormPortal could not find in {} (or found more than one AppImage)", file.display(), root.display())))?;
+        let inside = (cfg!(target_os = "linux") && crate::appimage::is_one(&command)).then(|| binary.to_string());
+        return Ok(Surface { file: file.to_path_buf(), command, args, inside });
+    }
+    let command = file.parent().unwrap_or(root).join(named);
+    let within = command.canonicalize().ok().zip(root.canonicalize().ok()).map(|(c, r)| c.starts_with(r)).unwrap_or(false);
+    if !within || named.contains("..") {
+        return Err(CoreError::Invalid(format!("{} names an MCP command outside the app's own folder", file.display())));
+    }
+    Ok(Surface { file: file.to_path_buf(), command, args, inside: None })
+}
+
 fn recorded_by_portal(base: &Path, version: &str, product: &str, channel: Channel) -> bool {
     fs::read_to_string(files_record_path(base, version))
         .ok()
@@ -906,7 +927,15 @@ impl Portal {
         }
         let looked = crate::formportal_paths::channel_folder_in(self.root(), product, channel);
         match self.app_file(product, channel) {
-            Ok(Some((file, app, _))) if mcp_available(&app) => CoreError::Invalid(format!("{label} says it has an MCP server, but its {} names no program to start (agents.mcp has no command or binary); an update of the app adds it", file.display())),
+            Ok(Some((file, app, _))) if mcp_available(&app) => {
+                let what = format!("{label} says it has an MCP server, but its {} names no program to start (agents.mcp has no command or binary)", file.display());
+                let named = self.kept_product(product).and_then(|p| p.agents).is_some_and(|a| a.mcp_launch.is_some());
+                CoreError::Invalid(match self.newer_release(product, channel) {
+                    Some((have, latest)) if named => format!("{what}; release {latest} adds it and this computer has {have}, so update the app"),
+                    Some((have, latest)) => format!("{what}; release {latest} is out and this computer has {have}, so update the app and try again"),
+                    None => format!("{what}; a later release of the app has to add it"),
+                })
+            }
             Ok(Some((file, _, _))) => CoreError::Invalid(format!("{label} has no MCP server: its {} declares none", file.display())),
             Ok(None) if self.install_folders(product, channel).is_empty() => CoreError::Invalid(format!("{label} is not installed: FormPortal's record has no install of it, and {} holds none", looked.display())),
             Ok(None) => CoreError::Invalid(format!("{label} has no MCP server: its install has no {APP_FILE}")),
@@ -929,32 +958,56 @@ impl Portal {
 
     pub fn agent_surface(&self, product: &str, channel: Channel) -> Result<Option<Surface>> {
         let Some((file, app, root)) = self.app_file(product, channel)? else { return Ok(None) };
+        let declared = mcp_available(&app);
         let Some(mcp) = app.agents.and_then(|a| a.mcp) else { return Ok(None) };
-        if !mcp.binary.trim().is_empty() {
-            let command = resolve_binary(&root, mcp.binary.trim()).ok_or_else(|| CoreError::Invalid(format!("{} names the program {:?}, which FormPortal could not find in {} (or found more than one AppImage)", file.display(), mcp.binary, root.display())))?;
-            return Ok(Some(Surface { file, command, args: mcp.args }));
+        if !mcp.binary.trim().is_empty() || !mcp.command.trim().is_empty() {
+            return start_line(&file, &root, mcp.binary.trim(), &mcp.command, mcp.args).map(Some);
         }
-        if mcp.command.trim().is_empty() {
+        if !declared {
             return Ok(None);
         }
-        let base = file.parent().unwrap_or(&root).to_path_buf();
-        let command = base.join(&mcp.command);
-        let inside = command.canonicalize().ok().zip(root.canonicalize().ok()).map(|(c, r)| c.starts_with(r)).unwrap_or(false);
-        if !inside || mcp.command.contains("..") {
-            return Err(CoreError::Invalid(format!("{} names an MCP command outside the app's own folder", file.display())));
+        let Some(line) = self.kept_product(product).and_then(|p| p.agents).and_then(|a| a.mcp_launch) else { return Ok(None) };
+        let named = !line.binary.trim().is_empty();
+        if (named && !plain_binary(line.binary.trim())) || (!named && line.command.trim().is_empty()) {
+            return Ok(None);
         }
-        Ok(Some(Surface { file, command, args: mcp.args }))
+        Ok(start_line(&file, &root, line.binary.trim(), &line.command, line.args).ok())
+    }
+
+    pub(crate) fn kept_product(&self, product: &str) -> Option<crate::Product> {
+        let kept = self.catalog_kept(crate::releases::STORE_CATALOG, false).ok()?;
+        kept.product(crate::renamed::current(product)).cloned()
+    }
+
+    pub(crate) fn newer_release(&self, product: &str, channel: Channel) -> Option<(String, String)> {
+        let have = self.app_file(product, channel).ok()??.1.version?;
+        let latest = self.kept_product(product)?.channels.get(&channel)?.version.clone();
+        crate::version_newer(&latest, &have).then_some((have, latest))
+    }
+
+    pub(crate) fn mcp_command(&self, product: &str, channel: Channel) -> Result<(Command, Option<Mount>)> {
+        let surface = self.agent_surface(product, channel)?.ok_or_else(|| self.no_server(product, channel))?;
+        let mounted = surface.inside.as_ref().and_then(|name| {
+            let mount = Mount::open(&surface.command)?;
+            let program = resolve_binary(&mount.folder, name)?;
+            Some((mount, program))
+        });
+        let program = mounted.as_ref().map_or(&surface.command, |(_, program)| program);
+        let mut command = Command::new(program);
+        crate::launch::outside(&mut command);
+        if let Some((mount, _)) = &mounted {
+            command.env("APPIMAGE", &surface.command).env("APPDIR", &mount.folder);
+        }
+        if let Some(dir) = program.parent() {
+            command.current_dir(dir);
+        }
+        command.args(&surface.args);
+        Ok((command, mounted.map(|(mount, _)| mount)))
     }
 
     pub fn run_app_mcp(&self, product: &str, channel: Channel) -> Result<i32> {
-        let surface = self.agent_surface(product, channel)?.ok_or_else(|| self.no_server(product, channel))?;
-        let mut command = Command::new(&surface.command);
-        crate::launch::outside(&mut command);
-        command.args(&surface.args).stdin(Stdio::inherit()).stdout(Stdio::inherit()).stderr(Stdio::inherit());
-        if let Some(dir) = surface.command.parent() {
-            command.current_dir(dir);
-        }
-        let status = command.status()?;
+        let (mut command, _mount) = self.mcp_command(product, channel)?;
+        let status = command.stdin(Stdio::inherit()).stdout(Stdio::inherit()).stderr(Stdio::inherit()).status()?;
         Ok(status.code().unwrap_or(1))
     }
 

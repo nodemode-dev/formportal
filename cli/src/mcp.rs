@@ -359,6 +359,29 @@ pub fn serve() -> io::Result<()> {
     serve_with(false)
 }
 
+pub fn run_from(args: &[String]) -> Option<i32> {
+    let rest = match args {
+        [first, rest @ ..] if first == "mcp" || first == "--mcp" => rest,
+        [first, second, rest @ ..] if first == "run" && second == "mcp" => rest,
+        _ => return None,
+    };
+    let has = |flag: &str| rest.iter().any(|a| a == flag);
+    let read_only = has("--read-only");
+    let done = if has("--check") {
+        let count = if read_only { read_only_tools().len() } else { tools().as_array().map_or(0, Vec::len) };
+        writeln!(io::stdout(), "{}", json!({ "app": "formportal", "version": formportal_core::CORE_VERSION, "tools": count, "transports": ["stdio"] }))
+    } else {
+        serve_with(read_only)
+    };
+    Some(match done {
+        Ok(()) => 0,
+        Err(e) => {
+            eprintln!("formportal mcp: {e}");
+            1
+        }
+    })
+}
+
 pub fn serve_with(read_only: bool) -> io::Result<()> {
     let ctx = Ctx::from_env();
     let stdin = io::stdin();

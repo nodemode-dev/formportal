@@ -65,7 +65,14 @@
     "approval_gated": [],
     "transports": [
       "stdio"
-    ]
+    ],
+    "launch": {
+      "binary": "formportal",
+      "args": [
+        "run",
+        "mcp"
+      ]
+    }
   },
   "skills": [
     {

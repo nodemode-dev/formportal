@@ -57,8 +57,8 @@ leaves this computer.
   FormPortal signs in with GitHub's device flow, and the token GitHub gives it is kept
   in the system keychain (Keychain on macOS, Credential Manager on Windows, the Secret
   Service on Linux) under `FormPortal GitHub`, or, on a computer with no keychain
-  FormPortal can use, in `keys-private.json` in FormPortal's folder, a file only you
-  can read (see Keys below). Profile shows who is connected from `keys.json`, which
+  FormPortal can use, sealed in `keys-private.json` in FormPortal's folder, a file only
+  you can read (see Keys below). Profile shows who is connected from `keys.json`, which
   holds your GitHub name and never the token; the token is read only when sharing or
   the fork needs it. It is never shown to the window, never logged, never put in an
   error message, and sent only to
@@ -75,7 +75,11 @@ leaves this computer.
   Fonts, if you give one, are kept in the system keychain under `FormPortal keys`, or,
   where there is no keychain FormPortal can use (or it fails), in `keys-private.json`
   in FormPortal's folder, readable only by you (0600 on macOS and Linux; your own
-  profile folder on Windows). The panel says which of the two holds each key, and a
+  profile folder on Windows). Every key in that file is sealed with AES-256-GCM; the
+  32-byte key that opens it is `.store-key` beside it, readable only by you, so a
+  copy of the keys file alone shows nothing, and a program running as you could still
+  read both. A key an earlier FormPortal left there in plain text is sealed the first
+  time FormPortal looks at the file. The panel says which of the two holds each key, and a
   key in the file moves to the keychain the first time a feature uses it. The keychain
   is asked only when you save or remove a key, or use a feature that needs it; opening
   FormPortal or any page reads `keys.json`, which records which keys are kept and

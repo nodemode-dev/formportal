@@ -497,8 +497,10 @@ async fn storage() -> Result<formportal_core::files::Storage, String> {
 fn app_agents(product: String, channel: Channel) -> Result<serde_json::Value, String> {
     let hub = hub();
     let surface = hub.agent_surface(&product, channel).map_err(text)?;
+    let declared = surface.is_some() || matches!(hub.agent_manifest(&product, channel), Ok(Some(m)) if m.mcp);
     Ok(serde_json::json!({
         "surface": surface.is_some(),
+        "declared": declared,
         "server_name": formportal_core::agents::server_name(&product, channel),
         "clients": if surface.is_some() { serde_json::to_value(hub.agent_clients(&product, channel)).unwrap_or_default() } else { serde_json::json!([]) },
     }))
@@ -516,7 +518,12 @@ async fn connect_agents(product: String, channel: Channel, disconnect: bool) -> 
 }
 
 #[tauri::command]
-async fn own_agents() -> Result<serde_json::Value, String> {
+async fn app_mcp_check(product: String, channel: Channel) -> Result<formportal_core::mcp_check::McpCheck, String> {
+    tauri::async_runtime::spawn_blocking(move || hub().check_app_mcp(&product, channel)).await.map_err(text)
+}
+
+#[tauri::command]
+async fn own_agents()-> Result<serde_json::Value, String> {
     tauri::async_runtime::spawn_blocking(move || {
         let launcher = formportal_core::agents::Launcher::installed().map_err(text)?;
         let clients = if cfg!(debug_assertions) { formportal_core::agents::own_clients(&launcher) } else { formportal_core::agents::repoint_own(&launcher) };
@@ -1128,15 +1135,8 @@ fn main() {
         std::process::exit(code);
     }
     let argv: Vec<String> = std::env::args().collect();
-    if argv.get(1).map(String::as_str) == Some("mcp") {
-        let read_only = argv.iter().any(|a| a == "--read-only");
-        std::process::exit(match formportal_cli::mcp::serve_with(read_only) {
-            Ok(()) => 0,
-            Err(e) => {
-                eprintln!("FormPortal mcp: {e}");
-                1
-            }
-        });
+    if let Some(code) = formportal_cli::mcp::run_from(&argv[1.min(argv.len())..]) {
+        std::process::exit(code);
     }
     #[cfg(target_os = "linux")]
     system_wayland::use_system_wayland();
@@ -1229,7 +1229,7 @@ fn main() {
         })
         .invoke_handler(tauri::generate_handler![
             platform, notices, catalog, catalog_kept, installs, install, open, rollback, remove, launch_link, updates, auto_update, preferences, set_preferences, agent_access, set_agent_access,
-            extensions, extension_install, extension_remove, extension_enable, launch_package, self_update_check, self_update_install, still_open, open_web, policy, app_agents, connect_agents, own_agents, connect_own, files_scan, folder_pick, folder_add, apps_folder, apps_folder_pick, apps_folder_move, places, place_check, place_set, place_pick, app_folder, app_folder_move, graphics,folder_remove, file_open, file_versions, storage, fonts_view, font_install, font_pick, font_add, font_remove, media_view, media_save, media_remove, media_thumb, learn_view, learn_mark, assistant_agents, assistant_ask, repair, later_list, update_later, web_plan, web_fetch, file_preview, github_status, github_start, github_poll, github_sign_out, shares_view, share_folder, share_send, share_accept, share_pull, publish_file, site_upcoming, supporter_check,
+            extensions, extension_install, extension_remove, extension_enable, launch_package, self_update_check, self_update_install, still_open, open_web, policy, app_agents, app_mcp_check, connect_agents, own_agents, connect_own, files_scan, folder_pick, folder_add, apps_folder, apps_folder_pick, apps_folder_move, places, place_check, place_set, place_pick, app_folder, app_folder_move, graphics,folder_remove, file_open, file_versions, storage, fonts_view, font_install, font_pick, font_add, font_remove, media_view, media_save, media_remove, media_thumb, learn_view, learn_mark, assistant_agents, assistant_ask, repair, later_list, update_later, web_plan, web_fetch, file_preview, github_status, github_start, github_poll, github_sign_out, shares_view, share_folder, share_send, share_accept, share_pull, publish_file, site_upcoming, supporter_check,
             model_providers,
             model_providers_set,
             model_key_set,
