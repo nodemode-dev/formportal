@@ -1,4 +1,5 @@
 @import "../../../design/tokens.css";
+@import "../../../design/looks.css";
 
 @font-face {
   font-family: "Inter";
@@ -831,7 +832,7 @@ html[data-launch="included"] .nav-item[data-route-to="included"] {
   display: grid;
   min-inline-size: 17rem;
   max-inline-size: calc(100vw - 2 * var(--popout-edge));
-  max-block-size: calc(100vh - 2 * var(--popout-edge));
+  max-block-size: min(75vh, calc(100vh - 2 * var(--popout-edge)));
   margin: 0;
   padding: var(--sp-2);
   overflow: hidden auto;
@@ -2753,6 +2754,42 @@ html[data-launch="included"] .nav-item[data-route-to="included"] {
   border-radius: var(--radius);
   background: none;
   cursor: pointer;
+}
+
+.looks-head {
+  display: flex;
+  justify-content: space-between;
+  gap: var(--space-3);
+  margin: var(--space-1) 0 0;
+  color: var(--text-secondary);
+  font-size: 12.5px;
+}
+
+.looks-head [data-look-name] {
+  color: var(--text-primary);
+}
+
+.looks {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, 32px);
+  grid-auto-rows: 32px;
+  gap: 8px;
+  min-block-size: 72px;
+}
+
+.look {
+  padding: 0;
+  border: 2px solid var(--border-color);
+  border-radius: var(--radius);
+  background: linear-gradient(135deg, var(--bg-primary) 50%, var(--bg-tertiary) 50%);
+}
+
+.look:hover {
+  border-color: var(--border-light);
+}
+
+.look[aria-pressed="true"] {
+  border-color: var(--accent-color);
 }
 
 .accent-spectrum {

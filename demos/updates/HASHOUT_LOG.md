@@ -2,7 +2,14 @@
 
 Living log for demo 2. Source files stay comment-free; what they would have said lives here.
 
-Built against: v0.88.0 · 2026-12-19, for v0.88.0 (#rebuild-0-88-0); before that v0.86.1 · 2026-12-19, for v0.87.0 (#rebuild-0-87-0); before that v0.84.0 · 2026-12-14, for v0.84.1 (#rebuild-0-84-1); before that v0.83.0, for v0.84.0 (#rebuild-0-84-0); before that v0.82.0, for v0.83.0 (#rebuild-0-83-0); before that v0.81.0, for v0.82.0 (#rebuild-0-82-0); before that v0.76.1, not rebuilt for v0.77.0 to v0.81.0, whose release commits moved only the Preferences line (../../frontend/HASHOUT_LOG.md#apps-folder, #places-graphics-flatpak, #grok, #form-spectrum, #ui-scale-settings, #desktop-entry, #about-version; ../../core/HASHOUT_LOG.md#deb-unpack)
+Built against: v0.89.0 · 2026-12-21 (#rebuild-0-89-0); before that v0.88.0 · 2026-12-19, for v0.88.0 (#rebuild-0-88-0); before that v0.86.1 · 2026-12-19, for v0.87.0 (#rebuild-0-87-0); before that v0.84.0 · 2026-12-14, for v0.84.1 (#rebuild-0-84-1); before that v0.83.0, for v0.84.0 (#rebuild-0-84-0); before that v0.82.0, for v0.83.0 (#rebuild-0-83-0); before that v0.81.0, for v0.82.0 (#rebuild-0-82-0); before that v0.76.1, not rebuilt for v0.77.0 to v0.81.0, whose release commits moved only the Preferences line (../../frontend/HASHOUT_LOG.md#apps-folder, #places-graphics-flatpak, #grok, #form-spectrum, #ui-scale-settings, #desktop-entry, #about-version; ../../core/HASHOUT_LOG.md#deb-unpack)
+
+## Rebuilt for v0.89.0 {#rebuild-0-89-0}
+- refers-to: demos/updates/index.html, demos/updates/assets/portal.js, demos/updates/assets/style.css
+- kind: change
+- logged: v0.89.0 · 2026-12-21 EST
+
+Rebuilt with the command in README.md, after its type check, for Check the MCP server and the menus (../../demo/HASHOUT_LOG.md#rebuild-0-89-0).
 
 ## Rebuilt after v0.87.0 {#rebuild-0-88-0}
 - refers-to: demos/updates/index.html, demos/updates/assets/portal.js, demos/updates/assets/style.css

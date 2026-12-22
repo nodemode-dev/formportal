@@ -115,7 +115,7 @@ export const home: Extension = {
     }
     engine.on("agents", ({ product, view }) => {
       const pane = document.querySelector<HTMLElement>(`.pane-app[data-product="${product}"]`);
-      pane?.toggleAttribute("data-mcp", Boolean(view.surface));
+      pane?.toggleAttribute("data-mcp", Boolean(view.surface || view.declared));
     });
 
     const keyHint = document.querySelector("[data-search-key]");

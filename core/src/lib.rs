@@ -5,6 +5,7 @@ use serde::{Deserialize, Serialize};
 
 pub mod access;
 pub mod agents;
+pub mod appimage;
 pub mod assistant;
 pub mod deploy;
 pub mod download;
@@ -15,6 +16,7 @@ pub mod formportal_paths;
 pub mod github;
 pub mod graphics;
 pub mod host;
+pub mod mcp_check;
 pub mod media;
 pub mod extensions;
 pub mod installers;
@@ -37,6 +39,7 @@ pub mod providers;
 pub mod releases;
 pub mod renamed;
 pub mod repair;
+pub mod sealed;
 pub mod selfupdate;
 pub mod shortcuts;
 pub mod share;
@@ -270,12 +273,29 @@ pub struct ReleaseAgents {
     pub skills: Option<AgentAsset>,
 }
 
-#[derive(Debug, Clone, Copy, Default, PartialEq, Eq, Serialize, Deserialize)]
+#[derive(Debug, Clone, Default, PartialEq, Eq, Serialize, Deserialize)]
 pub struct ProductAgents {
     #[serde(default)]
     pub mcp: bool,
+    #[serde(default, skip_serializing_if = "Option::is_none", deserialize_with = "launch_line")]
+    pub mcp_launch: Option<McpLaunch>,
     #[serde(default)]
     pub skills: bool,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Eq, Serialize, Deserialize)]
+pub struct McpLaunch {
+    #[serde(default, skip_serializing_if = "String::is_empty")]
+    pub binary: String,
+    #[serde(default, skip_serializing_if = "String::is_empty")]
+    pub command: String,
+    #[serde(default)]
+    pub args: Vec<String>,
+}
+
+fn launch_line<'de, D: serde::Deserializer<'de>>(from: D) -> Result<Option<McpLaunch>, D::Error> {
+    let raw = serde_json::Value::deserialize(from)?;
+    Ok(serde_json::from_value(raw).ok())
 }
 
 #[derive(Debug, Clone, PartialEq, Eq, Serialize)]

@@ -119,14 +119,31 @@ pub(crate) fn set_meta(name: &str, meta: &Value) -> Result<()> {
     index_set(name, &last4, &kept, Some(meta))
 }
 
+pub fn seal_plain() {
+    let path = root().join(FILE_STORE);
+    let mut map = read_map(&path);
+    let mut changed = false;
+    for value in map.values_mut() {
+        let Some(plain) = value.as_str().filter(|v| !v.is_empty() && !crate::sealed::is_sealed(v)) else { continue };
+        let Ok(kept) = crate::sealed::seal(&root(), plain) else { return };
+        *value = Value::String(kept);
+        changed = true;
+    }
+    if changed {
+        let _ = write_private(&path, &map);
+    }
+}
+
 fn file_read(name: &str) -> Option<String> {
-    read_map(&root().join(FILE_STORE)).get(name).and_then(Value::as_str).map(str::to_string).filter(|v| !v.is_empty())
+    seal_plain();
+    let kept = read_map(&root().join(FILE_STORE)).get(name).and_then(Value::as_str).map(str::to_string).filter(|v| !v.is_empty())?;
+    if crate::sealed::is_sealed(&kept) { crate::sealed::open(&root(), &kept) } else { Some(kept) }
 }
 
 fn file_write(name: &str, value: &str) -> Result<()> {
     let path = root().join(FILE_STORE);
     let mut map = read_map(&path);
-    map.insert(name.to_string(), Value::String(value.to_string()));
+    map.insert(name.to_string(), Value::String(crate::sealed::seal(&root(), value)?));
     write_private(&path, &map)
 }
 
@@ -291,6 +308,7 @@ pub fn present(provider: &str) -> bool {
 }
 
 pub fn list() -> Vec<KeyState> {
+    seal_plain();
     PROVIDERS
         .iter()
         .map(|provider| {

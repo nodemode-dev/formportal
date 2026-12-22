@@ -22,7 +22,7 @@ Real failure modes from the CHANGELOG, the HASHOUT logs and the feature pages, e
 | Preferences says updates are not set up | formcompiler has no updater key for FormPortal | Expected until the keys are set in formcompiler (see [[Releasing]]) |
 | On KDE and other Linux desktops the desktop's titlebar showed above FormPortal's own bar (before v0.85.0) | Both titlebars drawn | Fixed in v0.85.0; or turn on Preferences, Interface, Titlebar, Use the desktop's titlebar |
 | An agent's entry started a second FormPortal ("Connected to another copy") | Before v0.85.0 the agent kept talking to the old copy | Since v0.85.0 FormPortal points the agent at the copy you run and says so in Preferences, Apps and Notifications |
-| `formportal app-mcp` cannot start an app's server | The app is not installed, has no server, or its release names no program | Since v0.85.0 it finds the app in your chosen apps folder and says which of the three it is |
+| `formportal app-mcp` cannot start an app's server | The app is not installed, has no server, or its release names no program | Since v0.85.0 it finds the app in your chosen apps folder and says which of the three it is. Since v0.89.0 it takes the program's name from the signed catalogue when the release names none, and `formportal cli mcp-check [product]` (or Check the MCP server on the app's page) says what is wrong and what to do |
 | An outside agent's install is refused | Preferences, Apps, Outside agents is Ask (the default) or Blocked | Do it in the window, or choose Allowed there; no flag replaces it |
 | The catalogue does not load | No network, or a mirror is down | The last good catalogue is kept for offline use; View, Reload the catalogue (F5) tries again; Preferences, Catalogue shows the address |
 

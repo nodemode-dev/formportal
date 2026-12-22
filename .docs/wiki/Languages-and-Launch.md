@@ -19,7 +19,7 @@ How it works, so the first frame is already in the chosen language:
 
 ## Appearance
 
-Preferences, Interface, Appearance: Match the system, Dark (the default), Light, or AMOLED Black. AMOLED Black is a true-black theme for OLED screens: surfaces are black, inputs and selected rows a dark grey, and the accent colour is unchanged. The choice is `formportal-theme` in the window's storage (`system`, `dark`, `light` or `amoled`); `public/prepaint.js` reads it before anything is drawn, so the window opens in the chosen theme with no other theme shown first. The accent colour below the buttons is shared with the other Form apps on this computer.
+Preferences, Interface, Appearance: Match the system, Dark (the default), Light, or AMOLED Black. AMOLED Black is a true-black theme for OLED screens: surfaces are black, inputs and selected rows a dark grey, and the accent colour is unchanged. Under them are the Form family's 26 themes, from FORM-DARK to Cocoa; View lists the same. The choice is `formportal-theme` in the window's storage (`system`, `dark`, `light`, `amoled`, or `look:` and a family theme's id, such as `look:ember`); `public/prepaint.js` reads it before anything is drawn, so the window opens in the chosen theme with no other theme shown first. The accent colour below the buttons is shared with the other Form apps on this computer.
 
 ## Opening where you left off
 

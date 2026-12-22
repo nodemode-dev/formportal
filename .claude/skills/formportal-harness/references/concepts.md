@@ -58,7 +58,7 @@ On Android, FormPortal installs each app's APK through Android's own installer, 
 | ... The saved agent permission was changed outside FormPortal, so it is back to Ask. / ... The system keychain is not available | a refusal that carries this sentence: the saved choice was edited, has no valid seal, or Allowed cannot be checked without the keychain | the choice reads as Ask; the person sets it again in the window |
 | the organisation's policy at ... is not valid | a broken policy file; every install is refused until it is fixed | tell the person to contact whoever manages the computer |
 | no product was given, or there is no channel | a parameter is missing or wrong | fix the call from `apps` |
-| [app] ([channel]) says it has an MCP server, but its form-app.json names no program to start | the app's release declares a server without a command or binary | tell the person; the app's next release names it; nothing to fix in FormPortal |
+| [app] ([channel]) says it has an MCP server, but its form-app.json names no program to start | the app's release declares a server without a command or binary, and the kept catalogue has no launch line for it either | the message says whether a newer release is out; if so, update the app, then `./formportal cli mcp-check [product]` |
 | [app] ([channel]) is not installed: FormPortal's record has no install of it, and [folder] holds none | `app-mcp` or `connect_agents` found the app neither where the record says nor in the apps folder | check `installs`; install it, or ask the person where they put it |
 | a file could not be read or written | disk or permission problem in the install folder | report the path |
 

@@ -106,6 +106,14 @@ def skills_listed() -> list[dict]:
     return out
 
 
+def installed_launch() -> dict:
+    conf = json.loads((ROOT / "src-tauri" / "tauri.conf.json").read_text(encoding="utf-8"))
+    crate = re.search(r'(?m)^name = "([^"]+)"', (ROOT / "src-tauri" / "Cargo.toml").read_text(encoding="utf-8"))
+    if not crate:
+        sys.exit("agents: src-tauri/Cargo.toml no longer names its package")
+    return {"binary": conf.get("mainBinaryName") or crate.group(1), "args": ["run", "mcp"]}
+
+
 def manifest_text(listed: list[dict]) -> str:
     names = [t["name"] for t in listed]
     doc = {
@@ -117,6 +125,7 @@ def manifest_text(listed: list[dict]) -> str:
             "read_only": [t["name"] for t in listed if t.get("annotations", {}).get("readOnlyHint")],
             "approval_gated": [n for n in gated_names() if n in names] if GATE_HOLDS_FOR_ANSWER else [],
             "transports": TRANSPORTS,
+            "launch": installed_launch(),
         },
         "skills": skills_listed(),
         "dock": DOCK,

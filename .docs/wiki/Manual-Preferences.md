@@ -16,7 +16,7 @@
 
 | Group | Settings |
 | --- | --- |
-| Appearance | Match the system, Dark, Light or AMOLED Black; Accent colour, including Form spectrum |
+| Appearance | Match the system, Dark, Light or AMOLED Black, or one of the Form family's 26 themes (also in the View menu); Accent colour, including Form spectrum |
 | Interface size | Presets and a Custom size; also View > Zoom In, Zoom Out and Actual Size |
 | Titlebar | Use the desktop's titlebar (Linux) |
 | Language | English, or Español (borrador), a first draft not yet reviewed |

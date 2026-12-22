@@ -25,8 +25,10 @@
   try {
     var mode = localStorage.getItem("formportal-theme");
     var sys = window.matchMedia && window.matchMedia("(prefers-color-scheme: light)").matches;
-    if (mode === "light" || (mode === "system" && sys)) d.setAttribute("data-theme", "light");
-    else if (mode === "amoled") d.setAttribute("data-oled", "");
+    var look = /^look:([a-z-]+)$/.exec(mode || "");
+    if (look) d.setAttribute("data-look", look[1]);
+    if (mode === "light" || (mode === "system" && sys) || (look && /^(light|sand|paper|mist|sage|blossom)$/.test(look[1]))) d.setAttribute("data-theme", "light");
+    else if (mode === "amoled" || (look && /^(form-dark|amoled)$/.test(look[1]))) d.setAttribute("data-oled", "");
   } catch (e) {}
   var spectrum = true;
   try {

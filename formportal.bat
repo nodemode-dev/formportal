@@ -7,6 +7,11 @@ if errorlevel 1 (
   exit /b 1
 )
 if /i "%~1"=="mcp" goto mcp
+if /i "%~1"=="--mcp" goto mcp
+if /i "%~1 %~2"=="run mcp" (
+  shift /1
+  goto mcp
+)
 if /i "%~1"=="cli" goto cli
 if /i "%~1"=="agents" goto agents
 if /i "%~1"=="family" goto family
@@ -25,7 +30,7 @@ exit /b %status%
 
 :mcp
 cargo build -q --release --locked -p formportal-cli 1>&2 || exit /b 1
-"%~dp0target\release\formportal-cli.exe" mcp
+"%~dp0target\release\formportal-cli.exe" mcp %2 %3
 exit /b %errorlevel%
 
 :cli

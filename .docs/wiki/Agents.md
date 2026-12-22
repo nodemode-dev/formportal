@@ -91,6 +91,22 @@ A path inside an install differs by package: a macOS `.app`, `usr/bin` from a de
 
 FormPortal looks for it in the install (six folders deep) in this order: `Contents/MacOS/<binary>`, `usr/bin/<binary>`, `<binary>.exe`, a file named `<binary>`, and last the one AppImage at the top of the install (an AppImage passes its arguments to the program inside). The name must be a plain file name; the program found must be inside the install. When nothing matches, or there is more than one AppImage, `app-agents` says so and nothing is started. `command` still works as before. formcompiler 0.4.2 writes `binary` from the registry's `mcp_launch` (set for formvis, FormPortal and FormMCP).
 
+### An install that names no program (v0.89.0)
+
+Many releases say `"available": true` and name nothing to start. The signed catalogue may carry the line for them, `products[].agents.mcp_launch`, `{"binary" or "command", "args"}`. When the installed `form-app.json` says there is a server and names no program, FormPortal takes that line from the copy of the catalogue it already keeps on this computer. Its signature is checked as always, nothing is fetched, and the program must pass the same checks as one the app names itself. A line in `form-app.json` always wins.
+
+### A program inside an AppImage (v0.89.0, Linux)
+
+When the install is an AppImage and the program is inside it, FormPortal starts the AppImage with `--appimage-mount`, finds the program in the mounted folder by the order above, runs it from there with `APPIMAGE` and `APPDIR` set, and ends the mount afterwards. If something else from the mount is still open then, the mount stays until that closes. Where mounting does not work (no FUSE), the AppImage itself is started with the same arguments, as before.
+
+### Check an app's MCP server (v0.89.0)
+
+`./formportal cli mcp-check [product]`, or Check the MCP server under AI tools on the app's page, starts the server, asks it for its name and its tools within 20 seconds, stops it, and says what it found or what is wrong and what to do. With no product the command checks every installed app that says it has a server. It prints JSON (`ok`, `name`, `version`, `tools`, `says`, `fix`, `last_lines`) and exits 1 when one does not answer.
+
+### FormPortal's own server
+
+`formportal run mcp` starts it, from an installed copy or a checkout; `mcp` and `--mcp` do the same. `formportal run mcp --check` prints one JSON line with the version and the number of tools.
+
 ### Every file's digest (v0.53.0)
 
 After each install FormPortal writes `<version>.files.json` beside the version's folder (`apps/<product>/<channel>/`), outside the install itself, and records its path in `installed.json` as `files`:

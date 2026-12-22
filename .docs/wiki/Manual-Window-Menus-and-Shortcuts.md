@@ -8,7 +8,7 @@ Every menu of FormPortal and its keys. The menus come from one command list, `fr
 | --- | --- |
 | File | Preferences... (Ctrl+,), Update all apps, Check for a newer FormPortal, Quit FormPortal (Ctrl+Q, not on Android) |
 | Edit | Undo (Ctrl+Z), Redo (Ctrl+Shift+Z), Cut (Ctrl+X), Copy (Ctrl+C), Paste (Ctrl+V), Select All (Ctrl+A), Search Form apps (Ctrl+K) |
-| View | Zoom In (Ctrl+=), Zoom Out (Ctrl+-), Actual Size (Ctrl+0), Reload the catalogue (F5) |
+| View | Zoom In (Ctrl+=), Zoom Out (Ctrl+-), Actual Size (Ctrl+0), Reload the catalogue (F5), Appearance and the Form family themes |
 | Go | Home, Apps, Updates, Files, Fonts, Stock & templates, Extensions, Learn |
 | Window | Minimise (Ctrl+M) and Maximise or restore (not on Android), Notifications |
 | Help | FormPortal help (opens this wiki), Ask your agent..., About FormPortal |

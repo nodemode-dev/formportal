@@ -9,12 +9,12 @@
 </p>
 
 <p align="center">
-  <img alt="version 0.88.0" src="https://img.shields.io/badge/version-0.88.0-eef0f4?style=flat-square">
+  <img alt="version 0.89.0" src="https://img.shields.io/badge/version-0.89.0-eef0f4?style=flat-square">
   <img alt="Rust" src="https://img.shields.io/badge/Rust-stable-B7410E?style=flat-square&logo=rust&logoColor=white">
   <img alt="Tauri 2" src="https://img.shields.io/badge/Tauri-2-24C8DB?style=flat-square">
   <img alt="macOS, Windows, Linux" src="https://img.shields.io/badge/macOS%20%C2%B7%20Windows%20%C2%B7%20Linux-native-2f7bf5?style=flat-square">
   <img alt="License: GPL-3.0" src="https://img.shields.io/badge/license-GPL--3.0-3a3a3a?style=flat-square">
-  <img alt="Status: Live - v0.88.0" src="https://img.shields.io/badge/status-Live%20--%20v0.88.0-2ea043?style=flat-square">
+  <img alt="Status: Live - v0.89.0" src="https://img.shields.io/badge/status-Live%20--%20v0.89.0-2ea043?style=flat-square">
 </p>
 
 <p align="center">
@@ -107,7 +107,8 @@ The window, the command line and the MCP server call one engine in `core/`, so a
 ./formportal cli status                           # what is installed, and outside_agents: the choice described below
 ./formportal cli install formcut --channel beta   # install the beta beside the stable build (see "Outside agents" first)
 ./formportal agents install                       # add FormPortal to Claude Code, Codex, Cursor, Antigravity and Grok Build (and its skill to the first three)
-./formportal mcp                                  # MCP server on stdio for Claude Code, Codex, Cursor, Antigravity and Grok Build
+./formportal run mcp                              # MCP server on stdio for Claude Code, Codex, Cursor, Antigravity and Grok Build (--check: version and tool count)
+./formportal cli mcp-check formcut                # start an installed app's own MCP server and say whether it answers
 ```
 
 `.mcp.json`, `.codex/config.toml` and `.cursor/mcp.json` are already wired in this repo. See [`AGENTS.md`](AGENTS.md).

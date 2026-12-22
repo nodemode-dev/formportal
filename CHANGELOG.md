@@ -2,6 +2,25 @@
 
 FormPortal's own release notes. Each Form app publishes its own; FormPortal shows them under Details.
 
+## v0.89.0 · 2026-12-21
+
+### Added
+
+- The Form family's 26 themes, from FORM-DARK to Cocoa, six of them light. Pick one in Preferences, Interface, Appearance or in the View menu. Match the system, Dark, Light and AMOLED Black are still there, and FormPortal still starts in Dark.
+- Check the MCP server, on an app's page beside its agent options: FormPortal starts the app's server, asks it for its tools and tells you its name, version and how many tools it has, or what is wrong and what to do. `formportal-cli mcp-check` does the same for one app or for all of them.
+- FormPortal starts its own MCP server with `run mcp`, the same words every Form app uses. The older `mcp` still works, and `run mcp --check` prints the version and the number of tools.
+- The menus work from the keyboard: Alt or F10 reaches the menu bar, Alt with a menu's first letter opens it, and the arrows, Home, End, Enter, Escape and typed letters work inside.
+
+### Changed
+
+- Agents can use the MCP server of apps whose installed release does not say which program to start: FormPortal takes the missing line from its signed catalogue. When there is no line at all, the message names the newer release to update to, if there is one.
+- A long menu stays inside a small window, scrolls, and shows when there is more below.
+- Where the system has no keychain, the keys you save are now encrypted in FormPortal's own file. Keys saved there before are encrypted the first time they are read.
+
+### Fixed
+
+- Linux: an agent that started the MCP server of an app installed as an AppImage could get the app's window instead. FormPortal now starts the server program inside the AppImage. On a system that cannot mount AppImages (no FUSE) it works as before.
+
 ## v0.88.0 · 2026-12-19
 
 ### Added

@@ -24,6 +24,7 @@ export interface EngineEvents {
   self: { status: string; installable: boolean; label: string };
   policy: { policy: PolicyView | null };
   agents: { product: string; view: AgentsView };
+  mcpcheck: { product: string; check: import("./types.ts").McpCheck };
   files: { result: FilesScan };
   storage: { view: StorageView };
   versions: { path: string; list: FileVersion[] };
