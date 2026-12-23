@@ -1,3 +1,4 @@
+import { hideBrowserMenu } from "../../browser-menu.ts";
 import { t } from "../../i18n/index.ts";
 import type { Extension } from "../registry.ts";
 
@@ -82,6 +83,8 @@ export const demos: Extension = {
       }
       const entry = DEMOS.find((d) => path.endsWith(d.path));
       if (entry) show(entry);
+      const page = frame.contentDocument;
+      if (page) hideBrowserMenu(page);
     });
 
     engine.command("demo.open", (arg) => open(String(arg ?? "")));
