@@ -1,3 +1,4 @@
+document.addEventListener('contextmenu', function (e) { e.preventDefault(); });
 window.formportalSplashDone = function () {
   var fill = document.querySelector('.fill');
   fill.style.transform = getComputedStyle(fill).transform;

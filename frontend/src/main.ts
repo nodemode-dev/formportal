@@ -1,3 +1,4 @@
+import { hideBrowserMenu } from "./browser-menu.ts";
 import { bootScale, scaleChord } from "./ui-scale.ts";
 import { pickBridge } from "./bridge/index.ts";
 import { Engine, versionNewer } from "./engine/index.ts";
@@ -44,6 +45,7 @@ import { providers } from "./extensions/providers/index.ts";
 import { menubar } from "./extensions/menubar/index.ts";
 import { updatemap } from "./extensions/updatemap/index.ts";
 
+hideBrowserMenu();
 bootScale();
 document.addEventListener("keydown", (event) => {
   if (scaleChord(event)) event.preventDefault();
