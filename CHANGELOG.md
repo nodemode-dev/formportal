@@ -2,6 +2,12 @@
 
 FormPortal's own release notes. Each Form app publishes its own; FormPortal shows them under Details.
 
+## v0.89.1 · 2026-12-23
+
+### Fixed
+
+- Right-clicking the window no longer opens the browser's menu (Back, Refresh, Save as, Print). Text fields keep Cut, Copy and Paste. The demos inside FormPortal and the small window shown while it starts follow the same rule.
+
 ## v0.89.0 · 2026-12-21
 
 ### Added
