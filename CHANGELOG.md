@@ -2,6 +2,15 @@
 
 FormPortal's own release notes. Each Form app publishes its own; FormPortal shows them under Details.
 
+## v0.89.2 · 2026-12-24
+
+### Fixed
+
+- Updates no longer fail now and then with "does not match the catalogue" or "No such file or directory (os error 2)", only to work when tried again. The automatic updates and Update all (or Update on one app) could download the same app at the same time into the same file and spoil it for each other. Each app is now downloaded once, and whichever comes second uses that install.
+- When a download is cut off, the server does not answer, or a file or the catalogue does not check out, FormPortal tries again up to three times, three seconds apart, before it says anything. A message now means it kept failing. A download that stops moving is picked up again where it was, instead of waiting for ever.
+- Linux: FormCut installs and updates again after FormPortal has updated itself. Until FormPortal was closed and opened by hand, it said "dpkg-deb could not unpack the deb package ... version `XZ_5.4' not found". Apps opened from FormPortal in that state no longer get its older libraries either.
+- Update all no longer downloads an app a second time when the automatic updates finished it a moment before.
+
 ## v0.89.1 · 2026-12-23
 
 ### Fixed
