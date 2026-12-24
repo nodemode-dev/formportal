@@ -332,9 +332,10 @@ engine.command("app.updateAll", async (arg) => {
         markResume(false);
       } else selfDismissed = self.available;
     }
-    for (const record of Array.from(engine.installs.values())) {
+    for (const key of Array.from(engine.installs.keys())) {
+      const record = engine.installs.get(key);
+      if (!record || engine.progress.has(key)) continue;
       const view = engine.view(record.product, record.channel);
-      if (engine.progress.has(engine.key(record.product, record.channel))) continue;
       if (view.availability === "available" && view.version && versionNewer(view.version, record.version)) {
         await engine.dispatch("app.install", { product: record.product, channel: record.channel });
       }

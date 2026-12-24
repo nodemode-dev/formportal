@@ -158,6 +158,7 @@ impl Portal {
             return Err(CoreError::Invalid(format!("{} has no usable file name", item.title)));
         }
         let artifact = Artifact { platform: Os::Other, arch: Arch::X86_64, kind: ArtifactKind::Zip, file: name.clone(), url: item.url.clone(), bytes: item.bytes, sha256: item.sha256.clone(), minimum_os: String::new(), signature: None };
+        let _turn = crate::state::turn(self.root(), &format!("file-{name}")).ok();
         let file = download(&artifact, &self.root().join("downloads"), progress)?;
         let lib = library_dir();
         let dir = lib.join(safe(&item.kind));

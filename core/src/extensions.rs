@@ -562,8 +562,9 @@ impl Portal {
         }
         let file = format!("{}-{}.formpkg", entry.id, entry.version);
         let artifact = Artifact { platform: Os::Other, arch: Arch::X86_64, kind: ArtifactKind::Zip, file, url: entry.url.clone(), bytes: entry.bytes, sha256: entry.sha256.clone(), minimum_os: String::new(), signature: None };
+        let _turn = crate::state::turn(self.root(), &format!("file-{}", artifact.file)).ok();
         let package = download(&artifact, &self.root().join("downloads"), progress).map_err(|e| match e {
-            CoreError::Http(_) => unreachable(&entry.url, e),
+            CoreError::Http(_) | CoreError::Unreached(_) => unreachable(&entry.url, e),
             other => other,
         })?;
         let signed_by = match &entry.signature {

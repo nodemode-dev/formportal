@@ -6,6 +6,7 @@ use crate::CatalogError;
 pub enum CoreError {
     Io(std::io::Error),
     Http(String),
+    Unreached(String),
     Catalog(CatalogError),
     Url(String),
     Hash { file: String, expected: String, found: String },
@@ -32,11 +33,22 @@ pub enum Unserved {
 
 pub type Result<T> = std::result::Result<T, CoreError>;
 
+impl CoreError {
+    pub fn may_pass(&self) -> bool {
+        match self {
+            CoreError::Unreached(_) | CoreError::Hash { .. } | CoreError::Signature(_) => true,
+            CoreError::NotServed { answer, .. } => *answer != Unserved::Missing,
+            CoreError::Io(e) => e.kind() == std::io::ErrorKind::NotFound,
+            _ => false,
+        }
+    }
+}
+
 impl fmt::Display for CoreError {
     fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
         match self {
             CoreError::Io(e) => write!(f, "a file could not be read or written: {e}"),
-            CoreError::Http(e) => write!(f, "the download did not complete: {e}"),
+            CoreError::Http(e) | CoreError::Unreached(e) => write!(f, "the download did not complete: {e}"),
             CoreError::Catalog(e) => write!(f, "{e}"),
             CoreError::Url(url) => write!(f, "refused address {url:?}: only https, or http on this computer, is fetched"),
             CoreError::Hash { file, expected, found } => {

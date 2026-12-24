@@ -258,6 +258,7 @@ impl Portal {
         for s in styles {
             let ext = Path::new(&s.file).extension().map(|e| e.to_string_lossy().to_lowercase()).unwrap_or_else(|| "ttf".to_string());
             let artifact = Artifact { platform: Os::Other, arch: Arch::X86_64, kind: ArtifactKind::Zip, file: s.file.clone(), url: s.url.clone(), bytes: s.bytes, sha256: s.sha256.clone(), minimum_os: String::new(), signature: None };
+            let _turn = crate::state::turn(self.root(), &format!("file-{}", s.file)).ok();
             let file = download(&artifact, &self.root().join("downloads"), progress)?;
             font_kind(&file)?;
             let target = dir.join(format!("FormPortal-{}-{}.{ext}", safe(&family.family), safe(&s.style)));

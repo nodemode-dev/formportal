@@ -59,8 +59,8 @@ fn notices() -> &'static str {
 static FETCHED: std::sync::Mutex<Option<(std::time::Instant, String, bool, Catalog)>> = std::sync::Mutex::new(None);
 const FETCHED_FRESH: std::time::Duration = std::time::Duration::from_secs(90);
 
-fn fetch_catalog(hub: &Portal, url: &str, allow_unsigned: bool) -> Result<Catalog, String> {
-    let catalog = hub.catalog(url, allow_unsigned).map_err(text)?;
+fn fetch_catalog(hub: &Portal, url: &str, allow_unsigned: bool, patient: bool) -> Result<Catalog, String> {
+    let catalog = if patient { hub.catalog_patient(url, allow_unsigned) } else { hub.catalog(url, allow_unsigned) }.map_err(text)?;
     if let Ok(mut slot) = FETCHED.lock() {
         *slot = Some((std::time::Instant::now(), url.to_string(), allow_unsigned, catalog.clone()));
     }
@@ -73,13 +73,13 @@ fn recent_catalog(hub: &Portal, url: &str, allow_unsigned: bool) -> Result<Catal
     });
     match held {
         Some(catalog) => Ok(catalog),
-        None => fetch_catalog(hub, url, allow_unsigned),
+        None => fetch_catalog(hub, url, allow_unsigned, false),
     }
 }
 
 #[tauri::command]
 async fn catalog(url: String, allow_unsigned: bool) -> Result<Catalog, String> {
-    tauri::async_runtime::spawn_blocking(move || fetch_catalog(&hub(), &url, allow_unsigned).map_err(text)).await.map_err(text)?
+    tauri::async_runtime::spawn_blocking(move || fetch_catalog(&hub(), &url, allow_unsigned, true).map_err(text)).await.map_err(text)?
 }
 
 #[tauri::command]
