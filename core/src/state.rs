@@ -8,6 +8,7 @@ use crate::Channel;
 
 pub const STATE_FILE: &str = "installed.json";
 pub const LOCK_FILE: &str = "installed.lock";
+pub const TURNS_DIR: &str = "turns";
 
 pub struct Held {
     _file: fs::File,
@@ -16,6 +17,15 @@ pub struct Held {
 pub fn hold(root: &Path) -> Result<Held> {
     fs::create_dir_all(root)?;
     let file = fs::OpenOptions::new().create(true).truncate(false).write(true).open(root.join(LOCK_FILE))?;
+    file.lock()?;
+    Ok(Held { _file: file })
+}
+
+pub fn turn(root: &Path, what: &str) -> Result<Held> {
+    let dir = root.join(TURNS_DIR);
+    fs::create_dir_all(&dir)?;
+    let name: String = what.chars().map(|c| if c.is_ascii_alphanumeric() || matches!(c, '-' | '.') { c } else { '_' }).collect();
+    let file = fs::OpenOptions::new().create(true).truncate(false).write(true).open(dir.join(format!("{name}.lock")))?;
     file.lock()?;
     Ok(Held { _file: file })
 }

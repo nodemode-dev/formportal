@@ -42,7 +42,8 @@ On Android, FormPortal installs each app's APK through Android's own installer, 
 | the extension index was refused: this build trusts no registry key yet | `core/registry_keys.txt` holds no form.ext-registry key in this build and `FORMEXT_REGISTRY_PUBKEY` is not set; catalogue keys never verify extensions | tell the person; only the developer setting lists the registry without a key |
 | the extension index was refused / the block list was refused | the registry's signature does not verify | stop; report it |
 | the registry is private or unreachable | form.ext-registry answered 404 (private while tested) or the network is down | tell the person plainly; nothing to fix here |
-| [file] does not match the catalogue: expected SHA-256 | the download differs from the release | stop; report it; do not retry from elsewhere |
+| [file] does not match the catalogue: expected SHA-256 | the download differed from the release four times in a row; FormPortal tries again three times by itself, three seconds apart, before it says so | stop; report it; do not retry from elsewhere |
+| the download did not complete | the server or the connection failed four times in a row, or the server refused the file | report it with the address in the message; try once more later |
 | the catalogue offers this computer nothing for | unreleased, no release on that channel, or no file for this system | read `apps` for which one, and the registry status |
 | refused address | not https and not this computer | use the https address |
 | this build cannot install a [kind] file yet | the release is a phone package (apk, ipa) on a computer; zip, AppImage, dmg, deb, rpm, msi and NSIS all install. An APK installs through FormPortal's Android app | tell the person |

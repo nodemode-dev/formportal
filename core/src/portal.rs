@@ -4,7 +4,7 @@ use std::path::{Path, PathBuf};
 use std::process::Command;
 use std::time::{SystemTime, UNIX_EPOCH};
 
-use crate::download::{download_stepped, fetch_bytes, fetch_bytes_mirrored};
+use crate::download::{download_stepped, fetch_bytes, fetch_bytes_mirrored, patiently};
 use crate::error::{CoreError, Result};
 use crate::{agents, installers, launch, process};
 use crate::releases::{COMPILER_CATALOG, STORE_CATALOG, STORE_MIRROR_CATALOG};
@@ -43,6 +43,23 @@ pub struct UpdateOutcome {
 
 fn now() -> u64 {
     SystemTime::now().duration_since(UNIX_EPOCH).map(|d| d.as_secs()).unwrap_or(0)
+}
+
+const CATALOG_TURN: &str = "catalog";
+
+fn fetch_catalog(url: &str, keys: &[String]) -> Result<(Vec<u8>, Option<String>)> {
+    let (body, from) = if url == STORE_CATALOG || url == STORE_MIRROR_CATALOG {
+        fetch_bytes_mirrored(STORE_CATALOG, STORE_MIRROR_CATALOG).or_else(|e| fetch_bytes(COMPILER_CATALOG).map(|b| (b, COMPILER_CATALOG.to_string())).map_err(|_| e))?
+    } else {
+        (fetch_bytes(url)?, url.to_string())
+    };
+    let signature = match fetch_bytes(&format!("{from}.sig")) {
+        Ok(signature) => String::from_utf8_lossy(&signature).trim().to_string(),
+        Err(e) if e.may_pass() => return Err(e),
+        Err(_) => return Ok((body, None)),
+    };
+    verify(&body, &signature, keys)?;
+    Ok((body, Some(signature)))
 }
 
 pub fn channel_name(channel: Channel) -> &'static str {
@@ -547,6 +564,7 @@ impl Portal {
         let (url, allow_unsigned, keys) = self.source(url, allow_unsigned)?;
         let (body, signature) = if url.starts_with("http://") || url.starts_with("https://") {
             let dir = self.root.join("catalog");
+            let _turn = crate::state::turn(&self.root, CATALOG_TURN).ok();
             (fs::read(dir.join("apps.json"))?, fs::read_to_string(dir.join("apps.json.sig")).ok())
         } else {
             (fs::read(&url)?, fs::read_to_string(format!("{url}.sig")).ok())
@@ -564,8 +582,10 @@ impl Portal {
             return self.catalog(&url, allow_unsigned);
         }
         let dir = self.root.join("catalog");
+        let turn = crate::state::turn(&self.root, CATALOG_TURN).ok();
         let body = fs::read(dir.join("apps.json"))?;
         let signature = fs::read_to_string(dir.join("apps.json.sig")).ok();
+        drop(turn);
         match &signature {
             Some(signature) => verify(&body, signature.trim(), &keys)?,
             None if allow_unsigned => {}
@@ -581,6 +601,14 @@ impl Portal {
     }
 
     pub fn catalog(&self, url: &str, allow_unsigned: bool) -> Result<Catalog> {
+        self.read_catalog(url, allow_unsigned, false)
+    }
+
+    pub fn catalog_patient(&self, url: &str, allow_unsigned: bool) -> Result<Catalog> {
+        self.read_catalog(url, allow_unsigned, true)
+    }
+
+    fn read_catalog(&self, url: &str, allow_unsigned: bool, patient: bool) -> Result<Catalog> {
         let (url, allow_unsigned, keys) = self.source(url, allow_unsigned)?;
         if !(url.starts_with("http://") || url.starts_with("https://")) {
             let body = read_local(&url, &keys, allow_unsigned)?;
@@ -592,20 +620,17 @@ impl Portal {
         let dir = self.root.join("catalog");
         let kept = dir.join("apps.json");
         let kept_signature = dir.join("apps.json.sig");
-        let store = url == STORE_CATALOG || url == STORE_MIRROR_CATALOG;
-        let fetched = if store { fetch_bytes_mirrored(STORE_CATALOG, STORE_MIRROR_CATALOG) } else { fetch_bytes(&url).map(|b| (b, url.clone())) }.or_else(|e| match store {
-            true => fetch_bytes(COMPILER_CATALOG).map(|b| (b, COMPILER_CATALOG.to_string())).map_err(|_| e),
-            false => Err(e),
-        });
-        let (body, signature, fresh) = match fetched {
-            Ok((body, from)) => {
-                let signature = fetch_bytes(&format!("{from}.sig")).ok().map(|s| String::from_utf8_lossy(&s).trim().to_string());
-                (body, signature, true)
+        let again = |e: &CoreError| e.may_pass() && (patient || matches!(e, CoreError::Signature(_)) || !kept.is_file());
+        let (body, signature, fresh) = match patiently(again, || fetch_catalog(&url, &keys)) {
+            Ok((body, signature)) => (body, signature, true),
+            Err(e @ CoreError::Signature(_)) => return Err(e),
+            Err(e) => {
+                let _turn = crate::state::turn(&self.root, CATALOG_TURN).ok();
+                match fs::read(&kept) {
+                    Ok(body) => (body, fs::read_to_string(&kept_signature).ok(), false),
+                    Err(_) => return Err(e),
+                }
             }
-            Err(e) => match fs::read(&kept) {
-                Ok(body) => (body, fs::read_to_string(&kept_signature).ok(), false),
-                Err(_) => return Err(e),
-            },
         };
         match &signature {
             Some(signature) => verify(&body, signature, &keys)?,
@@ -615,6 +640,7 @@ impl Portal {
         let text = String::from_utf8(body.clone()).map_err(|_| CoreError::Signature("it is not text".to_string()))?;
         let mut catalog = Catalog::from_json(&text)?;
         if fresh {
+            let _turn = crate::state::turn(&self.root, CATALOG_TURN).ok();
             fs::create_dir_all(&dir)?;
             fs::write(&kept, &body)?;
             match &signature {
@@ -658,6 +684,13 @@ impl Portal {
         if !plain_name(product) || !plain_name(version) {
             return Err(CoreError::Invalid(format!("{product:?} {version:?} is not a plain product and version name")));
         }
+        let before = self.state()?.get(product, channel).map(|i| i.current.clone());
+        let _turn = crate::state::turn(&self.root, &format!("app-{product}"))?;
+        if let Some(meanwhile) = self.state()?.get(product, channel).filter(|i| before.as_ref() != Some(&i.current)) {
+            if meanwhile.current.version == version && meanwhile.current.sha256 == artifact.sha256 && meanwhile.current.path.exists() {
+                return Ok(meanwhile.clone());
+            }
+        }
         let file = download_stepped(artifact, &self.downloads_dir(product), progress, step)?;
         let _held = crate::state::hold(&self.root)?;
         let base = self.app_base(product, channel);
@@ -684,7 +717,7 @@ impl Portal {
         }
         if let Some(asset) = agents.and_then(|a| a.manifest.as_ref()) {
             if agents::search(&staging, 4).is_none() {
-                match agents::fetch_app_file(asset, product, version) {
+                match patiently(CoreError::may_pass, || agents::fetch_app_file(asset, product, version)) {
                     Ok(body) => fs::write(staging.join(agents::APP_FILE), body)?,
                     Err(e) => {
                         let _ = fs::remove_dir_all(&staging);
@@ -856,6 +889,9 @@ impl Portal {
         let mut done = Vec::new();
         for update in self.updates(catalog, platform)? {
             if automatic_only && (!(update.automatic || update.later) || ((prefs.only_when_closed || update.later) && update.open)) {
+                continue;
+            }
+            if !self.state()?.get(&update.product, update.channel).is_some_and(|i| version_newer(&update.to, &i.current.version)) {
                 continue;
             }
             let view = catalog.view(&update.product, update.channel, platform);
