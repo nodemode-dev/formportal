@@ -54,21 +54,25 @@ pub fn in_terminal(script: &Path) -> Result<std::process::Command> {
 
 pub const APPIMAGE_FOLDER: &str = "APPDIR";
 pub const APPIMAGE_MARKERS: [&str; 4] = ["APPDIR", "APPIMAGE", "OWD", "ARGV0"];
-pub const APPIMAGE_LISTS: [&str; 3] = ["XDG_DATA_DIRS", "PATH", "LD_LIBRARY_PATH"];
+pub const APPIMAGE_LIBRARIES: &str = "LD_LIBRARY_PATH";
+pub const APPIMAGE_LISTS: [&str; 3] = ["XDG_DATA_DIRS", "PATH", APPIMAGE_LIBRARIES];
 pub const SYSTEM_DATA: &str = "/usr/share";
 pub const APPIMAGE_THEME: &str = "GTK_THEME";
 
+pub const APPIMAGE_MOUNTS: [&str; 2] = ["/.mount_", "/appimage_extracted_"];
+
 pub fn outside_changes(vars: &[(String, String)], folder: &str) -> Vec<(String, Option<String>)> {
     let root = folder.trim_end_matches('/');
+    let mounted = |text: &str| (!root.is_empty() && text.contains(root)) || APPIMAGE_MOUNTS.iter().any(|m| text.contains(m));
     let mut changes = Vec::new();
-    if root.is_empty() {
+    if root.is_empty() && !vars.iter().any(|(name, value)| name == APPIMAGE_LIBRARIES && mounted(value)) {
         return changes;
     }
     for (name, value) in vars {
         if APPIMAGE_MARKERS.contains(&name.as_str()) || name == APPIMAGE_THEME {
             changes.push((name.clone(), None));
-        } else if value.contains(root) {
-            let mut kept: Vec<&str> = if APPIMAGE_LISTS.contains(&name.as_str()) { value.split(':').filter(|e| !e.is_empty() && !e.contains(root)).collect() } else { Vec::new() };
+        } else if mounted(value) {
+            let mut kept: Vec<&str> = if APPIMAGE_LISTS.contains(&name.as_str()) { value.split(':').filter(|e| !e.is_empty() && !mounted(e)).collect() } else { Vec::new() };
             let added = value.strip_prefix(root).and_then(|rest| rest.strip_prefix(SYSTEM_DATA)).and_then(|rest| rest.strip_prefix(':')).and_then(|rest| rest.strip_prefix(SYSTEM_DATA));
             if name == "XDG_DATA_DIRS" && added.is_some_and(|rest| rest.is_empty() || rest.starts_with(':')) && kept.first() == Some(&SYSTEM_DATA) {
                 kept.remove(0);
@@ -83,7 +87,7 @@ pub fn outside(command: &mut std::process::Command) -> &mut std::process::Comman
     if !cfg!(target_os = "linux") {
         return command;
     }
-    let Some(folder) = std::env::var(APPIMAGE_FOLDER).ok().filter(|f| !f.trim().is_empty()) else { return command };
+    let folder = std::env::var(APPIMAGE_FOLDER).unwrap_or_default().trim().to_string();
     let vars: Vec<(String, String)> = std::env::vars_os().filter_map(|(k, v)| Some((k.into_string().ok()?, v.into_string().ok()?))).collect();
     for (name, value) in outside_changes(&vars, &folder) {
         match value {
