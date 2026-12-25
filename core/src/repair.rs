@@ -6,7 +6,7 @@ use std::time::{Duration, SystemTime};
 use serde::Serialize;
 
 use crate::error::Result;
-use crate::portal::{channel_name, drop_records, real, recorded_paths};
+use crate::portal::{channel_name, drop_records, real, recorded_paths, settle_swap};
 use crate::{process, Catalog, Channel, CoreError, Platform, Portal};
 
 const FRESH: Duration = Duration::from_secs(600);
@@ -126,7 +126,12 @@ impl Portal {
                                 .and_then(|c| c.release_of(&product, channel, &record.current.version))
                                 .and_then(|r| r.artifact_installed(platform, &record.current.sha256))
                                 .cloned();
+                            let put_back = !record.current.path.exists() && {
+                                let _held = crate::state::hold(self.root())?;
+                                settle_swap(&record.current.path).is_ok() && self.launch_target(&product, channel).is_ok()
+                            };
                             match artifact {
+                                _ if put_back => Ok(()),
                                 Some(artifact) => {
                                     let agents = catalog.and_then(|c| c.release_of(&product, channel, &record.current.version)).and_then(|r| r.agents.clone());
                                     self.install_with(&product, channel, &record.current.version, &artifact, agents.as_ref(), &mut |have, total| progress(&product, channel, have, total)).map(|_| ())

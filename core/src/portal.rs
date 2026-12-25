@@ -373,8 +373,44 @@ fn move_tree(from: &Path, to: &Path) -> Result<()> {
         let _ = fs::remove_dir_all(to);
         return Err(CoreError::Io(e));
     }
-    fs::remove_dir_all(from)?;
+    let leaving = from.with_extension("moved.tmp");
+    let _ = fs::remove_dir_all(&leaving);
+    if let Err(e) = fs::rename(from, &leaving) {
+        let _ = fs::remove_dir_all(to);
+        return Err(CoreError::Invalid(format!("{} could not be moved ({e}), so it stays where it is; close anything that uses that folder, then try again", from.display())));
+    }
+    let _ = fs::remove_dir_all(&leaving);
     Ok(())
+}
+
+fn set_aside(target: &Path) -> PathBuf {
+    target.with_file_name(format!("{}.replaced.tmp", target.file_name().unwrap_or_default().to_string_lossy()))
+}
+
+pub(crate) fn settle_swap(target: &Path) -> io::Result<()> {
+    let aside = set_aside(target);
+    if !aside.exists() {
+        return Ok(());
+    }
+    if !target.exists() {
+        return fs::rename(&aside, target);
+    }
+    if fs::remove_dir_all(&aside).is_ok() {
+        return Ok(());
+    }
+    let free = (1u32..).map(|n| aside.with_extension(format!("{n}.tmp"))).find(|p| !p.exists());
+    fs::rename(&aside, free.unwrap_or_else(|| aside.clone()))
+}
+
+fn swap_in(staging: &Path, target: &Path) -> io::Result<()> {
+    if !target.exists() {
+        return fs::rename(staging, target);
+    }
+    let aside = set_aside(target);
+    fs::rename(target, &aside)?;
+    fs::rename(staging, target).inspect_err(|_| {
+        let _ = fs::rename(&aside, target);
+    })
 }
 
 fn copy_tree(from: &Path, to: &Path) -> io::Result<()> {
@@ -735,6 +771,7 @@ impl Portal {
         let _held = crate::state::hold(&self.root)?;
         let base = self.app_base(product, channel);
         let target = base.join(version);
+        settle_swap(&target)?;
         if target.exists() && !placed(&base, product, channel, &recorded_paths(self.state()?.get(product, channel)))?.contains(&target) && fs::read_dir(&target).map(|mut d| d.next().is_some()).unwrap_or(true) {
             return Err(CoreError::Invalid(format!("{} already holds files that FormPortal did not put there; move them somewhere else, then try again", target.display())));
         }
@@ -778,14 +815,19 @@ impl Portal {
             }
         }
         let record = agents::files_record_path(&base, version);
+        let earlier_record = fs::read(&record).ok();
         if let Err(e) = agents::write_files_record(&staging, &record, product, channel, version) {
             let _ = fs::remove_dir_all(&staging);
             return Err(CoreError::Invalid(format!("the record of {product} {version}'s files could not be written ({e}), so it was not installed")));
         }
-        if target.exists() {
-            fs::remove_dir_all(&target)?;
+        if let Err(e) = swap_in(&staging, &target) {
+            let _ = fs::remove_dir_all(&staging);
+            let _ = match earlier_record {
+                Some(text) => fs::write(&record, text),
+                None => fs::remove_file(&record),
+            };
+            return Err(CoreError::Invalid(format!("{product} {version} could not take its place in {} ({e}), so it was not installed; close anything that uses that folder, then try again", target.display())));
         }
-        fs::rename(&staging, &target)?;
         let files = Some(record);
         let fresh = InstalledVersion { version: version.to_string(), path: target, sha256: artifact.sha256.clone(), installed_at: now(), files };
         let mut state = self.state()?;
@@ -795,13 +837,10 @@ impl Portal {
                 let existing = state.installs[index].clone();
                 let previous = if existing.current.version == fresh.version {
                     existing.previous
+                } else if self.preferences()?.keep_previous {
+                    Some(existing.current)
                 } else {
-                    if let Some(old) = &existing.previous {
-                        if old.version != fresh.version && old.path.exists() && process::under(&old.path).is_empty() {
-                            fs::remove_dir_all(&old.path)?;
-                        }
-                    }
-                    if self.preferences()?.keep_previous { Some(existing.current) } else { None }
+                    None
                 };
                 let updated = Install { product: product.to_string(), channel, current: fresh, previous };
                 state.installs[index] = updated.clone();
