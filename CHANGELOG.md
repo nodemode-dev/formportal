@@ -2,6 +2,29 @@
 
 FormPortal's own release notes. Each Form app publishes its own; FormPortal shows them under Details.
 
+## v0.90.0 · 2026-12-25
+
+### Changed
+
+- Windows: installing or updating an app never closes the copy you have open. Update says the app is still running and updates it when you close it; a first install, or another version, asks you to close the app first, and automatic updates wait for it. Before, the app's own setup program closed it without asking, unsaved work included. On macOS and Linux an open app keeps running while it is updated, as before.
+- `mirror` and `org-package` take only an https address, also on an internal network, and say so before they write anything. Before, a mirror with an http address was made and signed, and then no computer accepted it.
+- Files keeps versions, and goes back to one, only for projects inside the folders you listed.
+
+### Fixed
+
+- Check and repair, updates and Remove delete only what FormPortal itself installed. Before, your own folders could be deleted when they were inside the folder you chose for apps. On a Mac with apps installed before 0.58.0, Check and repair no longer lists the installed apps as leftovers.
+- Installing a version again, or repairing it, keeps the old copy until the new one is in place, for apps and extensions. Before, one file in use could leave an app that no longer opened. An earlier version that cannot be deleted no longer stops updates, and an app that cannot be moved to another drive stays where it was.
+- Removing an app, or going back to its earlier version, while its update downloads now stays that way. Before, the finished download put the app or the newer version back.
+- Opening or searching Files while a project is being saved no longer keeps a cut-short version of it. A version is kept once the file has not changed for two seconds.
+- The window stays usable while you remove an app, go back, open an app's page or use Files. Before, it stood still until the work was done.
+- macOS: an app whose disk image was still in use after an install can be installed again. Before, it failed until the Mac was restarted.
+- Android: your preferences and the language are kept when you close FormPortal.
+- Linux: a terminal or a file window left in an app's folder no longer stops Remove or moving your apps.
+- Updates found on GitHub always show their size and progress. Before, some showed 0 MB and a bar that did not move.
+- Disconnect takes the whole entry out of Codex and Grok. Before, a part of it could stay behind and show a server that did not start.
+- An update you put off and then installed by hand no longer makes the version after it install itself.
+- A preference that cannot be saved goes back to what it was, and the message says why.
+
 ## v0.89.3 · 2026-12-25
 
 ### Fixed
