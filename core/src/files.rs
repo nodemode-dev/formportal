@@ -1,6 +1,6 @@
 use std::collections::BTreeMap;
 use std::fs;
-use std::path::{Path, PathBuf};
+use std::path::{Component, Path, PathBuf};
 use std::time::{SystemTime, UNIX_EPOCH};
 
 use serde::{Deserialize, Serialize};
@@ -415,8 +415,17 @@ impl Portal {
     }
 
     fn check_tracked(&self, path: &Path) -> Result<()> {
-        let folders = self.folders()?;
-        if folders.iter().any(|f| path.starts_with(&f.path)) {
+        let stays = |folder: &Path| {
+            let Ok(rest) = path.strip_prefix(folder) else { return false };
+            let mut at = folder.to_path_buf();
+            let mut parts = 0;
+            rest.components().all(|part| {
+                parts += 1;
+                at.push(part);
+                matches!(part, Component::Normal(_)) && !fs::symlink_metadata(&at).is_ok_and(|m| m.file_type().is_symlink())
+            }) && parts > 0
+        };
+        if self.folders()?.iter().any(|f| stays(&f.path)) {
             Ok(())
         } else {
             Err(CoreError::Invalid(format!("{} is not inside one of FormPortal's folders", path.display())))
