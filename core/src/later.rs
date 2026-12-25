@@ -28,6 +28,7 @@ impl Portal {
         if on && self.state()?.get(product, channel).is_none() {
             return Err(CoreError::NotInstalled(product.to_string()));
         }
+        let _turn = crate::state::turn(self.root(), "later")?;
         let mut list = self.later()?;
         if on {
             list.insert(key(product, channel));

@@ -7,7 +7,7 @@ Last updated: 2026-12-25 · v0.89.3 the list of links FormPortal may open has th
 
 ## v0.90.0 · Windows: an install or update never ends an app that is open {#windows-open-apps}
 - refers-to: src/portal.rs :: `setup_would_end`, `setup_may_run`, `install_with_stepped`, `apply_updates` · src/launch.rs :: `ended_by_setup`, `held_open`, `SETUP_ENDS` · src/process.rs :: `everything`, `tasklist` · ../src-tauri/HASHOUT_LOG.md#closes-first · ../frontend/HASHOUT_LOG.md#update-waits · supersedes #open-apps for Windows
-- kind: fix (the owner's decision: say so and wait for the person to close it)
+- kind: fix (decided: say so and wait for the person to close it)
 - logged: v0.90.0 · 2026-12-25 EST
 
 #open-apps says an update never touches the copy that is open, because each version has its own folder. That holds where FormPortal unpacks the file itself. On Windows most apps come as their own setup program, which FormPortal runs silently, and a silent Tauri setup ends the app's window program by name, and the app's own hook ends its engine by name, before it copies a file. The folder it installs into does not matter to it, so an app was closed with its unsaved work by an update, by a beta installed beside it, or by the first install through FormPortal when a copy set up by hand was open.
@@ -16,7 +16,7 @@ Last updated: 2026-12-25 · v0.89.3 the list of links FormPortal may open has th
 
 An engine with no window counts too, because an agent may be working through it. The sentence then says what still runs and what to do, as nobody can close a window that is not there. FormPortal ends nothing itself on this path.
 
-The automatic pass puts such an app on the "Update when I close it" list instead of failing, whatever "Only apps that are not open" says, and `install_with_stepped` takes an app off that list once it is installed; before, an app put off and then updated by hand stayed on it, and its next version installed itself even with automatic updates off.
+The automatic pass puts such an app on the "Update when I close it" list instead of failing, whatever "Only apps that are not open" says, and `install_with_stepped` takes an app off that list once it is installed; before, an app put off and then updated by hand stayed on it, and its next version installed itself even with automatic updates off. The window, an install and the automatic pass can now change that list at the same moment, so `set_later` takes the `later` turn; an app that cannot be put on it, one removed meanwhile for instance, is reported and the pass goes on with the next.
 
 macOS, Linux and zip files on Windows are as before: the open copy keeps running from its own folder. Left open: the moment between the second look and the setup's own look.
 

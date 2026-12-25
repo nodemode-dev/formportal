@@ -1025,7 +1025,9 @@ impl Portal {
             let product = update.product.clone();
             let channel = update.channel;
             if automatic_only && self.setup_may_run(&product, artifact).is_err() {
-                self.set_later(&product, channel, true)?;
+                if let Err(e) = self.set_later(&product, channel, true) {
+                    done.push(UpdateOutcome { product, channel, from: update.from, to: update.to, error: Some(e.to_string()) });
+                }
                 continue;
             }
             let result = self.install_from(catalog, &product, channel, &update.to, artifact, &mut |have, total| progress(&product, channel, have, total));
