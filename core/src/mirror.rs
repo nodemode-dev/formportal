@@ -5,7 +5,7 @@ use base64::Engine;
 use ed25519_dalek::{Signer, SigningKey};
 use serde::Serialize;
 
-use crate::download::download;
+use crate::download::{check_url, download};
 use crate::error::{CoreError, Result};
 use crate::portal::channel_name;
 use crate::{Channel, Os, Portal, Release};
@@ -81,8 +81,8 @@ impl Copy<'_> {
 impl Portal {
     pub fn mirror(&self, url: &str, allow_unsigned: bool, out: &Path, options: &MirrorOptions, progress: &mut dyn FnMut(&str, u64, u64)) -> Result<MirrorReport> {
         let base = options.base_url.trim_end_matches('/');
-        if !(base.starts_with("https://") || base.starts_with("http://")) {
-            return Err(CoreError::Invalid(format!("the mirror address {base:?} must start with https:// (or http:// on an internal network)")));
+        if check_url(&format!("{base}/apps.json")).is_err() {
+            return Err(CoreError::Invalid(format!("the mirror address {base:?} must start with https://, also on an internal network: FormPortal fetches http only from this computer (http://localhost), to try a mirror out")));
         }
         let key = options.sign_key.as_deref().map(signing_key).transpose()?;
         let mut catalog = self.catalog(url, allow_unsigned)?;

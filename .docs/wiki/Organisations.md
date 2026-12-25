@@ -56,6 +56,8 @@ FORMPORTAL_MIRROR_KEY=<base64 Ed25519 seed> ./formportal cli mirror \
 
 The mirror reads and verifies the public catalogue, downloads every file it names into `files/[product]/[channel]/[version]/` and checks each SHA-256, rewrites every address to the base address, writes `apps.json` and signs it with the mirror key. Serve the folder at the base address, then set `catalog` to the result's `address` and `catalog_keys` to its `public_key`. Computers then install with no access to formai.tools, formai.studio or GitHub. Without a key the mirror is unsigned and only computers with the developer setting accept it.
 
+The base address must start with `https://`, also on an internal network: FormPortal fetches plain http only from the computer it runs on, so `mirror` and `org-package` refuse any other http address before they write anything. The server needs a certificate from a public authority, for a name under a domain your organisation owns; FormPortal does not read certificates that were added to the computer.
+
 Make the key pair with formai_dev's `python -m app.signing`, or any Ed25519 tool that prints the 32-byte seed and public key in base64.
 
 ## Installing FormPortal silently

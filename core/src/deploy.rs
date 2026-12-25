@@ -3,7 +3,7 @@ use std::path::{Path, PathBuf};
 
 use serde::Serialize;
 
-use crate::download::sha256_file;
+use crate::download::{check_url, sha256_file};
 use crate::error::{CoreError, Result};
 use crate::policy;
 
@@ -116,6 +116,9 @@ fn readme(platform: &str, run: &str, by: &str) -> String {
 
 pub fn package(policy_file: &Path, installer: &Path, out: &Path) -> Result<Package> {
     let policy = policy::check(policy_file)?;
+    if let Some(catalog) = policy.catalog.as_deref().filter(|c| c.starts_with("http://") && check_url(c).is_err()) {
+        return Err(CoreError::Invalid(format!("the policy's catalog {catalog:?} must start with https://, also on an internal network; every computer would refuse it")));
+    }
     let name = installer
         .file_name()
         .and_then(|n| n.to_str())
