@@ -16,6 +16,13 @@ The main thread had also kept these commands from running beside each other. Tho
 
 `cargo check` on Linux. Not run: the window.
 
+## v0.90.0 · closes_first: what an update would close {#closes-first}
+- refers-to: src/main.rs :: `closes_first` · ../core/HASHOUT_LOG.md#windows-open-apps
+- kind: feature
+- logged: v0.90.0 · 2026-12-25 EST
+
+Gives the window the process ids an update of this app would end, for the file the catalogue offers this computer; empty on macOS and Linux. It runs off the main thread, since listing processes on Windows takes about a second. The window only words the answer: `install` refuses on its own.
+
 ## v0.89.2 · the window's own read of the catalogue tries again behind the kept one {#catalog-patient}
 - refers-to: src/main.rs :: `fetch_catalog` (`patient`), `recent_catalog`, `catalog` · ../core/HASHOUT_LOG.md#take-turns
 - kind: fix

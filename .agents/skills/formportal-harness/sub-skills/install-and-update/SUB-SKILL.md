@@ -43,6 +43,7 @@ The result carries `installed.current` (version, path, SHA-256), `installed.prev
 
 FormPortal checks for open copies (`installs` lists their `open_processes`).
 
-- **Update while open:** allowed. The new version unpacks into its own folder and the open copy keeps running from the old one; the result carries `still_open` and a `note`. Tell the person the new version opens next time they start the app.
+- **Update while open, macOS and Linux:** allowed. The new version unpacks into its own folder and the open copy keeps running from the old one; the result carries `still_open` and a `note`. Tell the person the new version opens next time they start the app.
+- **Install or update while open, Windows:** refused with "[app] is open (process ...); close it first" for an app that installs through its own setup program (most do), because that program ends every copy that is open, wherever it was installed. Nothing is changed. Ask the person to save and close the app, then retry, or put it off with `update {product, later: true}`. "[app] has no window open, but a part of it still runs" means its engine is busy, often for an agent: wait for it. With `automatic_only` such an app is put off by itself.
 - **Reinstalling the version that is open, or remove:** refused with "[app] is open (process ...); close it first". Ask the person to close the app, then retry. Never end the process yourself.
 - **Rollback while open:** allowed; it changes which version opens next time, not the open copy.

@@ -241,6 +241,7 @@ export const tauriBridge: Bridge = {
   repair: (fix) => tauri().core.invoke<RepairReport>("repair", { url: catalogUrl(), allowUnsigned: allowUnsigned(), fix }),
   laterList: () => tauri().core.invoke<string[]>("later_list"),
   updateLater: (product, channel, on) => tauri().core.invoke<string[]>("update_later", { product, channel, on }),
+  closesFirst: (product, channel) => tauri().core.invoke<number[]>("closes_first", { product, channel, url: catalogUrl(), allowUnsigned: allowUnsigned() }),
   webPlan: (url) => tauri().core.invoke<WebPlan>("web_plan", { url }),
   webFetch: (url) => tauri().core.invoke<{ saved: string; product: string; opened_with: string | null }>("web_fetch", { url }),
   learn: () => tauri().core.invoke<LearnView>("learn_view", { url: catalogUrl(), allowUnsigned: allowUnsigned() }),

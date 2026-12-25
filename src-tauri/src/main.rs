@@ -732,6 +732,18 @@ fn update_later(product: String, channel: Channel, on: bool) -> Result<Vec<Strin
 }
 
 #[tauri::command]
+async fn closes_first(product: String, channel: Channel, url: String, allow_unsigned: bool) -> Result<Vec<u32>, String> {
+    tauri::async_runtime::spawn_blocking(move || {
+        let hub = hub();
+        let catalog = recent_catalog(&hub, &url, allow_unsigned).map_err(text)?;
+        let Some(artifact) = catalog.view(&product, channel, Platform::current()).artifact else { return Ok(Vec::new()) };
+        Ok(hub.setup_would_end(&product, artifact).map_err(text)?.into_iter().map(|r| r.pid).collect())
+    })
+    .await
+    .map_err(text)?
+}
+
+#[tauri::command]
 fn web_plan(url: String) -> Result<formportal_core::web::WebPlan, String> {
     hub().web_plan(&url, &exts()).map_err(text)
 }
@@ -1279,6 +1291,7 @@ fn main() {
         .invoke_handler(tauri::generate_handler![
             platform, notices, catalog, catalog_kept, installs, install, open, rollback, remove, launch_link, updates, auto_update, preferences, set_preferences, agent_access, set_agent_access,
             extensions, extension_install, extension_remove, extension_enable, launch_package, self_update_check, self_update_install, still_open, open_web, policy, app_agents, app_mcp_check, connect_agents, own_agents, connect_own, files_scan, folder_pick, folder_add, apps_folder, apps_folder_pick, apps_folder_move, places, place_check, place_set, place_pick, app_folder, app_folder_move, graphics,folder_remove, file_open, file_versions, storage, fonts_view, font_install, font_pick, font_add, font_remove, media_view, media_save, media_remove, media_thumb, learn_view, learn_mark, assistant_agents, assistant_ask, repair, later_list, update_later, web_plan, web_fetch, file_preview, github_status, github_start, github_poll, github_sign_out, shares_view, share_folder, share_send, share_accept, share_pull, publish_file, site_upcoming, supporter_check,
+            closes_first,
             model_providers,
             model_providers_set,
             model_key_set,

@@ -13,6 +13,17 @@ Last updated: 2026-11-19 · after v0.65.0 a newer FormPortal has one working act
 
 The window now stays usable while Remove and Go back work, so a second press can arrive before the first is finished. Go back twice is there and back again, and Remove twice ends in "is not installed". `alone` leaves out a Remove or Go back for an app and channel that has one under way. `npm run typecheck`; not run in the window.
 
+## v0.90.0 · Update on an app that has to be closed first waits for it {#update-waits}
+- refers-to: src/main.ts :: `app.install` · src/bridge/index.ts, tauri.ts, fixture.ts :: `closesFirst` · src/i18n/es.json · ../core/HASHOUT_LOG.md#windows-open-apps
+- kind: fix
+- logged: v0.90.0 · 2026-12-25 EST
+
+Before an update starts, the window asks `closesFirst`. When the update would close the app (Windows, an app with its own setup program), it starts no install: it puts the app on the "Update when I close it" list, says which process runs and that the update comes when it is closed, and the row reads "Updates to {version} when closed". The person pressed Update, so nothing more is asked; Cancel the later update in the More menu takes it back. No install card opens for something that does not run. A first install or a chosen version goes to the engine as before, which refuses with its own sentence. When the question fails (an older shell, Android) the update goes on and the engine decides.
+
+After an install the list is read again when the app was on it, since the engine takes it off.
+
+Seen in the browser on the fixture catalogue, as Windows and as Linux, in English and Spanish (`?installed=formcut@2.0.0&open=formcut`).
+
 ## v0.89.3 · the Discord icon opens an invite that does not expire {#discord-invite}
 - refers-to: index.html :: `.soc-link` (Discord) · ../core/src/links.rs :: `EXACT` · ../demo/index.html, ../demos/library/index.html, ../demos/updates/index.html
 - kind: fix (reported on nodemode-dev/formblocks #45)

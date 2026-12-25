@@ -780,6 +780,7 @@ impl Portal {
         if before.is_some_and(|was| started.as_ref().is_none_or(|now| version_newer(&was.version, &now.current.version))) {
             return Err(overtaken(product, version, started.as_ref()));
         }
+        self.setup_may_run(product, artifact)?;
         let file = download_stepped(artifact, &self.downloads_dir(product), progress, step)?;
         let _held = crate::state::hold(&self.root)?;
         let landed = self.state()?.get(product, channel).cloned();
@@ -790,6 +791,7 @@ impl Portal {
                 now => Err(overtaken(product, version, now.as_ref())),
             };
         }
+        self.setup_may_run(product, artifact)?;
         let base = self.app_base(product, channel);
         let target = base.join(version);
         settle_swap(&target)?;
@@ -878,6 +880,9 @@ impl Portal {
         let _ = fs::remove_file(&file);
         self.sweep(&base, &install, &replaced);
         crate::shortcuts::place(&self.launch_target(product, channel).ok(), product, channel);
+        if self.is_later(product, channel) {
+            let _ = self.set_later(product, channel, false);
+        }
         Ok(install)
     }
 
@@ -893,6 +898,29 @@ impl Portal {
 
     pub fn running(&self, product: &str, channel: Channel) -> Vec<process::Running> {
         process::under(&self.app_base(product, channel))
+    }
+
+    pub fn setup_would_end(&self, product: &str, artifact: &Artifact) -> Result<Vec<process::Running>> {
+        if !cfg!(target_os = "windows") || !matches!(artifact.kind, ArtifactKind::Nsis | ArtifactKind::Msi) {
+            return Ok(Vec::new());
+        }
+        let running = process::everything();
+        if running.is_empty() {
+            return Err(CoreError::Invalid(format!("FormPortal could not see which programs are open, and installing {product} would close it if it were. Nothing was installed. Restart the computer and try again")));
+        }
+        let installs: Vec<Install> = self.state()?.installs.into_iter().filter(|i| i.product == product).collect();
+        let window = installs.iter().find_map(|i| launch::windows_target(&i.current.path, product).ok().flatten()).and_then(|p| p.file_name().map(|n| n.to_string_lossy().to_string()));
+        let mut folders = vec![self.app_dir(product).join(product)];
+        folders.extend(installs.iter().filter_map(|i| i.current.path.parent().map(Path::to_path_buf)));
+        let name = if product == crate::selfupdate::PRODUCT { "formportal" } else { product };
+        Ok(launch::ended_by_setup(&running, name, window.as_deref(), &folders))
+    }
+
+    fn setup_may_run(&self, product: &str, artifact: &Artifact) -> Result<()> {
+        match launch::held_open(product, &self.setup_would_end(product, artifact)?) {
+            Some(open) => Err(open),
+            None => Ok(()),
+        }
     }
 
     pub fn hold_if_older(&self, catalog: &Catalog, product: &str, channel: Channel, installed: &str) -> Result<bool> {
@@ -992,6 +1020,10 @@ impl Portal {
             let Some(artifact) = view.artifact else { continue };
             let product = update.product.clone();
             let channel = update.channel;
+            if automatic_only && self.setup_may_run(&product, artifact).is_err() {
+                self.set_later(&product, channel, true)?;
+                continue;
+            }
             let result = self.install_from(catalog, &product, channel, &update.to, artifact, &mut |have, total| progress(&product, channel, have, total));
             if result.is_ok() && update.later {
                 let _ = self.set_later(&product, channel, false);

@@ -48,7 +48,8 @@ On Android, FormPortal installs each app's APK through Android's own installer, 
 | refused address | not https and not this computer | use the https address |
 | this build cannot install a [kind] file yet | the release is a phone package (apk, ipa) on a computer; zip, AppImage, dmg, deb, rpm, msi and NSIS all install. An APK installs through FormPortal's Android app | tell the person |
 | unpacking a [kind] needs [tool], which this computer does not have | rpm needs bsdtar or rpm2cpio and cpio; deb needs dpkg-deb | name the tool to the person |
-| [app] is open (process ...); close it first | remove, or reinstalling the version that is running | ask the person to close the app; never end the process yourself |
+| [app] is open (process ...); close it first | remove, or reinstalling the version that is running; on Windows any install or update of an app that is open | ask the person to close the app; never end the process yourself |
+| [app] has no window open, but a part of it still runs | Windows: the app's engine is running, often for an agent, and its setup program would end it | wait until it has ended; if it stays, ask the person to open the app and close it again |
 | [app] was removed, or was changed to [version], while version [version] was being downloaded. It was not installed | someone removed the app or went back while an install or update of it was running, and that choice stands | tell the person; install again only if they ask |
 | [folder] already holds files that FormPortal did not put there | the version's folder in the apps folder has the person's own files in it | tell the person; never move or delete them yourself |
 | ... It was not installed (an extension) | a package's signature, manifest or native-code rule failed | report the sentence; see `sub-skills/extensions/SUB-SKILL.md` |

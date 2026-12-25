@@ -10,6 +10,7 @@ use crate::process::{self, Running};
 
 pub const HELPER_ENDINGS: [&str; 5] = ["-engine", "-core", "-server", "-backend", "-host"];
 pub const HELPER_PREFIX: &str = "fw";
+pub const SETUP_ENDS: [&str; 8] = ["", "desktop", "engine", "core", "server", "backend", "host", "node"];
 pub const UNINSTALLER_PREFIX: &str = "unins";
 pub const WINDOW_PROGRAM: u16 = 2;
 pub const CONSOLE_PROGRAM: u16 = 3;
@@ -265,6 +266,36 @@ pub fn strays(running: &[Running], folder: &Path) -> Vec<u32> {
     pids.sort();
     pids.dedup();
     pids
+}
+
+pub fn ended_by_setup(running: &[Running], product: &str, window: Option<&str>, folders: &[PathBuf]) -> Vec<Running> {
+    let plain = |text: &str| -> String { text.to_lowercase().chars().filter(|c| c.is_ascii_alphanumeric()).collect() };
+    let app = plain(product);
+    let mut found: Vec<Running> = running
+        .iter()
+        .filter(|r| {
+            let stem = r.path.file_name().and_then(|n| program_stem(&n.to_string_lossy()));
+            let named = stem.is_some_and(|s| window.and_then(program_stem).is_some_and(|w| w == s) || plain(&s).strip_prefix(&app).is_some_and(|rest| SETUP_ENDS.contains(&rest)));
+            named || folders.iter().any(|f| process::within(f, &r.path))
+        })
+        .cloned()
+        .collect();
+    found.sort_by_key(|r| (r.pid, r.path.components().count()));
+    found.dedup_by_key(|r| r.pid);
+    found
+}
+
+pub fn held_open(product: &str, found: &[Running]) -> Option<CoreError> {
+    let pids: Vec<u32> = found.iter().map(|r| r.pid).collect();
+    if pids.is_empty() {
+        return None;
+    }
+    let hidden = |r: &Running| helper_process(r) || r.path.to_string_lossy().to_lowercase().ends_with("-node.exe");
+    if !found.iter().all(hidden) {
+        return Some(CoreError::Running { what: product.to_string(), pids });
+    }
+    let list = found.iter().map(|r| format!("{} (process {})", r.path.file_name().map(|n| n.to_string_lossy().to_string()).unwrap_or_default(), r.pid)).collect::<Vec<_>>().join(", ");
+    Some(CoreError::Invalid(format!("{product} has no window open, but a part of it still runs: {list}. An agent may be using it. Installing now would end it, so nothing was installed. Try again when it has ended. If it stays, open {product} and close it again")))
 }
 
 pub fn worth_telling(code: Option<i32>, quiet_zero: bool) -> bool {

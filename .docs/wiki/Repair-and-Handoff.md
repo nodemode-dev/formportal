@@ -21,6 +21,8 @@ For administrators, `formportal cli repair` reports as JSON and changes nothing,
 
 When an update waits, an app's More menu offers Update when I close it. FormPortal installs it once the app is closed, whatever the automatic-update setting: at its next start, and every five minutes while it is open. Cancel the later update undoes it. The list is `later.json` in FormPortal's folder; `formportal cli later APP [--off]` and the `update` tool's `later` do the same.
 
+On Windows, Update on an app that is open does this by itself, because the app's own setup program would close it. The command line and the MCP tools refuse such an install or update and change nothing until the app is closed.
+
 ## Links from a web page
 
 A web page can link to FormPortal:

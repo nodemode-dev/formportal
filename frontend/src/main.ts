@@ -158,6 +158,17 @@ engine.command("app.install", (arg) =>
     const { product, channel, version } = arg as Target & { version?: string };
     engine.setProgress(product, channel, 0);
     const job = { key: engine.key(product, channel), product, channel };
+    const have = engine.installs.get(job.key)?.version;
+    const offered = engine.view(product, channel).version;
+    if (!version && have && offered && versionNewer(offered, have)) {
+      const ends = await bridge.closesFirst(product, channel).catch(() => []);
+      if (ends.length) {
+        engine.setProgress(product, channel, null);
+        engine.setLater(await bridge.updateLater(product, channel, true));
+        engine.setNotice([t("{app} is still running (process {pids}), and updating it now would close it.", { app: engine.name(product), pids: ends.join(", ") }), t("{app} updates to {version} when you close it. FormPortal checks every few minutes while it is open, and when it next opens.", { app: engine.name(product), version: offered })].join(" "), "info", "updates");
+        return;
+      }
+    }
     engine.emit("job", { ...job, phase: "start", kind: "install", version: version ?? engine.view(product, channel).version ?? "", newest: !version });
     let failed: string | null = null;
     try {
@@ -170,6 +181,7 @@ engine.command("app.install", (arg) =>
       if (failed !== null) engine.emit("job", { ...job, phase: "end", error: failed });
     }
     await refresh();
+    if (engine.later.has(job.key)) engine.setLater(await bridge.laterList());
     engine.emit("job", { ...job, phase: "end", error: null });
     const label = engine.name(product);
     const open = await bridge.stillOpen(product, channel);

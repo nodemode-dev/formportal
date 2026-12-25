@@ -75,6 +75,29 @@ fn all() -> Vec<Running> {
     Vec::new()
 }
 
+pub fn tasklist(csv: &str) -> Vec<Running> {
+    csv.lines()
+        .filter_map(|line| {
+            let mut fields = line.trim().trim_matches('"').split("\",\"");
+            let (name, pid) = (fields.next()?, fields.next()?);
+            Some(Running { pid: pid.parse().ok()?, path: PathBuf::from(name) })
+        })
+        .collect()
+}
+
+pub fn everything() -> Vec<Running> {
+    #[allow(unused_mut)]
+    let mut out = all();
+    #[cfg(target_os = "windows")]
+    {
+        use std::os::windows::process::CommandExt;
+        if let Ok(output) = Command::new("tasklist").args(["/FO", "CSV", "/NH"]).creation_flags(crate::launch::NO_CONSOLE_WINDOW).output() {
+            out.extend(tasklist(&String::from_utf8_lossy(&output.stdout)));
+        }
+    }
+    out
+}
+
 fn normal(path: &Path) -> String {
     let text = path.canonicalize().unwrap_or_else(|_| path.to_path_buf()).to_string_lossy().to_string();
     if cfg!(target_os = "windows") { text.to_lowercase().trim_start_matches(r"\\?\").to_string() } else { text }

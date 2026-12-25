@@ -379,6 +379,7 @@ export const fixtureBridge: Bridge = {
     const record: InstallRecord = { product, channel, version: release.version, previous: prefs.keep_previous ? kept : null, installed_at: Math.floor(Date.now() / 1000) };
     await pause(step ? 500 : 0);
     installed.set(key(product, channel), record);
+    later.delete(key(product, channel));
     step?.({ step: "place", detail: record.previous ?? "" });
     return record;
   },
@@ -524,6 +525,7 @@ export const fixtureBridge: Bridge = {
     else later.delete(key(product, channel));
     return Array.from(later);
   },
+  closesFirst: async (product) => (browserPlatform().os === "windows" && (params.get("open") ?? "").split(",").includes(product) ? [4242] : []),
   webPlan: async (url) => {
     if (!/^(https:\/\/|http:\/\/(127\.0\.0\.1|localhost)[:/])/.test(url)) throw new Error(`refused address "${url}": only https, or http on this computer, is fetched`);
     const name = decodeURIComponent(url.split(/[?#]/)[0].split("/").pop() ?? "");

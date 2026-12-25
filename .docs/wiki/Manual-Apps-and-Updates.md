@@ -32,6 +32,8 @@ An app your organisation does not allow says "Not allowed by your organisation".
 
 **Updates** (Go > Updates) lists what has a newer version. **Update all** (or **File > Update all apps**) installs them all. With Preferences > Apps > Updates > Update apps automatically, FormPortal updates them while it is open (it has no background process); "Only apps that are not open" holds an update until the app closes. Notifications says what was updated ("Updated:", "Updated after closing:").
 
+An app that is open while you update it: on macOS and Linux it keeps running as it is, and the new version opens next time. On Windows most apps install through their own setup program, and that program closes every copy that is open. FormPortal therefore never starts it while the app is open: **Update** and **Update all** say so and update the app when you close it, and a first install, or another version, asks you to close it first. Save and close the app when it suits you.
+
 When a download is cut off, or a file does not arrive as the catalogue describes it, FormPortal tries again up to three times, a few seconds apart, before it says anything. A message about it means it kept failing.
 
 ## FormPortal's own updates
