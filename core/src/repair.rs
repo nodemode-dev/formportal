@@ -128,7 +128,7 @@ impl Portal {
                                 .cloned();
                             let put_back = !record.current.path.exists() && {
                                 let _held = crate::state::hold(self.root())?;
-                                settle_swap(&record.current.path).is_ok() && self.launch_target(&product, channel).is_ok()
+                                settle_swap(&record.current.path, true).is_ok() && self.launch_target(&product, channel).is_ok()
                             };
                             match artifact {
                                 _ if put_back => Ok(()),

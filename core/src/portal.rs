@@ -345,6 +345,9 @@ pub(crate) fn drop_records(base: &Path, product: &str, channel: Channel) {
                 let _ = fs::remove_file(entry.path());
             }
         }
+        if name.starts_with(|c: char| c.is_ascii_digit()) && name.ends_with(".mount") {
+            let _ = fs::remove_dir(entry.path());
+        }
     }
 }
 
@@ -395,22 +398,22 @@ fn set_aside(target: &Path) -> PathBuf {
     target.with_file_name(format!("{}.replaced.tmp", target.file_name().unwrap_or_default().to_string_lossy()))
 }
 
-pub(crate) fn settle_swap(target: &Path) -> io::Result<()> {
+pub(crate) fn settle_swap(target: &Path, recorded: bool) -> io::Result<()> {
     let aside = set_aside(target);
     if !aside.exists() {
         return Ok(());
     }
-    if !target.exists() {
+    if recorded && !target.exists() {
         return fs::rename(&aside, target);
     }
-    if fs::remove_dir_all(&aside).is_ok() {
+    if fs::remove_dir_all(&aside).is_ok() || !target.exists() {
         return Ok(());
     }
     let free = (1u32..).map(|n| aside.with_extension(format!("{n}.tmp"))).find(|p| !p.exists());
     fs::rename(&aside, free.unwrap_or_else(|| aside.clone()))
 }
 
-fn swap_in(staging: &Path, target: &Path) -> io::Result<()> {
+pub(crate) fn swap_in(staging: &Path, target: &Path) -> io::Result<()> {
     if !target.exists() {
         return fs::rename(staging, target);
     }
@@ -794,8 +797,9 @@ impl Portal {
         self.setup_may_run(product, artifact)?;
         let base = self.app_base(product, channel);
         let target = base.join(version);
-        settle_swap(&target)?;
-        if target.exists() && !placed(&base, product, channel, &recorded_paths(self.state()?.get(product, channel)))?.contains(&target) && fs::read_dir(&target).map(|mut d| d.next().is_some()).unwrap_or(true) {
+        let recorded = recorded_paths(self.state()?.get(product, channel));
+        settle_swap(&target, recorded.contains(&target))?;
+        if target.exists() && !placed(&base, product, channel, &recorded)?.contains(&target) && fs::read_dir(&target).map(|mut d| d.next().is_some()).unwrap_or(true) {
             return Err(CoreError::Invalid(format!("{} already holds files that FormPortal did not put there; move them somewhere else, then try again", target.display())));
         }
         let staging = base.join(format!("{version}.tmp"));
