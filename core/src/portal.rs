@@ -319,6 +319,46 @@ fn beside_program(program_dir: &Path) -> Option<PathBuf> {
     Some(apps)
 }
 
+pub(crate) fn real(path: &Path) -> PathBuf {
+    path.canonicalize().unwrap_or_else(|_| path.to_path_buf())
+}
+
+pub(crate) fn recorded_paths(install: Option<&Install>) -> Vec<PathBuf> {
+    install.into_iter().flat_map(|i| std::iter::once(&i.current).chain(i.previous.as_ref())).map(|v| v.path.clone()).collect()
+}
+
+fn placed(base: &Path, product: &str, channel: Channel, recorded: &[PathBuf]) -> io::Result<Vec<PathBuf>> {
+    if !base.exists() {
+        return Ok(Vec::new());
+    }
+    let recorded: Vec<PathBuf> = recorded.iter().map(|p| real(p)).collect();
+    let entries = fs::read_dir(base)?.collect::<io::Result<Vec<_>>>()?;
+    Ok(entries.into_iter().map(|e| e.path()).filter(|p| p.is_dir() && (recorded.contains(&real(p)) || agents::placed_by_portal(p, product, channel))).collect())
+}
+
+pub(crate) fn drop_records(base: &Path, product: &str, channel: Channel) {
+    let Ok(entries) = fs::read_dir(base) else { return };
+    for entry in entries.flatten() {
+        let name = entry.file_name().to_string_lossy().into_owned();
+        if let Some(version) = name.strip_suffix(".files.json") {
+            if !base.join(version).is_dir() && agents::recorded_by_portal(base, version, product, channel) {
+                let _ = fs::remove_file(entry.path());
+            }
+        }
+    }
+}
+
+fn drop_if_empty(dir: &Path) {
+    let Ok(entries) = fs::read_dir(dir) else { return };
+    let left: Vec<PathBuf> = entries.flatten().map(|e| e.path()).collect();
+    if let [only] = left.as_slice() {
+        if only.file_name().is_some_and(|n| n == ".DS_Store") {
+            let _ = fs::remove_file(only);
+        }
+    }
+    let _ = fs::remove_dir(dir);
+}
+
 fn move_tree(from: &Path, to: &Path) -> Result<()> {
     if let Some(parent) = to.parent() {
         fs::create_dir_all(parent)?;
@@ -695,6 +735,9 @@ impl Portal {
         let _held = crate::state::hold(&self.root)?;
         let base = self.app_base(product, channel);
         let target = base.join(version);
+        if target.exists() && !placed(&base, product, channel, &recorded_paths(self.state()?.get(product, channel)))?.contains(&target) && fs::read_dir(&target).map(|mut d| d.next().is_some()).unwrap_or(true) {
+            return Err(CoreError::Invalid(format!("{} already holds files that FormPortal did not put there; move them somewhere else, then try again", target.display())));
+        }
         let staging = base.join(format!("{version}.tmp"));
         if staging.exists() {
             fs::remove_dir_all(&staging)?;
@@ -746,6 +789,7 @@ impl Portal {
         let files = Some(record);
         let fresh = InstalledVersion { version: version.to_string(), path: target, sha256: artifact.sha256.clone(), installed_at: now(), files };
         let mut state = self.state()?;
+        let replaced = recorded_paths(state.get(product, channel));
         let install = match state.position(product, channel) {
             Some(index) => {
                 let existing = state.installs[index].clone();
@@ -772,29 +816,19 @@ impl Portal {
         state.save(&self.root)?;
         step("place", install.previous.as_ref().map(|p| p.version.clone()).unwrap_or_default());
         let _ = fs::remove_file(&file);
-        self.sweep(&base, &install);
+        self.sweep(&base, &install, &replaced);
         crate::shortcuts::place(&self.launch_target(product, channel).ok(), product, channel);
         Ok(install)
     }
 
-    fn sweep(&self, base: &Path, install: &Install) {
-        let keep: Vec<PathBuf> = std::iter::once(&install.current).chain(install.previous.as_ref()).flat_map(|v| [v.path.clone(), base.join(&v.version)]).collect();
-        let Ok(entries) = fs::read_dir(base) else { return };
-        for entry in entries.flatten() {
-            let path = entry.path();
-            if path.is_dir() && !keep.contains(&path) && process::under(&path).is_empty() {
+    fn sweep(&self, base: &Path, install: &Install, replaced: &[PathBuf]) {
+        let keep: Vec<PathBuf> = std::iter::once(&install.current).chain(install.previous.as_ref()).flat_map(|v| [real(&v.path), real(&base.join(&v.version))]).collect();
+        for path in placed(base, &install.product, install.channel, replaced).unwrap_or_default() {
+            if !keep.contains(&real(&path)) && process::under(&path).is_empty() {
                 let _ = fs::remove_dir_all(&path);
             }
         }
-        let Ok(entries) = fs::read_dir(base) else { return };
-        for entry in entries.flatten() {
-            let name = entry.file_name().to_string_lossy().into_owned();
-            if let Some(version) = name.strip_suffix(".files.json") {
-                if !base.join(version).is_dir() {
-                    let _ = fs::remove_file(entry.path());
-                }
-            }
-        }
+        drop_records(base, &install.product, install.channel);
     }
 
     pub fn running(&self, product: &str, channel: Channel) -> Vec<process::Running> {
@@ -953,9 +987,11 @@ impl Portal {
         if let Some(id) = installers::flatpak_id(&state.installs[index].current.path) {
             installers::flatpak_remove(&id)?;
         }
-        if base.exists() {
-            fs::remove_dir_all(&base)?;
+        for path in placed(&base, product, channel, &recorded_paths(state.get(product, channel)))? {
+            fs::remove_dir_all(&path)?;
         }
+        drop_records(&base, product, channel);
+        drop_if_empty(&base);
         state.installs.remove(index);
         state.save(&self.root)?;
         crate::shortcuts::remove(product, channel);

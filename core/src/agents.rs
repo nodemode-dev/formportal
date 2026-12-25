@@ -862,11 +862,19 @@ fn start_line(file: &Path, root: &Path, binary: &str, named: &str, args: Vec<Str
     Ok(Surface { file: file.to_path_buf(), command, args, inside: None })
 }
 
-fn recorded_by_portal(base: &Path, version: &str, product: &str, channel: Channel) -> bool {
+pub(crate) fn recorded_by_portal(base: &Path, version: &str, product: &str, channel: Channel) -> bool {
     fs::read_to_string(files_record_path(base, version))
         .ok()
         .and_then(|text| serde_json::from_str::<FilesRecord>(&text).ok())
         .is_some_and(|record| record.format == FILES_FORMAT && record.product == product && record.channel == channel_name(channel) && record.version == version)
+}
+
+pub(crate) fn placed_by_portal(dir: &Path, product: &str, channel: Channel) -> bool {
+    let (Some(base), Some(name)) = (dir.parent(), dir.file_name().and_then(|n| n.to_str())) else { return false };
+    match name.strip_suffix(".tmp") {
+        Some(version) => crate::plain_name(version) && version.starts_with(|c: char| c.is_ascii_digit()),
+        None => crate::plain_name(name) && recorded_by_portal(base, name, product, channel),
+    }
 }
 
 fn kept_versions(base: &Path, product: &str, channel: Channel) -> Vec<PathBuf> {

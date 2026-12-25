@@ -44,7 +44,7 @@ Preferences > General > Check & repair: **Check now** looks for installs whose f
 
 ## Where apps go
 
-macOS `~/Library/Application Support/studio.formai.portal`, Windows `%LOCALAPPDATA%\FormPortal`, Linux `~/.local/share/formportal`, unless you choose another folder in Preferences > Catalogue > This computer (**Change folder...**).
+macOS `~/Library/Application Support/studio.formai.portal`, Windows `%LOCALAPPDATA%\FormPortal`, Linux `~/.local/share/formportal`, unless you choose another folder in Preferences > Catalogue > This computer (**Change folder...**). The folder may hold other things too: FormPortal deletes only the app versions it installed there, never your own folders.
 
 ## Related
 
