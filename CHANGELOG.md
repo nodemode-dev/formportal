@@ -2,6 +2,12 @@
 
 FormPortal's own release notes. Each Form app publishes its own; FormPortal shows them under Details.
 
+## v0.89.3 · 2026-12-25
+
+### Fixed
+
+- The Discord icon in the sidebar opens the FormAI server again. The invite behind it had expired, so Discord said to try a different link. The new one does not expire. The three demos have it too.
+
 ## v0.89.2 · 2026-12-24
 
 ### Fixed
