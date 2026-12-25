@@ -159,6 +159,7 @@ fn exts() -> std::collections::BTreeMap<String, String> {
 }
 
 static FILES_LOCK: Mutex<()> = Mutex::new(());
+static LISTS_LOCK: Mutex<()> = Mutex::new(());
 
 fn watch_saves(app: AppHandle) {
     std::thread::spawn(move || loop {
@@ -198,18 +199,28 @@ async fn folder_pick(app: AppHandle) -> Option<String> {
 }
 
 #[tauri::command]
-fn folder_add(path: String, keep_versions: bool, create: bool) -> Result<formportal_core::files::Folder, String> {
-    hub().add_folder(std::path::Path::new(&path), keep_versions, create).map_err(text)
+async fn folder_add(path: String, keep_versions: bool, create: bool) -> Result<formportal_core::files::Folder, String> {
+    tauri::async_runtime::spawn_blocking(move || {
+        let _held = FILES_LOCK.lock();
+        hub().add_folder(std::path::Path::new(&path), keep_versions, create).map_err(text)
+    })
+    .await
+    .map_err(text)?
 }
 
 #[tauri::command]
-fn folder_remove(path: String) -> Result<(), String> {
-    hub().remove_folder(std::path::Path::new(&path)).map_err(text)
+async fn folder_remove(path: String) -> Result<(), String> {
+    tauri::async_runtime::spawn_blocking(move || {
+        let _held = FILES_LOCK.lock();
+        hub().remove_folder(std::path::Path::new(&path)).map_err(text)
+    })
+    .await
+    .map_err(text)?
 }
 
 #[tauri::command]
-fn file_open(path: String) -> Result<String, String> {
-    hub().open_file(std::path::Path::new(&path), &exts()).map(|(product, _)| product).map_err(text)
+async fn file_open(path: String) -> Result<String, String> {
+    tauri::async_runtime::spawn_blocking(move || hub().open_file(std::path::Path::new(&path), &exts()).map(|(product, _)| product).map_err(text)).await.map_err(text)?
 }
 
 #[tauri::command]
@@ -274,13 +285,23 @@ async fn font_pick(app: AppHandle) -> Option<String> {
 }
 
 #[tauri::command]
-fn font_add(path: String, rights_confirmed: bool) -> Result<formportal_core::fonts::InstalledFont, String> {
-    hub().add_own_font(std::path::Path::new(&path), rights_confirmed).map_err(text)
+async fn font_add(path: String, rights_confirmed: bool) -> Result<formportal_core::fonts::InstalledFont, String> {
+    tauri::async_runtime::spawn_blocking(move || {
+        let _held = LISTS_LOCK.lock();
+        hub().add_own_font(std::path::Path::new(&path), rights_confirmed).map_err(text)
+    })
+    .await
+    .map_err(text)?
 }
 
 #[tauri::command]
-fn font_remove(family: String, style: Option<String>) -> Result<usize, String> {
-    hub().remove_font(&family, style.as_deref()).map(|gone| gone.len()).map_err(text)
+async fn font_remove(family: String, style: Option<String>) -> Result<usize, String> {
+    tauri::async_runtime::spawn_blocking(move || {
+        let _held = LISTS_LOCK.lock();
+        hub().remove_font(&family, style.as_deref()).map(|gone| gone.len()).map_err(text)
+    })
+    .await
+    .map_err(text)?
 }
 
 #[tauri::command]
@@ -332,8 +353,13 @@ async fn media_save(id: String, use_template: bool, url: String, allow_unsigned:
 }
 
 #[tauri::command]
-fn media_remove(id: String) -> Result<(), String> {
-    hub().remove_media(&id).map(|_| ()).map_err(text)
+async fn media_remove(id: String) -> Result<(), String> {
+    tauri::async_runtime::spawn_blocking(move || {
+        let _held = LISTS_LOCK.lock();
+        hub().remove_media(&id).map(|_| ()).map_err(text)
+    })
+    .await
+    .map_err(text)?
 }
 
 #[tauri::command]
@@ -370,8 +396,8 @@ async fn templates_preview(path: String) -> Result<String, String> {
 }
 
 #[tauri::command]
-fn templates_reveal(path: String) -> Result<(), String> {
-    hub().templates_reveal(std::path::Path::new(&path)).map_err(text)
+async fn templates_reveal(path: String) -> Result<(), String> {
+    tauri::async_runtime::spawn_blocking(move || hub().templates_reveal(std::path::Path::new(&path)).map_err(text)).await.map_err(text)?
 }
 
 fn ctx(url: String, allow_unsigned: bool) -> formportal_cli::ops::Ctx {
@@ -494,16 +520,20 @@ async fn storage() -> Result<formportal_core::files::Storage, String> {
 }
 
 #[tauri::command]
-fn app_agents(product: String, channel: Channel) -> Result<serde_json::Value, String> {
-    let hub = hub();
-    let surface = hub.agent_surface(&product, channel).map_err(text)?;
-    let declared = surface.is_some() || matches!(hub.agent_manifest(&product, channel), Ok(Some(m)) if m.mcp);
-    Ok(serde_json::json!({
-        "surface": surface.is_some(),
-        "declared": declared,
-        "server_name": formportal_core::agents::server_name(&product, channel),
-        "clients": if surface.is_some() { serde_json::to_value(hub.agent_clients(&product, channel)).unwrap_or_default() } else { serde_json::json!([]) },
-    }))
+async fn app_agents(product: String, channel: Channel) -> Result<serde_json::Value, String> {
+    tauri::async_runtime::spawn_blocking(move || {
+        let hub = hub();
+        let surface = hub.agent_surface(&product, channel).map_err(text)?;
+        let declared = surface.is_some() || matches!(hub.agent_manifest(&product, channel), Ok(Some(m)) if m.mcp);
+        Ok(serde_json::json!({
+            "surface": surface.is_some(),
+            "declared": declared,
+            "server_name": formportal_core::agents::server_name(&product, channel),
+            "clients": if surface.is_some() { serde_json::to_value(hub.agent_clients(&product, channel)).unwrap_or_default() } else { serde_json::json!([]) },
+        }))
+    })
+    .await
+    .map_err(text)?
 }
 
 #[tauri::command]
@@ -570,10 +600,14 @@ fn app_mcp_from_args() -> Option<i32> {
 }
 
 #[tauri::command]
-fn still_open(product: String, channel: Channel) -> Vec<u32> {
-    let hub = hub();
-    let current = hub.state().ok().and_then(|s| s.installs.into_iter().find(|i| i.product == product && i.channel == channel)).map(|i| i.current.path);
-    hub.running(&product, channel).into_iter().filter(|r| current.as_ref().map(|c| !r.path.starts_with(c)).unwrap_or(true)).map(|r| r.pid).collect()
+async fn still_open(product: String, channel: Channel) -> Result<Vec<u32>, String> {
+    tauri::async_runtime::spawn_blocking(move || {
+        let hub = hub();
+        let current = hub.state().ok().and_then(|s| s.installs.into_iter().find(|i| i.product == product && i.channel == channel)).map(|i| i.current.path);
+        hub.running(&product, channel).into_iter().filter(|r| current.as_ref().map(|c| !r.path.starts_with(c)).unwrap_or(true)).map(|r| r.pid).collect()
+    })
+    .await
+    .map_err(text)
 }
 
 #[tauri::command]
@@ -605,15 +639,20 @@ async fn open(product: String, channel: Channel) -> Result<u32, String> {
 }
 
 #[tauri::command]
-fn rollback(app: AppHandle, product: String, channel: Channel) -> Result<Install, String> {
-    hub().rollback_stepped(&product, channel, &mut |step, detail| {
-        let _ = app.emit("install-step", Step { product: product.clone(), channel, step, detail });
-    }).map_err(text)
+async fn rollback(app: AppHandle, product: String, channel: Channel) -> Result<Install, String> {
+    tauri::async_runtime::spawn_blocking(move || {
+        hub().rollback_stepped(&product, channel, &mut |step, detail| {
+            let _ = app.emit("install-step", Step { product: product.clone(), channel, step, detail });
+        })
+        .map_err(text)
+    })
+    .await
+    .map_err(text)?
 }
 
 #[tauri::command]
-fn remove(product: String, channel: Channel) -> Result<(), String> {
-    hub().uninstall(&product, channel).map_err(text)
+async fn remove(product: String, channel: Channel) -> Result<(), String> {
+    tauri::async_runtime::spawn_blocking(move || hub().uninstall(&product, channel).map_err(text)).await.map_err(text)?
 }
 
 #[tauri::command]
@@ -658,8 +697,8 @@ async fn repair(url: String, allow_unsigned: bool, fix: bool) -> Result<formport
 }
 
 #[tauri::command]
-fn file_preview(path: String) -> Result<String, String> {
-    hub().preview_data_url(std::path::Path::new(&path)).map_err(text)
+async fn file_preview(path: String) -> Result<String, String> {
+    tauri::async_runtime::spawn_blocking(move || hub().preview_data_url(std::path::Path::new(&path)).map_err(text)).await.map_err(text)?
 }
 
 #[tauri::command]
@@ -678,8 +717,8 @@ async fn file_download(path: String) -> Result<formportal_core::files::Downloade
 }
 
 #[tauri::command]
-fn file_download_reveal(path: String) -> Result<(), String> {
-    formportal_core::files::show_download(std::path::Path::new(&path)).map_err(text)
+async fn file_download_reveal(path: String) -> Result<(), String> {
+    tauri::async_runtime::spawn_blocking(move || formportal_core::files::show_download(std::path::Path::new(&path)).map_err(text)).await.map_err(text)?
 }
 
 #[tauri::command]
@@ -747,13 +786,23 @@ async fn extension_install(id: Option<String>, path: Option<String>, allow_unsig
 }
 
 #[tauri::command]
-fn extension_remove(product: String, id: String) -> Result<(), String> {
-    hub().remove_extension(&product, &id).map_err(text)
+async fn extension_remove(product: String, id: String) -> Result<(), String> {
+    tauri::async_runtime::spawn_blocking(move || {
+        let _held = LISTS_LOCK.lock();
+        hub().remove_extension(&product, &id).map_err(text)
+    })
+    .await
+    .map_err(text)?
 }
 
 #[tauri::command]
-fn extension_enable(product: String, id: String, enabled: bool) -> Result<InstalledExtension, String> {
-    hub().enable_extension(&product, &id, enabled).map_err(text)
+async fn extension_enable(product: String, id: String, enabled: bool) -> Result<InstalledExtension, String> {
+    tauri::async_runtime::spawn_blocking(move || {
+        let _held = LISTS_LOCK.lock();
+        hub().enable_extension(&product, &id, enabled).map_err(text)
+    })
+    .await
+    .map_err(text)?
 }
 
 #[derive(Serialize)]
@@ -1020,8 +1069,8 @@ async fn stock_save(app: AppHandle, id: String) -> Result<formportal_core::media
 }
 
 #[tauri::command]
-fn stock_reveal(path: String) -> Result<(), String> {
-    formportal_core::stock::show_in_folder(std::path::Path::new(&path)).map_err(text)
+async fn stock_reveal(path: String) -> Result<(), String> {
+    tauri::async_runtime::spawn_blocking(move || formportal_core::stock::show_in_folder(std::path::Path::new(&path)).map_err(text)).await.map_err(text)?
 }
 
 #[tauri::command]

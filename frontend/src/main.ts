@@ -347,8 +347,21 @@ engine.command("app.updateAll", async (arg) => {
 
 engine.command("app.open", (arg) => guard(() => bridge.open((arg as Target).product, (arg as Target).channel), "installs"));
 
+const changing = new Set<string>();
+
+async function alone(target: Target, work: () => Promise<void>): Promise<void> {
+  const key = engine.key(target.product, target.channel);
+  if (changing.has(key)) return;
+  changing.add(key);
+  try {
+    await work();
+  } finally {
+    changing.delete(key);
+  }
+}
+
 engine.command("app.rollback", (arg) =>
-  guard(async () => {
+  alone(arg as Target, () => guard(async () => {
     const { product, channel } = arg as Target;
     const before = engine.installs.get(engine.key(product, channel))?.version ?? "";
     const job = { key: engine.key(product, channel), product, channel };
@@ -366,14 +379,14 @@ engine.command("app.rollback", (arg) =>
     const vars = { app: `${engine.name(product)}${channel === "stable" ? "" : ` ${channel}`}`, version: now.version };
     const stays = versionNewer(before, now.version) && !engine.automatic(product, channel);
     engine.setNotice(stays ? t("{app} is back to {version}. Automatic updates for it are off so it stays; turn them back on under More.", vars) : t("{app} is back to {version}.", vars), "info", "installs");
-  }, "installs"),
+  }, "installs")),
 );
 
 engine.command("app.remove", (arg) =>
-  guard(async () => {
+  alone(arg as Target, () => guard(async () => {
     await bridge.remove((arg as Target).product, (arg as Target).channel);
     await refresh();
-  }, "installs"),
+  }, "installs")),
 );
 
 engine.command("link.open", (arg) => {
