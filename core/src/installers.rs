@@ -36,6 +36,7 @@ pub fn deb(file: &Path, into: &Path) -> Result<()> {
     tried
 }
 
+const DETACH_ATTEMPTS: u32 = 4;
 pub const FLATPAK_ID: &str = "flatpak.id";
 
 pub fn flatpak_id(dir: &Path) -> Option<String> {
@@ -133,13 +134,40 @@ fn visible(path: &Path) -> bool {
     !hidden && !link
 }
 
-pub fn dmg(file: &Path, into: &Path) -> Result<()> {
-    let mount = into.with_extension("mount");
-    if mount.exists() {
-        let _ = fs::remove_dir_all(&mount);
+fn detach(mount: &Path) {
+    for attempt in 1..=DETACH_ATTEMPTS {
+        let mut command = Command::new("hdiutil");
+        command.args(["detach", "-quiet"]).arg(mount);
+        if attempt == DETACH_ATTEMPTS {
+            command.arg("-force");
+        }
+        if command.status().is_ok_and(|s| s.success()) {
+            break;
+        }
+        if attempt < DETACH_ATTEMPTS {
+            std::thread::sleep(std::time::Duration::from_secs(1));
+        }
     }
-    fs::create_dir_all(&mount)?;
-    attach(file, &mount)?;
+    let _ = fs::remove_dir(mount);
+}
+
+fn mount_point() -> Result<PathBuf> {
+    let made = std::time::SystemTime::now().duration_since(std::time::UNIX_EPOCH).map(|d| d.as_nanos()).unwrap_or(0);
+    let mount = std::env::temp_dir().join(format!("formportal-mount-{}-{made}", std::process::id()));
+    fs::create_dir(&mount)?;
+    Ok(mount.canonicalize().unwrap_or(mount))
+}
+
+pub fn dmg(file: &Path, into: &Path) -> Result<()> {
+    let older = into.with_extension("mount");
+    if older.exists() && fs::remove_dir(&older).is_err() {
+        detach(&older);
+    }
+    let mount = mount_point()?;
+    if let Err(e) = attach(file, &mount) {
+        let _ = fs::remove_dir(&mount);
+        return Err(e);
+    }
     let copied = (|| -> Result<()> {
         let shown: Vec<PathBuf> = fs::read_dir(&mount)?.flatten().map(|e| e.path()).filter(|p| visible(p)).collect();
         let apps: Vec<PathBuf> = shown.iter().filter(|p| p.extension().map(|x| x == "app").unwrap_or(false)).cloned().collect();
@@ -153,8 +181,7 @@ pub fn dmg(file: &Path, into: &Path) -> Result<()> {
         }
         Ok(())
     })();
-    let _ = Command::new("hdiutil").args(["detach", "-quiet"]).arg(&mount).status();
-    let _ = fs::remove_dir(&mount);
+    detach(&mount);
     copied
 }
 
