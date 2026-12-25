@@ -138,12 +138,15 @@ fn get(url: &str) -> Fetched {
     }
 }
 
-fn size_of(url: &str) -> u64 {
-    let head = follow("HEAD", url, None).ok().and_then(|r| r.header("Content-Length").and_then(|v| v.parse::<u64>().ok())).filter(|n| *n > 0);
-    head.or_else(|| {
-        follow("GET", url, Some("bytes=0-0")).ok().and_then(|r| r.header("Content-Range").and_then(|v| v.rsplit('/').next()).and_then(|v| v.trim().parse().ok()))
+fn size_of(url: &str) -> Option<u64> {
+    let length = |r: &ureq::Response| r.header("Content-Length").and_then(|v| v.trim().parse::<u64>().ok()).filter(|n| *n > 0);
+    follow("HEAD", url, None).ok().and_then(|r| length(&r)).or_else(|| {
+        let answer = follow("GET", url, Some("bytes=0-0")).ok()?;
+        if answer.status() == 200 {
+            return length(&answer);
+        }
+        answer.header("Content-Range").and_then(|v| v.rsplit('/').next()).and_then(|v| v.trim().parse().ok()).filter(|n| *n > 0)
     })
-    .unwrap_or(0)
 }
 
 fn http_date(text: &str) -> Option<String> {
@@ -321,10 +324,11 @@ fn assemble(product: &Product, path: &str, manifest: &[u8], modified: Option<Str
     if verify(text_sums.as_bytes(), &signature, keys).is_err() {
         return Outcome::Held(held(&version, NOT_TRUSTED));
     }
-    let sizes: Vec<u64> = std::thread::scope(|scope| {
+    let sizes: Option<Vec<u64>> = std::thread::scope(|scope| {
         let handles: Vec<_> = wanted.iter().map(|(_, _, url)| scope.spawn(move || size_of(url))).collect();
-        handles.into_iter().map(|h| h.join().unwrap_or(0)).collect()
+        handles.into_iter().map(|h| h.join().ok().flatten()).collect()
     });
+    let Some(sizes) = sizes else { return Outcome::Failed };
     let mut artifacts = Vec::new();
     for ((file, digest, url), bytes) in wanted.into_iter().zip(sizes) {
         let found = classify(file);
@@ -338,7 +342,7 @@ fn assemble(product: &Product, path: &str, manifest: &[u8], modified: Option<Str
     let skills = sums.iter().find(|(f, _)| f.ends_with(&format!("-skills-v{version}.zip"))).map(|(file, digest)| {
         let url = download(file);
         let declared = app.pointer("/agents/skills/bytes").and_then(Value::as_u64).filter(|b| *b > 0);
-        AgentAsset { file: file.clone(), bytes: declared.unwrap_or_else(|| size_of(&url)), url, sha256: digest.clone() }
+        AgentAsset { file: file.clone(), bytes: declared.or_else(|| size_of(&url)).unwrap_or(0), url, sha256: digest.clone() }
     });
     let agents = ReleaseAgents {
         manifest: Some(AgentAsset { file: MANIFEST.to_string(), url: download(MANIFEST), bytes: manifest.len() as u64, sha256: sha256(manifest) }),
@@ -373,7 +377,7 @@ fn sound(path: &str, seen: &Seen, yanks: &BTreeSet<(String, String)>, keys: &[St
         && release.origin.as_deref() == Some(ORIGIN_GITHUB)
         && release.history.is_empty()
         && !release.artifacts.is_empty()
-        && release.artifacts.iter().all(|a| under(&a.url, &a.file) && summed(&a.file, &a.sha256))
+        && release.artifacts.iter().all(|a| a.bytes > 0 && under(&a.url, &a.file) && summed(&a.file, &a.sha256))
         && assets.into_iter().all(|a| under(&a.url, &a.file) && summed(&a.file, &a.sha256))
         && !seen.names.iter().any(|n| yanks.contains(&(n.clone(), release.version.clone())))
 }
