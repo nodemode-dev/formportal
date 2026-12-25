@@ -137,9 +137,10 @@ impl Portal {
                                     self.install_with(&product, channel, &record.current.version, &artifact, agents.as_ref(), &mut |have, total| progress(&product, channel, have, total)).map(|_| ())
                                 }
                                 None => {
+                                    let _turn = crate::state::turn(self.root(), &format!("app-{product}"))?;
                                     let _held = crate::state::hold(self.root())?;
                                     let mut s = self.state()?;
-                                    if let Some(i) = s.position(&product, channel) {
+                                    if let Some(i) = s.position(&product, channel).filter(|_| self.launch_target(&product, channel).is_err()) {
                                         s.installs.remove(i);
                                     }
                                     s.save(self.root())
@@ -153,7 +154,7 @@ impl Portal {
                     let _held = crate::state::hold(self.root())?;
                     let mut s = self.state()?;
                     let (product, channel) = (f.product.clone().unwrap_or_default(), f.channel.unwrap_or(Channel::Stable));
-                    if let Some(i) = s.position(&product, channel) {
+                    if let Some(i) = s.position(&product, channel).filter(|i| s.installs[*i].previous.as_ref().is_some_and(|p| !p.path.exists())) {
                         s.installs[i].previous = None;
                     }
                     s.save(self.root())

@@ -383,6 +383,14 @@ fn move_tree(from: &Path, to: &Path) -> Result<()> {
     Ok(())
 }
 
+fn overtaken(product: &str, version: &str, now: Option<&Install>) -> CoreError {
+    let what = match now {
+        Some(now) => format!("{product} was changed to {}", now.current.version),
+        None => format!("{product} was removed"),
+    };
+    CoreError::Refused(format!("{what} while version {version} was being downloaded"))
+}
+
 fn set_aside(target: &Path) -> PathBuf {
     target.with_file_name(format!("{}.replaced.tmp", target.file_name().unwrap_or_default().to_string_lossy()))
 }
@@ -762,13 +770,26 @@ impl Portal {
         }
         let before = self.state()?.get(product, channel).map(|i| i.current.clone());
         let _turn = crate::state::turn(&self.root, &format!("app-{product}"))?;
-        if let Some(meanwhile) = self.state()?.get(product, channel).filter(|i| before.as_ref() != Some(&i.current)) {
-            if meanwhile.current.version == version && meanwhile.current.sha256 == artifact.sha256 && meanwhile.current.path.exists() {
+        let started = self.state()?.get(product, channel).cloned();
+        let is_this = |i: &Install| i.current.version == version && i.current.sha256 == artifact.sha256 && i.current.path.exists();
+        if let Some(meanwhile) = started.as_ref().filter(|i| before.as_ref() != Some(&i.current)) {
+            if is_this(meanwhile) {
                 return Ok(meanwhile.clone());
             }
         }
+        if before.is_some_and(|was| started.as_ref().is_none_or(|now| version_newer(&was.version, &now.current.version))) {
+            return Err(overtaken(product, version, started.as_ref()));
+        }
         let file = download_stepped(artifact, &self.downloads_dir(product), progress, step)?;
         let _held = crate::state::hold(&self.root)?;
+        let landed = self.state()?.get(product, channel).cloned();
+        if started.is_some_and(|was| landed.as_ref().is_none_or(|now| (&now.current.version, &now.current.sha256) != (&was.current.version, &was.current.sha256))) {
+            let _ = fs::remove_file(&file);
+            return match landed {
+                Some(now) if is_this(&now) => Ok(now),
+                now => Err(overtaken(product, version, now.as_ref())),
+            };
+        }
         let base = self.app_base(product, channel);
         let target = base.join(version);
         settle_swap(&target)?;
