@@ -13,6 +13,13 @@ Last updated: 2026-11-19 · after v0.65.0 a newer FormPortal has one working act
 
 The window now stays usable while Remove and Go back work, so a second press can arrive before the first is finished. Go back twice is there and back again, and Remove twice ends in "is not installed". `alone` leaves out a Remove or Go back for an app and channel that has one under way. `npm run typecheck`; not run in the window.
 
+## v0.90.0 · a preference that could not be saved goes back to what it was {#prefs-back}
+- refers-to: src/main.ts :: `prefs.set` · ../android/HASHOUT_LOG.md#android-preferences
+- kind: fix
+- logged: v0.90.0 · 2026-12-25 EST
+
+When saving failed, the message came but the switch stayed where it had been put, until the next start. `prefs.set` now sends the saved preferences to the listeners again, which put each switch and list back; they write only what differs, so nothing else on the page moves.
+
 ## v0.90.0 · Update on an app that has to be closed first waits for it {#update-waits}
 - refers-to: src/main.ts :: `app.install` · src/bridge/index.ts, tauri.ts, fixture.ts :: `closesFirst` · src/i18n/es.json · ../core/HASHOUT_LOG.md#windows-open-apps
 - kind: fix

@@ -146,7 +146,12 @@ engine.command("catalog.load", () =>
 engine.command("prefs.set", (arg) =>
   guard(async () => {
     const next = { ...engine.state.prefs, ...(arg as Partial<Preferences>), per_app: { ...engine.state.prefs.per_app, ...((arg as Partial<Preferences>).per_app ?? {}) } };
-    await bridge.setPreferences(next);
+    try {
+      await bridge.setPreferences(next);
+    } catch (e) {
+      engine.setPrefs(engine.state.prefs);
+      throw e;
+    }
     engine.setPrefs(next);
   }),
 );

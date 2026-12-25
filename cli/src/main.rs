@@ -26,6 +26,7 @@ const USAGE: &str = "formportal-cli: FormPortal without the window
   updates [--source S]            what has a newer version, and whether it would update itself
   update [<product>] [--channel C] [--automatic-only]
   preferences [--auto-update true|false] [--auto-update-beta ...] [--only-when-closed ...] [--notices ...] [--open-at-login ...] [--ask-site ...] [--linux-package auto|appimage|deb|rpm]
+  preferences --json OBJECT       save the preferences named in one JSON object, as the window does (FormPortal on Android uses it)
   open <product> [--channel C]
   rollback <product> [--channel C]
   remove <product> [--channel C]
@@ -209,6 +210,7 @@ fn main() -> ExitCode {
         "extension-remove" => ops::extension_remove(&ctx, &args),
         "extension-enable" => ops::extension_enable(&ctx, &args),
         "update" => ops::update(&ctx, &args, &mut progress),
+        "preferences" if args.get("json").is_some() => ops::preferences_whole(&ctx, &args),
         "preferences" => ops::preferences(&ctx, &args),
         "open" => ops::open(&ctx, &args),
         "rollback" => ops::rollback(&ctx, &args),

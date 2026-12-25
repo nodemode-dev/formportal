@@ -913,6 +913,17 @@ pub fn preferences(ctx: &Ctx, args: &Value) -> Result<Value, CoreError> {
     Ok(json!({ "preferences": shown, "saved": changed, "places": places, "graphics": formportal_core::graphics::view(prefs.graphics) }))
 }
 
+pub fn preferences_whole(ctx: &Ctx, args: &Value) -> Result<Value, CoreError> {
+    let given: Map<String, Value> = text(args, "json").and_then(|t| serde_json::from_str(&t).ok()).ok_or_else(|| fail("give --json, the preferences to save as one JSON object"))?;
+    let mut whole = serde_json::to_value(ctx.portal.preferences()?).unwrap_or(Value::Null);
+    for (key, value) in given.into_iter().filter(|(key, value)| key != "supporter_code" || !value.is_boolean()) {
+        whole[key] = value;
+    }
+    let next: formportal_core::prefs::Preferences = serde_json::from_value(whole).map_err(|e| fail(format!("the preferences were not saved: {e}")))?;
+    ctx.portal.set_preferences(&next)?;
+    Ok(json!({ "saved": true, "page": next.page() }))
+}
+
 fn ext_source(args: &Value) -> String {
     text(args, "extensions_source").unwrap_or_else(formportal_core::extensions::default_index)
 }
