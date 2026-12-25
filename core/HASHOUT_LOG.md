@@ -67,7 +67,7 @@ Run on Linux through `dmg` with stand-ins for `hdiutil` and `ditto`: a detach th
 - kind: security
 - logged: v0.90.0 · 2026-12-25 EST
 
-`check_tracked` compared the path as it was written, and a `..` or a link can start inside a folder and end outside it. Every part after the folder must now be a plain name and none may be a link, which is what the scan lists: `walk` follows no link either. The walk over the parts was taken over `canonicalize` on both sides, because it also answers for a project that was deleted (Go back to this brings it back) and on Windows drives where `canonicalize` fails. The history key stays the path as given, so every version kept before is still found. A listed folder that is itself a link still works, since only what comes after it is looked at.
+What is kept or put back is always a file inside a listed folder. `check_tracked` looks at every part after the folder: each must be a plain name and none may be a link, which is what the scan lists, since `walk` follows no link either. The walk over the parts was taken over `canonicalize` on both sides, because it also answers for a project that was deleted (Go back to this brings it back) and on Windows drives where `canonicalize` fails. The history key stays the path as given, so every version kept before is still found. A listed folder that is itself a link still works, since only what comes after it is looked at.
 
 ## v0.90.0 · no version of a project is kept while the project is being written {#whole-versions}
 - refers-to: src/files.rs :: `settled`, `SETTLE_SECS`, `scan_files`, `keep_saved`, `keep_version`, `revert_file` · completes #saves

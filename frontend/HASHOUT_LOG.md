@@ -11,7 +11,7 @@ Last updated: 2026-11-19 · after v0.65.0 a newer FormPortal has one working act
 - kind: fix
 - logged: v0.90.0 · 2026-12-25 EST
 
-The window now stays usable while Remove and Go back work, so a second press can arrive before the first is finished. Go back twice is there and back again, and Remove twice ends in "is not installed". `alone` leaves out a Remove or Go back for an app and channel that has one under way. `npm run typecheck`; not run in the window.
+The window now stays usable while Remove and Go back work, so a second press can arrive before the first is finished. Go back twice is there and back again, and Remove twice ends in "is not installed". `alone` leaves out a Remove or Go back for an app and channel that has one under way. Run in the browser on the fixture catalogue with the processor slowed four times: three presses on Remove make one call, two on Go back one change. The desktop window was not run.
 
 ## v0.90.0 · a preference that could not be saved goes back to what it was {#prefs-back}
 - refers-to: src/main.ts :: `prefs.set` · ../android/HASHOUT_LOG.md#android-preferences
