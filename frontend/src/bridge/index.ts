@@ -68,6 +68,7 @@ export interface Bridge {
   repair(fix: boolean): Promise<RepairReport>;
   laterList(): Promise<string[]>;
   updateLater(product: string, channel: Channel, on: boolean): Promise<string[]>;
+  closesFirst(product: string, channel: Channel): Promise<number[]>;
   webPlan(url: string): Promise<WebPlan>;
   webFetch(url: string): Promise<{ saved: string; product: string; opened_with: string | null }>;
   learn(): Promise<LearnView>;

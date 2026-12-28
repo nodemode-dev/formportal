@@ -9,7 +9,7 @@ FormPortal for Android (v0.85.0, first working start in v0.85.1) packs the same 
 | `setup/build_android` | Four steps: the window, the engine for `aarch64-linux-android`, the window and notices staged as the APK's assets, Gradle; writes `release-dist/formportal-<version>-android-arm64.apk` |
 | `android/app/build.gradle.kts` | `minSdk 34`, `targetSdk` and `compileSdk` 35, `arm64-v8a`, `useLegacyPackaging` |
 | `android/app/src/main/java/ai/nodemode/formportal/MainActivity.kt` | The WebView (assets at `https://appassets.androidplatform.net` through `WebViewAssetLoader`), the document-start script that sets `data-titlebar="android"`, `data-form`, `window.__FORM_PLATFORM__` and `window.__FORMPORTAL_ANDROID__`, and `Bridge.invoke`, which answers the desktop shell's command names |
-| `android/app/src/main/java/ai/nodemode/formportal/Engine.kt` | Starts `libformportal_cli.so` per job (`catalog`, `fetch`) with `FORMPORTAL_ROOT` in the app's private files |
+| `android/app/src/main/java/ai/nodemode/formportal/Engine.kt` | Starts `libformportal_cli.so` per job (`catalog`, `fetch`, `preferences`) with `FORMPORTAL_ROOT` in the app's private files |
 | `android/app/src/main/java/ai/nodemode/formportal/Files.kt` | `PackageInstaller` sessions to install and update, and uninstall requests, each ending on Android's confirm screen |
 | `android/app/src/main/java/ai/nodemode/formportal/Termux.kt`, `EngineProvider.kt` | The family's shared Termux bridge and engine discovery, unchanged but for the package line |
 | `cli/src/ops.rs` | `catalog_json`, `fetch`, `pick`: the engine jobs Android runs |
@@ -20,13 +20,13 @@ FormPortal for Android (v0.85.0, first working start in v0.85.1) packs the same 
 ## How it works
 
 1. The window asks the bridge for the platform, preferences, the catalogue, installs, notices and the held list (`later_list`) at start.
-2. `Bridge.invoke` answers `catalog`, `installs`, `install`, `updates`, `open`, `remove`, `assistant_agents`, `assistant_ask` and the rest; `still_open`, `later_list`, `update_later` and `auto_update` answer an empty list (v0.85.1). A command Android cannot do answers "Not available on Android".
+2. `Bridge.invoke` answers `catalog`, `installs`, `install`, `updates`, `open`, `remove`, `assistant_agents`, `assistant_ask` and the rest; `still_open`, `closes_first`, `later_list` and `auto_update` answer an empty list. A command Android cannot do, `update_later` among them, answers "Not available on Android". `set_preferences` runs the engine's `preferences --json` with what the window sent, so the choices are in `preferences.json` at the next start, and keeps the name of the page for the chosen language, which `open` loads.
 3. `installs` asks the package manager for each catalogue product's identifier and `versionName`; `updates` compares them with the stable release that has an Android file.
 4. `install` checks `canRequestPackageInstalls`; the first time it is off it explains the one-time permission and opens `ACTION_MANAGE_UNKNOWN_APP_SOURCES`, then carries on in `onResume`. The engine's `fetch` checks the APK's SHA-256 against the catalogue before `Files` opens a session. A session that fails is abandoned.
 
 ## The contract
 
-1. Every command the window may send at start must have an answer on Android, or the window must not depend on it. The v0.85.0 bug was a missing `later_list` branch; the window now reads it with `.catch(() => [])`.
+1. Every command the window may send at start must have an answer on Android, or the window must not depend on it. The v0.85.0 bug was a missing `later_list` branch; the window now reads it with `.catch(() => [])`. An answer means the thing was done: a command that would change nothing on Android is refused, not answered with success.
 2. A page that cannot work on Android is not offered there. Known gap: the side bar hides Extensions, Files, Fonts, Learn and Stock & templates, but `frontend/src/commands.ts` does not mark the five Go menu entries desktop only, so the Go menu still lists them; mark them or guard `route.go`.
 3. Every Android save in the family goes through ACTION_CREATE_DOCUMENT. FormPortal saves no user files on Android today; app files go to `PackageInstaller`.
 4. Keep `Termux.kt` and `EngineProvider.kt` identical to the family's copies apart from the package line.

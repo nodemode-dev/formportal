@@ -7,7 +7,7 @@ FormPortal on Android tablets, Samsung DeX, Chromebooks and other large-screen A
 | Part | What it is |
 | --- | --- |
 | Window | FormPortal's own window (`frontend/dist`), shown in an Android WebView from the APK's assets through `WebViewAssetLoader` at `https://appassets.androidplatform.net`. |
-| Engine | `formportal-cli`, FormPortal's Rust engine, built for `aarch64-linux-android` and shipped as `jniLibs/arm64-v8a/libformportal_cli.so`. `Engine` starts it as a program for each job: `catalog` fetches the catalogue and checks its signature, `fetch` downloads an app's APK and checks its SHA-256 against the catalogue before anything is installed. |
+| Engine | `formportal-cli`, FormPortal's Rust engine, built for `aarch64-linux-android` and shipped as `jniLibs/arm64-v8a/libformportal_cli.so`. `Engine` starts it as a program for each job: `catalog` fetches the catalogue and checks its signature, `fetch` downloads an app's APK and checks its SHA-256 against the catalogue before anything is installed, `preferences` reads and saves the person's choices. |
 | Installer | `Files`: Android's `PackageInstaller` installs and updates (a session, then Android's own confirm screen) and removes (Android's own confirm screen). The app holds `REQUEST_INSTALL_PACKAGES` and `REQUEST_DELETE_PACKAGES`. |
 | Bridge | `MainActivity` gives the window the same command names the desktop shell answers (`catalog`, `installs`, `install`, `updates`, `open`, `remove` and the rest), through a document-start script limited to the window's own origin. A command Android cannot do answers "Not available on Android". |
 

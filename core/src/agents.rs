@@ -817,8 +817,67 @@ pub fn connect_own(clients: &[Client], launcher: &Launcher, connect: bool) -> Re
     Ok(out)
 }
 
+fn toml_table(line: &str) -> Option<Vec<String>> {
+    let line = line.trim();
+    let (open, close) = if line.starts_with("[[") { ("[[", "]]") } else { ("[", "]") };
+    let mut rest = line.strip_prefix(open)?.trim_start();
+    let mut keys = Vec::new();
+    loop {
+        let first = rest.chars().next()?;
+        let (key, after) = if first == '"' || first == '\'' {
+            let end = rest[1..].find(first)? + 1;
+            (&rest[1..end], &rest[end + 1..])
+        } else {
+            rest.split_at(rest.find(|c: char| !(c.is_ascii_alphanumeric() || c == '-' || c == '_')).filter(|end| *end > 0)?)
+        };
+        keys.push(key.to_string());
+        let after = after.trim_start();
+        if let Some(next) = after.strip_prefix('.') {
+            rest = next.trim_start();
+            continue;
+        }
+        let tail = after.strip_prefix(close)?.trim_start();
+        return (tail.is_empty() || tail.starts_with('#')).then_some(keys);
+    }
+}
+
+fn toml_subtables(text: &str, name: &str, only: Option<&str>) -> Vec<(usize, usize)> {
+    let mut found: Vec<(usize, usize)> = Vec::new();
+    let mut offset = 0;
+    let mut inside = false;
+    for line in text.split_inclusive('\n') {
+        if line.trim_start().starts_with('[') {
+            inside = toml_table(line).is_some_and(|keys| keys.len() > 2 && keys[0] == "mcp_servers" && keys[1] == name && only.is_none_or(|o| keys[2] == o));
+            if inside {
+                found.push((offset, offset));
+            }
+        }
+        offset += line.len();
+        if let Some(last) = found.last_mut().filter(|_| inside) {
+            last.1 = offset;
+        }
+    }
+    found
+}
+
+fn toml_without(text: &str, mut cuts: Vec<(usize, usize)>) -> String {
+    cuts.sort_unstable();
+    let last = cuts.last().is_some_and(|(_, end)| *end == text.len());
+    let mut kept = String::new();
+    let mut at = 0;
+    for (start, end) in cuts {
+        kept.push_str(&text[at..start]);
+        at = end;
+    }
+    kept.push_str(&text[at..]);
+    if last && !kept.trim().is_empty() {
+        kept.truncate(kept.trim_end().len());
+        kept.push('\n');
+    }
+    kept
+}
+
 fn toml_section(text: &str, name: &str) -> Option<(usize, usize)> {
-    let header = format!("[mcp_servers.{name}]");
     let mut offset = 0;
     let mut start = None;
     for line in text.split_inclusive('\n') {
@@ -827,7 +886,7 @@ fn toml_section(text: &str, name: &str) -> Option<(usize, usize)> {
             if trimmed.starts_with('[') {
                 return Some((s, offset));
             }
-        } else if trimmed == header {
+        } else if toml_table(trimmed).is_some_and(|keys| keys == ["mcp_servers", name]) {
             start = Some(offset);
         }
         offset += line.len();
@@ -862,11 +921,19 @@ fn start_line(file: &Path, root: &Path, binary: &str, named: &str, args: Vec<Str
     Ok(Surface { file: file.to_path_buf(), command, args, inside: None })
 }
 
-fn recorded_by_portal(base: &Path, version: &str, product: &str, channel: Channel) -> bool {
+pub(crate) fn recorded_by_portal(base: &Path, version: &str, product: &str, channel: Channel) -> bool {
     fs::read_to_string(files_record_path(base, version))
         .ok()
         .and_then(|text| serde_json::from_str::<FilesRecord>(&text).ok())
         .is_some_and(|record| record.format == FILES_FORMAT && record.product == product && record.channel == channel_name(channel) && record.version == version)
+}
+
+pub(crate) fn placed_by_portal(dir: &Path, product: &str, channel: Channel) -> bool {
+    let (Some(base), Some(name)) = (dir.parent(), dir.file_name().and_then(|n| n.to_str())) else { return false };
+    match name.strip_suffix(".tmp") {
+        Some(version) => crate::plain_name(version) && version.starts_with(|c: char| c.is_ascii_digit()),
+        None => crate::plain_name(name) && recorded_by_portal(base, name, product, channel),
+    }
 }
 
 fn kept_versions(base: &Path, product: &str, channel: Channel) -> Vec<PathBuf> {
@@ -1145,7 +1212,10 @@ fn put(client: Client, name: &str, program: &Path, args: &[String], limits: &str
         }
         Client::Codex | Client::Grok => {
             let path = toml_config(client);
-            let text = fs::read_to_string(&path).unwrap_or_default();
+            let mut text = settings_text(&path)?;
+            if root.is_some() {
+                text = toml_without(&text, toml_subtables(&text, name, Some("env")));
+            }
             let block = codex_block(name, &exe, args, root.as_deref(), limits);
             let next = match toml_section(&text, name) {
                 Some((a, b)) => format!("{}{block}\n{}", &text[..a], &text[b..]),
@@ -1165,8 +1235,15 @@ fn put(client: Client, name: &str, program: &Path, args: &[String], limits: &str
     Ok(())
 }
 
+fn settings_text(path: &Path) -> Result<String> {
+    match fs::read_to_string(path) {
+        Err(e) if e.kind() == std::io::ErrorKind::NotFound => Ok(String::new()),
+        read => read.map_err(|e| CoreError::Invalid(format!("{} could not be read ({e}); not changed", path.display()))),
+    }
+}
+
 fn json_file_put(path: &Path, name: &str, entry: &serde_json::Value) -> Result<()> {
-    let text = fs::read_to_string(path).unwrap_or_default();
+    let text = settings_text(path)?;
     let mut data: serde_json::Value = if text.trim().is_empty() { serde_json::json!({}) } else { serde_json::from_str(&text).map_err(|e| CoreError::Invalid(format!("{} is not valid JSON ({e}); not changed", path.display())))? };
     let servers = data.as_object_mut().ok_or_else(|| CoreError::Invalid(format!("{} is not a JSON object; not changed", path.display())))?.entry("mcpServers").or_insert_with(|| serde_json::json!({}));
     servers.as_object_mut().ok_or_else(|| CoreError::Invalid(format!("mcpServers in {} is not an object; not changed", path.display())))?.insert(name.to_string(), entry.clone());
@@ -1221,10 +1298,11 @@ fn take(client: Client, name: &str) -> Result<()> {
         Client::Codex | Client::Grok => {
             let path = toml_config(client);
             let text = fs::read_to_string(&path).unwrap_or_default();
-            if let Some((a, b)) = toml_section(&text, name) {
+            if let Some(entry) = toml_section(&text, name) {
                 backup(&path)?;
-                let head = if text[b..].is_empty() && !text[..a].trim().is_empty() { format!("{}\n", text[..a].trim_end()) } else { text[..a].to_string() };
-                fs::write(&path, format!("{head}{}", &text[b..]))?;
+                let mut cuts = toml_subtables(&text, name, None);
+                cuts.push(entry);
+                fs::write(&path, toml_without(&text, cuts))?;
             }
         }
         Client::Cursor | Client::Antigravity => json_file_take(&json_config(client), name)?,

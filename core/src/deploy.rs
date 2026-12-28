@@ -3,7 +3,7 @@ use std::path::{Path, PathBuf};
 
 use serde::Serialize;
 
-use crate::download::sha256_file;
+use crate::download::{check_url, sha256_file};
 use crate::error::{CoreError, Result};
 use crate::policy;
 
@@ -63,7 +63,7 @@ fn unix_script(kind: Kind, installer: &str, by: &str) -> String {
         _ => (
             "shasum -a 256 -c SHA256SUMS",
             "/Library/Application Support/FormPortal",
-            "MNT=$(mktemp -d)\nyes | PAGER=cat hdiutil attach -nobrowse -readonly -quiet -noverify -mountpoint \"$MNT\" \"$INSTALLER\"\ntrap 'hdiutil detach -quiet \"$MNT\" || true' EXIT\n[ -d \"$MNT/FormPortal.app\" ] || { echo \"FormPortal.app is not in $INSTALLER; nothing was installed.\" >&2; exit 1; }\nrm -rf /Applications/FormPortal.app\nditto \"$MNT/FormPortal.app\" /Applications/FormPortal.app".to_string(),
+            "MNT=$(mktemp -d)\nyes | PAGER=cat hdiutil attach -nobrowse -readonly -quiet -noverify -mountpoint \"$MNT\" \"$INSTALLER\"\ntrap 'hdiutil detach -quiet \"$MNT\" || { sleep 2; hdiutil detach -quiet \"$MNT\" -force; } || true' EXIT\n[ -d \"$MNT/FormPortal.app\" ] || { echo \"FormPortal.app is not in $INSTALLER; nothing was installed.\" >&2; exit 1; }\nrm -rf /Applications/FormPortal.app\nditto \"$MNT/FormPortal.app\" /Applications/FormPortal.app".to_string(),
         ),
     };
     format!(
@@ -116,6 +116,9 @@ fn readme(platform: &str, run: &str, by: &str) -> String {
 
 pub fn package(policy_file: &Path, installer: &Path, out: &Path) -> Result<Package> {
     let policy = policy::check(policy_file)?;
+    if let Some(catalog) = policy.catalog.as_deref().filter(|c| c.starts_with("http://") && check_url(c).is_err()) {
+        return Err(CoreError::Invalid(format!("the policy's catalog {catalog:?} must start with https://, also on an internal network; every computer would refuse it")));
+    }
     let name = installer
         .file_name()
         .and_then(|n| n.to_str())

@@ -6,8 +6,8 @@ use std::time::{Duration, SystemTime};
 use serde::Serialize;
 
 use crate::error::Result;
-use crate::portal::channel_name;
-use crate::{process, Catalog, Channel, Platform, Portal};
+use crate::portal::{channel_name, drop_records, real, recorded_paths, settle_swap};
+use crate::{process, Catalog, Channel, CoreError, Platform, Portal};
 
 const FRESH: Duration = Duration::from_secs(600);
 
@@ -57,8 +57,8 @@ impl Portal {
 
         for install in &state.installs {
             let base = install.current.path.parent().map(Path::to_path_buf).unwrap_or_else(|| self.apps_dir().join(&install.product).join(channel_name(install.channel)));
-            known.insert(install.current.path.clone());
-            known.insert(base.join(&install.current.version));
+            known.insert(real(&install.current.path));
+            known.insert(real(&base.join(&install.current.version)));
             let name = format!("{} {}{}", install.product, install.current.version, if install.channel == Channel::Stable { String::new() } else { format!(" ({})", channel_name(install.channel)) });
             let release = catalog.and_then(|c| c.release_of(&install.product, install.channel, &install.current.version));
             let artifact = release.and_then(|r| r.artifact_installed(platform, &install.current.sha256));
@@ -69,8 +69,8 @@ impl Portal {
                 findings.push(finding("broken", Some(&install.product), Some(install.channel), &install.current.path, format!("{name} has nothing FormPortal can open in its folder"), fix_text));
             }
             if let Some(previous) = &install.previous {
-                known.insert(previous.path.clone());
-                known.insert(base.join(&previous.version));
+                known.insert(real(&previous.path));
+                known.insert(real(&base.join(&previous.version)));
                 if !previous.path.exists() {
                     findings.push(finding("previous", Some(&install.product), Some(install.channel), &previous.path, format!("the kept earlier version of {} ({}) is gone", install.product, previous.version), "forget it, so Go back is not offered for a version that is not there".to_string()));
                 }
@@ -79,19 +79,24 @@ impl Portal {
 
         let apps = self.apps_dir();
         for product_dir in fs::read_dir(&apps).map(|it| it.filter_map(|e| e.ok()).map(|e| e.path()).collect::<Vec<_>>()).unwrap_or_default() {
-            for channel_dir in fs::read_dir(&product_dir).map(|it| it.filter_map(|e| e.ok()).map(|e| e.path()).collect::<Vec<_>>()).unwrap_or_default() {
-                for version_dir in fs::read_dir(&channel_dir).map(|it| it.filter_map(|e| e.ok()).map(|e| e.path()).collect::<Vec<_>>()).unwrap_or_default() {
-                    if known.contains(&version_dir) || !version_dir.is_dir() || !old_enough(&version_dir) || !process::under(&version_dir).is_empty() {
+            let product = product_dir.file_name().map(|n| n.to_string_lossy().to_string()).unwrap_or_default();
+            let an_app = state.installs.iter().any(|i| i.product == product) || catalog.is_some_and(|c| c.product(&product).is_some());
+            for channel in [Channel::Stable, Channel::Beta, Channel::Nightly] {
+                for version_dir in fs::read_dir(product_dir.join(channel_name(channel))).map(|it| it.filter_map(|e| e.ok()).map(|e| e.path()).collect::<Vec<_>>()).unwrap_or_default() {
+                    let label = version_dir.file_name().map(|n| n.to_string_lossy().to_string()).unwrap_or_default();
+                    let unfinished = label.ends_with(".tmp");
+                    if !version_dir.is_dir() || (unfinished && !an_app) || !crate::agents::placed_by_portal(&version_dir, &product, channel) {
                         continue;
                     }
-                    let product = product_dir.file_name().map(|n| n.to_string_lossy().to_string()).unwrap_or_default();
-                    let label = version_dir.file_name().map(|n| n.to_string_lossy().to_string()).unwrap_or_default();
-                    let (kind, problem) = if label.ends_with(".tmp") {
+                    if known.contains(&real(&version_dir)) || !old_enough(&version_dir) || !process::under(&version_dir).is_empty() {
+                        continue;
+                    }
+                    let (kind, problem) = if unfinished {
                         ("staging", format!("an install of {product} that did not finish left {label} behind"))
                     } else {
                         ("leftover", format!("{product} {label} is on disk but no install record points to it"))
                     };
-                    findings.push(finding(kind, Some(&product), None, &version_dir, problem, "delete the folder".to_string()));
+                    findings.push(finding(kind, Some(&product), Some(channel), &version_dir, problem, "delete the folder".to_string()));
                 }
             }
         }
@@ -121,15 +126,21 @@ impl Portal {
                                 .and_then(|c| c.release_of(&product, channel, &record.current.version))
                                 .and_then(|r| r.artifact_installed(platform, &record.current.sha256))
                                 .cloned();
+                            let put_back = !record.current.path.exists() && {
+                                let _held = crate::state::hold(self.root())?;
+                                settle_swap(&record.current.path, true).is_ok() && self.launch_target(&product, channel).is_ok()
+                            };
                             match artifact {
+                                _ if put_back => Ok(()),
                                 Some(artifact) => {
                                     let agents = catalog.and_then(|c| c.release_of(&product, channel, &record.current.version)).and_then(|r| r.agents.clone());
                                     self.install_with(&product, channel, &record.current.version, &artifact, agents.as_ref(), &mut |have, total| progress(&product, channel, have, total)).map(|_| ())
                                 }
                                 None => {
+                                    let _turn = crate::state::turn(self.root(), &format!("app-{product}"))?;
                                     let _held = crate::state::hold(self.root())?;
                                     let mut s = self.state()?;
-                                    if let Some(i) = s.position(&product, channel) {
+                                    if let Some(i) = s.position(&product, channel).filter(|_| self.launch_target(&product, channel).is_err()) {
                                         s.installs.remove(i);
                                     }
                                     s.save(self.root())
@@ -143,10 +154,29 @@ impl Portal {
                     let _held = crate::state::hold(self.root())?;
                     let mut s = self.state()?;
                     let (product, channel) = (f.product.clone().unwrap_or_default(), f.channel.unwrap_or(Channel::Stable));
-                    if let Some(i) = s.position(&product, channel) {
+                    if let Some(i) = s.position(&product, channel).filter(|i| s.installs[*i].previous.as_ref().is_some_and(|p| !p.path.exists())) {
                         s.installs[i].previous = None;
                     }
                     s.save(self.root())
+                }
+                "leftover" | "staging" => {
+                    let _held = crate::state::hold(self.root())?;
+                    let claimed = self.state()?.installs.iter().flat_map(|i| recorded_paths(Some(i))).any(|p| real(&p) == real(&f.path));
+                    let open = process::under(&f.path);
+                    if claimed || !f.path.exists() {
+                        Ok(())
+                    } else if !open.is_empty() {
+                        Err(CoreError::Running { what: f.path.display().to_string(), pids: open.iter().map(|r| r.pid).collect() })
+                    } else {
+                        fs::remove_dir_all(&f.path)
+                            .map(|()| {
+                                freed += f.bytes;
+                                if let (Some(base), Some(product), Some(channel)) = (f.path.parent(), &f.product, f.channel) {
+                                    drop_records(base, product, channel);
+                                }
+                            })
+                            .map_err(Into::into)
+                    }
                 }
                 _ => {
                     let gone = if !f.path.exists() { Ok(()) } else if f.path.is_dir() { fs::remove_dir_all(&f.path) } else { fs::remove_file(&f.path) };

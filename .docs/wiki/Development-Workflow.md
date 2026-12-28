@@ -7,7 +7,7 @@ How changes are made and checked in FormPortal. The branch and release model is 
 - **HASHOUT logs.** Source files stay comment-free; the reasons live in the living logs: `core/HASHOUT_LOG.md`, `cli/HASHOUT_LOG.md`, `frontend/HASHOUT_LOG.md`, `src-tauri/HASHOUT_LOG.md`, `android/HASHOUT_LOG.md`, `design/HASHOUT_LOG.md` and `demo/HASHOUT_LOG.md`. Read the log before editing, add an entry in the same commit, dated in US Eastern time.
 - **Surgical edits.** One region at a time, by hand; no scripted rewrites, sed sweeps or applied patches.
 - **Versions** are written with dots (`v0.85.1`), and every version site moves in the release commit (see [[Releasing]]).
-- **Commits** follow Conventional Commits with the version in the summary, for example `fix(android): ... (0.85.1)`, as `nodemode-ai <mackin@nodemode.ai>`, with no attribution or co-author lines.
+- **Commits** follow Conventional Commits with the version in the summary, for example `fix(android): ... (0.85.1)`, with no attribution or co-author lines. nodemode-ai's own work is committed as `nodemode-ai <mackin@nodemode.ai>`; a contributor, and any chat or agent working for one, commits under the contributor's own name and GitHub email, and nobody else's commits are re-authored, re-signed, squashed or rebased.
 - **The contract.** `catalog/` changes in formai_dev first, then is copied here in a commit naming the formai_dev version. `design/` is FormPortal's own.
 - **MCP tools.** After changing one, run `./formportal agents sync`; `./formportal agents sync --check` must pass.
 - **Licences.** Every new dependency, binary, font or data file gets a row in `LICENSES.md` first; GPL stays out of the bundle, AGPL nowhere.

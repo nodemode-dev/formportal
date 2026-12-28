@@ -1,6 +1,6 @@
 use std::collections::BTreeMap;
 use std::fs;
-use std::path::{Path, PathBuf};
+use std::path::{Component, Path, PathBuf};
 use std::time::{SystemTime, UNIX_EPOCH};
 
 use serde::{Deserialize, Serialize};
@@ -14,6 +14,7 @@ const SCAN_DEPTH: u32 = 6;
 const SCAN_LIMIT: usize = 5000;
 const KEEP_VERSIONS: usize = 20;
 const VERSION_LIMIT: u64 = 256 * 1024 * 1024;
+const SETTLE_SECS: u64 = 2;
 
 #[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
 pub struct Folder {
@@ -105,6 +106,10 @@ fn now() -> u64 {
 
 fn modified(meta: &fs::Metadata) -> u64 {
     meta.modified().ok().and_then(|t| t.duration_since(UNIX_EPOCH).ok()).map(|d| d.as_secs()).unwrap_or(0)
+}
+
+fn settled(path: &Path, secs: u64) -> bool {
+    fs::metadata(path).is_ok_and(|meta| modified(&meta) <= now().saturating_sub(secs))
 }
 
 fn bytes_under(path: &Path) -> u64 {
@@ -251,7 +256,7 @@ impl Portal {
                         Some(v) => v.size != meta.len() || v.at < modified(&meta),
                         None => true,
                     };
-                    if changed {
+                    if changed && settled(&path, SETTLE_SECS) {
                         let reason = if last.is_none() { "first seen" } else { "changed since the last version" };
                         if self.keep_version(&mut history, &path, reason).is_ok() {
                             new_versions += 1;
@@ -308,13 +313,12 @@ impl Portal {
         let mut history = self.history()?;
         let mut kept = Vec::new();
         let mut touched = false;
-        let settled = now().saturating_sub(settle_secs);
         for folder in state.folders.iter().filter(|f| f.keep_versions && f.path.is_dir()) {
             let mut found = Vec::new();
             let mut truncated = false;
             walk(&folder.path, SCAN_DEPTH, extensions, &mut found, &mut truncated);
             for (path, _, meta) in found {
-                if meta.len() > VERSION_LIMIT || modified(&meta) > settled {
+                if meta.len() > VERSION_LIMIT {
                     continue;
                 }
                 let k = key(&path);
@@ -323,7 +327,7 @@ impl Portal {
                     Some(v) => v.size != meta.len() || v.at < modified(&meta),
                     None => true,
                 };
-                if !changed {
+                if !changed || !settled(&path, settle_secs) {
                     continue;
                 }
                 let reason = if last.is_none() { "first seen" } else { "saved" };
@@ -357,7 +361,14 @@ impl Portal {
         let id = format!("{at}-{}", &sha256[..12]);
         let dir = self.history_dir().join(folder_id(path));
         fs::create_dir_all(&dir)?;
-        fs::copy(path, dir.join(&id))?;
+        let copy = dir.join(format!("{id}.tmp"));
+        fs::copy(path, &copy)?;
+        let whole = fs::metadata(path).is_ok_and(|after| after.len() == meta.len() && after.modified().ok() == meta.modified().ok()) && sha256_file(&copy)? == sha256;
+        if !whole {
+            let _ = fs::remove_file(&copy);
+            return Err(CoreError::Invalid(format!("{} changed while a version of it was being kept, so none was kept; try again when it is saved", path.display())));
+        }
+        fs::rename(&copy, dir.join(&id))?;
         let version = Version { id, at, size: meta.len(), sha256, reason: reason.to_string() };
         list.push(version.clone());
         while list.len() > KEEP_VERSIONS {
@@ -392,7 +403,7 @@ impl Portal {
         let staging = path.with_file_name(format!(".{}.formportal-revert", path.file_name().map(|n| n.to_string_lossy().to_string()).unwrap_or_default()));
         fs::copy(&stored, &staging)?;
         if path.exists() {
-            if let Err(e) = self.keep_version(&mut history, path, "before going back") {
+            if let Err(e) = self.keep_version(&mut history, path, "before going back").and_then(|_| self.history_save(&history)) {
                 let _ = fs::remove_file(&staging);
                 return Err(e);
             }
@@ -404,8 +415,17 @@ impl Portal {
     }
 
     fn check_tracked(&self, path: &Path) -> Result<()> {
-        let folders = self.folders()?;
-        if folders.iter().any(|f| path.starts_with(&f.path)) {
+        let stays = |folder: &Path| {
+            let Ok(rest) = path.strip_prefix(folder) else { return false };
+            let mut at = folder.to_path_buf();
+            let mut parts = 0;
+            rest.components().all(|part| {
+                parts += 1;
+                at.push(part);
+                matches!(part, Component::Normal(_)) && !fs::symlink_metadata(&at).is_ok_and(|m| m.file_type().is_symlink())
+            }) && parts > 0
+        };
+        if self.folders()?.iter().any(|f| stays(&f.path)) {
             Ok(())
         } else {
             Err(CoreError::Invalid(format!("{} is not inside one of FormPortal's folders", path.display())))

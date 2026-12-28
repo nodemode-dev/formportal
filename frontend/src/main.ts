@@ -146,7 +146,12 @@ engine.command("catalog.load", () =>
 engine.command("prefs.set", (arg) =>
   guard(async () => {
     const next = { ...engine.state.prefs, ...(arg as Partial<Preferences>), per_app: { ...engine.state.prefs.per_app, ...((arg as Partial<Preferences>).per_app ?? {}) } };
-    await bridge.setPreferences(next);
+    try {
+      await bridge.setPreferences(next);
+    } catch (e) {
+      engine.setPrefs(engine.state.prefs);
+      throw e;
+    }
     engine.setPrefs(next);
   }),
 );
@@ -158,6 +163,17 @@ engine.command("app.install", (arg) =>
     const { product, channel, version } = arg as Target & { version?: string };
     engine.setProgress(product, channel, 0);
     const job = { key: engine.key(product, channel), product, channel };
+    const have = engine.installs.get(job.key)?.version;
+    const offered = engine.view(product, channel).version;
+    if (!version && have && offered && versionNewer(offered, have)) {
+      const ends = await bridge.closesFirst(product, channel).catch(() => []);
+      if (ends.length) {
+        engine.setProgress(product, channel, null);
+        engine.setLater(await bridge.updateLater(product, channel, true));
+        engine.setNotice([t("{app} is still running (process {pids}), and updating it now would close it.", { app: engine.name(product), pids: ends.join(", ") }), t("{app} updates to {version} when you close it. FormPortal checks every few minutes while it is open, and when it next opens.", { app: engine.name(product), version: offered })].join(" "), "info", "updates");
+        return;
+      }
+    }
     engine.emit("job", { ...job, phase: "start", kind: "install", version: version ?? engine.view(product, channel).version ?? "", newest: !version });
     let failed: string | null = null;
     try {
@@ -170,6 +186,7 @@ engine.command("app.install", (arg) =>
       if (failed !== null) engine.emit("job", { ...job, phase: "end", error: failed });
     }
     await refresh();
+    if (engine.later.has(job.key)) engine.setLater(await bridge.laterList());
     engine.emit("job", { ...job, phase: "end", error: null });
     const label = engine.name(product);
     const open = await bridge.stillOpen(product, channel);
@@ -347,8 +364,21 @@ engine.command("app.updateAll", async (arg) => {
 
 engine.command("app.open", (arg) => guard(() => bridge.open((arg as Target).product, (arg as Target).channel), "installs"));
 
+const changing = new Set<string>();
+
+async function alone(target: Target, work: () => Promise<void>): Promise<void> {
+  const key = engine.key(target.product, target.channel);
+  if (changing.has(key)) return;
+  changing.add(key);
+  try {
+    await work();
+  } finally {
+    changing.delete(key);
+  }
+}
+
 engine.command("app.rollback", (arg) =>
-  guard(async () => {
+  alone(arg as Target, () => guard(async () => {
     const { product, channel } = arg as Target;
     const before = engine.installs.get(engine.key(product, channel))?.version ?? "";
     const job = { key: engine.key(product, channel), product, channel };
@@ -366,14 +396,14 @@ engine.command("app.rollback", (arg) =>
     const vars = { app: `${engine.name(product)}${channel === "stable" ? "" : ` ${channel}`}`, version: now.version };
     const stays = versionNewer(before, now.version) && !engine.automatic(product, channel);
     engine.setNotice(stays ? t("{app} is back to {version}. Automatic updates for it are off so it stays; turn them back on under More.", vars) : t("{app} is back to {version}.", vars), "info", "installs");
-  }, "installs"),
+  }, "installs")),
 );
 
 engine.command("app.remove", (arg) =>
-  guard(async () => {
+  alone(arg as Target, () => guard(async () => {
     await bridge.remove((arg as Target).product, (arg as Target).channel);
     await refresh();
-  }, "installs"),
+  }, "installs")),
 );
 
 engine.command("link.open", (arg) => {

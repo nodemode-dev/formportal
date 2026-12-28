@@ -2,8 +2,19 @@
 
 Living log for FormPortal's Android shell. Source files stay comment-free; what they would have said lives here.
 
-Current build version: v0.89.3
-Last updated: 2026-12-25 · v0.89.3 no Android shell source changed (the version only); 2026-12-24 · v0.89.2 no Android shell source changed (the version only); 2026-12-23 · v0.89.1 no Android shell source changed (the version only); 2026-12-21 · v0.89.0 no Android shell source changed (the version only); 2026-12-19 · v0.88.0 no Android shell source changed (the version only); 2026-12-19 · v0.87.0 no Android shell source changed (the version only); 2026-12-18 · v0.86.1 no Android shell source changed (the version only); 2026-12-18 · v0.86.0 no Android shell source changed (the version only); 2026-12-17 · v0.85.1 releases the entry headed "after v0.85.0" (heading left as written): the held list and update sweep have answers, so the app list shows (#android-start); 2026-12-15 · v0.85.0 the first Android build (#android-shell)
+Current build version: v0.90.0
+Last updated: 2026-12-25 · v0.90.0 preferences and the language are kept (#android-preferences); 2026-12-25 · v0.89.3 no Android shell source changed (the version only); 2026-12-24 · v0.89.2 no Android shell source changed (the version only); 2026-12-23 · v0.89.1 no Android shell source changed (the version only); 2026-12-21 · v0.89.0 no Android shell source changed (the version only); 2026-12-19 · v0.88.0 no Android shell source changed (the version only); 2026-12-19 · v0.87.0 no Android shell source changed (the version only); 2026-12-18 · v0.86.1 no Android shell source changed (the version only); 2026-12-18 · v0.86.0 no Android shell source changed (the version only); 2026-12-17 · v0.85.1 releases the entry headed "after v0.85.0" (heading left as written): the held list and update sweep have answers, so the app list shows (#android-start); 2026-12-15 · v0.85.0 the first Android build (#android-shell)
+
+## v0.90.0 · preferences and the language are kept {#android-preferences}
+- refers-to: app/src/main/java/ai/nodemode/formportal/MainActivity.kt :: `Bridge.invoke` (`set_preferences`, `update_later`, `closes_first`), `open` · ../cli/src/ops.rs :: `preferences_whole` · ../cli/src/main.rs :: `preferences --json` · ../frontend/src/main.ts :: `prefs.set`
+- kind: fix
+- logged: v0.90.0 · 2026-12-25 EST
+
+`set_preferences` was answered with success beside the window title and menu commands, and nothing was written, so every switch and the language went back at the next start. It now runs the engine's `preferences --json` with the object the window sent. The command overlays it on the saved preferences and saves through the same `Portal::set_preferences` the desktop uses, so the rules about locked and window-only fields hold here too. The answer names the page for the language (`Preferences::page` stays the one definition); it is kept in the app's own `SharedPreferences`, so `open` can load the right page at once without starting the engine first. The engine shows `supporter_code` as true or false only, so a true or false that comes back is left out and the saved code stays.
+
+`update_later` answered an empty list, which the window took for "it will update when you close the app", although nothing is held on Android. It is refused as not available now; the window calls it only from that menu item. `closes_first` answers an empty list, since Android's installer asks the person itself.
+
+Read, not run: there is no Android SDK here. The engine command was run on Linux.
 
 ## after v0.85.0 · the window's held list and update sweep have answers {#android-start}
 - refers-to: app/src/main/java/ai/nodemode/formportal/MainActivity.kt :: `Bridge.invoke` (`later_list`, `update_later`, `auto_update`) · ../frontend/HASHOUT_LOG.md#android-start

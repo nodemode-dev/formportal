@@ -35,6 +35,10 @@ Download `formportal-<version>-android-arm64.apk` from the release and open it o
 
 Known gap: the Go menu still lists Files, Fonts, Stock & templates, Extensions and Learn in v0.85.1. Do not use them on Android.
 
+## Preferences
+
+What you change in Preferences, the language included, is kept and is there the next time FormPortal starts. The switches for automatic updates, betas and keeping the version before are kept too, and change nothing on Android, for the reasons above.
+
 ## Saving files
 
 FormPortal for Android saves no files of yours: app files go to Android's installer. Any save added later must go through Android's save screen (ACTION_CREATE_DOCUMENT), as in the other Form apps.

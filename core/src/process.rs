@@ -9,6 +9,12 @@ pub struct Running {
 }
 
 #[cfg(target_os = "linux")]
+fn opened_by_portal(process: &Path) -> bool {
+    let mark = format!("{}=", crate::graphics::ENV);
+    std::fs::read(process.join("environ")).is_ok_and(|raw| raw.split(|b| *b == 0).any(|v| v.starts_with(mark.as_bytes())))
+}
+
+#[cfg(target_os = "linux")]
 fn all() -> Vec<Running> {
     let mut out = Vec::new();
     let Ok(entries) = std::fs::read_dir("/proc") else { return out };
@@ -17,13 +23,15 @@ fn all() -> Vec<Running> {
         let dir = entry.path();
         for link in ["exe", "cwd"] {
             if let Ok(target) = std::fs::read_link(dir.join(link)) {
-                out.push(Running { pid, path: target });
+                if link == "exe" || opened_by_portal(&dir) {
+                    out.push(Running { pid, path: target });
+                }
             }
         }
         if let Ok(raw) = std::fs::read(dir.join("cmdline")) {
             for arg in raw.split(|b| *b == 0).take(2).filter(|a| !a.is_empty()) {
                 let text = String::from_utf8_lossy(arg).to_string();
-                if text.starts_with('/') {
+                if text.starts_with('/') && !Path::new(&text).is_dir() {
                     out.push(Running { pid, path: PathBuf::from(text) });
                 }
             }
@@ -65,6 +73,29 @@ fn all() -> Vec<Running> {
 #[cfg(not(any(target_os = "linux", target_os = "macos", target_os = "windows")))]
 fn all() -> Vec<Running> {
     Vec::new()
+}
+
+pub fn tasklist(csv: &str) -> Vec<Running> {
+    csv.lines()
+        .filter_map(|line| {
+            let mut fields = line.trim().trim_matches('"').split("\",\"");
+            let (name, pid) = (fields.next()?, fields.next()?);
+            Some(Running { pid: pid.parse().ok()?, path: PathBuf::from(name) })
+        })
+        .collect()
+}
+
+pub fn everything() -> Vec<Running> {
+    #[allow(unused_mut)]
+    let mut out = all();
+    #[cfg(target_os = "windows")]
+    {
+        use std::os::windows::process::CommandExt;
+        if let Ok(output) = Command::new("tasklist").args(["/FO", "CSV", "/NH"]).creation_flags(crate::launch::NO_CONSOLE_WINDOW).output() {
+            out.extend(tasklist(&String::from_utf8_lossy(&output.stdout)));
+        }
+    }
+    out
 }
 
 fn normal(path: &Path) -> String {

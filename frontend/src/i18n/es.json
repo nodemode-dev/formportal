@@ -472,6 +472,7 @@
     "no client": "ningún cliente",
     "{app} is connected to {clients}. Restart the client, or reload its MCP servers, to see its tools.": "{app} está conectada a {clients}. Reinicia el cliente, o recarga sus servidores MCP, para ver sus herramientas.",
     "{app} is no longer waiting to update later.": "{app} ya no espera para actualizarse más tarde.",
+    "{app} is still running (process {pids}), and updating it now would close it.": "{app} sigue en marcha (proceso {pids}), y actualizarla ahora la cerraría.",
     "{app} is not installed, so {file} cannot open yet. Install {app} from Apps.": "{app} no está instalada, así que {file} aún no se puede abrir. Instala {app} desde Apps.",
     "{app} updates to {version} when you close it. FormPortal checks every few minutes while it is open, and when it next opens.": "{app} se actualiza a {version} cuando la cierres. FormPortal lo comprueba cada pocos minutos mientras está abierto, y la próxima vez que se abra.",
     "{app} was taken out of Claude Code, Codex, Cursor, Antigravity and Grok.": "{app} se ha quitado de Claude Code, Codex, Cursor, Antigravity y Grok.",

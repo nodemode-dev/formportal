@@ -507,11 +507,12 @@ impl Portal {
             let _ = fs::remove_dir_all(&staging);
             return Err(e);
         }
-        if target.exists() {
-            fs::remove_dir_all(&target)?;
-        }
-        fs::rename(&staging, &target)?;
         let mut state = self.ext_state()?;
+        let recorded = state.extensions.iter().any(|e| e.path == target);
+        if let Err(e) = crate::portal::settle_swap(&target, recorded).and_then(|()| crate::portal::swap_in(&staging, &target)) {
+            let _ = fs::remove_dir_all(&staging);
+            return Err(e.into());
+        }
         let enabled = state.extensions.iter().find(|e| e.product == manifest.product && e.id == manifest.id).map(|e| e.enabled || e.blocked.is_some()).unwrap_or(true);
         state.extensions.retain(|e| !(e.product == manifest.product && e.id == manifest.id));
         let record = InstalledExtension {
