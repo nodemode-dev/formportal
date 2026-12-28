@@ -2,7 +2,7 @@
 
 - **main** is always releasable. No force-push to main.
 - **Work branches** are short-lived and named by intent: `feat/[topic]`, `fix/[topic]`, `docs/[topic]`, `chore/[topic]`. Rebase on main before merging.
-- **Commits** follow Conventional Commits with the version in the summary, for example `feat(core): stage an update until the app closes (0.28.0)`. The commit identity is `nodemode-ai <mackin@nodemode.ai>`. The version bump is its own last commit, `chore(release): x.y.z`.
+- **Commits** follow Conventional Commits with the version in the summary, for example `feat(core): stage an update until the app closes (0.28.0)`. The commit identity for nodemode-ai's own work is `nodemode-ai <mackin@nodemode.ai>`; a contributor, and any chat or agent working for one, commits under the contributor's own name and GitHub email, and nobody else's commits are re-authored, re-signed, squashed or rebased. The version bump is its own last commit, `chore(release): x.y.z`.
 - **Versions** are `v*.*.*` with dots, everywhere: `core/Cargo.toml`, `cli/Cargo.toml`, `src-tauri/Cargo.toml`, `Cargo.lock`, `src-tauri/tauri.conf.json`, `frontend/package.json` and both fields of its lockfile, the README's two badges (version, and the family's green "Status: Live - vX.Y.Z") and the installer file names. Bump all of them in one commit.
 - **MCP tools.** A change to a tool is followed in the same commit by `./formportal agents sync`; `./formportal agents sync --check` must pass.
 - **The contract.** `catalog/` and `design/` change in formai_dev first, then are copied here in a commit naming the formai_dev version.
