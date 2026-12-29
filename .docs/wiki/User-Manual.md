@@ -7,7 +7,7 @@ This is the user manual for FormPortal v0.85.1, written for the person using it,
 | Area | What it holds |
 | --- | --- |
 | Top bar | The menus File, Edit, View, Go, Window and Help (in the window on Windows, Linux and Android; in the system menu bar on macOS), the search (Search Form apps), the notifications bell and Ask your agent |
-| Side bar | Home, Apps, Updates, Files, Fonts, Stock & templates, Extensions and Learn. It collapses to icons (Collapse the side panel) |
+| Side bar | Home, Apps, Updates, Files, Fonts, Stock & templates, Extensions, Benchmarks and Learn. It collapses to icons (Collapse the side panel) |
 | The page | The place you chose in the side bar |
 
 On Android the side bar offers only Home, Apps and Updates; see [[Manual-Android]].
@@ -23,7 +23,7 @@ On Android the side bar offers only Home, Apps and Updates; see [[Manual-Android
 | [[Manual-Agents-and-Assistant]] | Ask your agent, FormPortal's assistant with your own language model, and connecting agents to FormPortal and to your apps |
 | [[Manual-Android]] | FormPortal on Android: installing Form apps through Android's installer, what is offered there |
 
-The longer pages behind these: [[Files-and-Versions]], [[Sharing]], [[Fonts]], [[Stock-and-Templates]], [[Store]], [[Learn-and-Assistant]], [[Repair-and-Handoff]], [[Languages-and-Launch]], [[Extensions-Troubleshooting]], [[Accounts]] and [[Organisations]].
+The longer pages behind these: [[Files-and-Versions]], [[Sharing]], [[Fonts]], [[Stock-and-Templates]], [[Store]], [[Benchmarks]], [[Learn-and-Assistant]], [[Repair-and-Handoff]], [[Languages-and-Launch]], [[Extensions-Troubleshooting]], [[Accounts]] and [[Organisations]].
 
 ## Common tasks
 

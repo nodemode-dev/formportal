@@ -21,7 +21,7 @@ FormPortal reads the catalogue formcompiler (`nodemode-dev/formcompiler`) publis
 ## Where to go
 
 - Using the app: [[User-Manual]], then [[Manual-Window-Menus-and-Shortcuts]] · [[Manual-Apps-and-Updates]] · [[Manual-Files-Fonts-Stock-and-Extensions]] · [[Manual-Preferences]] · [[Manual-Agents-and-Assistant]] · [[Manual-Android]]
-- Feature pages: [[Files-and-Versions]] · [[Sharing]] · [[Accounts]] · [[Fonts]] · [[Stock-and-Templates]] · [[Store]] · [[Learn-and-Assistant]] · [[Languages-and-Launch]] · [[Repair-and-Handoff]] · [[Extensions-Troubleshooting]] · [[Organisations]]
+- Feature pages: [[Files-and-Versions]] · [[Sharing]] · [[Accounts]] · [[Fonts]] · [[Stock-and-Templates]] · [[Store]] · [[Benchmarks]] · [[Learn-and-Assistant]] · [[Languages-and-Launch]] · [[Repair-and-Handoff]] · [[Extensions-Troubleshooting]] · [[Organisations]]
 - New machine or new contributor: [[Getting-Started]]
 - How the parts fit: [[Architecture]]
 - Agents and MCP: [[Agents]]

@@ -80,6 +80,10 @@
   </tr>
 </table>
 
+## Benchmarks
+
+Benchmarks lists every Form app with its FormBench scores: Parity, how much of the product it stands in for it covers, and Beyond, what it does that the product does not, each with its rank among the open apps. Sort by any column, search by app or product, and open an app for its rivals and its last graded versions. A version graded under older rules says so and is not set against today's numbers. The scores come from [formai.tools/benchmarks](https://formai.tools/benchmarks/) when you open the page; a copy is built in, so it also works offline. With FormBench installed, Test it in FormBench opens it.
+
 ## Extensions from form.ext-registry
 
 Extensions for the Form apps that host them come from one place, [form.ext-registry](https://github.com/nodemode-dev/form.ext-registry), where each is reviewed, built and signed. FormPortal reads the registry's signed index and block list, checks them with registry keys only (`core/registry_keys.txt`, plus `FORMEXT_REGISTRY_PUBKEY` for testing; the app catalogue's keys never verify extensions), and checks every package's SHA-256 and its publisher's signature before it installs. Each extension shows Verified and links its source in the registry. A blocked extension cannot be installed, and an installed one is turned off with a notice naming the reason. Until the owners add the registry key, a build refuses the index with "this build trusts no registry key yet"; while the registry is private, the page says "the registry is private or unreachable". Make an extension opens form.ext. See [Extensions Troubleshooting](.docs/wiki/Extensions-Troubleshooting.md).
@@ -92,8 +96,8 @@ No account and no telemetry: FormPortal sends no usage data and no identifiers. 
 
 <table>
   <tr>
-    <td width="33%" valign="top"><h4>40 MCP tools</h4>status · apps · install · update · rollback · remove · open · files · fonts · media · learn · repair · policy</td>
-    <td width="33%" valign="top"><h4>In the window</h4>Home · Apps · Updates · Files · Fonts · Stock &amp; templates · Extensions · Learn, and a page for every Form app</td>
+    <td width="33%" valign="top"><h4>41 MCP tools</h4>status · apps · install · update · rollback · remove · open · files · fonts · media · learn · repair · policy</td>
+    <td width="33%" valign="top"><h4>In the window</h4>Home · Apps · Updates · Files · Fonts · Stock &amp; templates · Extensions · Benchmarks · Learn, and a page for every Form app</td>
     <td width="33%" valign="top"><h4>Install formats</h4>zip · AppImage · deb · rpm · dmg · msi · NSIS, per user, with no administrator; APK through Android's own installer</td>
   </tr>
 </table>
@@ -105,6 +109,7 @@ The window, the command line and the MCP server call one engine in `core/`, so a
 ```sh
 ./formportal cli apps                             # the family and what this computer is offered
 ./formportal cli status                           # what is installed, and outside_agents: the choice described below
+./formportal cli benchmarks formcad               # an app's FormBench scores, its rivals and earlier versions (--ask-site: the newest)
 ./formportal cli install formcut --channel beta   # install the beta beside the stable build (see "Outside agents" first)
 ./formportal agents install                       # add FormPortal to Claude Code, Codex, Cursor, Antigravity and Grok Build (and its skill to the first three)
 ./formportal run mcp                              # MCP server on stdio for Claude Code, Codex, Cursor, Antigravity and Grok Build (--check: version and tool count)

@@ -121,6 +121,13 @@ leaves this computer.
   once each time it starts (and once when you turn the switch on), never again in that
   run. The command line and the MCP server ask only when given `--ask-site`
   (`ask_site`).
+- **Benchmarks**: when you open Benchmarks, or the Benchmark tab of an app's page,
+  FormPortal reads one public file from formai.tools (`/benchmarks/data/scores.json`,
+  then formai.studio's when formai.tools cannot be reached), at most once in six hours,
+  and again when you press Check again. The request carries nothing about you or your
+  apps. Until then, and without a connection, it shows the scores it kept or was built
+  with. The command line and the MCP server ask only when given `--ask-site`
+  (`ask_site`).
 - **Links** in the window open in your own browser, and only addresses on FormPortal's
   list (`core/src/links.rs`) open; FormPortal itself makes no request for them. These
   include the nine social links in the sidebar (formai.tools, YouTube, two Reddit
@@ -131,7 +138,7 @@ leaves this computer.
   posted until you press Start discussion there.
 - **Every host FormPortal itself may contact**: `dl.formai.tools`, `formai.tools`,
   and their mirrors `dl.formai.studio` and `formai.studio` (the catalogue, the store,
-  what is on the way, the supporter check, and the files the signed catalogue names,
+  what is on the way, the supporter check, the benchmark scores, and the files the signed catalogue names,
   which are on `dl.formai.studio`); `github.com`,
   `raw.githubusercontent.com` and the download hosts GitHub hands its release files
   to (app releases, extensions from `nodemode-dev/form.ext-registry`, templates);

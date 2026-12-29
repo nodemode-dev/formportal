@@ -26,6 +26,8 @@ Home greets you and shows Your apps, what is new in the Form family, Updates, De
 
 Betas: with Preferences > Apps > Updates > Beta builds too, beta builds are offered beside the stable ones.
 
+An app's page also has a **Benchmark** tab: its scores beside the product it stands in for and its open rivals. See [[Benchmarks]].
+
 An app your organisation does not allow says "Not allowed by your organisation".
 
 ## Updates

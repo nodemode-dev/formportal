@@ -1,5 +1,7 @@
 # Releasing
 
+Before the bump, run `./formportal scores` so the benchmark scores built into FormPortal are the newest ([[Benchmarks]]).
+
 1. Bump every version site in one commit, `chore(release): X.Y.Z`, the last commit of the branch. The v0.85.1 release commit (`git show --stat 5c92cc4`) changed: `core/Cargo.toml`, `cli/Cargo.toml`, `src-tauri/Cargo.toml`, `Cargo.lock`, `src-tauri/tauri.conf.json`, `frontend/package.json` and `frontend/package-lock.json` (both fields), the README's two badges, the version lines of the HASHOUT logs (`android/`, `cli/`, `core/`, `demo/`, `design/`, `frontend/`, `src-tauri/`), the version shown in the three demos (`demo/index.html`, `demos/library/index.html`, `demos/updates/index.html`), and the `CHANGELOG.md` section.
 2. Land it on `main` through a pull request that the owner's `fpush` signs, opens and merges with a merge commit once CI passes. Never squash.
 3. The owner runs `formai-build`, which creates or moves `compile_vX.Y.Z` to main's head (by hand: `git push origin main:refs/heads/compile_vX.Y.Z`). FormPortal builds nothing in this repository.

@@ -26,7 +26,7 @@ Download `formportal-<version>-android-arm64.apk` from the release and open it o
 
 | Offered | Not offered, and why |
 | --- | --- |
-| Home, Apps, Updates | Files, Fonts, Stock & templates, Extensions and Learn: they work on a computer's folders and fonts, and Android keeps each app's files private. Their side bar places are hidden |
+| Home, Apps, Updates, Benchmarks | Files, Fonts, Stock & templates, Extensions and Learn: they work on a computer's folders and fonts, and Android keeps each app's files private. Their side bar places are hidden |
 | Install, update, open, remove | Going back to the version before: Android keeps one version of an app |
 | The menu row (File, Edit, View, Go, Window, Help) | Automatic updates and betas beside stable: Android keeps one copy of each package |
 | Ask your agent through Termux | FormPortal's MCP server, `app-mcp` and connecting agents: the agent programs run on a computer |
