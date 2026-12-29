@@ -12,6 +12,8 @@ Last updated: 2026-12-29 · after v0.90.0 the `benchmarks` command (#benchmarks)
 
 `benchmarks` takes `ask` and `again` and hands both to the core, off the main thread since it can wait for the site. It is written like `site_upcoming` beside it.
 
+`cargo check` on Linux. Not run: the window.
+
 ## v0.90.0 · commands that touch files, programs or a lock no longer run on the thread that draws the window {#off-the-main-thread}
 - refers-to: src/main.rs :: `remove`, `rollback`, `app_agents`, `still_open`, `file_open`, `file_preview`, `file_download_reveal`, `folder_add`, `folder_remove`, `font_add`, `font_remove`, `media_remove`, `templates_reveal`, `stock_reveal`, `extension_remove`, `extension_enable`, `LISTS_LOCK`, `FILES_LOCK` · ../frontend/HASHOUT_LOG.md#one-change
 - kind: fix
