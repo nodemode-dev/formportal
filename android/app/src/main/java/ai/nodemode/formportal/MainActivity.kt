@@ -401,6 +401,7 @@ class MainActivity : AppCompatActivity() {
                         "notices" -> assets.open("THIRD-PARTY-NOTICES.txt").bufferedReader().readText()
                         "catalog" -> remember(engine.run(listOf("catalog") + source(args)))
                         "catalog_kept" -> remember(engine.run(listOf("catalog", "--kept") + source(args)))
+                        "benchmarks" -> JSONObject(engine.run(listOf("benchmarks", "--view") + (if (args.optBoolean("ask")) listOf("--ask-site") else emptyList()) + (if (args.optBoolean("again")) listOf("--again") else emptyList())))
                         "installs" -> installs()
                         "updates" -> updates()
                         "install" -> install(args)

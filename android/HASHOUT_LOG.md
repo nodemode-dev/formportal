@@ -3,7 +3,16 @@
 Living log for FormPortal's Android shell. Source files stay comment-free; what they would have said lives here.
 
 Current build version: v0.90.0
-Last updated: 2026-12-25 · v0.90.0 preferences and the language are kept (#android-preferences); 2026-12-25 · v0.89.3 no Android shell source changed (the version only); 2026-12-24 · v0.89.2 no Android shell source changed (the version only); 2026-12-23 · v0.89.1 no Android shell source changed (the version only); 2026-12-21 · v0.89.0 no Android shell source changed (the version only); 2026-12-19 · v0.88.0 no Android shell source changed (the version only); 2026-12-19 · v0.87.0 no Android shell source changed (the version only); 2026-12-18 · v0.86.1 no Android shell source changed (the version only); 2026-12-18 · v0.86.0 no Android shell source changed (the version only); 2026-12-17 · v0.85.1 releases the entry headed "after v0.85.0" (heading left as written): the held list and update sweep have answers, so the app list shows (#android-start); 2026-12-15 · v0.85.0 the first Android build (#android-shell)
+Last updated: 2026-12-29 · after v0.90.0 Benchmarks on Android (#benchmarks); 2026-12-25 · v0.90.0 preferences and the language are kept (#android-preferences); 2026-12-25 · v0.89.3 no Android shell source changed (the version only); 2026-12-24 · v0.89.2 no Android shell source changed (the version only); 2026-12-23 · v0.89.1 no Android shell source changed (the version only); 2026-12-21 · v0.89.0 no Android shell source changed (the version only); 2026-12-19 · v0.88.0 no Android shell source changed (the version only); 2026-12-19 · v0.87.0 no Android shell source changed (the version only); 2026-12-18 · v0.86.1 no Android shell source changed (the version only); 2026-12-18 · v0.86.0 no Android shell source changed (the version only); 2026-12-17 · v0.85.1 releases the entry headed "after v0.85.0" (heading left as written): the held list and update sweep have answers, so the app list shows (#android-start); 2026-12-15 · v0.85.0 the first Android build (#android-shell)
+
+## after v0.90.0 · Benchmarks on Android {#benchmarks}
+- refers-to: app/src/main/java/ai/nodemode/formportal/MainActivity.kt :: `Bridge.invoke` (`benchmarks`) · ../cli/src/ops.rs :: `benchmarks_view` · ../core/HASHOUT_LOG.md#benchmarks
+- kind: feature
+- logged: after v0.90.0 · 2026-12-29 EST
+
+The page only reads, so it works here and stays in the side bar. `benchmarks` runs the engine's `benchmarks --view`, with `--ask-site` and `--again` as the window asks for them. Test it in FormBench does not show, since FormBench has no Android build.
+
+Read, not run: there is no Android SDK here. The engine command was run on Linux.
 
 ## v0.90.0 · preferences and the language are kept {#android-preferences}
 - refers-to: app/src/main/java/ai/nodemode/formportal/MainActivity.kt :: `Bridge.invoke` (`set_preferences`, `update_later`, `closes_first`), `open` · ../cli/src/ops.rs :: `preferences_whole` · ../cli/src/main.rs :: `preferences --json` · ../frontend/src/main.ts :: `prefs.set`
