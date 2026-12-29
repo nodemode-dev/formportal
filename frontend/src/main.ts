@@ -44,6 +44,7 @@ import { scale } from "./extensions/scale/index.ts";
 import { providers } from "./extensions/providers/index.ts";
 import { menubar } from "./extensions/menubar/index.ts";
 import { updatemap } from "./extensions/updatemap/index.ts";
+import { benchmarks } from "./extensions/benchmarks/index.ts";
 
 hideBrowserMenu();
 bootScale();
@@ -68,6 +69,7 @@ register(menubar);
 register(places);
 register(menuEntry);
 register(scale);
+register(benchmarks);
 activateAll(engine);
 
 interface Target {

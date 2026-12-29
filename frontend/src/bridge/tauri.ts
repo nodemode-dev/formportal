@@ -141,6 +141,7 @@ export const tauriBridge: Bridge = {
   setAgentAccess: (choice) => tauri().core.invoke<AgentAccess>("set_agent_access", { choice }),
   siteUpcoming: (ask) => tauri().core.invoke<UpcomingView>("site_upcoming", { ask }),
   supporterCheck: (code, ask) => tauri().core.invoke<SupporterView>("supporter_check", { code, ask }),
+  benchmarks: (ask, again) => tauri().core.invoke<import("../engine/types.ts").BenchmarksView>("benchmarks", { ask, again }),
   providerKeys: () => tauri().core.invoke<KeyState[]>("provider_keys"),
   setProviderKey: (provider, key) => tauri().core.invoke<KeyState[]>("provider_key_set", { provider, key }),
   clearProviderKey: (provider) => tauri().core.invoke<KeyState[]>("provider_key_clear", { provider }),

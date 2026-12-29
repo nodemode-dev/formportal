@@ -82,6 +82,7 @@ export const commands = (): Command[] => [
   { id: "go.fonts", label: t("Fonts"), menu: "Go", run: go("fonts") },
   { id: "go.stock", label: t("Stock & templates"), menu: "Go", run: go("stock") },
   { id: "go.extensions", label: t("Extensions"), menu: "Go", run: go("extensions") },
+  { id: "go.benchmarks", label: t("Benchmarks"), menu: "Go", run: go("benchmarks") },
   { id: "go.learn", label: t("Learn"), menu: "Go", run: go("learn") },
   { id: "window.minimize", label: t("Minimise"), menu: "Window", keys: "CmdOrCtrl+M", desktopOnly: true, run: () => void currentWindow()?.minimize() },
   { id: "window.maximize", label: t("Maximise or restore"), menu: "Window", desktopOnly: true, run: () => void currentWindow()?.toggleMaximize() },
