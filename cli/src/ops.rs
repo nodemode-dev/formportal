@@ -208,6 +208,36 @@ pub fn info(ctx: &Ctx, args: &Value) -> Result<Value, CoreError> {
     Ok(json!({ "source": source, "registry": entry, "catalog": release }))
 }
 
+pub fn benchmarks(ctx: &Ctx, args: &Value) -> Result<Value, CoreError> {
+    let ask = flag(args, "ask_site") == Some(true);
+    let wanted = text(args, "product").map(|p| if p == "formportal" { "formai".to_string() } else { formportal_core::renamed::current(&p).to_string() });
+    let view = ctx.portal.benchmarks(ask, ask);
+    let scores = view.scores;
+    let apps: Vec<Value> = match &wanted {
+        Some(id) => vec![json!(scores.apps.iter().find(|a| a.id == *id).ok_or_else(|| fail(format!("{id} has no FormBench scores in release {}; benchmarks without a product lists the apps that have", scores.release)))?)],
+        None => scores
+            .apps
+            .iter()
+            .map(|a| json!({ "id": a.id, "name": a.name, "against": a.against, "page": a.page, "version": a.current.version, "date": a.current.date, "parity": a.current.parity, "beyond": a.current.beyond }))
+            .collect(),
+    };
+    Ok(json!({
+        "release": scores.release,
+        "methodology": scores.methodology,
+        "built": scores.built,
+        "source": view.source,
+        "state": view.state,
+        "checked": view.checked,
+        "apps": apps,
+        "next": if wanted.is_some() { "history holds earlier versions; one with comparable false was graded under older rules, so do not compare its numbers with the current ones" } else { "give a product for its rivals and earlier versions" }
+    }))
+}
+
+pub fn benchmarks_view(ctx: &Ctx, args: &Value) -> Result<Value, CoreError> {
+    let again = flag(args, "again") == Some(true);
+    Ok(json!(ctx.portal.benchmarks(again || flag(args, "ask_site") == Some(true), again)))
+}
+
 pub fn installs(ctx: &Ctx) -> Result<Value, CoreError> {
     let rows: Vec<Value> = ctx
         .portal
