@@ -4,7 +4,7 @@ FormPortal is the Form family's app portal: one window that installs, opens, upd
 
 FormPortal reads the catalogue formcompiler (`nodemode-dev/formcompiler`) publishes beside every Form app's releases. The apps themselves live in their own repositories and stay downloadable on their own; FormPortal is never required to run one. On a computer it also keeps your Form files and their versions, installs fonts, fetches open-licensed stock and templates, installs extensions and teaches the apps; on Android it installs, updates, opens and removes the Form apps' Android builds.
 
-**Current version:** v0.85.1 (`src-tauri/tauri.conf.json`) · **Stack:** Rust engine (`core/`, `cli/`), Tauri 2 desktop shell, vanilla TypeScript and Vite window, Kotlin Android shell · **Platforms:** macOS, Windows, Linux, Android (in testing), and three browser demos
+**Current version:** v0.91.0 (`src-tauri/tauri.conf.json`) · **Stack:** Rust engine (`core/`, `cli/`), Tauri 2 desktop shell, vanilla TypeScript and Vite window, Kotlin Android shell · **Platforms:** macOS, Windows, Linux, Android (in testing), and three browser demos
 
 ## Status at a glance
 
@@ -21,7 +21,7 @@ FormPortal reads the catalogue formcompiler (`nodemode-dev/formcompiler`) publis
 ## Where to go
 
 - Using the app: [[User-Manual]], then [[Manual-Window-Menus-and-Shortcuts]] · [[Manual-Apps-and-Updates]] · [[Manual-Files-Fonts-Stock-and-Extensions]] · [[Manual-Preferences]] · [[Manual-Agents-and-Assistant]] · [[Manual-Android]]
-- Feature pages: [[Files-and-Versions]] · [[Sharing]] · [[Accounts]] · [[Fonts]] · [[Stock-and-Templates]] · [[Store]] · [[Learn-and-Assistant]] · [[Languages-and-Launch]] · [[Repair-and-Handoff]] · [[Extensions-Troubleshooting]] · [[Organisations]]
+- Feature pages: [[Files-and-Versions]] · [[Sharing]] · [[Accounts]] · [[Fonts]] · [[Stock-and-Templates]] · [[Store]] · [[Benchmarks]] · [[Learn-and-Assistant]] · [[Languages-and-Launch]] · [[Repair-and-Handoff]] · [[Extensions-Troubleshooting]] · [[Organisations]]
 - New machine or new contributor: [[Getting-Started]]
 - How the parts fit: [[Architecture]]
 - Agents and MCP: [[Agents]]

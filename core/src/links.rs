@@ -5,6 +5,7 @@ pub const PREFIXES: &[&str] = &[
     "https://github.com/sponsors/",
     "https://formai.tools/download/",
     "https://formai.tools/support/",
+    "https://formai.tools/benchmarks/",
     "https://formai.studio/download/",
     "https://formai.studio/support/",
     "https://github.com/orgs/nodemode-dev/discussions/new?category=replicate-app-request&",

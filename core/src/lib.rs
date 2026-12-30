@@ -7,6 +7,7 @@ pub mod access;
 pub mod agents;
 pub mod appimage;
 pub mod assistant;
+pub mod benchmarks;
 pub mod deploy;
 pub mod download;
 pub mod error;

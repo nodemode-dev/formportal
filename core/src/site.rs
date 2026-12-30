@@ -102,13 +102,13 @@ pub struct SupporterView {
     pub stale: bool,
 }
 
-enum Asked {
+pub(crate) enum Asked {
     Answer(Value),
     Failed,
     Unreached,
 }
 
-fn now() -> u64 {
+pub(crate) fn now() -> u64 {
     SystemTime::now().duration_since(UNIX_EPOCH).map(|d| d.as_secs()).unwrap_or(0)
 }
 
@@ -173,7 +173,7 @@ fn exchange(url: &str, body: Option<&str>) -> Asked {
     Asked::Failed
 }
 
-fn ask_site(path: &str, body: Option<&str>) -> Option<Asked> {
+pub(crate) fn ask_site(path: &str, body: Option<&str>) -> Option<Asked> {
     let site = base()?;
     match exchange(&format!("{site}{path}"), body) {
         Asked::Unreached if site == SITE => Some(exchange(&format!("{SITE_MIRROR}{path}"), body)),

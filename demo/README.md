@@ -24,6 +24,7 @@ With no file of your own, the Files page already holds real media. The Northern 
 - Only six font families and nine stock files are bundled, and the sample media is one short clip, one short piece and four photographs, to keep the folder under 25 MB.
 - The PDF viewer shows the first page as an image made at build time and does not render the PDF itself.
 - Nothing on the page asks the outside world. What FormPortal itself would ask on your request shows its real screen and, when pressed, says that this demo does not connect to it, so nothing was sent: a stock search (Pexels, Pixabay, Openverse, Freesound, ccMixter), Browse Fontsource and Google Fonts, the templates list on GitHub, the extension registry and Connect to GitHub. Check on a supporter code sends nothing and says formai.studio cannot be reached. API keys are set in Preferences, Keys, as in the app; a key you save there is kept in the page's memory only, and the panel and the notice say so. A source chip that needs a key opens that panel.
+- Benchmarks shows the scores built into this FormPortal, and Check again says that formai.tools is not asked here.
 - On the way shows the schedule built into this FormPortal; Ask formai.tools what is on the way is off and asks nothing even when turned on. The agent connections in Preferences are the interface's browser preview and change no agent program.
 
 ## Browser support

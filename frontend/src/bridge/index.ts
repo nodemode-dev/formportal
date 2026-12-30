@@ -107,6 +107,7 @@ export interface Bridge {
   setAgentAccess(choice: AgentChoice): Promise<AgentAccess>;
   siteUpcoming(ask: boolean): Promise<UpcomingView>;
   supporterCheck(code: string | null, ask: boolean): Promise<SupporterView>;
+  benchmarks(ask: boolean, again: boolean): Promise<import("../engine/types.ts").BenchmarksView>;
   providerKeys(): Promise<KeyState[]>;
   setProviderKey(provider: string, key: string): Promise<KeyState[]>;
   clearProviderKey(provider: string): Promise<KeyState[]>;

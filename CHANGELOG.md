@@ -2,6 +2,19 @@
 
 FormPortal's own release notes. Each Form app publishes its own; FormPortal shows them under Details.
 
+## v0.91.0 · 2026-12-30
+
+### Added
+
+- Benchmarks, in the side bar: every Form app with its FormBench scores, Parity and Beyond, its ranks among the open apps and the product it is compared with. Sort by any column, search by app or product.
+- A Benchmark tab on every app's page: the scores, the rivals, and the last two graded versions before this one. A version graded under older rules says so. With FormBench installed, Test it in FormBench opens it.
+- `formportal-cli benchmarks` and the MCP tool `benchmarks` give agents and scripts the same scores.
+
+### Changed
+
+- FormPortal reads one public file from formai.tools when you open Benchmarks or a Benchmark tab, at most once in six hours. Nothing about you or your apps is sent, and a copy is built in for working offline.
+- The three demos have Benchmarks too. They ask formai.tools nothing.
+
 ## v0.90.0 · 2026-12-25
 
 ### Changed

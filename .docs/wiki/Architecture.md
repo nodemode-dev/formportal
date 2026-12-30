@@ -23,7 +23,7 @@ Install records live in `installed.json` in the install folder; the last good ca
 
 | Path | What lives there |
 | --- | --- |
-| `core/` | `formportal-core`: catalogue (`portal.rs`, `signature.rs`, `releases.rs`), download and SHA-256 (`download.rs`), install, rollback and remove (`installers.rs`, `packages.rs`, `state.rs`), launch, held updates (`later.rs`), self-update, repair, files and versions, fonts, stock, templates, extensions, sharing through GitHub, agents and the assistant (`agents.rs`, `assistant.rs`, `programs.rs`, `providers.rs`), policy, keys |
+| `core/` | `formportal-core`: catalogue (`portal.rs`, `signature.rs`, `releases.rs`), download and SHA-256 (`download.rs`), install, rollback and remove (`installers.rs`, `packages.rs`, `state.rs`), launch, held updates (`later.rs`), self-update, repair, files and versions, fonts, stock, templates, extensions, the benchmark scores (`benchmarks.rs`), sharing through GitHub, agents and the assistant (`agents.rs`, `assistant.rs`, `programs.rs`, `providers.rs`), policy, keys |
 | `cli/` | `formportal-cli`: the commands (`cli/src/ops.rs`) and the MCP server (`cli/src/mcp.rs`) |
 | `src-tauri/` | The desktop shell: Tauri commands over the core, `formai://` links, single instance, the titlebar and menus |
 | `frontend/` | The window: `frontend/src/main.ts`, the command list `frontend/src/commands.ts`, one extension per feature in `frontend/src/extensions/`, the bridge in `frontend/src/bridge/` |

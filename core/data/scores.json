@@ -1,0 +1,6126 @@
+{
+ "format": "formai-scores",
+ "format_version": 1,
+ "release": "2026.12.30",
+ "methodology": "1.3",
+ "built": "2026-12-30",
+ "apps": [
+  {
+   "id": "formext",
+   "name": "Form.ext",
+   "against": "UXP Developer Tool",
+   "page": "https://formai.tools/benchmarks/formext/",
+   "current": {
+    "version": "0.16.3",
+    "date": "2026-12-29",
+    "release": "2026.12.30",
+    "methodology": "1.3",
+    "comparable": true,
+    "parity": {
+     "pct": 72.7,
+     "full": 14,
+     "partial": 4,
+     "none": 4,
+     "untested": 0,
+     "total": 22,
+     "starred": 0,
+     "rank": 1,
+     "of": 4
+    },
+    "beyond": {
+     "pct": 69,
+     "full": 13,
+     "partial": 3,
+     "none": 5,
+     "untested": 0,
+     "total": 21,
+     "starred": 0,
+     "rank": 1,
+     "of": 4
+    }
+   },
+   "history": [
+    {
+     "version": "0.16.1",
+     "date": "2026-12-26",
+     "release": "2026.12.26",
+     "methodology": "1.3",
+     "comparable": true,
+     "parity": {
+      "pct": 72.7,
+      "full": 14,
+      "partial": 4,
+      "none": 4,
+      "untested": 0,
+      "total": 22,
+      "starred": 0,
+      "rank": 1,
+      "of": 4
+     },
+     "beyond": {
+      "pct": 69,
+      "full": 13,
+      "partial": 3,
+      "none": 5,
+      "untested": 0,
+      "total": 21,
+      "starred": 0,
+      "rank": 1,
+      "of": 4
+     }
+    },
+    {
+     "version": "0.15.1",
+     "date": "2026-12-18",
+     "release": "2026.12.20",
+     "methodology": "1.1",
+     "comparable": false,
+     "parity": {
+      "pct": 90.3,
+      "full": 31,
+      "partial": 3,
+      "none": 2,
+      "untested": 1,
+      "total": 37,
+      "starred": 0,
+      "rank": 1,
+      "of": 5
+     },
+     "beyond": null
+    }
+   ],
+   "rivals": [
+    {
+     "id": "extension-js",
+     "name": "Extension.js",
+     "version": "4.6.0",
+     "parity": {
+      "pct": 72.7,
+      "rank": 1
+     },
+     "beyond": {
+      "pct": 59.5,
+      "rank": 2
+     }
+    },
+    {
+     "id": "wxt",
+     "name": "WXT",
+     "version": "0.21.5",
+     "parity": {
+      "pct": 55.7,
+      "rank": 3
+     },
+     "beyond": {
+      "pct": 38.1,
+      "rank": 3
+     }
+    },
+    {
+     "id": "web-ext",
+     "name": "web-ext",
+     "version": "10.10.0",
+     "parity": {
+      "pct": 47.7,
+      "rank": 4
+     },
+     "beyond": {
+      "pct": 35.7,
+      "rank": 4
+     }
+    }
+   ]
+  },
+  {
+   "id": "formmd",
+   "name": "Form.md",
+   "against": "Notion",
+   "page": "https://formai.tools/benchmarks/formmd/",
+   "current": {
+    "version": "0.78.1",
+    "date": "2026-12-29",
+    "release": "2026.12.30",
+    "methodology": "1.3",
+    "comparable": true,
+    "parity": {
+     "pct": 82.6,
+     "full": 61,
+     "partial": 19,
+     "none": 5,
+     "untested": 0,
+     "total": 85,
+     "starred": 1,
+     "rank": 1,
+     "of": 4
+    },
+    "beyond": {
+     "pct": 77.9,
+     "full": 14,
+     "partial": 2,
+     "none": 1,
+     "untested": 0,
+     "total": 17,
+     "starred": 4,
+     "rank": 1,
+     "of": 4
+    }
+   },
+   "history": [
+    {
+     "version": "0.71.1",
+     "date": "2026-12-26",
+     "release": "2026.12.26",
+     "methodology": "1.3",
+     "comparable": true,
+     "parity": {
+      "pct": 82.6,
+      "full": 61,
+      "partial": 19,
+      "none": 5,
+      "untested": 0,
+      "total": 85,
+      "starred": 1,
+      "rank": 1,
+      "of": 4
+     },
+     "beyond": {
+      "pct": 76.6,
+      "full": 13,
+      "partial": 2,
+      "none": 1,
+      "untested": 0,
+      "total": 16,
+      "starred": 4,
+      "rank": 1,
+      "of": 4
+     }
+    },
+    {
+     "version": "0.70.0",
+     "date": "2026-12-19",
+     "release": "2026.12.20",
+     "methodology": "1.1",
+     "comparable": false,
+     "parity": {
+      "pct": 86.6,
+      "full": 64,
+      "partial": 14,
+      "none": 4,
+      "untested": 0,
+      "total": 82,
+      "starred": 0,
+      "rank": 1,
+      "of": 4
+     },
+     "beyond": null
+    }
+   ],
+   "rivals": [
+    {
+     "id": "appflowy",
+     "name": "AppFlowy",
+     "version": "0.16.0",
+     "parity": {
+      "pct": 64.4,
+      "rank": 2
+     },
+     "beyond": {
+      "pct": 35.3,
+      "rank": 4
+     }
+    },
+    {
+     "id": "salt-md",
+     "name": "salt.md",
+     "version": "1.1.11",
+     "parity": {
+      "pct": 56.2,
+      "rank": 3
+     },
+     "beyond": {
+      "pct": 47.1,
+      "rank": 2
+     }
+    },
+    {
+     "id": "affine",
+     "name": "AFFiNE",
+     "version": "0.27.5",
+     "parity": {
+      "pct": 50.9,
+      "rank": 4
+     },
+     "beyond": {
+      "pct": 42.6,
+      "rank": 3
+     }
+    }
+   ]
+  },
+  {
+   "id": "formanything",
+   "name": "FormAnything",
+   "against": "Replit",
+   "page": "https://formai.tools/benchmarks/formanything/",
+   "current": {
+    "version": "0.15.2",
+    "date": "2026-12-29",
+    "release": "2026.12.30",
+    "methodology": "1.3",
+    "comparable": true,
+    "parity": {
+     "pct": 51.4,
+     "full": 14,
+     "partial": 10,
+     "none": 13,
+     "untested": 0,
+     "total": 37,
+     "starred": 0,
+     "rank": 3,
+     "of": 4
+    },
+    "beyond": {
+     "pct": 57.9,
+     "full": 9,
+     "partial": 4,
+     "none": 6,
+     "untested": 0,
+     "total": 19,
+     "starred": 0,
+     "rank": 2,
+     "of": 4
+    }
+   },
+   "history": [
+    {
+     "version": "0.15.0",
+     "date": "2026-12-26",
+     "release": "2026.12.26",
+     "methodology": "1.3",
+     "comparable": true,
+     "parity": {
+      "pct": 51.4,
+      "full": 14,
+      "partial": 10,
+      "none": 13,
+      "untested": 0,
+      "total": 37,
+      "starred": 0,
+      "rank": 3,
+      "of": 4
+     },
+     "beyond": {
+      "pct": 57.9,
+      "full": 9,
+      "partial": 4,
+      "none": 6,
+      "untested": 0,
+      "total": 19,
+      "starred": 0,
+      "rank": 2,
+      "of": 4
+     }
+    },
+    {
+     "version": "0.13.0",
+     "date": "2026-12-18",
+     "release": "2026.12.20",
+     "methodology": "1.1",
+     "comparable": false,
+     "parity": {
+      "pct": 81.2,
+      "full": 22,
+      "partial": 8,
+      "none": 2,
+      "untested": 0,
+      "total": 32,
+      "starred": 0,
+      "rank": 2,
+      "of": 4
+     },
+     "beyond": null
+    }
+   ],
+   "rivals": [
+    {
+     "id": "dyad",
+     "name": "Dyad",
+     "version": "1.27.0",
+     "parity": {
+      "pct": 74.3,
+      "rank": 1
+     },
+     "beyond": {
+      "pct": 43.4,
+      "rank": 3
+     }
+    },
+    {
+     "id": "bolt-diy",
+     "name": "bolt.diy",
+     "version": "1.0.3",
+     "parity": {
+      "pct": 66.9,
+      "rank": 2
+     },
+     "beyond": {
+      "pct": 34.2,
+      "rank": 4
+     }
+    },
+    {
+     "id": "craft-anything",
+     "name": "Craft Anything",
+     "version": "0.7.0",
+     "parity": {
+      "pct": 51.4,
+      "rank": 3
+     },
+     "beyond": {
+      "pct": 68.4,
+      "rank": 1
+     }
+    }
+   ]
+  },
+  {
+   "id": "format",
+   "name": "FormAT",
+   "against": "claude.ai",
+   "page": "https://formai.tools/benchmarks/format/",
+   "current": {
+    "version": "0.48.3",
+    "date": "2026-12-30",
+    "release": "2026.12.30",
+    "methodology": "1.3",
+    "comparable": true,
+    "parity": {
+     "pct": 79.1,
+     "full": 47,
+     "partial": 12,
+     "none": 8,
+     "untested": 0,
+     "total": 67,
+     "starred": 0,
+     "rank": 1,
+     "of": 4
+    },
+    "beyond": {
+     "pct": 41.7,
+     "full": 6,
+     "partial": 3,
+     "none": 9,
+     "untested": 0,
+     "total": 18,
+     "starred": 0,
+     "rank": 4,
+     "of": 4
+    }
+   },
+   "history": [
+    {
+     "version": "0.48.1",
+     "date": "2026-12-26",
+     "release": "2026.12.26",
+     "methodology": "1.3",
+     "comparable": true,
+     "parity": {
+      "pct": 79.1,
+      "full": 47,
+      "partial": 12,
+      "none": 8,
+      "untested": 0,
+      "total": 67,
+      "starred": 0,
+      "rank": 1,
+      "of": 4
+     },
+     "beyond": {
+      "pct": 44.4,
+      "full": 7,
+      "partial": 2,
+      "none": 9,
+      "untested": 0,
+      "total": 18,
+      "starred": 0,
+      "rank": 4,
+      "of": 4
+     }
+    },
+    {
+     "version": "0.44.1",
+     "date": "2026-12-19",
+     "release": "2026.12.20",
+     "methodology": "1.1",
+     "comparable": false,
+     "parity": {
+      "pct": 90,
+      "full": 54,
+      "partial": 9,
+      "none": 2,
+      "untested": 0,
+      "total": 65,
+      "starred": 0,
+      "rank": 1,
+      "of": 4
+     },
+     "beyond": null
+    }
+   ],
+   "rivals": [
+    {
+     "id": "cherry-studio",
+     "name": "Cherry Studio",
+     "version": "2.2.12",
+     "parity": {
+      "pct": 76.1,
+      "rank": 2
+     },
+     "beyond": {
+      "pct": 91.7,
+      "rank": 1
+     }
+    },
+    {
+     "id": "librechat",
+     "name": "LibreChat",
+     "version": "0.9.0",
+     "parity": {
+      "pct": 67.9,
+      "rank": 3
+     },
+     "beyond": {
+      "pct": 65.3,
+      "rank": 2
+     }
+    },
+    {
+     "id": "jan",
+     "name": "Jan",
+     "version": "0.8.8",
+     "parity": {
+      "pct": 35.1,
+      "rank": 4
+     },
+     "beyond": {
+      "pct": 47.2,
+      "rank": 3
+     }
+    }
+   ]
+  },
+  {
+   "id": "formavatar",
+   "name": "FormAvatar",
+   "against": "Live2D Cubism Editor",
+   "page": "https://formai.tools/benchmarks/formavatar/",
+   "current": {
+    "version": "0.28.2",
+    "date": "2026-12-29",
+    "release": "2026.12.30",
+    "methodology": "1.3",
+    "comparable": true,
+    "parity": {
+     "pct": 63.2,
+     "full": 24,
+     "partial": 19,
+     "none": 10,
+     "untested": 0,
+     "total": 53,
+     "starred": 0,
+     "rank": 1,
+     "of": 4
+    },
+    "beyond": {
+     "pct": 55.3,
+     "full": 10,
+     "partial": 1,
+     "none": 8,
+     "untested": 0,
+     "total": 19,
+     "starred": 0,
+     "rank": 1,
+     "of": 4
+    }
+   },
+   "history": [
+    {
+     "version": "0.28.1",
+     "date": "2026-12-26",
+     "release": "2026.12.26",
+     "methodology": "1.3",
+     "comparable": true,
+     "parity": {
+      "pct": 63.2,
+      "full": 24,
+      "partial": 19,
+      "none": 10,
+      "untested": 0,
+      "total": 53,
+      "starred": 0,
+      "rank": 1,
+      "of": 4
+     },
+     "beyond": {
+      "pct": 55.3,
+      "full": 10,
+      "partial": 1,
+      "none": 8,
+      "untested": 0,
+      "total": 19,
+      "starred": 0,
+      "rank": 1,
+      "of": 4
+     }
+    },
+    {
+     "version": "0.27.0",
+     "date": "2026-12-18",
+     "release": "2026.12.20",
+     "methodology": "1.1",
+     "comparable": false,
+     "parity": {
+      "pct": 73.9,
+      "full": 29,
+      "partial": 10,
+      "none": 7,
+      "untested": 0,
+      "total": 46,
+      "starred": 0,
+      "rank": 1,
+      "of": 4
+     },
+     "beyond": null
+    }
+   ],
+   "rivals": [
+    {
+     "id": "nijigenerate",
+     "name": "nijigenerate",
+     "version": "1.0.0-beta4",
+     "parity": {
+      "pct": 61.3,
+      "rank": 2
+     },
+     "beyond": {
+      "pct": 32.9,
+      "rank": 4
+     }
+    },
+    {
+     "id": "synfig-studio",
+     "name": "Synfig Studio",
+     "version": "1.5.5",
+     "parity": {
+      "pct": 59,
+      "rank": 3
+     },
+     "beyond": {
+      "pct": 47.4,
+      "rank": 3
+     }
+    },
+    {
+     "id": "opentoonz",
+     "name": "OpenToonz",
+     "version": "1.8.0",
+     "parity": {
+      "pct": 50,
+      "rank": 4
+     },
+     "beyond": {
+      "pct": 52.6,
+      "rank": 2
+     }
+    }
+   ]
+  },
+  {
+   "id": "formblocks",
+   "name": "FormBlocks",
+   "against": "BrickLink Studio",
+   "page": "https://formai.tools/benchmarks/formblocks/",
+   "current": {
+    "version": "0.39.1",
+    "date": "2026-12-29",
+    "release": "2026.12.30",
+    "methodology": "1.3",
+    "comparable": true,
+    "parity": {
+     "pct": 75,
+     "full": 44,
+     "partial": 8,
+     "none": 12,
+     "untested": 0,
+     "total": 64,
+     "starred": 0,
+     "rank": 1,
+     "of": 4
+    },
+    "beyond": {
+     "pct": 76.7,
+     "full": 10,
+     "partial": 3,
+     "none": 2,
+     "untested": 0,
+     "total": 15,
+     "starred": 0,
+     "rank": 1,
+     "of": 4
+    }
+   },
+   "history": [
+    {
+     "version": "0.36.0",
+     "date": "2026-12-26",
+     "release": "2026.12.26",
+     "methodology": "1.3",
+     "comparable": true,
+     "parity": {
+      "pct": 74.6,
+      "full": 44,
+      "partial": 6,
+      "none": 13,
+      "untested": 0,
+      "total": 63,
+      "starred": 0,
+      "rank": 1,
+      "of": 4
+     },
+     "beyond": {
+      "pct": 73.3,
+      "full": 9,
+      "partial": 4,
+      "none": 2,
+      "untested": 0,
+      "total": 15,
+      "starred": 0,
+      "rank": 1,
+      "of": 4
+     }
+    },
+    {
+     "version": "0.28.0",
+     "date": "2026-12-18",
+     "release": "2026.12.20",
+     "methodology": "1.1",
+     "comparable": false,
+     "parity": {
+      "pct": 74.6,
+      "full": 42,
+      "partial": 7,
+      "none": 12,
+      "untested": 0,
+      "total": 61,
+      "starred": 0,
+      "rank": 2,
+      "of": 4
+     },
+     "beyond": null
+    }
+   ],
+   "rivals": [
+    {
+     "id": "leocad",
+     "name": "LeoCAD",
+     "version": "26.12",
+     "parity": {
+      "pct": 61.3,
+      "rank": 2
+     },
+     "beyond": {
+      "pct": 43.3,
+      "rank": 2
+     }
+    },
+    {
+     "id": "ldcad",
+     "name": "LDCad",
+     "version": "1.7 Beta 2b",
+     "parity": {
+      "pct": 39.5,
+      "rank": 3
+     },
+     "beyond": {
+      "pct": 30,
+      "rank": 3
+     }
+    },
+    {
+     "id": "bricksmith-m",
+     "name": "Bricksmith-M",
+     "version": "4.0.2",
+     "parity": {
+      "pct": 29.3,
+      "rank": 4
+     },
+     "beyond": {
+      "pct": 8.3,
+      "rank": 4
+     }
+    }
+   ]
+  },
+  {
+   "id": "formcad",
+   "name": "FormCAD",
+   "against": "SOLIDWORKS",
+   "page": "https://formai.tools/benchmarks/formcad/",
+   "current": {
+    "version": "1.4.0",
+    "date": "2026-12-29",
+    "release": "2026.12.30",
+    "methodology": "1.3",
+    "comparable": true,
+    "parity": {
+     "pct": 91.7,
+     "full": 65,
+     "partial": 13,
+     "none": 0,
+     "untested": 0,
+     "total": 78,
+     "starred": 0,
+     "rank": 1,
+     "of": 6
+    },
+    "beyond": {
+     "pct": 77.4,
+     "full": 36,
+     "partial": 10,
+     "none": 7,
+     "untested": 0,
+     "total": 53,
+     "starred": 0,
+     "rank": 2,
+     "of": 6
+    }
+   },
+   "history": [
+    {
+     "version": "0.85.2",
+     "date": "2026-12-26",
+     "release": "2026.12.26",
+     "methodology": "1.3",
+     "comparable": true,
+     "parity": {
+      "pct": 91.7,
+      "full": 65,
+      "partial": 13,
+      "none": 0,
+      "untested": 0,
+      "total": 78,
+      "starred": 0,
+      "rank": 1,
+      "of": 5
+     },
+     "beyond": {
+      "pct": 87.5,
+      "full": 17,
+      "partial": 1,
+      "none": 2,
+      "untested": 0,
+      "total": 20,
+      "starred": 0,
+      "rank": 1,
+      "of": 5
+     }
+    },
+    {
+     "version": "0.68.0",
+     "date": "2026-12-18",
+     "release": "2026.12.20",
+     "methodology": "1.1",
+     "comparable": false,
+     "parity": {
+      "pct": 91.4,
+      "full": 64,
+      "partial": 11,
+      "none": 1,
+      "untested": 0,
+      "total": 76,
+      "starred": 0,
+      "rank": 1,
+      "of": 5
+     },
+     "beyond": null
+    }
+   ],
+   "rivals": [
+    {
+     "id": "cadcraft-studio",
+     "name": "CadCraft Studio",
+     "version": "0.17.0",
+     "parity": {
+      "pct": 85.9,
+      "rank": 2
+     },
+     "beyond": {
+      "pct": 90.1,
+      "rank": 1
+     }
+    },
+    {
+     "id": "mitcad",
+     "name": "MitCad",
+     "version": "0.98.0",
+     "parity": {
+      "pct": 85.3,
+      "rank": 3
+     },
+     "beyond": {
+      "pct": 33.5,
+      "rank": 4
+     }
+    },
+    {
+     "id": "solidcraft",
+     "name": "SolidCraft",
+     "version": "0.77.0",
+     "parity": {
+      "pct": 80.8,
+      "rank": 4
+     },
+     "beyond": {
+      "pct": 28.3,
+      "rank": 5
+     }
+    },
+    {
+     "id": "freecad",
+     "name": "FreeCAD",
+     "version": "26.3",
+     "parity": {
+      "pct": 76.3,
+      "rank": 5
+     },
+     "beyond": {
+      "pct": 38.7,
+      "rank": 3
+     }
+    },
+    {
+     "id": "cadcraft",
+     "name": "CADCraft",
+     "version": "0.22.1",
+     "parity": {
+      "pct": 16.7,
+      "rank": 6
+     },
+     "beyond": {
+      "pct": 25.5,
+      "rank": 6
+     }
+    }
+   ]
+  },
+  {
+   "id": "formcel",
+   "name": "FormCel",
+   "against": "Excel and Google Sheets",
+   "page": "https://formai.tools/benchmarks/formcel/",
+   "current": {
+    "version": "0.53.2",
+    "date": "2026-12-29",
+    "release": "2026.12.30",
+    "methodology": "1.3",
+    "comparable": true,
+    "parity": {
+     "pct": 84.9,
+     "full": 188,
+     "partial": 42,
+     "none": 16,
+     "untested": 0,
+     "total": 246,
+     "starred": 1,
+     "rank": 1,
+     "of": 4
+    },
+    "beyond": {
+     "pct": 26.5,
+     "full": 4,
+     "partial": 1,
+     "none": 12,
+     "untested": 0,
+     "total": 17,
+     "starred": 0,
+     "rank": 4,
+     "of": 4
+    }
+   },
+   "history": [
+    {
+     "version": "0.53.1",
+     "date": "2026-12-26",
+     "release": "2026.12.26",
+     "methodology": "1.3",
+     "comparable": true,
+     "parity": {
+      "pct": 84.9,
+      "full": 188,
+      "partial": 42,
+      "none": 16,
+      "untested": 0,
+      "total": 246,
+      "starred": 1,
+      "rank": 1,
+      "of": 4
+     },
+     "beyond": {
+      "pct": 26.5,
+      "full": 4,
+      "partial": 1,
+      "none": 12,
+      "untested": 0,
+      "total": 17,
+      "starred": 0,
+      "rank": 4,
+      "of": 4
+     }
+    },
+    {
+     "version": "0.52.1",
+     "date": "2026-12-19",
+     "release": "2026.12.20",
+     "methodology": "1.1",
+     "comparable": false,
+     "parity": {
+      "pct": 86.5,
+      "full": 192,
+      "partial": 38,
+      "none": 14,
+      "untested": 0,
+      "total": 244,
+      "starred": 0,
+      "rank": 1,
+      "of": 4
+     },
+     "beyond": null
+    }
+   ],
+   "rivals": [
+    {
+     "id": "libreoffice-calc",
+     "name": "LibreOffice Calc",
+     "version": "26.8.4",
+     "parity": {
+      "pct": 74.8,
+      "rank": 2
+     },
+     "beyond": {
+      "pct": 73.5,
+      "rank": 1
+     }
+    },
+    {
+     "id": "onlyoffice-desktop-editors",
+     "name": "ONLYOFFICE Desktop Editors",
+     "version": "10.0.0",
+     "parity": {
+      "pct": 70,
+      "rank": 3
+     },
+     "beyond": {
+      "pct": 29.4,
+      "rank": 3
+     }
+    },
+    {
+     "id": "apple-numbers",
+     "name": "Apple Numbers",
+     "version": "16.0",
+     "parity": {
+      "pct": 47.8,
+      "rank": 4
+     },
+     "beyond": {
+      "pct": 32.4,
+      "rank": 2
+     }
+    }
+   ]
+  },
+  {
+   "id": "formchem",
+   "name": "FormChem",
+   "against": "ChemDraw Professional",
+   "page": "https://formai.tools/benchmarks/formchem/",
+   "current": {
+    "version": "0.19.1",
+    "date": "2026-12-29",
+    "release": "2026.12.30",
+    "methodology": "1.3",
+    "comparable": true,
+    "parity": {
+     "pct": 77.1,
+     "full": 49,
+     "partial": 13,
+     "none": 10,
+     "untested": 0,
+     "total": 72,
+     "starred": 0,
+     "rank": 1,
+     "of": 4
+    },
+    "beyond": {
+     "pct": 52.6,
+     "full": 7,
+     "partial": 6,
+     "none": 6,
+     "untested": 0,
+     "total": 19,
+     "starred": 0,
+     "rank": 1,
+     "of": 4
+    }
+   },
+   "history": [
+    {
+     "version": "0.19.0",
+     "date": "2026-12-26",
+     "release": "2026.12.26",
+     "methodology": "1.3",
+     "comparable": true,
+     "parity": {
+      "pct": 77.1,
+      "full": 49,
+      "partial": 13,
+      "none": 10,
+      "untested": 0,
+      "total": 72,
+      "starred": 0,
+      "rank": 1,
+      "of": 4
+     },
+     "beyond": {
+      "pct": 52.6,
+      "full": 7,
+      "partial": 6,
+      "none": 6,
+      "untested": 0,
+      "total": 19,
+      "starred": 0,
+      "rank": 1,
+      "of": 4
+     }
+    },
+    {
+     "version": "0.17.1",
+     "date": "2026-12-18",
+     "release": "2026.12.20",
+     "methodology": "1.1",
+     "comparable": false,
+     "parity": {
+      "pct": 82.4,
+      "full": 50,
+      "partial": 12,
+      "none": 6,
+      "untested": 0,
+      "total": 68,
+      "starred": 0,
+      "rank": 1,
+      "of": 4
+     },
+     "beyond": null
+    }
+   ],
+   "rivals": [
+    {
+     "id": "ketcher",
+     "name": "Ketcher",
+     "version": "3.21.0",
+     "parity": {
+      "pct": 50,
+      "rank": 2
+     },
+     "beyond": {
+      "pct": 34.2,
+      "rank": 4
+     }
+    },
+    {
+     "id": "datawarrior",
+     "name": "DataWarrior",
+     "version": "6.7.4",
+     "parity": {
+      "pct": 44.4,
+      "rank": 3
+     },
+     "beyond": {
+      "pct": 47.4,
+      "rank": 2
+     }
+    },
+    {
+     "id": "avogadro",
+     "name": "Avogadro 2",
+     "version": "2.1.0",
+     "parity": {
+      "pct": 31.9,
+      "rank": 4
+     },
+     "beyond": {
+      "pct": 39.5,
+      "rank": 3
+     }
+    }
+   ]
+  },
+  {
+   "id": "formcite",
+   "name": "FormCite",
+   "against": "EndNote",
+   "page": "https://formai.tools/benchmarks/formcite/",
+   "current": {
+    "version": "0.21.0",
+    "date": "2026-12-29",
+    "release": "2026.12.30",
+    "methodology": "1.3",
+    "comparable": true,
+    "parity": {
+     "pct": 40.6,
+     "full": 13,
+     "partial": 17,
+     "none": 23,
+     "untested": 0,
+     "total": 53,
+     "starred": 0,
+     "rank": 4,
+     "of": 4
+    },
+    "beyond": {
+     "pct": 55.3,
+     "full": 8,
+     "partial": 5,
+     "none": 6,
+     "untested": 0,
+     "total": 19,
+     "starred": 0,
+     "rank": 2,
+     "of": 4
+    }
+   },
+   "history": [
+    {
+     "version": "0.20.1",
+     "date": "2026-12-26",
+     "release": "2026.12.26",
+     "methodology": "1.3",
+     "comparable": true,
+     "parity": {
+      "pct": 40.4,
+      "full": 13,
+      "partial": 16,
+      "none": 23,
+      "untested": 0,
+      "total": 52,
+      "starred": 0,
+      "rank": 4,
+      "of": 4
+     },
+     "beyond": {
+      "pct": 57.9,
+      "full": 9,
+      "partial": 4,
+      "none": 6,
+      "untested": 0,
+      "total": 19,
+      "starred": 0,
+      "rank": 1,
+      "of": 4
+     }
+    },
+    {
+     "version": "0.19.1",
+     "date": "2026-12-18",
+     "release": "2026.12.20",
+     "methodology": "1.1",
+     "comparable": false,
+     "parity": {
+      "pct": 43.6,
+      "full": 13,
+      "partial": 15,
+      "none": 19,
+      "untested": 0,
+      "total": 47,
+      "starred": 0,
+      "rank": 4,
+      "of": 4
+     },
+     "beyond": null
+    }
+   ],
+   "rivals": [
+    {
+     "id": "zotero",
+     "name": "Zotero",
+     "version": "11.0",
+     "parity": {
+      "pct": 88.7,
+      "rank": 1
+     },
+     "beyond": {
+      "pct": 57.9,
+      "rank": 1
+     }
+    },
+    {
+     "id": "jabref",
+     "name": "JabRef",
+     "version": "6.0",
+     "parity": {
+      "pct": 73.6,
+      "rank": 2
+     },
+     "beyond": {
+      "pct": 47.4,
+      "rank": 3
+     }
+    },
+    {
+     "id": "mendeley-reference-manager",
+     "name": "Mendeley Reference Manager",
+     "version": "2.154.0",
+     "parity": {
+      "pct": 56.6,
+      "rank": 3
+     },
+     "beyond": {
+      "pct": 7.9,
+      "rank": 4
+     }
+    }
+   ]
+  },
+  {
+   "id": "formcraft",
+   "name": "FormCraft",
+   "against": "ArtCraft",
+   "page": "https://formai.tools/benchmarks/formcraft/",
+   "current": {
+    "version": "0.24.1",
+    "date": "2026-12-29",
+    "release": "2026.12.30",
+    "methodology": "1.3",
+    "comparable": true,
+    "parity": {
+     "pct": 78.4,
+     "full": 33,
+     "partial": 25,
+     "none": 0,
+     "untested": 0,
+     "total": 58,
+     "starred": 0,
+     "rank": 1,
+     "of": 5
+    },
+    "beyond": {
+     "pct": 33.3,
+     "full": 4,
+     "partial": 6,
+     "none": 11,
+     "untested": 0,
+     "total": 21,
+     "starred": 2,
+     "rank": 5,
+     "of": 5
+    }
+   },
+   "history": [
+    {
+     "version": "0.21.0",
+     "date": "2026-12-26",
+     "release": "2026.12.26",
+     "methodology": "1.3",
+     "comparable": true,
+     "parity": {
+      "pct": 78.4,
+      "full": 33,
+      "partial": 25,
+      "none": 0,
+      "untested": 0,
+      "total": 58,
+      "starred": 0,
+      "rank": 1,
+      "of": 5
+     },
+     "beyond": {
+      "pct": 32.5,
+      "full": 5,
+      "partial": 3,
+      "none": 12,
+      "untested": 0,
+      "total": 20,
+      "starred": 2,
+      "rank": 5,
+      "of": 5
+     }
+    },
+    {
+     "version": "0.14.1",
+     "date": "2026-12-18",
+     "release": "2026.12.20",
+     "methodology": "1.1",
+     "comparable": false,
+     "parity": {
+      "pct": 98.2,
+      "full": 54,
+      "partial": 2,
+      "none": 0,
+      "untested": 0,
+      "total": 56,
+      "starred": 0,
+      "rank": 1,
+      "of": 5
+     },
+     "beyond": null
+    }
+   ],
+   "rivals": [
+    {
+     "id": "comfyui",
+     "name": "ComfyUI",
+     "version": "0.50.0",
+     "parity": {
+      "pct": 67.7,
+      "rank": 2
+     },
+     "beyond": {
+      "pct": 70.2,
+      "rank": 1
+     }
+    },
+    {
+     "id": "invokeai",
+     "name": "InvokeAI",
+     "version": "7.0.1",
+     "parity": {
+      "pct": 48.3,
+      "rank": 3
+     },
+     "beyond": {
+      "pct": 65.5,
+      "rank": 2
+     }
+    },
+    {
+     "id": "krita-ai-diffusion",
+     "name": "Krita AI Diffusion",
+     "version": "2.1.0",
+     "parity": {
+      "pct": 37.5,
+      "rank": 4
+     },
+     "beyond": {
+      "pct": 45.2,
+      "rank": 4
+     }
+    },
+    {
+     "id": "swarmui",
+     "name": "SwarmUI",
+     "version": "0.9.8-Beta",
+     "parity": {
+      "pct": 35.3,
+      "rank": 5
+     },
+     "beyond": {
+      "pct": 53.6,
+      "rank": 3
+     }
+    }
+   ]
+  },
+  {
+   "id": "formcut",
+   "name": "FormCut",
+   "against": "CapCut",
+   "page": "https://formai.tools/benchmarks/formcut/",
+   "current": {
+    "version": "2.39.1",
+    "date": "2026-12-29",
+    "release": "2026.12.30",
+    "methodology": "1.3",
+    "comparable": true,
+    "parity": {
+     "pct": 81.1,
+     "full": 56,
+     "partial": 15,
+     "none": 7,
+     "untested": 0,
+     "total": 78,
+     "starred": 2,
+     "rank": 1,
+     "of": 4
+    },
+    "beyond": {
+     "pct": 75,
+     "full": 19,
+     "partial": 3,
+     "none": 5,
+     "untested": 0,
+     "total": 27,
+     "starred": 1,
+     "rank": 1,
+     "of": 4
+    }
+   },
+   "history": [
+    {
+     "version": "2.38.1",
+     "date": "2026-12-26",
+     "release": "2026.12.26",
+     "methodology": "1.3",
+     "comparable": true,
+     "parity": {
+      "pct": 81.2,
+      "full": 55,
+      "partial": 15,
+      "none": 6,
+      "untested": 0,
+      "total": 76,
+      "starred": 2,
+      "rank": 1,
+      "of": 4
+     },
+     "beyond": {
+      "pct": 75,
+      "full": 19,
+      "partial": 3,
+      "none": 5,
+      "untested": 0,
+      "total": 27,
+      "starred": 1,
+      "rank": 1,
+      "of": 4
+     }
+    },
+    {
+     "version": "2.37.1",
+     "date": "2026-12-19",
+     "release": "2026.12.20",
+     "methodology": "1.1",
+     "comparable": false,
+     "parity": {
+      "pct": 94.2,
+      "full": 71,
+      "partial": 3,
+      "none": 3,
+      "untested": 0,
+      "total": 77,
+      "starred": 0,
+      "rank": 1,
+      "of": 4
+     },
+     "beyond": null
+    }
+   ],
+   "rivals": [
+    {
+     "id": "kdenlive",
+     "name": "Kdenlive",
+     "version": "26.12.0",
+     "parity": {
+      "pct": 63.8,
+      "rank": 2
+     },
+     "beyond": {
+      "pct": 56.5,
+      "rank": 2
+     }
+    },
+    {
+     "id": "concat",
+     "name": "Concat",
+     "version": "0.2.15",
+     "parity": {
+      "pct": 61.2,
+      "rank": 3
+     },
+     "beyond": {
+      "pct": 33.3,
+      "rank": 4
+     }
+    },
+    {
+     "id": "shotcut",
+     "name": "Shotcut",
+     "version": "26.11.15",
+     "parity": {
+      "pct": 61.2,
+      "rank": 3
+     },
+     "beyond": {
+      "pct": 52.8,
+      "rank": 3
+     }
+    }
+   ]
+  },
+  {
+   "id": "formdam",
+   "name": "FormDAM",
+   "against": "Apple Photos and Adobe Bridge",
+   "page": "https://formai.tools/benchmarks/formdam/",
+   "current": {
+    "version": "1.36.3",
+    "date": "2026-12-29",
+    "release": "2026.12.30",
+    "methodology": "1.3",
+    "comparable": true,
+    "parity": {
+     "pct": 79.3,
+     "full": 65,
+     "partial": 17,
+     "none": 10,
+     "untested": 0,
+     "total": 92,
+     "starred": 3,
+     "rank": 1,
+     "of": 4
+    },
+    "beyond": {
+     "pct": 42.1,
+     "full": 7,
+     "partial": 3,
+     "none": 9,
+     "untested": 0,
+     "total": 19,
+     "starred": 5,
+     "rank": 1,
+     "of": 4
+    }
+   },
+   "history": [
+    {
+     "version": "1.36.1",
+     "date": "2026-12-26",
+     "release": "2026.12.26",
+     "methodology": "1.3",
+     "comparable": true,
+     "parity": {
+      "pct": 79.3,
+      "full": 65,
+      "partial": 17,
+      "none": 10,
+      "untested": 0,
+      "total": 92,
+      "starred": 3,
+      "rank": 1,
+      "of": 4
+     },
+     "beyond": {
+      "pct": 42.1,
+      "full": 7,
+      "partial": 3,
+      "none": 9,
+      "untested": 0,
+      "total": 19,
+      "starred": 5,
+      "rank": 1,
+      "of": 4
+     }
+    },
+    {
+     "version": "1.35.1",
+     "date": "2026-12-19",
+     "release": "2026.12.20",
+     "methodology": "1.1",
+     "comparable": false,
+     "parity": {
+      "pct": 84.1,
+      "full": 72,
+      "partial": 9,
+      "none": 10,
+      "untested": 0,
+      "total": 91,
+      "starred": 0,
+      "rank": 1,
+      "of": 4
+     },
+     "beyond": null
+    }
+   ],
+   "rivals": [
+    {
+     "id": "digikam",
+     "name": "digiKam",
+     "version": "9.2.0",
+     "parity": {
+      "pct": 67.1,
+      "rank": 2
+     },
+     "beyond": {
+      "pct": 40.8,
+      "rank": 2
+     }
+    },
+    {
+     "id": "immich",
+     "name": "Immich",
+     "version": "4.0.1",
+     "parity": {
+      "pct": 54.6,
+      "rank": 3
+     },
+     "beyond": {
+      "pct": 40.8,
+      "rank": 2
+     }
+    },
+    {
+     "id": "darktable",
+     "name": "darktable",
+     "version": "5.8.0",
+     "parity": {
+      "pct": 53,
+      "rank": 4
+     },
+     "beyond": {
+      "pct": 40.8,
+      "rank": 2
+     }
+    }
+   ]
+  },
+  {
+   "id": "formdeck",
+   "name": "FormDeck",
+   "against": "PowerPoint, Keynote and Google Slides",
+   "page": "https://formai.tools/benchmarks/formdeck/",
+   "current": {
+    "version": "0.52.2",
+    "date": "2026-12-29",
+    "release": "2026.12.30",
+    "methodology": "1.3",
+    "comparable": true,
+    "parity": {
+     "pct": 86.4,
+     "full": 105,
+     "partial": 18,
+     "none": 9,
+     "untested": 0,
+     "total": 132,
+     "starred": 0,
+     "rank": 1,
+     "of": 4
+    },
+    "beyond": {
+     "pct": 50,
+     "full": 7,
+     "partial": 5,
+     "none": 7,
+     "untested": 0,
+     "total": 19,
+     "starred": 1,
+     "rank": 2,
+     "of": 4
+    }
+   },
+   "history": [
+    {
+     "version": "0.52.1",
+     "date": "2026-12-26",
+     "release": "2026.12.26",
+     "methodology": "1.3",
+     "comparable": true,
+     "parity": {
+      "pct": 86.3,
+      "full": 104,
+      "partial": 18,
+      "none": 9,
+      "untested": 0,
+      "total": 131,
+      "starred": 0,
+      "rank": 1,
+      "of": 4
+     },
+     "beyond": {
+      "pct": 50,
+      "full": 7,
+      "partial": 5,
+      "none": 7,
+      "untested": 0,
+      "total": 19,
+      "starred": 1,
+      "rank": 2,
+      "of": 4
+     }
+    },
+    {
+     "version": "0.51.0",
+     "date": "2026-12-19",
+     "release": "2026.12.20",
+     "methodology": "1.1",
+     "comparable": false,
+     "parity": {
+      "pct": 90.6,
+      "full": 110,
+      "partial": 10,
+      "none": 7,
+      "untested": 0,
+      "total": 127,
+      "starred": 0,
+      "rank": 1,
+      "of": 4
+     },
+     "beyond": null
+    }
+   ],
+   "rivals": [
+    {
+     "id": "libreoffice-impress",
+     "name": "LibreOffice Impress",
+     "version": "26.8.4",
+     "parity": {
+      "pct": 73.3,
+      "rank": 2
+     },
+     "beyond": {
+      "pct": 57.9,
+      "rank": 1
+     }
+    },
+    {
+     "id": "onlyoffice-desktop-editors",
+     "name": "ONLYOFFICE Desktop Editors",
+     "version": "10.0.0",
+     "parity": {
+      "pct": 71.6,
+      "rank": 3
+     },
+     "beyond": {
+      "pct": 28.9,
+      "rank": 4
+     }
+    },
+    {
+     "id": "deckcraft",
+     "name": "DeckCraft",
+     "version": "0.21.0",
+     "parity": {
+      "pct": 71.4,
+      "rank": 4
+     },
+     "beyond": {
+      "pct": 34.2,
+      "rank": 3
+     }
+    }
+   ]
+  },
+  {
+   "id": "formdepth",
+   "name": "FormDepth",
+   "against": "Immersity AI",
+   "page": "https://formai.tools/benchmarks/formdepth/",
+   "current": {
+    "version": "0.11.2",
+    "date": "2026-12-29",
+    "release": "2026.12.30",
+    "methodology": "1.3",
+    "comparable": true,
+    "parity": {
+     "pct": 28.9,
+     "full": 9,
+     "partial": 4,
+     "none": 25,
+     "untested": 0,
+     "total": 38,
+     "starred": 0,
+     "rank": 4,
+     "of": 4
+    },
+    "beyond": {
+     "pct": 67.5,
+     "full": 13,
+     "partial": 2,
+     "none": 5,
+     "untested": 0,
+     "total": 20,
+     "starred": 1,
+     "rank": 2,
+     "of": 4
+    }
+   },
+   "history": [
+    {
+     "version": "0.11.1",
+     "date": "2026-12-26",
+     "release": "2026.12.26",
+     "methodology": "1.3",
+     "comparable": true,
+     "parity": {
+      "pct": 28.9,
+      "full": 9,
+      "partial": 4,
+      "none": 25,
+      "untested": 0,
+      "total": 38,
+      "starred": 0,
+      "rank": 4,
+      "of": 4
+     },
+     "beyond": {
+      "pct": 67.5,
+      "full": 13,
+      "partial": 2,
+      "none": 5,
+      "untested": 0,
+      "total": 20,
+      "starred": 1,
+      "rank": 2,
+      "of": 4
+     }
+    },
+    {
+     "version": "0.10.0",
+     "date": "2026-12-18",
+     "release": "2026.12.20",
+     "methodology": "1.1",
+     "comparable": false,
+     "parity": {
+      "pct": 36.8,
+      "full": 13,
+      "partial": 2,
+      "none": 23,
+      "untested": 0,
+      "total": 38,
+      "starred": 0,
+      "rank": 4,
+      "of": 4
+     },
+     "beyond": null
+    }
+   ],
+   "rivals": [
+    {
+     "id": "comfyui",
+     "name": "ComfyUI",
+     "version": "0.50.0",
+     "parity": {
+      "pct": 58.6,
+      "rank": 1
+     },
+     "beyond": {
+      "pct": 73.8,
+      "rank": 1
+     }
+    },
+    {
+     "id": "iw3",
+     "name": "iw3 (nunif)",
+     "version": "689c3f6",
+     "parity": {
+      "pct": 40.8,
+      "rank": 2
+     },
+     "beyond": {
+      "pct": 32.5,
+      "rank": 3
+     }
+    },
+    {
+     "id": "depthflow",
+     "name": "DepthFlow",
+     "version": "1.0.1",
+     "parity": {
+      "pct": 38.2,
+      "rank": 3
+     },
+     "beyond": {
+      "pct": 22.5,
+      "rank": 4
+     }
+    }
+   ]
+  },
+  {
+   "id": "formdesign",
+   "name": "FormDesign",
+   "against": "InDesign and Affinity",
+   "page": "https://formai.tools/benchmarks/formdesign/",
+   "current": {
+    "version": "1.0.0",
+    "date": "2026-12-29",
+    "release": "2026.12.30",
+    "methodology": "1.3",
+    "comparable": true,
+    "parity": {
+     "pct": 85.3,
+     "full": 120,
+     "partial": 26,
+     "none": 10,
+     "untested": 0,
+     "total": 156,
+     "starred": 0,
+     "rank": 1,
+     "of": 4
+    },
+    "beyond": {
+     "pct": 53.8,
+     "full": 5,
+     "partial": 4,
+     "none": 4,
+     "untested": 0,
+     "total": 13,
+     "starred": 0,
+     "rank": 1,
+     "of": 4
+    }
+   },
+   "history": [
+    {
+     "version": "0.99.1",
+     "date": "2026-12-26",
+     "release": "2026.12.26",
+     "methodology": "1.3",
+     "comparable": true,
+     "parity": {
+      "pct": 85.3,
+      "full": 120,
+      "partial": 26,
+      "none": 10,
+      "untested": 0,
+      "total": 156,
+      "starred": 0,
+      "rank": 1,
+      "of": 4
+     },
+     "beyond": {
+      "pct": 50,
+      "full": 5,
+      "partial": 3,
+      "none": 5,
+      "untested": 0,
+      "total": 13,
+      "starred": 0,
+      "rank": 2,
+      "of": 4
+     }
+    },
+    {
+     "version": "0.98.1",
+     "date": "2026-12-19",
+     "release": "2026.12.20",
+     "methodology": "1.1",
+     "comparable": false,
+     "parity": {
+      "pct": 86.7,
+      "full": 123,
+      "partial": 21,
+      "none": 10,
+      "untested": 0,
+      "total": 154,
+      "starred": 0,
+      "rank": 1,
+      "of": 4
+     },
+     "beyond": null
+    }
+   ],
+   "rivals": [
+    {
+     "id": "designcraft",
+     "name": "DesignCraft",
+     "version": "0.23.0",
+     "parity": {
+      "pct": 82.1,
+      "rank": 2
+     },
+     "beyond": {
+      "pct": 42.3,
+      "rank": 3
+     }
+    },
+    {
+     "id": "libreoffice",
+     "name": "LibreOffice (Writer and Draw)",
+     "version": "26.8.4",
+     "parity": {
+      "pct": 61.7,
+      "rank": 3
+     },
+     "beyond": {
+      "pct": 53.8,
+      "rank": 1
+     }
+    },
+    {
+     "id": "scribus",
+     "name": "Scribus",
+     "version": "1.6.7",
+     "parity": {
+      "pct": 51.9,
+      "rank": 4
+     },
+     "beyond": {
+      "pct": 30.8,
+      "rank": 4
+     }
+    }
+   ]
+  },
+  {
+   "id": "formencoder",
+   "name": "FormEncoder",
+   "against": "Media Encoder",
+   "page": "https://formai.tools/benchmarks/formencoder/",
+   "current": {
+    "version": "0.19.3",
+    "date": "2026-12-29",
+    "release": "2026.12.30",
+    "methodology": "1.3",
+    "comparable": true,
+    "parity": {
+     "pct": 82.4,
+     "full": 57,
+     "partial": 26,
+     "none": 2,
+     "untested": 0,
+     "total": 85,
+     "starred": 0,
+     "rank": 1,
+     "of": 4
+    },
+    "beyond": {
+     "pct": 32.5,
+     "full": 4,
+     "partial": 6,
+     "none": 10,
+     "untested": 0,
+     "total": 20,
+     "starred": 2,
+     "rank": 4,
+     "of": 4
+    }
+   },
+   "history": [
+    {
+     "version": "0.19.1",
+     "date": "2026-12-26",
+     "release": "2026.12.26",
+     "methodology": "1.3",
+     "comparable": true,
+     "parity": {
+      "pct": 82.4,
+      "full": 57,
+      "partial": 26,
+      "none": 2,
+      "untested": 0,
+      "total": 85,
+      "starred": 0,
+      "rank": 1,
+      "of": 4
+     },
+     "beyond": {
+      "pct": 32.5,
+      "full": 4,
+      "partial": 6,
+      "none": 10,
+      "untested": 0,
+      "total": 20,
+      "starred": 2,
+      "rank": 4,
+      "of": 4
+     }
+    },
+    {
+     "version": "0.17.2",
+     "date": "2026-12-19",
+     "release": "2026.12.20",
+     "methodology": "1.1",
+     "comparable": false,
+     "parity": {
+      "pct": 96.6,
+      "full": 83,
+      "partial": 2,
+      "none": 2,
+      "untested": 0,
+      "total": 87,
+      "starred": 0,
+      "rank": 1,
+      "of": 4
+     },
+     "beyond": null
+    }
+   ],
+   "rivals": [
+    {
+     "id": "shutter-encoder",
+     "name": "Shutter Encoder",
+     "version": "20.6",
+     "parity": {
+      "pct": 60,
+      "rank": 2
+     },
+     "beyond": {
+      "pct": 77.5,
+      "rank": 1
+     }
+    },
+    {
+     "id": "ffmpeg",
+     "name": "FFmpeg",
+     "version": "9.1",
+     "parity": {
+      "pct": 54.1,
+      "rank": 3
+     },
+     "beyond": {
+      "pct": 75,
+      "rank": 2
+     }
+    },
+    {
+     "id": "handbrake",
+     "name": "HandBrake",
+     "version": "1.12.0",
+     "parity": {
+      "pct": 37.1,
+      "rank": 4
+     },
+     "beyond": {
+      "pct": 50,
+      "rank": 3
+     }
+    }
+   ]
+  },
+  {
+   "id": "formfabric",
+   "name": "FormFabric",
+   "against": "Marvelous Designer",
+   "page": "https://formai.tools/benchmarks/formfabric/",
+   "current": {
+    "version": "0.68.0",
+    "date": "2026-12-29",
+    "release": "2026.12.30",
+    "methodology": "1.3",
+    "comparable": true,
+    "parity": {
+     "pct": 76.9,
+     "full": 61,
+     "partial": 18,
+     "none": 12,
+     "untested": 0,
+     "total": 91,
+     "starred": 0,
+     "rank": 1,
+     "of": 4
+    },
+    "beyond": {
+     "pct": 67.6,
+     "full": 9,
+     "partial": 5,
+     "none": 3,
+     "untested": 0,
+     "total": 17,
+     "starred": 0,
+     "rank": 1,
+     "of": 4
+    }
+   },
+   "history": [
+    {
+     "version": "0.67.2",
+     "date": "2026-12-26",
+     "release": "2026.12.26",
+     "methodology": "1.3",
+     "comparable": true,
+     "parity": {
+      "pct": 78,
+      "full": 63,
+      "partial": 16,
+      "none": 12,
+      "untested": 0,
+      "total": 91,
+      "starred": 0,
+      "rank": 1,
+      "of": 4
+     },
+     "beyond": {
+      "pct": 64.7,
+      "full": 8,
+      "partial": 6,
+      "none": 3,
+      "untested": 0,
+      "total": 17,
+      "starred": 0,
+      "rank": 1,
+      "of": 4
+     }
+    },
+    {
+     "version": "0.49.1",
+     "date": "2026-12-18",
+     "release": "2026.12.20",
+     "methodology": "1.1",
+     "comparable": false,
+     "parity": {
+      "pct": 86.1,
+      "full": 64,
+      "partial": 8,
+      "none": 7,
+      "untested": 0,
+      "total": 79,
+      "starred": 0,
+      "rank": 1,
+      "of": 4
+     },
+     "beyond": null
+    }
+   ],
+   "rivals": [
+    {
+     "id": "blender",
+     "name": "Blender",
+     "version": "5.3.1",
+     "parity": {
+      "pct": 76.9,
+      "rank": 1
+     },
+     "beyond": {
+      "pct": 44.1,
+      "rank": 4
+     }
+    },
+    {
+     "id": "valentina",
+     "name": "Valentina",
+     "version": "1.1.1",
+     "parity": {
+      "pct": 17.6,
+      "rank": 3
+     },
+     "beyond": {
+      "pct": 58.8,
+      "rank": 2
+     }
+    },
+    {
+     "id": "seamly2d",
+     "name": "Seamly2D",
+     "version": "2026.12.28.131",
+     "parity": {
+      "pct": 17,
+      "rank": 4
+     },
+     "beyond": {
+      "pct": 55.9,
+      "rank": 3
+     }
+    }
+   ]
+  },
+  {
+   "id": "formledger",
+   "name": "FormLedger",
+   "against": "QuickBooks Online",
+   "page": "https://formai.tools/benchmarks/formledger/",
+   "current": {
+    "version": "0.20.2",
+    "date": "2026-12-29",
+    "release": "2026.12.30",
+    "methodology": "1.3",
+    "comparable": true,
+    "parity": {
+     "pct": 50.9,
+     "full": 24,
+     "partial": 10,
+     "none": 23,
+     "untested": 0,
+     "total": 57,
+     "starred": 0,
+     "rank": 4,
+     "of": 4
+    },
+    "beyond": {
+     "pct": 65.6,
+     "full": 8,
+     "partial": 5,
+     "none": 3,
+     "untested": 0,
+     "total": 16,
+     "starred": 0,
+     "rank": 1,
+     "of": 4
+    }
+   },
+   "history": [
+    {
+     "version": "0.20.1",
+     "date": "2026-12-26",
+     "release": "2026.12.26",
+     "methodology": "1.3",
+     "comparable": true,
+     "parity": {
+      "pct": 48.2,
+      "full": 21,
+      "partial": 13,
+      "none": 23,
+      "untested": 0,
+      "total": 57,
+      "starred": 0,
+      "rank": 4,
+      "of": 4
+     },
+     "beyond": {
+      "pct": 65.6,
+      "full": 8,
+      "partial": 5,
+      "none": 3,
+      "untested": 0,
+      "total": 16,
+      "starred": 0,
+      "rank": 1,
+      "of": 4
+     }
+    },
+    {
+     "version": "0.19.1",
+     "date": "2026-12-18",
+     "release": "2026.12.20",
+     "methodology": "1.1",
+     "comparable": false,
+     "parity": {
+      "pct": 53.6,
+      "full": 25,
+      "partial": 10,
+      "none": 21,
+      "untested": 0,
+      "total": 56,
+      "starred": 0,
+      "rank": 4,
+      "of": 4
+     },
+     "beyond": null
+    }
+   ],
+   "rivals": [
+    {
+     "id": "manager-io",
+     "name": "Manager (Desktop Edition)",
+     "version": "26.12.27",
+     "parity": {
+      "pct": 90.4,
+      "rank": 1
+     },
+     "beyond": {
+      "pct": 42.2,
+      "rank": 4
+     }
+    },
+    {
+     "id": "tryton",
+     "name": "Tryton",
+     "version": "8.2",
+     "parity": {
+      "pct": 90.4,
+      "rank": 1
+     },
+     "beyond": {
+      "pct": 56.2,
+      "rank": 2
+     }
+    },
+    {
+     "id": "gnucash",
+     "name": "GnuCash",
+     "version": "5.18",
+     "parity": {
+      "pct": 63.2,
+      "rank": 3
+     },
+     "beyond": {
+      "pct": 46.9,
+      "rank": 3
+     }
+    }
+   ]
+  },
+  {
+   "id": "formlingo",
+   "name": "FormLingo",
+   "against": "Google Translate",
+   "page": "https://formai.tools/benchmarks/formlingo/",
+   "current": {
+    "version": "0.17.2",
+    "date": "2026-12-30",
+    "release": "2026.12.30",
+    "methodology": "1.3",
+    "comparable": true,
+    "parity": {
+     "pct": 53.7,
+     "full": 13,
+     "partial": 18,
+     "none": 10,
+     "untested": 0,
+     "total": 41,
+     "starred": 0,
+     "rank": 1,
+     "of": 5
+    },
+    "beyond": {
+     "pct": 48.3,
+     "full": 9,
+     "partial": 11,
+     "none": 10,
+     "untested": 0,
+     "total": 30,
+     "starred": 0,
+     "rank": 2,
+     "of": 5
+    }
+   },
+   "history": [
+    {
+     "version": "0.17.0",
+     "date": "2026-12-26",
+     "release": "2026.12.26",
+     "methodology": "1.3",
+     "comparable": true,
+     "parity": {
+      "pct": 59.8,
+      "full": 18,
+      "partial": 13,
+      "none": 10,
+      "untested": 0,
+      "total": 41,
+      "starred": 0,
+      "rank": 1,
+      "of": 5
+     },
+     "beyond": {
+      "pct": 51.7,
+      "full": 11,
+      "partial": 9,
+      "none": 10,
+      "untested": 0,
+      "total": 30,
+      "starred": 0,
+      "rank": 2,
+      "of": 5
+     }
+    },
+    {
+     "version": "0.15.0",
+     "date": "2026-12-18",
+     "release": "2026.12.20",
+     "methodology": "1.1",
+     "comparable": false,
+     "parity": {
+      "pct": 77.8,
+      "full": 31,
+      "partial": 8,
+      "none": 6,
+      "untested": 0,
+      "total": 45,
+      "starred": 0,
+      "rank": 1,
+      "of": 5
+     },
+     "beyond": null
+    }
+   ],
+   "rivals": [
+    {
+     "id": "firefox-translations",
+     "name": "Firefox Translations",
+     "version": "162.0.2",
+     "parity": {
+      "pct": 29.3,
+      "rank": 2
+     },
+     "beyond": {
+      "pct": 8.3,
+      "rank": 5
+     }
+    },
+    {
+     "id": "libretranslate",
+     "name": "LibreTranslate",
+     "version": "1.11.0",
+     "parity": {
+      "pct": 29.3,
+      "rank": 2
+     },
+     "beyond": {
+      "pct": 23.3,
+      "rank": 3
+     }
+    },
+    {
+     "id": "argos-translate",
+     "name": "Argos Translate",
+     "version": "1.11.0",
+     "parity": {
+      "pct": 13.4,
+      "rank": 4
+     },
+     "beyond": {
+      "pct": 16.7,
+      "rank": 4
+     }
+    },
+    {
+     "id": "anki",
+     "name": "Anki",
+     "version": "26.11",
+     "parity": {
+      "pct": 12.2,
+      "rank": 5
+     },
+     "beyond": {
+      "pct": 53.3,
+      "rank": 1
+     }
+    }
+   ]
+  },
+  {
+   "id": "formlit",
+   "name": "FormLit",
+   "against": "Lightroom Classic",
+   "page": "https://formai.tools/benchmarks/formlit/",
+   "current": {
+    "version": "0.64.2",
+    "date": "2026-12-29",
+    "release": "2026.12.30",
+    "methodology": "1.3",
+    "comparable": true,
+    "parity": {
+     "pct": 84,
+     "full": 63,
+     "partial": 10,
+     "none": 8,
+     "untested": 0,
+     "total": 81,
+     "starred": 0,
+     "rank": 1,
+     "of": 4
+    },
+    "beyond": {
+     "pct": 50,
+     "full": 9,
+     "partial": 2,
+     "none": 9,
+     "untested": 0,
+     "total": 20,
+     "starred": 0,
+     "rank": 4,
+     "of": 4
+    }
+   },
+   "history": [
+    {
+     "version": "0.64.1",
+     "date": "2026-12-26",
+     "release": "2026.12.26",
+     "methodology": "1.3",
+     "comparable": true,
+     "parity": {
+      "pct": 84,
+      "full": 63,
+      "partial": 10,
+      "none": 8,
+      "untested": 0,
+      "total": 81,
+      "starred": 0,
+      "rank": 1,
+      "of": 4
+     },
+     "beyond": {
+      "pct": 50,
+      "full": 9,
+      "partial": 2,
+      "none": 9,
+      "untested": 0,
+      "total": 20,
+      "starred": 0,
+      "rank": 4,
+      "of": 4
+     }
+    },
+    {
+     "version": "0.62.0",
+     "date": "2026-12-19",
+     "release": "2026.12.20",
+     "methodology": "1.1",
+     "comparable": false,
+     "parity": {
+      "pct": 86.2,
+      "full": 64,
+      "partial": 10,
+      "none": 6,
+      "untested": 0,
+      "total": 80,
+      "starred": 0,
+      "rank": 1,
+      "of": 4
+     },
+     "beyond": null
+    }
+   ],
+   "rivals": [
+    {
+     "id": "lightcraft",
+     "name": "LightCraft",
+     "version": "0.24.0",
+     "parity": {
+      "pct": 74.7,
+      "rank": 2
+     },
+     "beyond": {
+      "pct": 57.5,
+      "rank": 3
+     }
+    },
+    {
+     "id": "darktable",
+     "name": "darktable",
+     "version": "5.8.0",
+     "parity": {
+      "pct": 69.1,
+      "rank": 3
+     },
+     "beyond": {
+      "pct": 75,
+      "rank": 1
+     }
+    },
+    {
+     "id": "rawtherapee",
+     "name": "RawTherapee",
+     "version": "5.13",
+     "parity": {
+      "pct": 45.7,
+      "rank": 4
+     },
+     "beyond": {
+      "pct": 60,
+      "rank": 2
+     }
+    }
+   ]
+  },
+  {
+   "id": "formmark",
+   "name": "FormMark",
+   "against": "Glyphs 4",
+   "page": "https://formai.tools/benchmarks/formmark/",
+   "current": {
+    "version": "0.24.1",
+    "date": "2026-12-29",
+    "release": "2026.12.30",
+    "methodology": "1.3",
+    "comparable": true,
+    "parity": {
+     "pct": 87.7,
+     "full": 57,
+     "partial": 7,
+     "none": 5,
+     "untested": 0,
+     "total": 69,
+     "starred": 0,
+     "rank": 1,
+     "of": 4
+    },
+    "beyond": {
+     "pct": 69.4,
+     "full": 11,
+     "partial": 3,
+     "none": 4,
+     "untested": 0,
+     "total": 18,
+     "starred": 0,
+     "rank": 1,
+     "of": 4
+    }
+   },
+   "history": [
+    {
+     "version": "0.24.0",
+     "date": "2026-12-26",
+     "release": "2026.12.26",
+     "methodology": "1.3",
+     "comparable": true,
+     "parity": {
+      "pct": 87,
+      "full": 56,
+      "partial": 8,
+      "none": 5,
+      "untested": 0,
+      "total": 69,
+      "starred": 0,
+      "rank": 1,
+      "of": 4
+     },
+     "beyond": {
+      "pct": 69.4,
+      "full": 11,
+      "partial": 3,
+      "none": 4,
+      "untested": 0,
+      "total": 18,
+      "starred": 0,
+      "rank": 1,
+      "of": 4
+     }
+    },
+    {
+     "version": "0.20.0",
+     "date": "2026-12-18",
+     "release": "2026.12.20",
+     "methodology": "1.1",
+     "comparable": false,
+     "parity": {
+      "pct": 96.7,
+      "full": 58,
+      "partial": 0,
+      "none": 2,
+      "untested": 0,
+      "total": 60,
+      "starred": 0,
+      "rank": 1,
+      "of": 4
+     },
+     "beyond": null
+    }
+   ],
+   "rivals": [
+    {
+     "id": "fontforge",
+     "name": "FontForge",
+     "version": "20251009",
+     "parity": {
+      "pct": 71,
+      "rank": 2
+     },
+     "beyond": {
+      "pct": 61.1,
+      "rank": 2
+     }
+    },
+    {
+     "id": "fontra",
+     "name": "Fontra",
+     "version": "2026.12.1",
+     "parity": {
+      "pct": 60.9,
+      "rank": 3
+     },
+     "beyond": {
+      "pct": 26.4,
+      "rank": 3
+     }
+    },
+    {
+     "id": "glyphr-studio",
+     "name": "Glyphr Studio",
+     "version": "2.10.10",
+     "parity": {
+      "pct": 34.8,
+      "rank": 4
+     },
+     "beyond": {
+      "pct": 19.4,
+      "rank": 4
+     }
+    }
+   ]
+  },
+  {
+   "id": "formmcp",
+   "name": "FormMCP",
+   "against": "Composio",
+   "page": "https://formai.tools/benchmarks/formmcp/",
+   "current": {
+    "version": "0.18.2",
+    "date": "2026-12-29",
+    "release": "2026.12.30",
+    "methodology": "1.3",
+    "comparable": true,
+    "parity": {
+     "pct": 50,
+     "full": 15,
+     "partial": 10,
+     "none": 15,
+     "untested": 0,
+     "total": 40,
+     "starred": 0,
+     "rank": 3,
+     "of": 4
+    },
+    "beyond": {
+     "pct": 43.3,
+     "full": 4,
+     "partial": 5,
+     "none": 6,
+     "untested": 0,
+     "total": 15,
+     "starred": 0,
+     "rank": 3,
+     "of": 4
+    }
+   },
+   "history": [
+    {
+     "version": "0.18.1",
+     "date": "2026-12-26",
+     "release": "2026.12.26",
+     "methodology": "1.3",
+     "comparable": true,
+     "parity": {
+      "pct": 50,
+      "full": 15,
+      "partial": 10,
+      "none": 15,
+      "untested": 0,
+      "total": 40,
+      "starred": 0,
+      "rank": 3,
+      "of": 4
+     },
+     "beyond": {
+      "pct": 43.3,
+      "full": 4,
+      "partial": 5,
+      "none": 6,
+      "untested": 0,
+      "total": 15,
+      "starred": 0,
+      "rank": 3,
+      "of": 4
+     }
+    },
+    {
+     "version": "0.17.1",
+     "date": "2026-12-19",
+     "release": "2026.12.20",
+     "methodology": "1.1",
+     "comparable": false,
+     "parity": {
+      "pct": 55.9,
+      "full": 16,
+      "partial": 6,
+      "none": 12,
+      "untested": 0,
+      "total": 34,
+      "starred": 0,
+      "rank": 3,
+      "of": 4
+     },
+     "beyond": null
+    }
+   ],
+   "rivals": [
+    {
+     "id": "docker-mcp-gateway",
+     "name": "Docker MCP Gateway",
+     "version": "0.44.3",
+     "parity": {
+      "pct": 68.8,
+      "rank": 1
+     },
+     "beyond": {
+      "pct": 73.3,
+      "rank": 1
+     }
+    },
+    {
+     "id": "contextforge",
+     "name": "ContextForge",
+     "version": "1.1.4",
+     "parity": {
+      "pct": 68.1,
+      "rank": 2
+     },
+     "beyond": {
+      "pct": 50,
+      "rank": 2
+     }
+    },
+    {
+     "id": "metamcp",
+     "name": "MetaMCP",
+     "version": "2.4.22",
+     "parity": {
+      "pct": 36.2,
+      "rank": 4
+     },
+     "beyond": {
+      "pct": 36.7,
+      "rank": 4
+     }
+    }
+   ]
+  },
+  {
+   "id": "formmorpheus",
+   "name": "FormMorpheus",
+   "against": "Procreate Dreams",
+   "page": "https://formai.tools/benchmarks/formmorpheus/",
+   "current": {
+    "version": "1.15.0",
+    "date": "2026-12-30",
+    "release": "2026.12.30",
+    "methodology": "1.3",
+    "comparable": true,
+    "parity": {
+     "pct": 94.9,
+     "full": 62,
+     "partial": 5,
+     "none": 1,
+     "untested": 0,
+     "total": 68,
+     "starred": 0,
+     "rank": 1,
+     "of": 5
+    },
+    "beyond": {
+     "pct": 80.4,
+     "full": 16,
+     "partial": 5,
+     "none": 2,
+     "untested": 0,
+     "total": 23,
+     "starred": 0,
+     "rank": 1,
+     "of": 5
+    }
+   },
+   "history": [
+    {
+     "version": "1.6.0",
+     "date": "2026-12-26",
+     "release": "2026.12.26",
+     "methodology": "1.3",
+     "comparable": true,
+     "parity": {
+      "pct": 94.9,
+      "full": 62,
+      "partial": 5,
+      "none": 1,
+      "untested": 0,
+      "total": 68,
+      "starred": 0,
+      "rank": 1,
+      "of": 5
+     },
+     "beyond": {
+      "pct": 77.3,
+      "full": 14,
+      "partial": 6,
+      "none": 2,
+      "untested": 0,
+      "total": 22,
+      "starred": 0,
+      "rank": 1,
+      "of": 5
+     }
+    },
+    {
+     "version": "0.90.0",
+     "date": "2026-12-18",
+     "release": "2026.12.20",
+     "methodology": "1.1",
+     "comparable": false,
+     "parity": {
+      "pct": 100,
+      "full": 60,
+      "partial": 0,
+      "none": 0,
+      "untested": 0,
+      "total": 60,
+      "starred": 0,
+      "rank": 1,
+      "of": 5
+     },
+     "beyond": null
+    }
+   ],
+   "rivals": [
+    {
+     "id": "krita",
+     "name": "Krita",
+     "version": "5.3.5",
+     "parity": {
+      "pct": 68.4,
+      "rank": 2
+     },
+     "beyond": {
+      "pct": 39.1,
+      "rank": 4
+     }
+    },
+    {
+     "id": "opentoonz",
+     "name": "OpenToonz",
+     "version": "1.8.0",
+     "parity": {
+      "pct": 58.1,
+      "rank": 3
+     },
+     "beyond": {
+      "pct": 71.7,
+      "rank": 2
+     }
+    },
+    {
+     "id": "anicraft",
+     "name": "AniCraft",
+     "version": "0.4.0",
+     "parity": {
+      "pct": 55.9,
+      "rank": 4
+     },
+     "beyond": {
+      "pct": 71.7,
+      "rank": 2
+     }
+    },
+    {
+     "id": "pencil2d",
+     "name": "Pencil2D",
+     "version": "0.7.2",
+     "parity": {
+      "pct": 41.2,
+      "rank": 5
+     },
+     "beyond": {
+      "pct": 26.1,
+      "rank": 5
+     }
+    }
+   ]
+  },
+  {
+   "id": "formnet",
+   "name": "FormNET",
+   "against": "Charles Proxy",
+   "page": "https://formai.tools/benchmarks/formnet/",
+   "current": {
+    "version": "0.14.2",
+    "date": "2026-12-29",
+    "release": "2026.12.30",
+    "methodology": "1.3",
+    "comparable": true,
+    "parity": {
+     "pct": 69.6,
+     "full": 34,
+     "partial": 10,
+     "none": 12,
+     "untested": 0,
+     "total": 56,
+     "starred": 0,
+     "rank": 2,
+     "of": 5
+    },
+    "beyond": {
+     "pct": 40,
+     "full": 7,
+     "partial": 2,
+     "none": 11,
+     "untested": 0,
+     "total": 20,
+     "starred": 1,
+     "rank": 2,
+     "of": 5
+    }
+   },
+   "history": [
+    {
+     "version": "0.14.1",
+     "date": "2026-12-26",
+     "release": "2026.12.26",
+     "methodology": "1.3",
+     "comparable": true,
+     "parity": {
+      "pct": 69.6,
+      "full": 34,
+      "partial": 10,
+      "none": 12,
+      "untested": 0,
+      "total": 56,
+      "starred": 0,
+      "rank": 2,
+      "of": 5
+     },
+     "beyond": {
+      "pct": 40,
+      "full": 7,
+      "partial": 2,
+      "none": 11,
+      "untested": 0,
+      "total": 20,
+      "starred": 1,
+      "rank": 2,
+      "of": 5
+     }
+    },
+    {
+     "version": "0.13.0",
+     "date": "2026-12-18",
+     "release": "2026.12.20",
+     "methodology": "1.1",
+     "comparable": false,
+     "parity": {
+      "pct": 72.2,
+      "full": 35,
+      "partial": 8,
+      "none": 11,
+      "untested": 0,
+      "total": 54,
+      "starred": 0,
+      "rank": 2,
+      "of": 5
+     },
+     "beyond": null
+    }
+   ],
+   "rivals": [
+    {
+     "id": "mitmproxy",
+     "name": "mitmproxy",
+     "version": "12.3.2",
+     "parity": {
+      "pct": 77.7,
+      "rank": 1
+     },
+     "beyond": {
+      "pct": 37.5,
+      "rank": 4
+     }
+    },
+    {
+     "id": "wireshark",
+     "name": "Wireshark",
+     "version": "5.0.1",
+     "parity": {
+      "pct": 34.8,
+      "rank": 3
+     },
+     "beyond": {
+      "pct": 48.8,
+      "rank": 1
+     }
+    },
+    {
+     "id": "opensnitch",
+     "name": "OpenSnitch",
+     "version": "1.8.0",
+     "parity": {
+      "pct": 11.6,
+      "rank": 4
+     },
+     "beyond": {
+      "pct": 32.5,
+      "rank": 5
+     }
+    },
+    {
+     "id": "sniffnet",
+     "name": "Sniffnet",
+     "version": "1.6.0",
+     "parity": {
+      "pct": 8,
+      "rank": 5
+     },
+     "beyond": {
+      "pct": 40,
+      "rank": 2
+     }
+    }
+   ]
+  },
+  {
+   "id": "formpath",
+   "name": "FormPath",
+   "against": "Illustrator",
+   "page": "https://formai.tools/benchmarks/formpath/",
+   "current": {
+    "version": "0.79.0",
+    "date": "2026-12-29",
+    "release": "2026.12.30",
+    "methodology": "1.3",
+    "comparable": true,
+    "parity": {
+     "pct": 84.7,
+     "full": 80,
+     "partial": 6,
+     "none": 12,
+     "untested": 0,
+     "total": 98,
+     "starred": 0,
+     "rank": 2,
+     "of": 4
+    },
+    "beyond": {
+     "pct": 32.5,
+     "full": 6,
+     "partial": 1,
+     "none": 13,
+     "untested": 0,
+     "total": 20,
+     "starred": 0,
+     "rank": 4,
+     "of": 4
+    }
+   },
+   "history": [
+    {
+     "version": "0.78.1",
+     "date": "2026-12-26",
+     "release": "2026.12.26",
+     "methodology": "1.3",
+     "comparable": true,
+     "parity": {
+      "pct": 84.5,
+      "full": 79,
+      "partial": 6,
+      "none": 12,
+      "untested": 0,
+      "total": 97,
+      "starred": 0,
+      "rank": 2,
+      "of": 4
+     },
+     "beyond": {
+      "pct": 27.5,
+      "full": 5,
+      "partial": 1,
+      "none": 14,
+      "untested": 0,
+      "total": 20,
+      "starred": 0,
+      "rank": 4,
+      "of": 4
+     }
+    },
+    {
+     "version": "0.73.0",
+     "date": "2026-12-19",
+     "release": "2026.12.20",
+     "methodology": "1.1",
+     "comparable": false,
+     "parity": {
+      "pct": 88.9,
+      "full": 78,
+      "partial": 4,
+      "none": 8,
+      "untested": 0,
+      "total": 90,
+      "starred": 0,
+      "rank": 1,
+      "of": 4
+     },
+     "beyond": null
+    }
+   ],
+   "rivals": [
+    {
+     "id": "vectorcraft",
+     "name": "VectorCraft",
+     "version": "0.27.0",
+     "parity": {
+      "pct": 85.7,
+      "rank": 1
+     },
+     "beyond": {
+      "pct": 52.5,
+      "rank": 2
+     }
+    },
+    {
+     "id": "inkscape",
+     "name": "Inkscape",
+     "version": "1.4.4",
+     "parity": {
+      "pct": 58.2,
+      "rank": 3
+     },
+     "beyond": {
+      "pct": 72.5,
+      "rank": 1
+     }
+    },
+    {
+     "id": "karbon",
+     "name": "Karbon",
+     "version": "26.12.0",
+     "parity": {
+      "pct": 20.9,
+      "rank": 4
+     },
+     "beyond": {
+      "pct": 35,
+      "rank": 3
+     }
+    }
+   ]
+  },
+  {
+   "id": "formpdf",
+   "name": "FormPDF",
+   "against": "Acrobat",
+   "page": "https://formai.tools/benchmarks/formpdf/",
+   "current": {
+    "version": "0.75.2",
+    "date": "2026-12-30",
+    "release": "2026.12.30",
+    "methodology": "1.3",
+    "comparable": true,
+    "parity": {
+     "pct": 73.3,
+     "full": 65,
+     "partial": 21,
+     "none": 17,
+     "untested": 0,
+     "total": 103,
+     "starred": 0,
+     "rank": 1,
+     "of": 4
+    },
+    "beyond": {
+     "pct": 54.2,
+     "full": 5,
+     "partial": 3,
+     "none": 4,
+     "untested": 0,
+     "total": 12,
+     "starred": 0,
+     "rank": 2,
+     "of": 4
+    }
+   },
+   "history": [
+    {
+     "version": "0.74.1",
+     "date": "2026-12-26",
+     "release": "2026.12.26",
+     "methodology": "1.3",
+     "comparable": true,
+     "parity": {
+      "pct": 74.5,
+      "full": 67,
+      "partial": 18,
+      "none": 17,
+      "untested": 0,
+      "total": 102,
+      "starred": 0,
+      "rank": 1,
+      "of": 4
+     },
+     "beyond": {
+      "pct": 58.3,
+      "full": 6,
+      "partial": 2,
+      "none": 4,
+      "untested": 0,
+      "total": 12,
+      "starred": 0,
+      "rank": 2,
+      "of": 4
+     }
+    },
+    {
+     "version": "0.73.1",
+     "date": "2026-12-19",
+     "release": "2026.12.20",
+     "methodology": "1.1",
+     "comparable": false,
+     "parity": {
+      "pct": 76.5,
+      "full": 68,
+      "partial": 17,
+      "none": 15,
+      "untested": 0,
+      "total": 100,
+      "starred": 0,
+      "rank": 1,
+      "of": 4
+     },
+     "beyond": null
+    }
+   ],
+   "rivals": [
+    {
+     "id": "pdfcraft",
+     "name": "PdfCraft",
+     "version": "0.23.2",
+     "parity": {
+      "pct": 68.9,
+      "rank": 2
+     },
+     "beyond": {
+      "pct": 50,
+      "rank": 3
+     }
+    },
+    {
+     "id": "stirling-pdf",
+     "name": "Stirling-PDF",
+     "version": "3.6.3",
+     "parity": {
+      "pct": 67.2,
+      "rank": 3
+     },
+     "beyond": {
+      "pct": 70.8,
+      "rank": 1
+     }
+    },
+    {
+     "id": "pdf4qt",
+     "name": "PDF4QT",
+     "version": "1.7.2.0",
+     "parity": {
+      "pct": 46.8,
+      "rank": 4
+     },
+     "beyond": {
+      "pct": 37.5,
+      "rank": 4
+     }
+    }
+   ]
+  },
+  {
+   "id": "formportal",
+   "name": "FormPortal",
+   "against": "Creative Cloud",
+   "page": "https://formai.tools/benchmarks/formportal/",
+   "current": {
+    "version": "0.90.0",
+    "date": "2026-12-29",
+    "release": "2026.12.30",
+    "methodology": "1.3",
+    "comparable": true,
+    "parity": {
+     "pct": 64.9,
+     "full": 36,
+     "partial": 28,
+     "none": 13,
+     "untested": 0,
+     "total": 77,
+     "starred": 0,
+     "rank": 1,
+     "of": 5
+    },
+    "beyond": {
+     "pct": 61.8,
+     "full": 9,
+     "partial": 3,
+     "none": 5,
+     "untested": 0,
+     "total": 17,
+     "starred": 0,
+     "rank": 2,
+     "of": 5
+    }
+   },
+   "history": [
+    {
+     "version": "0.89.3",
+     "date": "2026-12-26",
+     "release": "2026.12.26",
+     "methodology": "1.3",
+     "comparable": true,
+     "parity": {
+      "pct": 64.9,
+      "full": 36,
+      "partial": 28,
+      "none": 13,
+      "untested": 0,
+      "total": 77,
+      "starred": 0,
+      "rank": 1,
+      "of": 5
+     },
+     "beyond": {
+      "pct": 61.8,
+      "full": 9,
+      "partial": 3,
+      "none": 5,
+      "untested": 0,
+      "total": 17,
+      "starred": 0,
+      "rank": 2,
+      "of": 5
+     }
+    },
+    {
+     "version": "0.86.0",
+     "date": "2026-12-19",
+     "release": "2026.12.20",
+     "methodology": "1.1",
+     "comparable": false,
+     "parity": {
+      "pct": 73.5,
+      "full": 50,
+      "partial": 19,
+      "none": 12,
+      "untested": 0,
+      "total": 81,
+      "starred": 0,
+      "rank": 1,
+      "of": 5
+     },
+     "beyond": null
+    }
+   ],
+   "rivals": [
+    {
+     "id": "unigetui",
+     "name": "UniGetUI",
+     "version": "2027.1.0",
+     "parity": {
+      "pct": 39,
+      "rank": 2
+     },
+     "beyond": {
+      "pct": 66.2,
+      "rank": 1
+     }
+    },
+    {
+     "id": "artcraft-launcher",
+     "name": "ArtCraft Launcher",
+     "version": "0.21.3",
+     "parity": {
+      "pct": 31.5,
+      "rank": 3
+     },
+     "beyond": {
+      "pct": 47.1,
+      "rank": 3
+     }
+    },
+    {
+     "id": "jetbrains-toolbox",
+     "name": "JetBrains Toolbox App",
+     "version": "3.10.2",
+     "parity": {
+      "pct": 31.2,
+      "rank": 4
+     },
+     "beyond": {
+      "pct": 40.6,
+      "rank": 4
+     }
+    },
+    {
+     "id": "autodesk-access",
+     "name": "Autodesk Access",
+     "version": "2.26",
+     "parity": {
+      "pct": 7.6,
+      "rank": 5
+     },
+     "beyond": {
+      "pct": 4.7,
+      "rank": 5
+     }
+    }
+   ]
+  },
+  {
+   "id": "formpromo",
+   "name": "FormPromo",
+   "against": "Canva",
+   "page": "https://formai.tools/benchmarks/formpromo/",
+   "current": {
+    "version": "2.17.1",
+    "date": "2026-12-29",
+    "release": "2026.12.30",
+    "methodology": "1.3",
+    "comparable": true,
+    "parity": {
+     "pct": 55.4,
+     "full": 15,
+     "partial": 12,
+     "none": 10,
+     "untested": 0,
+     "total": 37,
+     "starred": 2,
+     "rank": 2,
+     "of": 4
+    },
+    "beyond": {
+     "pct": 50,
+     "full": 5,
+     "partial": 9,
+     "none": 5,
+     "untested": 0,
+     "total": 19,
+     "starred": 0,
+     "rank": 3,
+     "of": 4
+    }
+   },
+   "history": [
+    {
+     "version": "2.16.0",
+     "date": "2026-12-26",
+     "release": "2026.12.26",
+     "methodology": "1.3",
+     "comparable": true,
+     "parity": {
+      "pct": 55.4,
+      "full": 15,
+      "partial": 12,
+      "none": 10,
+      "untested": 0,
+      "total": 37,
+      "starred": 2,
+      "rank": 2,
+      "of": 4
+     },
+     "beyond": {
+      "pct": 50,
+      "full": 5,
+      "partial": 9,
+      "none": 5,
+      "untested": 0,
+      "total": 19,
+      "starred": 0,
+      "rank": 3,
+      "of": 4
+     }
+    },
+    {
+     "version": "2.14.1",
+     "date": "2026-12-18",
+     "release": "2026.12.20",
+     "methodology": "1.1",
+     "comparable": false,
+     "parity": {
+      "pct": 92.6,
+      "full": 24,
+      "partial": 2,
+      "none": 1,
+      "untested": 0,
+      "total": 27,
+      "starred": 0,
+      "rank": 1,
+      "of": 4
+     },
+     "beyond": null
+    }
+   ],
+   "rivals": [
+    {
+     "id": "kdenlive",
+     "name": "Kdenlive",
+     "version": "26.12.0",
+     "parity": {
+      "pct": 60.8,
+      "rank": 1
+     },
+     "beyond": {
+      "pct": 71.1,
+      "rank": 1
+     }
+    },
+    {
+     "id": "shotcut",
+     "name": "Shotcut",
+     "version": "26.11.15",
+     "parity": {
+      "pct": 52.7,
+      "rank": 3
+     },
+     "beyond": {
+      "pct": 60.5,
+      "rank": 2
+     }
+    },
+    {
+     "id": "revideo",
+     "name": "Revideo",
+     "version": "0.11.0",
+     "parity": {
+      "pct": 37.2,
+      "rank": 4
+     },
+     "beyond": {
+      "pct": 28.9,
+      "rank": 4
+     }
+    }
+   ]
+  },
+  {
+   "id": "formpublisher",
+   "name": "FormPublisher",
+   "against": "Wix",
+   "page": "https://formai.tools/benchmarks/formpublisher/",
+   "current": {
+    "version": "0.15.3",
+    "date": "2026-12-29",
+    "release": "2026.12.30",
+    "methodology": "1.3",
+    "comparable": true,
+    "parity": {
+     "pct": 37.8,
+     "full": 7,
+     "partial": 14,
+     "none": 16,
+     "untested": 0,
+     "total": 37,
+     "starred": 0,
+     "rank": 5,
+     "of": 5
+    },
+    "beyond": {
+     "pct": 61.1,
+     "full": 11,
+     "partial": 0,
+     "none": 7,
+     "untested": 0,
+     "total": 18,
+     "starred": 0,
+     "rank": 3,
+     "of": 5
+    }
+   },
+   "history": [
+    {
+     "version": "0.15.1",
+     "date": "2026-12-26",
+     "release": "2026.12.26",
+     "methodology": "1.3",
+     "comparable": true,
+     "parity": {
+      "pct": 33.8,
+      "full": 6,
+      "partial": 13,
+      "none": 18,
+      "untested": 0,
+      "total": 37,
+      "starred": 0,
+      "rank": 5,
+      "of": 5
+     },
+     "beyond": {
+      "pct": 61.1,
+      "full": 11,
+      "partial": 0,
+      "none": 7,
+      "untested": 0,
+      "total": 18,
+      "starred": 0,
+      "rank": 3,
+      "of": 5
+     }
+    },
+    {
+     "version": "0.14.1",
+     "date": "2026-12-18",
+     "release": "2026.12.20",
+     "methodology": "1.1",
+     "comparable": false,
+     "parity": {
+      "pct": 53,
+      "full": 9,
+      "partial": 17,
+      "none": 7,
+      "untested": 0,
+      "total": 33,
+      "starred": 0,
+      "rank": 4,
+      "of": 5
+     },
+     "beyond": null
+    }
+   ],
+   "rivals": [
+    {
+     "id": "wordpress",
+     "name": "WordPress",
+     "version": "7.2",
+     "parity": {
+      "pct": 86.5,
+      "rank": 1
+     },
+     "beyond": {
+      "pct": 80.6,
+      "rank": 1
+     }
+    },
+    {
+     "id": "ghost",
+     "name": "Ghost",
+     "version": "6.85.2",
+     "parity": {
+      "pct": 63.5,
+      "rank": 2
+     },
+     "beyond": {
+      "pct": 45.8,
+      "rank": 4
+     }
+    },
+    {
+     "id": "publii",
+     "name": "Publii",
+     "version": "0.48.4",
+     "parity": {
+      "pct": 45.9,
+      "rank": 3
+     },
+     "beyond": {
+      "pct": 38.9,
+      "rank": 5
+     }
+    },
+    {
+     "id": "hugo",
+     "name": "Hugo",
+     "version": "0.173.2",
+     "parity": {
+      "pct": 41.9,
+      "rank": 4
+     },
+     "beyond": {
+      "pct": 65.3,
+      "rank": 2
+     }
+    }
+   ]
+  },
+  {
+   "id": "formrec",
+   "name": "FormREC",
+   "against": "Loom",
+   "page": "https://formai.tools/benchmarks/formrec/",
+   "current": {
+    "version": "0.16.2",
+    "date": "2026-12-29",
+    "release": "2026.12.30",
+    "methodology": "1.3",
+    "comparable": true,
+    "parity": {
+     "pct": 83.3,
+     "full": 56,
+     "partial": 28,
+     "none": 0,
+     "untested": 0,
+     "total": 84,
+     "starred": 0,
+     "rank": 1,
+     "of": 5
+    },
+    "beyond": {
+     "pct": 55,
+     "full": 7,
+     "partial": 8,
+     "none": 5,
+     "untested": 0,
+     "total": 20,
+     "starred": 0,
+     "rank": 1,
+     "of": 5
+    }
+   },
+   "history": [
+    {
+     "version": "0.16.1",
+     "date": "2026-12-26",
+     "release": "2026.12.26",
+     "methodology": "1.3",
+     "comparable": true,
+     "parity": {
+      "pct": 83.3,
+      "full": 56,
+      "partial": 28,
+      "none": 0,
+      "untested": 0,
+      "total": 84,
+      "starred": 0,
+      "rank": 1,
+      "of": 5
+     },
+     "beyond": {
+      "pct": 55,
+      "full": 7,
+      "partial": 8,
+      "none": 5,
+      "untested": 0,
+      "total": 20,
+      "starred": 0,
+      "rank": 1,
+      "of": 5
+     }
+    },
+    {
+     "version": "0.15.1",
+     "date": "2026-12-18",
+     "release": "2026.12.20",
+     "methodology": "1.1",
+     "comparable": false,
+     "parity": {
+      "pct": 98.7,
+      "full": 76,
+      "partial": 2,
+      "none": 0,
+      "untested": 0,
+      "total": 78,
+      "starred": 0,
+      "rank": 1,
+      "of": 5
+     },
+     "beyond": null
+    }
+   ],
+   "rivals": [
+    {
+     "id": "cap",
+     "name": "Cap",
+     "version": "0.7.1",
+     "parity": {
+      "pct": 78.6,
+      "rank": 2
+     },
+     "beyond": {
+      "pct": 55,
+      "rank": 1
+     }
+    },
+    {
+     "id": "obs-studio",
+     "name": "OBS Studio",
+     "version": "33.1.0",
+     "parity": {
+      "pct": 26.5,
+      "rank": 3
+     },
+     "beyond": {
+      "pct": 47.5,
+      "rank": 3
+     }
+    },
+    {
+     "id": "sharex",
+     "name": "ShareX",
+     "version": "22.5.0",
+     "parity": {
+      "pct": 22.3,
+      "rank": 4
+     },
+     "beyond": {
+      "pct": 22.5,
+      "rank": 4
+     }
+    },
+    {
+     "id": "kooha",
+     "name": "Kooha",
+     "version": "2.3.2",
+     "parity": {
+      "pct": 7.7,
+      "rank": 5
+     },
+     "beyond": {
+      "pct": 20,
+      "rank": 5
+     }
+    }
+   ]
+  },
+  {
+   "id": "formref",
+   "name": "FormRef",
+   "against": "PureRef and Milanote",
+   "page": "https://formai.tools/benchmarks/formref/",
+   "current": {
+    "version": "0.51.2",
+    "date": "2026-12-29",
+    "release": "2026.12.30",
+    "methodology": "1.3",
+    "comparable": true,
+    "parity": {
+     "pct": 78.9,
+     "full": 46,
+     "partial": 20,
+     "none": 5,
+     "untested": 0,
+     "total": 71,
+     "starred": 0,
+     "rank": 2,
+     "of": 4
+    },
+    "beyond": {
+     "pct": 50,
+     "full": 8,
+     "partial": 2,
+     "none": 8,
+     "untested": 0,
+     "total": 18,
+     "starred": 0,
+     "rank": 2,
+     "of": 4
+    }
+   },
+   "history": [
+    {
+     "version": "0.51.0",
+     "date": "2026-12-26",
+     "release": "2026.12.26",
+     "methodology": "1.3",
+     "comparable": true,
+     "parity": {
+      "pct": 78.9,
+      "full": 46,
+      "partial": 20,
+      "none": 5,
+      "untested": 0,
+      "total": 71,
+      "starred": 0,
+      "rank": 2,
+      "of": 4
+     },
+     "beyond": {
+      "pct": 50,
+      "full": 8,
+      "partial": 2,
+      "none": 8,
+      "untested": 0,
+      "total": 18,
+      "starred": 0,
+      "rank": 2,
+      "of": 4
+     }
+    },
+    {
+     "version": "0.49.0",
+     "date": "2026-12-19",
+     "release": "2026.12.20",
+     "methodology": "1.1",
+     "comparable": false,
+     "parity": {
+      "pct": 84.3,
+      "full": 52,
+      "partial": 14,
+      "none": 4,
+      "untested": 0,
+      "total": 70,
+      "starred": 0,
+      "rank": 1,
+      "of": 4
+     },
+     "beyond": null
+    }
+   ],
+   "rivals": [
+    {
+     "id": "obsidian",
+     "name": "Obsidian",
+     "version": "1.16.2",
+     "parity": {
+      "pct": 81,
+      "rank": 1
+     },
+     "beyond": {
+      "pct": 66.7,
+      "rank": 1
+     }
+    },
+    {
+     "id": "kanvaz",
+     "name": "Kanvaz",
+     "version": "9.9.18",
+     "parity": {
+      "pct": 60.6,
+      "rank": 3
+     },
+     "beyond": {
+      "pct": 33.3,
+      "rank": 3
+     }
+    },
+    {
+     "id": "floatpad",
+     "name": "FloatPad",
+     "version": "2.9.19",
+     "parity": {
+      "pct": 37,
+      "rank": 4
+     },
+     "beyond": {
+      "pct": 19.4,
+      "rank": 4
+     }
+    }
+   ]
+  },
+  {
+   "id": "formrig",
+   "name": "FormRig",
+   "against": "Auto-Rig Pro",
+   "page": "https://formai.tools/benchmarks/formrig/",
+   "current": {
+    "version": "0.23.2",
+    "date": "2026-12-29",
+    "release": "2026.12.30",
+    "methodology": "1.3",
+    "comparable": true,
+    "parity": {
+     "pct": 83.1,
+     "full": 48,
+     "partial": 12,
+     "none": 5,
+     "untested": 0,
+     "total": 65,
+     "starred": 0,
+     "rank": 2,
+     "of": 4
+    },
+    "beyond": {
+     "pct": 62.5,
+     "full": 13,
+     "partial": 4,
+     "none": 7,
+     "untested": 0,
+     "total": 24,
+     "starred": 0,
+     "rank": 1,
+     "of": 4
+    }
+   },
+   "history": [
+    {
+     "version": "0.23.1",
+     "date": "2026-12-26",
+     "release": "2026.12.26",
+     "methodology": "1.3",
+     "comparable": true,
+     "parity": {
+      "pct": 83.1,
+      "full": 48,
+      "partial": 12,
+      "none": 5,
+      "untested": 0,
+      "total": 65,
+      "starred": 0,
+      "rank": 2,
+      "of": 4
+     },
+     "beyond": {
+      "pct": 62.5,
+      "full": 13,
+      "partial": 4,
+      "none": 7,
+      "untested": 0,
+      "total": 24,
+      "starred": 0,
+      "rank": 1,
+      "of": 4
+     }
+    },
+    {
+     "version": "0.17.1",
+     "date": "2026-12-18",
+     "release": "2026.12.20",
+     "methodology": "1.1",
+     "comparable": false,
+     "parity": {
+      "pct": 87.3,
+      "full": 51,
+      "partial": 8,
+      "none": 4,
+      "untested": 0,
+      "total": 63,
+      "starred": 0,
+      "rank": 1,
+      "of": 4
+     },
+     "beyond": null
+    }
+   ],
+   "rivals": [
+    {
+     "id": "blender",
+     "name": "Blender",
+     "version": "5.3.1",
+     "parity": {
+      "pct": 87.7,
+      "rank": 1
+     },
+     "beyond": {
+      "pct": 36.5,
+      "rank": 3
+     }
+    },
+    {
+     "id": "cascadeur",
+     "name": "Cascadeur",
+     "version": "2026.3.2",
+     "parity": {
+      "pct": 38.8,
+      "rank": 3
+     },
+     "beyond": {
+      "pct": 37.5,
+      "rank": 2
+     }
+    },
+    {
+     "id": "mesh2motion",
+     "name": "Mesh2Motion",
+     "version": "0.1.12",
+     "parity": {
+      "pct": 31.5,
+      "rank": 4
+     },
+     "beyond": {
+      "pct": 29.2,
+      "rank": 4
+     }
+    }
+   ]
+  },
+  {
+   "id": "formsculpt",
+   "name": "FormSculpt",
+   "against": "ZBrush",
+   "page": "https://formai.tools/benchmarks/formsculpt/",
+   "current": {
+    "version": "1.61.0",
+    "date": "2026-12-29",
+    "release": "2026.12.30",
+    "methodology": "1.3",
+    "comparable": true,
+    "parity": {
+     "pct": 91.3,
+     "full": 89,
+     "partial": 12,
+     "none": 3,
+     "untested": 0,
+     "total": 104,
+     "starred": 0,
+     "rank": 2,
+     "of": 5
+    },
+    "beyond": {
+     "pct": 61.9,
+     "full": 10,
+     "partial": 6,
+     "none": 5,
+     "untested": 0,
+     "total": 21,
+     "starred": 0,
+     "rank": 3,
+     "of": 5
+    }
+   },
+   "history": [
+    {
+     "version": "1.58.1",
+     "date": "2026-12-26",
+     "release": "2026.12.26",
+     "methodology": "1.3",
+     "comparable": true,
+     "parity": {
+      "pct": 91.3,
+      "full": 89,
+      "partial": 12,
+      "none": 3,
+      "untested": 0,
+      "total": 104,
+      "starred": 0,
+      "rank": 2,
+      "of": 5
+     },
+     "beyond": {
+      "pct": 61.9,
+      "full": 10,
+      "partial": 6,
+      "none": 5,
+      "untested": 0,
+      "total": 21,
+      "starred": 0,
+      "rank": 3,
+      "of": 5
+     }
+    },
+    {
+     "version": "1.42.1",
+     "date": "2026-12-19",
+     "release": "2026.12.20",
+     "methodology": "1.1",
+     "comparable": false,
+     "parity": {
+      "pct": 93.3,
+      "full": 94,
+      "partial": 8,
+      "none": 3,
+      "untested": 0,
+      "total": 105,
+      "starred": 0,
+      "rank": 1,
+      "of": 4
+     },
+     "beyond": null
+    }
+   ],
+   "rivals": [
+    {
+     "id": "blender",
+     "name": "Blender",
+     "version": "5.3.1",
+     "parity": {
+      "pct": 96.2,
+      "rank": 1
+     },
+     "beyond": {
+      "pct": 73.8,
+      "rank": 1
+     }
+    },
+    {
+     "id": "sculptforge",
+     "name": "SculptForge",
+     "version": "0.16.27",
+     "parity": {
+      "pct": 88.5,
+      "rank": 3
+     },
+     "beyond": {
+      "pct": 71.4,
+      "rank": 2
+     }
+    },
+    {
+     "id": "oxybrush",
+     "name": "OxyBrush",
+     "version": "6.0.0",
+     "parity": {
+      "pct": 74.5,
+      "rank": 4
+     },
+     "beyond": {
+      "pct": 52.4,
+      "rank": 4
+     }
+    },
+    {
+     "id": "spsculpt",
+     "name": "SPSculpt",
+     "version": "0.2.9",
+     "parity": {
+      "pct": 20,
+      "rank": 5
+     },
+     "beyond": {
+      "pct": 8.3,
+      "rank": 5
+     }
+    }
+   ]
+  },
+  {
+   "id": "formshot",
+   "name": "FormShot",
+   "against": "KeyShot Studio",
+   "page": "https://formai.tools/benchmarks/formshot/",
+   "current": {
+    "version": "0.37.0",
+    "date": "2026-12-29",
+    "release": "2026.12.30",
+    "methodology": "1.3",
+    "comparable": true,
+    "parity": {
+     "pct": 73.9,
+     "full": 56,
+     "partial": 18,
+     "none": 14,
+     "untested": 0,
+     "total": 88,
+     "starred": 0,
+     "rank": 2,
+     "of": 4
+    },
+    "beyond": {
+     "pct": 55,
+     "full": 10,
+     "partial": 2,
+     "none": 8,
+     "untested": 0,
+     "total": 20,
+     "starred": 0,
+     "rank": 3,
+     "of": 4
+    }
+   },
+   "history": [
+    {
+     "version": "0.34.1",
+     "date": "2026-12-26",
+     "release": "2026.12.26",
+     "methodology": "1.3",
+     "comparable": true,
+     "parity": {
+      "pct": 73.6,
+      "full": 55,
+      "partial": 18,
+      "none": 14,
+      "untested": 0,
+      "total": 87,
+      "starred": 0,
+      "rank": 2,
+      "of": 4
+     },
+     "beyond": {
+      "pct": 55,
+      "full": 10,
+      "partial": 2,
+      "none": 8,
+      "untested": 0,
+      "total": 20,
+      "starred": 0,
+      "rank": 3,
+      "of": 4
+     }
+    },
+    {
+     "version": "0.24.0",
+     "date": "2026-12-18",
+     "release": "2026.12.20",
+     "methodology": "1.1",
+     "comparable": false,
+     "parity": {
+      "pct": 83.1,
+      "full": 59,
+      "partial": 10,
+      "none": 8,
+      "untested": 0,
+      "total": 77,
+      "starred": 0,
+      "rank": 1,
+      "of": 4
+     },
+     "beyond": null
+    }
+   ],
+   "rivals": [
+    {
+     "id": "blender",
+     "name": "Blender",
+     "version": "5.3.1",
+     "parity": {
+      "pct": 87.5,
+      "rank": 1
+     },
+     "beyond": {
+      "pct": 80,
+      "rank": 1
+     }
+    },
+    {
+     "id": "luxcorerender",
+     "name": "LuxCoreRender",
+     "version": "2.11.2",
+     "parity": {
+      "pct": 73.3,
+      "rank": 3
+     },
+     "beyond": {
+      "pct": 72.5,
+      "rank": 2
+     }
+    },
+    {
+     "id": "f3d",
+     "name": "F3D",
+     "version": "4.0.1",
+     "parity": {
+      "pct": 26.7,
+      "rank": 4
+     },
+     "beyond": {
+      "pct": 35,
+      "rank": 4
+     }
+    }
+   ]
+  },
+  {
+   "id": "formskills",
+   "name": "FormSkills",
+   "against": "anthropics/skills",
+   "page": "https://formai.tools/benchmarks/formskills/",
+   "current": {
+    "version": "0.17.2",
+    "date": "2026-12-29",
+    "release": "2026.12.30",
+    "methodology": "1.3",
+    "comparable": true,
+    "parity": {
+     "pct": 58.1,
+     "full": 18,
+     "partial": 7,
+     "none": 12,
+     "untested": 0,
+     "total": 37,
+     "starred": 0,
+     "rank": 2,
+     "of": 4
+    },
+    "beyond": {
+     "pct": 58.3,
+     "full": 9,
+     "partial": 3,
+     "none": 6,
+     "untested": 0,
+     "total": 18,
+     "starred": 0,
+     "rank": 3,
+     "of": 4
+    }
+   },
+   "history": [
+    {
+     "version": "0.17.1",
+     "date": "2026-12-26",
+     "release": "2026.12.26",
+     "methodology": "1.3",
+     "comparable": true,
+     "parity": {
+      "pct": 58.1,
+      "full": 18,
+      "partial": 7,
+      "none": 12,
+      "untested": 0,
+      "total": 37,
+      "starred": 0,
+      "rank": 2,
+      "of": 4
+     },
+     "beyond": {
+      "pct": 58.3,
+      "full": 9,
+      "partial": 3,
+      "none": 6,
+      "untested": 0,
+      "total": 18,
+      "starred": 0,
+      "rank": 3,
+      "of": 4
+     }
+    },
+    {
+     "version": "0.16.0",
+     "date": "2026-12-19",
+     "release": "2026.12.20",
+     "methodology": "1.1",
+     "comparable": false,
+     "parity": {
+      "pct": 61.8,
+      "full": 21,
+      "partial": 5,
+      "none": 12,
+      "untested": 0,
+      "total": 38,
+      "starred": 0,
+      "rank": 3,
+      "of": 5
+     },
+     "beyond": null
+    }
+   ],
+   "rivals": [
+    {
+     "id": "asm",
+     "name": "agent-skill-manager (asm)",
+     "version": "2.28.0",
+     "parity": {
+      "pct": 73,
+      "rank": 1
+     },
+     "beyond": {
+      "pct": 63.9,
+      "rank": 2
+     }
+    },
+    {
+     "id": "skills-sh",
+     "name": "skills.sh",
+     "version": "1.13.1",
+     "parity": {
+      "pct": 58.1,
+      "rank": 2
+     },
+     "beyond": {
+      "pct": 52.8,
+      "rank": 4
+     }
+    },
+    {
+     "id": "skills-manager",
+     "name": "Skills Manager",
+     "version": "1.51.0",
+     "parity": {
+      "pct": 52.7,
+      "rank": 4
+     },
+     "beyond": {
+      "pct": 69.4,
+      "rank": 1
+     }
+    }
+   ]
+  },
+  {
+   "id": "formslot",
+   "name": "FormSlot",
+   "against": "Augment Code",
+   "page": "https://formai.tools/benchmarks/formslot/",
+   "current": {
+    "version": "0.22.1",
+    "date": "2026-12-29",
+    "release": "2026.12.30",
+    "methodology": "1.3",
+    "comparable": true,
+    "parity": {
+     "pct": 60.3,
+     "full": 15,
+     "partial": 11,
+     "none": 8,
+     "untested": 0,
+     "total": 34,
+     "starred": 0,
+     "rank": 2,
+     "of": 5
+    },
+    "beyond": {
+     "pct": 76.2,
+     "full": 14,
+     "partial": 4,
+     "none": 3,
+     "untested": 0,
+     "total": 21,
+     "starred": 0,
+     "rank": 1,
+     "of": 5
+    }
+   },
+   "history": [
+    {
+     "version": "0.22.0",
+     "date": "2026-12-26",
+     "release": "2026.12.26",
+     "methodology": "1.3",
+     "comparable": true,
+     "parity": {
+      "pct": 60.3,
+      "full": 15,
+      "partial": 11,
+      "none": 8,
+      "untested": 0,
+      "total": 34,
+      "starred": 0,
+      "rank": 2,
+      "of": 5
+     },
+     "beyond": {
+      "pct": 76.2,
+      "full": 14,
+      "partial": 4,
+      "none": 3,
+      "untested": 0,
+      "total": 21,
+      "starred": 0,
+      "rank": 1,
+      "of": 5
+     }
+    },
+    {
+     "version": "0.20.0",
+     "date": "2026-12-18",
+     "release": "2026.12.20",
+     "methodology": "1.1",
+     "comparable": false,
+     "parity": {
+      "pct": 87.9,
+      "full": 26,
+      "partial": 6,
+      "none": 1,
+      "untested": 0,
+      "total": 33,
+      "starred": 0,
+      "rank": 1,
+      "of": 5
+     },
+     "beyond": null
+    }
+   ],
+   "rivals": [
+    {
+     "id": "serena",
+     "name": "Serena",
+     "version": "2.1.0",
+     "parity": {
+      "pct": 62.5,
+      "rank": 1
+     },
+     "beyond": {
+      "pct": 42.9,
+      "rank": 3
+     }
+    },
+    {
+     "id": "repomix",
+     "name": "Repomix",
+     "version": "1.20.0",
+     "parity": {
+      "pct": 52.9,
+      "rank": 3
+     },
+     "beyond": {
+      "pct": 42.9,
+      "rank": 3
+     }
+    },
+    {
+     "id": "claude-context",
+     "name": "Claude Context",
+     "version": "0.1.16",
+     "parity": {
+      "pct": 47.1,
+      "rank": 4
+     },
+     "beyond": {
+      "pct": 23.8,
+      "rank": 5
+     }
+    },
+    {
+     "id": "aider",
+     "name": "Aider",
+     "version": "0.86.2",
+     "parity": {
+      "pct": 44.1,
+      "rank": 5
+     },
+     "beyond": {
+      "pct": 52.4,
+      "rank": 2
+     }
+    }
+   ]
+  },
+  {
+   "id": "formsocial",
+   "name": "FormSocial",
+   "against": "Buffer",
+   "page": "https://formai.tools/benchmarks/formsocial/",
+   "current": {
+    "version": "0.10.2",
+    "date": "2026-12-29",
+    "release": "2026.12.30",
+    "methodology": "1.3",
+    "comparable": true,
+    "parity": {
+     "pct": 28.7,
+     "full": 3,
+     "partial": 21,
+     "none": 23,
+     "untested": 0,
+     "total": 47,
+     "starred": 0,
+     "rank": 3,
+     "of": 4
+    },
+    "beyond": {
+     "pct": 47.5,
+     "full": 7,
+     "partial": 5,
+     "none": 8,
+     "untested": 0,
+     "total": 20,
+     "starred": 0,
+     "rank": 2,
+     "of": 4
+    }
+   },
+   "history": [
+    {
+     "version": "0.10.1",
+     "date": "2026-12-26",
+     "release": "2026.12.26",
+     "methodology": "1.3",
+     "comparable": true,
+     "parity": {
+      "pct": 28.7,
+      "full": 3,
+      "partial": 21,
+      "none": 23,
+      "untested": 0,
+      "total": 47,
+      "starred": 0,
+      "rank": 3,
+      "of": 4
+     },
+     "beyond": {
+      "pct": 45,
+      "full": 6,
+      "partial": 6,
+      "none": 8,
+      "untested": 0,
+      "total": 20,
+      "starred": 0,
+      "rank": 2,
+      "of": 4
+     }
+    },
+    {
+     "version": "0.9.1",
+     "date": "2026-12-18",
+     "release": "2026.12.20",
+     "methodology": "1.1",
+     "comparable": false,
+     "parity": {
+      "pct": 36,
+      "full": 6,
+      "partial": 19,
+      "none": 18,
+      "untested": 1,
+      "total": 44,
+      "starred": 0,
+      "rank": 3,
+      "of": 4
+     },
+     "beyond": null
+    }
+   ],
+   "rivals": [
+    {
+     "id": "postiz",
+     "name": "Postiz",
+     "version": "2.31.0",
+     "parity": {
+      "pct": 70.2,
+      "rank": 1
+     },
+     "beyond": {
+      "pct": 53.8,
+      "rank": 1
+     }
+    },
+    {
+     "id": "mixpost",
+     "name": "Mixpost Lite",
+     "version": "3.0.2",
+     "parity": {
+      "pct": 50,
+      "rank": 2
+     },
+     "beyond": {
+      "pct": 15,
+      "rank": 4
+     }
+    },
+    {
+     "id": "postybirb",
+     "name": "PostyBirb",
+     "version": "4.1.13",
+     "parity": {
+      "pct": 25,
+      "rank": 4
+     },
+     "beyond": {
+      "pct": 32.5,
+      "rank": 3
+     }
+    }
+   ]
+  },
+  {
+   "id": "formsubstrate",
+   "name": "FormSubstrate",
+   "against": "Grok Build (formerly Cursor)",
+   "page": "https://formai.tools/benchmarks/formsubstrate/",
+   "current": {
+    "version": "0.31.2",
+    "date": "2026-12-29",
+    "release": "2026.12.30",
+    "methodology": "1.3",
+    "comparable": true,
+    "parity": {
+     "pct": 53.3,
+     "full": 21,
+     "partial": 22,
+     "none": 17,
+     "untested": 0,
+     "total": 60,
+     "starred": 0,
+     "rank": 4,
+     "of": 4
+    },
+    "beyond": {
+     "pct": 70.8,
+     "full": 7,
+     "partial": 3,
+     "none": 2,
+     "untested": 0,
+     "total": 12,
+     "starred": 0,
+     "rank": 1,
+     "of": 4
+    }
+   },
+   "history": [
+    {
+     "version": "0.31.0",
+     "date": "2026-12-26",
+     "release": "2026.12.26",
+     "methodology": "1.3",
+     "comparable": true,
+     "parity": {
+      "pct": 53.3,
+      "full": 21,
+      "partial": 22,
+      "none": 17,
+      "untested": 0,
+      "total": 60,
+      "starred": 0,
+      "rank": 4,
+      "of": 4
+     },
+     "beyond": {
+      "pct": 70.8,
+      "full": 7,
+      "partial": 3,
+      "none": 2,
+      "untested": 0,
+      "total": 12,
+      "starred": 0,
+      "rank": 1,
+      "of": 4
+     }
+    },
+    {
+     "version": "0.29.1",
+     "date": "2026-12-18",
+     "release": "2026.12.20",
+     "methodology": "1.1",
+     "comparable": false,
+     "parity": {
+      "pct": 63.7,
+      "full": 25,
+      "partial": 15,
+      "none": 11,
+      "untested": 0,
+      "total": 51,
+      "starred": 0,
+      "rank": 4,
+      "of": 4
+     },
+     "beyond": null
+    }
+   ],
+   "rivals": [
+    {
+     "id": "vscode",
+     "name": "Visual Studio Code",
+     "version": "1.151.1",
+     "parity": {
+      "pct": 96.7,
+      "rank": 1
+     },
+     "beyond": {
+      "pct": 50,
+      "rank": 2
+     }
+    },
+    {
+     "id": "vscodium",
+     "name": "VSCodium",
+     "version": "1.143.17232",
+     "parity": {
+      "pct": 92.5,
+      "rank": 2
+     },
+     "beyond": {
+      "pct": 50,
+      "rank": 2
+     }
+    },
+    {
+     "id": "zed",
+     "name": "Zed",
+     "version": "1.33.0",
+     "parity": {
+      "pct": 79.2,
+      "rank": 3
+     },
+     "beyond": {
+      "pct": 33.3,
+      "rank": 4
+     }
+    }
+   ]
+  },
+  {
+   "id": "formsurface",
+   "name": "FormSurface",
+   "against": "Substance 3D Painter",
+   "page": "https://formai.tools/benchmarks/formsurface/",
+   "current": {
+    "version": "0.76.0",
+    "date": "2026-12-29",
+    "release": "2026.12.30",
+    "methodology": "1.3",
+    "comparable": true,
+    "parity": {
+     "pct": 66.5,
+     "full": 43,
+     "partial": 23,
+     "none": 16,
+     "untested": 0,
+     "total": 82,
+     "starred": 0,
+     "rank": 2,
+     "of": 4
+    },
+    "beyond": {
+     "pct": 45.5,
+     "full": 4,
+     "partial": 2,
+     "none": 5,
+     "untested": 0,
+     "total": 11,
+     "starred": 0,
+     "rank": 3,
+     "of": 4
+    }
+   },
+   "history": [
+    {
+     "version": "0.73.1",
+     "date": "2026-12-26",
+     "release": "2026.12.26",
+     "methodology": "1.3",
+     "comparable": true,
+     "parity": {
+      "pct": 65.4,
+      "full": 43,
+      "partial": 20,
+      "none": 18,
+      "untested": 0,
+      "total": 81,
+      "starred": 0,
+      "rank": 2,
+      "of": 4
+     },
+     "beyond": {
+      "pct": 45.5,
+      "full": 4,
+      "partial": 2,
+      "none": 5,
+      "untested": 0,
+      "total": 11,
+      "starred": 0,
+      "rank": 3,
+      "of": 4
+     }
+    },
+    {
+     "version": "0.72.1",
+     "date": "2026-12-19",
+     "release": "2026.12.20",
+     "methodology": "1.1",
+     "comparable": false,
+     "parity": {
+      "pct": 69.5,
+      "full": 46,
+      "partial": 15,
+      "none": 16,
+      "untested": 0,
+      "total": 77,
+      "starred": 0,
+      "rank": 1,
+      "of": 4
+     },
+     "beyond": null
+    }
+   ],
+   "rivals": [
+    {
+     "id": "blender",
+     "name": "Blender",
+     "version": "5.3.1",
+     "parity": {
+      "pct": 76.2,
+      "rank": 1
+     },
+     "beyond": {
+      "pct": 50,
+      "rank": 2
+     }
+    },
+    {
+     "id": "armorpaint",
+     "name": "ArmorPaint",
+     "version": "26.11",
+     "parity": {
+      "pct": 60.4,
+      "rank": 3
+     },
+     "beyond": {
+      "pct": 63.6,
+      "rank": 1
+     }
+    },
+    {
+     "id": "material-maker",
+     "name": "Material Maker",
+     "version": "1.8",
+     "parity": {
+      "pct": 36.3,
+      "rank": 4
+     },
+     "beyond": {
+      "pct": 38.6,
+      "rank": 4
+     }
+    }
+   ]
+  },
+  {
+   "id": "formtools",
+   "name": "FormTools",
+   "against": "Permute",
+   "page": "https://formai.tools/benchmarks/formtools/",
+   "current": {
+    "version": "0.20.0",
+    "date": "2026-12-29",
+    "release": "2026.12.30",
+    "methodology": "1.3",
+    "comparable": true,
+    "parity": {
+     "pct": 28.3,
+     "full": 7,
+     "partial": 12,
+     "none": 27,
+     "untested": 0,
+     "total": 46,
+     "starred": 1,
+     "rank": 3,
+     "of": 5
+    },
+    "beyond": {
+     "pct": 72.2,
+     "full": 11,
+     "partial": 4,
+     "none": 3,
+     "untested": 0,
+     "total": 18,
+     "starred": 0,
+     "rank": 1,
+     "of": 5
+    }
+   },
+   "history": [
+    {
+     "version": "0.18.1",
+     "date": "2026-12-26",
+     "release": "2026.12.26",
+     "methodology": "1.3",
+     "comparable": true,
+     "parity": {
+      "pct": 28.3,
+      "full": 7,
+      "partial": 12,
+      "none": 27,
+      "untested": 0,
+      "total": 46,
+      "starred": 1,
+      "rank": 3,
+      "of": 5
+     },
+     "beyond": {
+      "pct": 73.5,
+      "full": 11,
+      "partial": 3,
+      "none": 3,
+      "untested": 0,
+      "total": 17,
+      "starred": 0,
+      "rank": 1,
+      "of": 5
+     }
+    },
+    {
+     "version": "0.17.2",
+     "date": "2026-12-18",
+     "release": "2026.12.20",
+     "methodology": "1.1",
+     "comparable": false,
+     "parity": {
+      "pct": 32.6,
+      "full": 9,
+      "partial": 10,
+      "none": 24,
+      "untested": 1,
+      "total": 44,
+      "starred": 0,
+      "rank": 3,
+      "of": 5
+     },
+     "beyond": null
+    }
+   ],
+   "rivals": [
+    {
+     "id": "handbrake",
+     "name": "HandBrake",
+     "version": "1.12.0",
+     "parity": {
+      "pct": 43.5,
+      "rank": 1
+     },
+     "beyond": {
+      "pct": 16.7,
+      "rank": 3
+     }
+    },
+    {
+     "id": "file-converter",
+     "name": "File Converter",
+     "version": "2.2",
+     "parity": {
+      "pct": 36.4,
+      "rank": 2
+     },
+     "beyond": {
+      "pct": 15.3,
+      "rank": 5
+     }
+    },
+    {
+     "id": "xnconvert",
+     "name": "XnConvert",
+     "version": "1.118.0",
+     "parity": {
+      "pct": 23.9,
+      "rank": 4
+     },
+     "beyond": {
+      "pct": 16.7,
+      "rank": 3
+     }
+    },
+    {
+     "id": "quicklook-windows",
+     "name": "QuickLook (Windows)",
+     "version": "4.6.0",
+     "parity": {
+      "pct": 2.2,
+      "rank": 5
+     },
+     "beyond": {
+      "pct": 22.2,
+      "rank": 2
+     }
+    }
+   ]
+  },
+  {
+   "id": "formtray",
+   "name": "FormTray",
+   "against": "Raycast",
+   "page": "https://formai.tools/benchmarks/formtray/",
+   "current": {
+    "version": "0.22.2",
+    "date": "2026-12-29",
+    "release": "2026.12.30",
+    "methodology": "1.3",
+    "comparable": true,
+    "parity": {
+     "pct": 39.5,
+     "full": 11,
+     "partial": 8,
+     "none": 19,
+     "untested": 0,
+     "total": 38,
+     "starred": 0,
+     "rank": 4,
+     "of": 4
+    },
+    "beyond": {
+     "pct": 57.7,
+     "full": 6,
+     "partial": 3,
+     "none": 4,
+     "untested": 0,
+     "total": 13,
+     "starred": 0,
+     "rank": 1,
+     "of": 4
+    }
+   },
+   "history": [
+    {
+     "version": "0.22.1",
+     "date": "2026-12-26",
+     "release": "2026.12.26",
+     "methodology": "1.3",
+     "comparable": true,
+     "parity": {
+      "pct": 39.5,
+      "full": 11,
+      "partial": 8,
+      "none": 19,
+      "untested": 0,
+      "total": 38,
+      "starred": 0,
+      "rank": 4,
+      "of": 4
+     },
+     "beyond": {
+      "pct": 57.7,
+      "full": 6,
+      "partial": 3,
+      "none": 4,
+      "untested": 0,
+      "total": 13,
+      "starred": 0,
+      "rank": 1,
+      "of": 4
+     }
+    },
+    {
+     "version": "0.21.0",
+     "date": "2026-12-18",
+     "release": "2026.12.20",
+     "methodology": "1.1",
+     "comparable": false,
+     "parity": {
+      "pct": 59.7,
+      "full": 15,
+      "partial": 7,
+      "none": 9,
+      "untested": 0,
+      "total": 31,
+      "starred": 0,
+      "rank": 3,
+      "of": 4
+     },
+     "beyond": null
+    }
+   ],
+   "rivals": [
+    {
+     "id": "powertoys",
+     "name": "Microsoft PowerToys",
+     "version": "0.103.3622",
+     "parity": {
+      "pct": 93.4,
+      "rank": 1
+     },
+     "beyond": {
+      "pct": 46.2,
+      "rank": 2
+     }
+    },
+    {
+     "id": "flow-launcher",
+     "name": "Flow Launcher",
+     "version": "2.1.4",
+     "parity": {
+      "pct": 82.9,
+      "rank": 2
+     },
+     "beyond": {
+      "pct": 30.8,
+      "rank": 3
+     }
+    },
+    {
+     "id": "ulauncher",
+     "name": "Ulauncher",
+     "version": "5.16.3",
+     "parity": {
+      "pct": 56.6,
+      "rank": 3
+     },
+     "beyond": {
+      "pct": 26.9,
+      "rank": 4
+     }
+    }
+   ]
+  },
+  {
+   "id": "formtxt",
+   "name": "FormTxt",
+   "against": "Word and Google Docs",
+   "page": "https://formai.tools/benchmarks/formtxt/",
+   "current": {
+    "version": "0.43.0",
+    "date": "2026-12-29",
+    "release": "2026.12.30",
+    "methodology": "1.3",
+    "comparable": true,
+    "parity": {
+     "pct": 88.6,
+     "full": 163,
+     "partial": 28,
+     "none": 8,
+     "untested": 0,
+     "total": 199,
+     "starred": 2,
+     "rank": 1,
+     "of": 4
+    },
+    "beyond": {
+     "pct": 26.3,
+     "full": 5,
+     "partial": 0,
+     "none": 14,
+     "untested": 0,
+     "total": 19,
+     "starred": 1,
+     "rank": 4,
+     "of": 4
+    }
+   },
+   "history": [
+    {
+     "version": "0.42.1",
+     "date": "2026-12-26",
+     "release": "2026.12.26",
+     "methodology": "1.3",
+     "comparable": true,
+     "parity": {
+      "pct": 88.6,
+      "full": 163,
+      "partial": 28,
+      "none": 8,
+      "untested": 0,
+      "total": 199,
+      "starred": 2,
+      "rank": 1,
+      "of": 4
+     },
+     "beyond": {
+      "pct": 26.3,
+      "full": 5,
+      "partial": 0,
+      "none": 14,
+      "untested": 0,
+      "total": 19,
+      "starred": 1,
+      "rank": 4,
+      "of": 4
+     }
+    },
+    {
+     "version": "0.41.1",
+     "date": "2026-12-19",
+     "release": "2026.12.20",
+     "methodology": "1.1",
+     "comparable": false,
+     "parity": {
+      "pct": 91.2,
+      "full": 169,
+      "partial": 25,
+      "none": 5,
+      "untested": 0,
+      "total": 199,
+      "starred": 0,
+      "rank": 1,
+      "of": 4
+     },
+     "beyond": null
+    }
+   ],
+   "rivals": [
+    {
+     "id": "libreoffice-writer",
+     "name": "LibreOffice Writer",
+     "version": "26.8.4",
+     "parity": {
+      "pct": 75.6,
+      "rank": 2
+     },
+     "beyond": {
+      "pct": 68.4,
+      "rank": 1
+     }
+    },
+    {
+     "id": "onlyoffice-desktop-editors",
+     "name": "ONLYOFFICE Desktop Editors",
+     "version": "10.0.0",
+     "parity": {
+      "pct": 71.6,
+      "rank": 3
+     },
+     "beyond": {
+      "pct": 55.3,
+      "rank": 2
+     }
+    },
+    {
+     "id": "calligra-words",
+     "name": "Calligra Words",
+     "version": "26.12.0",
+     "parity": {
+      "pct": 35.9,
+      "rank": 4
+     },
+     "beyond": {
+      "pct": 31.6,
+      "rank": 3
+     }
+    }
+   ]
+  },
+  {
+   "id": "formvfx",
+   "name": "FormVFX",
+   "against": "After Effects",
+   "page": "https://formai.tools/benchmarks/formvfx/",
+   "current": {
+    "version": "0.84.1",
+    "date": "2026-12-29",
+    "release": "2026.12.30",
+    "methodology": "1.3",
+    "comparable": true,
+    "parity": {
+     "pct": 89.3,
+     "full": 71,
+     "partial": 8,
+     "none": 5,
+     "untested": 0,
+     "total": 84,
+     "starred": 0,
+     "rank": 1,
+     "of": 6
+    },
+    "beyond": {
+     "pct": 68.4,
+     "full": 10,
+     "partial": 6,
+     "none": 3,
+     "untested": 0,
+     "total": 19,
+     "starred": 0,
+     "rank": 2,
+     "of": 6
+    }
+   },
+   "history": [
+    {
+     "version": "0.83.2",
+     "date": "2026-12-26",
+     "release": "2026.12.26",
+     "methodology": "1.3",
+     "comparable": true,
+     "parity": {
+      "pct": 89.3,
+      "full": 71,
+      "partial": 8,
+      "none": 5,
+      "untested": 0,
+      "total": 84,
+      "starred": 0,
+      "rank": 1,
+      "of": 6
+     },
+     "beyond": {
+      "pct": 68.4,
+      "full": 10,
+      "partial": 6,
+      "none": 3,
+      "untested": 0,
+      "total": 19,
+      "starred": 0,
+      "rank": 2,
+      "of": 6
+     }
+    },
+    {
+     "version": "0.82.3",
+     "date": "2026-12-19",
+     "release": "2026.12.20",
+     "methodology": "1.1",
+     "comparable": false,
+     "parity": {
+      "pct": 93.1,
+      "full": 71,
+      "partial": 7,
+      "none": 2,
+      "untested": 0,
+      "total": 80,
+      "starred": 0,
+      "rank": 1,
+      "of": 6
+     },
+     "beyond": null
+    }
+   ],
+   "rivals": [
+    {
+     "id": "effectcraft",
+     "name": "EffectCraft",
+     "version": "0.27.0",
+     "parity": {
+      "pct": 86.9,
+      "rank": 2
+     },
+     "beyond": {
+      "pct": 36.8,
+      "rank": 3
+     }
+    },
+    {
+     "id": "blender",
+     "name": "Blender",
+     "version": "5.3.1",
+     "parity": {
+      "pct": 67.3,
+      "rank": 3
+     },
+     "beyond": {
+      "pct": 78.9,
+      "rank": 1
+     }
+    },
+    {
+     "id": "autograph",
+     "name": "Autograph",
+     "version": "2027.1.1",
+     "parity": {
+      "pct": 49.1,
+      "rank": 4
+     },
+     "beyond": {
+      "pct": 31.6,
+      "rank": 4
+     }
+    },
+    {
+     "id": "natron",
+     "name": "Natron",
+     "version": "2.5.0",
+     "parity": {
+      "pct": 42.3,
+      "rank": 5
+     },
+     "beyond": {
+      "pct": 31.6,
+      "rank": 4
+     }
+    },
+    {
+     "id": "friction",
+     "name": "Friction",
+     "version": "1.0.0",
+     "parity": {
+      "pct": 26.2,
+      "rank": 6
+     },
+     "beyond": {
+      "pct": 23.7,
+      "rank": 6
+     }
+    }
+   ]
+  },
+  {
+   "id": "formvis",
+   "name": "FormVis",
+   "against": "Photoshop",
+   "page": "https://formai.tools/benchmarks/formvis/",
+   "current": {
+    "version": "2.18.2",
+    "date": "2026-12-29",
+    "release": "2026.12.30",
+    "methodology": "1.3",
+    "comparable": true,
+    "parity": {
+     "pct": 86.4,
+     "full": 62,
+     "partial": 9,
+     "none": 6,
+     "untested": 0,
+     "total": 77,
+     "starred": 0,
+     "rank": 1,
+     "of": 5
+    },
+    "beyond": {
+     "pct": 62.5,
+     "full": 10,
+     "partial": 5,
+     "none": 5,
+     "untested": 0,
+     "total": 20,
+     "starred": 0,
+     "rank": 2,
+     "of": 5
+    }
+   },
+   "history": [
+    {
+     "version": "2.17.1",
+     "date": "2026-12-26",
+     "release": "2026.12.26",
+     "methodology": "1.3",
+     "comparable": true,
+     "parity": {
+      "pct": 86.2,
+      "full": 61,
+      "partial": 9,
+      "none": 6,
+      "untested": 0,
+      "total": 76,
+      "starred": 0,
+      "rank": 1,
+      "of": 5
+     },
+     "beyond": {
+      "pct": 62.5,
+      "full": 10,
+      "partial": 5,
+      "none": 5,
+      "untested": 0,
+      "total": 20,
+      "starred": 0,
+      "rank": 2,
+      "of": 5
+     }
+    },
+    {
+     "version": "2.16.1",
+     "date": "2026-12-19",
+     "release": "2026.12.20",
+     "methodology": "1.1",
+     "comparable": false,
+     "parity": {
+      "pct": 93.5,
+      "full": 62,
+      "partial": 5,
+      "none": 2,
+      "untested": 0,
+      "total": 69,
+      "starred": 0,
+      "rank": 1,
+      "of": 5
+     },
+     "beyond": null
+    }
+   ],
+   "rivals": [
+    {
+     "id": "photocraft",
+     "name": "PhotoCraft",
+     "version": "0.25.0",
+     "parity": {
+      "pct": 85.4,
+      "rank": 2
+     },
+     "beyond": {
+      "pct": 37.5,
+      "rank": 4
+     }
+    },
+    {
+     "id": "photon",
+     "name": "Photon",
+     "version": "0.1.97",
+     "parity": {
+      "pct": 74.7,
+      "rank": 3
+     },
+     "beyond": {
+      "pct": 22.5,
+      "rank": 5
+     }
+    },
+    {
+     "id": "krita",
+     "name": "Krita",
+     "version": "5.3.5",
+     "parity": {
+      "pct": 69.5,
+      "rank": 4
+     },
+     "beyond": {
+      "pct": 67.5,
+      "rank": 1
+     }
+    },
+    {
+     "id": "gimp",
+     "name": "GIMP",
+     "version": "3.2.8",
+     "parity": {
+      "pct": 64.9,
+      "rank": 5
+     },
+     "beyond": {
+      "pct": 50,
+      "rank": 3
+     }
+    }
+   ]
+  },
+  {
+   "id": "formwav",
+   "name": "FormWav",
+   "against": "Adobe Audition",
+   "page": "https://formai.tools/benchmarks/formwav/",
+   "current": {
+    "version": "2.50.1",
+    "date": "2026-12-29",
+    "release": "2026.12.30",
+    "methodology": "1.3",
+    "comparable": true,
+    "parity": {
+     "pct": 85.7,
+     "full": 43,
+     "partial": 10,
+     "none": 3,
+     "untested": 0,
+     "total": 56,
+     "starred": 0,
+     "rank": 1,
+     "of": 4
+    },
+    "beyond": {
+     "pct": 70.2,
+     "full": 20,
+     "partial": 19,
+     "none": 3,
+     "untested": 0,
+     "total": 42,
+     "starred": 0,
+     "rank": 1,
+     "of": 4
+    }
+   },
+   "history": [
+    {
+     "version": "2.49.1",
+     "date": "2026-12-26",
+     "release": "2026.12.26",
+     "methodology": "1.3",
+     "comparable": true,
+     "parity": {
+      "pct": 85.7,
+      "full": 43,
+      "partial": 10,
+      "none": 3,
+      "untested": 0,
+      "total": 56,
+      "starred": 0,
+      "rank": 1,
+      "of": 4
+     },
+     "beyond": {
+      "pct": 69.5,
+      "full": 19,
+      "partial": 19,
+      "none": 3,
+      "untested": 0,
+      "total": 41,
+      "starred": 0,
+      "rank": 1,
+      "of": 4
+     }
+    },
+    {
+     "version": "2.48.4",
+     "date": "2026-12-19",
+     "release": "2026.12.20",
+     "methodology": "1.1",
+     "comparable": false,
+     "parity": {
+      "pct": 96.5,
+      "full": 40,
+      "partial": 3,
+      "none": 0,
+      "untested": 0,
+      "total": 43,
+      "starred": 0,
+      "rank": 1,
+      "of": 4
+     },
+     "beyond": null
+    }
+   ],
+   "rivals": [
+    {
+     "id": "ardour",
+     "name": "Ardour",
+     "version": "9.11",
+     "parity": {
+      "pct": 66.1,
+      "rank": 2
+     },
+     "beyond": {
+      "pct": 31,
+      "rank": 3
+     }
+    },
+    {
+     "id": "audacity-4",
+     "name": "Audacity 4",
+     "version": "4.0.2",
+     "parity": {
+      "pct": 56.7,
+      "rank": 3
+     },
+     "beyond": {
+      "pct": 13.1,
+      "rank": 4
+     }
+    },
+    {
+     "id": "soundcraft",
+     "name": "SoundCraft",
+     "version": "0.21.0",
+     "parity": {
+      "pct": 54.5,
+      "rank": 4
+     },
+     "beyond": {
+      "pct": 33.3,
+      "rank": 2
+     }
+    }
+   ]
+  },
+  {
+   "id": "formweb",
+   "name": "FormWeb",
+   "against": "Webflow",
+   "page": "https://formai.tools/benchmarks/formweb/",
+   "current": {
+    "version": "0.50.2",
+    "date": "2026-12-30",
+    "release": "2026.12.30",
+    "methodology": "1.3",
+    "comparable": true,
+    "parity": {
+     "pct": 85,
+     "full": 49,
+     "partial": 21,
+     "none": 0,
+     "untested": 0,
+     "total": 70,
+     "starred": 0,
+     "rank": 1,
+     "of": 4
+    },
+    "beyond": {
+     "pct": 65.2,
+     "full": 11,
+     "partial": 8,
+     "none": 4,
+     "untested": 0,
+     "total": 23,
+     "starred": 0,
+     "rank": 1,
+     "of": 4
+    }
+   },
+   "history": [
+    {
+     "version": "0.49.1",
+     "date": "2026-12-26",
+     "release": "2026.12.26",
+     "methodology": "1.3",
+     "comparable": true,
+     "parity": {
+      "pct": 85,
+      "full": 49,
+      "partial": 21,
+      "none": 0,
+      "untested": 0,
+      "total": 70,
+      "starred": 0,
+      "rank": 1,
+      "of": 4
+     },
+     "beyond": {
+      "pct": 65.2,
+      "full": 11,
+      "partial": 8,
+      "none": 4,
+      "untested": 0,
+      "total": 23,
+      "starred": 0,
+      "rank": 1,
+      "of": 4
+     }
+    },
+    {
+     "version": "0.48.1",
+     "date": "2026-12-19",
+     "release": "2026.12.20",
+     "methodology": "1.1",
+     "comparable": false,
+     "parity": {
+      "pct": 96.3,
+      "full": 62,
+      "partial": 5,
+      "none": 0,
+      "untested": 0,
+      "total": 67,
+      "starred": 0,
+      "rank": 1,
+      "of": 4
+     },
+     "beyond": null
+    }
+   ],
+   "rivals": [
+    {
+     "id": "webstudio",
+     "name": "Webstudio",
+     "version": "0.317.0",
+     "parity": {
+      "pct": 61.8,
+      "rank": 2
+     },
+     "beyond": {
+      "pct": 39.1,
+      "rank": 3
+     }
+    },
+    {
+     "id": "silex",
+     "name": "Silex",
+     "version": "3.10.1",
+     "parity": {
+      "pct": 40.7,
+      "rank": 3
+     },
+     "beyond": {
+      "pct": 42.4,
+      "rank": 2
+     }
+    },
+    {
+     "id": "publii",
+     "name": "Publii",
+     "version": "0.48.4 (build 17606)",
+     "parity": {
+      "pct": 27.5,
+      "rank": 4
+     },
+     "beyond": {
+      "pct": 33.7,
+      "rank": 4
+     }
+    }
+   ]
+  }
+ ]
+}

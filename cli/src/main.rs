@@ -10,6 +10,9 @@ const USAGE: &str = "formportal-cli: FormPortal without the window
   status                          version, platform, install folder, catalogue source, installs
   apps [--source S] [--ask-site]  the Form family and what this computer is offered; --ask-site also asks formai.tools what is on the way
   info <product> [--source S]     one product's registry entry and releases
+  benchmarks [<product>] [--ask-site]   each app's FormBench scores beside the product it stands in for and open rivals (one app: its rivals
+                                  and earlier versions too); --ask-site reads the newest from formai.tools first
+  benchmarks --view [--ask-site] [--again]   the same as the window reads it (FormPortal on Android uses it)
   installs                        what is installed
   install <product> [--channel C] [--version V] [--source S] [--allow-unsigned]
   versions <product> [--channel C] [--source S]
@@ -199,6 +202,8 @@ fn main() -> ExitCode {
         "status" => ops::status(&ctx),
         "apps" => ops::apps(&ctx, &args),
         "info" => ops::info(&ctx, &args),
+        "benchmarks" if args.get("view").is_some() => ops::benchmarks_view(&ctx, &args),
+        "benchmarks" => ops::benchmarks(&ctx, &args),
         "installs" => ops::installs(&ctx),
         "install" => ops::install(&ctx, &args, &mut progress),
         "catalog" => ops::catalog_json(&ctx, &args),

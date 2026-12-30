@@ -20,6 +20,7 @@
     <link rel="stylesheet" href="/src/styles/ontheway.css" />
     <link rel="stylesheet" href="/src/styles/updatemap.css" />
     <link rel="stylesheet" href="/src/styles/apppages.css" />
+    <link rel="stylesheet" href="/src/styles/benchmarks.css" />
     <link rel="stylesheet" href="/src/styles/stock.css" />
     <link rel="stylesheet" href="/src/styles/fonts.css" />
     <link rel="stylesheet" href="/src/styles/templates.css" />
@@ -84,6 +85,7 @@
             <li><button class="nav-item" type="button" data-route-to="fonts" title="Fonts"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19 9.5 5h1L16 19M6.2 14h7.6M19.7 12.5V19"/><circle cx="17.5" cy="15.8" r="2.2"/></svg><span class="nav-label">Fonts</span></button></li>
             <li><button class="nav-item" type="button" data-route-to="stock" title="Stock &amp; templates"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"><rect x="3.5" y="5" width="17" height="14" rx="2"/><path d="m4.5 16.5 4.5-4.5 3.5 3.5 2.5-2.5 4.5 4.5"/><circle cx="15.5" cy="9.5" r="1.4"/></svg><span class="nav-label">Stock &amp; templates</span></button></li>
             <li><button class="nav-item" type="button" data-route-to="extensions" title="Extensions"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"><path d="M10 4.5h4v3a1.5 1.5 0 1 0 3 0v-3h2.5V9h-3a1.5 1.5 0 1 0 0 3h3v7.5H14v-3a1.5 1.5 0 1 0-3 0v3H4.5V15h3a1.5 1.5 0 1 0 0-3h-3V4.5z"/></svg><span class="nav-label">Extensions</span></button></li>
+            <li><button class="nav-item" type="button" data-route-to="benchmarks" title="Benchmarks"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"><path d="M4 13h4v7H4zM10 4h4v16h-4zM16 9h4v11h-4z"/></svg><span class="nav-label">Benchmarks</span></button></li>
             <li><button class="nav-item" type="button" data-route-to="learn" title="Learn"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"><path d="M5 5.5A1.5 1.5 0 0 1 6.5 4H19v14H6.5A1.5 1.5 0 0 0 5 19.5zM5 19.5A1.5 1.5 0 0 0 6.5 21H19"/></svg><span class="nav-label">Learn</span></button></li>
           </ul>
           <p class="nav-title nav-title-mine">Your apps</p>
@@ -505,6 +507,35 @@
                   </div>
                 </li>
               </template>
+            </div>
+          </section>
+
+          <section class="pane" data-pane="benchmarks" data-title="Benchmarks" aria-label="Benchmarks">
+            <div class="page">
+              <header class="page-head">
+                <div><h1 class="h1">Benchmarks</h1><p class="sub">How far each Form app has come: Parity is how much of the product it stands in for it covers, Beyond is what it does that the product does not.</p></div>
+                <button class="btn" type="button" data-bench-again>Check again</button>
+              </header>
+              <div class="toolbar bm-toolbar">
+                <label class="search search-local">
+                  <svg class="ic ic-s" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="10.5" cy="10.5" r="6" fill="none" stroke="currentColor" stroke-width="2"/><path d="M15 15l5 5" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+                  <input type="search" data-bench-query placeholder="Search by app or product" aria-label="Search by app or product" autocomplete="off" spellcheck="false" />
+                </label>
+                <div class="bm-count"><p class="sub" data-bench-count>&nbsp;</p><p class="sub bm-say" data-bench-say aria-live="polite">&nbsp;</p></div>
+              </div>
+              <div class="bm-frame">
+                <table class="bm-table bm-all" data-bench-table>
+                  <thead><!-- @portal:benchhead --></thead>
+                  <tbody>
+                    <!-- @portal:benchrows -->
+                  </tbody>
+                </table>
+                <p class="empty bm-empty" data-bench-empty hidden>No app or product matches that search.</p>
+              </div>
+              <div class="bm-notes">
+                <p class="fine">Open an app for its rivals and its earlier versions. A version graded under older rules says so, since its numbers are not comparable with today's.</p>
+                <p class="links"><a class="link" href="https://formai.tools/benchmarks/" data-web>Every check on formai.tools</a></p>
+              </div>
             </div>
           </section>
 

@@ -13,6 +13,7 @@ export const outside: Partial<Bridge> = {
   setProviderKey: async (provider, key) => inPage(await fixtureBridge.setProviderKey(provider, key)),
   clearProviderKey: async (provider) => inPage(await fixtureBridge.clearProviderKey(provider)),
   siteUpcoming: async () => ({ known: false, dated: [], undated: 0, supporters: 0, checked: 0, stale: false, launched: null }),
+  benchmarks: async (ask) => ({ ...(await fixtureBridge.benchmarks(false, false)), state: ask ? "off" : "kept" }),
   supporterCheck: async (code) => {
     if (code === "" || code === null) return { state: "none", supporter: false, until: null, upcoming: [], checked: 0, stale: false };
     throw offline("formai.studio");

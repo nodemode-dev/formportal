@@ -27,6 +27,9 @@ case "${1:-}" in
   shipped)
     exec python3 setup/shipped.py "${@:2}"
     ;;
+  scores)
+    exec python3 setup/scores.py "${@:2}"
+    ;;
   desktop)
     if [ "${2:-}" = build ]; then
       [ "$(uname -s)" = Darwin ] && exec setup/build_macos_app "${@:3}"

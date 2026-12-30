@@ -2202,6 +2202,7 @@ html:not([data-installed]) .list-updates {
 [data-tab="overview"] [data-tab-pane="overview"],
 [data-tab="new"] [data-tab-pane="new"],
 [data-tab="versions"] [data-tab-pane="versions"],
+[data-tab="benchmark"] [data-tab-pane="benchmark"],
 [data-tab="ai"] [data-tab-pane="ai"] {
   display: flex;
   flex-direction: column;

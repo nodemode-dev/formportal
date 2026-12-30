@@ -20,6 +20,7 @@
 - [[Fonts]]
 - [[Stock-and-Templates]]
 - [[Store]]
+- [[Benchmarks]]
 - [[Learn-and-Assistant]]
 - [[Languages-and-Launch]]
 - [[Repair-and-Handoff]]

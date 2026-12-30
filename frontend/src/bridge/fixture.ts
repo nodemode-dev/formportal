@@ -13,6 +13,7 @@ import type { ModelProvidersView } from "../engine/types.ts";
 import type { StepReport } from "../engine/types.ts";
 import type { AppFolderView, PlaceName, PlaceView } from "../engine/types.ts";
 import type { Bridge } from "./index.ts";
+import { benchmarksFixture } from "./fixture-benchmarks.ts";
 import { templatesFixture } from "./fixture-templates.ts";
 import { stockFixture } from "./stockfixture.ts";
 
@@ -800,6 +801,7 @@ export const fixtureBridge: Bridge = {
     return { known: true, dated, undated, supporters: SITE_SUPPORTERS, checked: now, stale: false, launched: now - (SOON === "ask-soon" ? 30 * 60 : 2 * 3600) };
   },
   ...templatesFixture,
+  benchmarks: benchmarksFixture,
   supporterCheck: async (code, ask) => {
     const given = code === null ? (prefs.supporter_code ?? "") : code.trim();
     if (code === "") {

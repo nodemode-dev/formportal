@@ -683,6 +683,58 @@ export interface UpcomingView {
   launched?: number | null;
 }
 
+export interface BenchAxis {
+  pct: number | null;
+  full: number;
+  partial: number;
+  none: number;
+  untested: number;
+  total: number;
+  starred: number;
+  rank: number | null;
+  of: number;
+}
+
+export interface BenchGrade {
+  version: string;
+  date: string;
+  release: string;
+  methodology: string;
+  comparable: boolean;
+  parity: BenchAxis | null;
+  beyond: BenchAxis | null;
+}
+
+export interface BenchPlace {
+  pct: number | null;
+  rank: number | null;
+}
+
+export interface BenchRival {
+  id: string;
+  name: string;
+  version?: string | null;
+  parity: BenchPlace | null;
+  beyond: BenchPlace | null;
+}
+
+export interface BenchApp {
+  id: string;
+  name: string;
+  against: string | null;
+  page: string;
+  current: BenchGrade;
+  history: BenchGrade[];
+  rivals: BenchRival[];
+}
+
+export interface BenchmarksView {
+  scores: { format: string; format_version: number; release: string; methodology: string; built: string; apps: BenchApp[] };
+  source: "bundled" | "site";
+  state: "kept" | "current" | "unreachable" | "unreadable" | "off";
+  checked: number;
+}
+
 export interface SupporterTile {
   name: string;
   at: string | null;
