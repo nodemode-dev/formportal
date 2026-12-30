@@ -17,6 +17,8 @@ Last updated: 2026-11-19 · after v0.65.0 a newer FormPortal has one working act
 
 **Older rules.** A change in points is written only between two versions that are both comparable with today's rules. A version that is not carries "Older rules", grey numbers and one sentence below the table. In release 2026.12.26 every earlier version is of that kind.
 
+**More checks.** The rules can stay while the number of checks grows: FormCAD's Beyond had 20 checks for 0.85.2 and 53 for 1.4.0, and a red "-10.1" would say the app got worse when it was asked more. So a change also needs the same number of checks on both sides, and a sentence names the two numbers where they differ. That is the case for 14 of the 47 apps in release 2026.12.30.
+
 **No row for the replaced product.** Its Parity is 100% by definition for most apps, but five of them (Audition, Composio, Raycast, UXP Developer Tool, Webflow) were graded for real and are below that, and scores.json does not say which. So the tab names the product in words, and the numbers stay on formai.tools.
 
 **When formai.tools is asked** is the core's matter: the extension passes `ask` once a run, when the page or a tab is first opened, and `again` for the button. The line under the title says where the scores come from, when they were read, that the site could not be reached, and past 45 days how old they are. Forty-five, because every app is graded again at least every 30 days.

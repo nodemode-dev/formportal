@@ -254,7 +254,7 @@ export const benchmarks: Extension = {
 
     const change = (node: HTMLElement | null, now: BenchAxis | null, before: BenchGrade | undefined, axis: AxisName) => {
       if (!node) return;
-      const then = before?.[axis]?.pct;
+      const then = before?.[axis]?.total === now?.total ? before?.[axis]?.pct : null;
       const by = typeof now?.pct === "number" && typeof then === "number" ? Math.round((now.pct - then) * 10) / 10 : null;
       write(node, by === null ? "" : by > 0 ? `+${by.toLocaleString(language(), { minimumFractionDigits: 1 })}` : by.toLocaleString(language(), { minimumFractionDigits: 1 }));
       const way = by === null || by === 0 ? null : by > 0 ? "up" : "down";
@@ -322,9 +322,18 @@ export const benchmarks: Extension = {
         }
       });
       const past = grades.filter((g) => !g.comparable).map((g) => g.version);
+      const grown = grades.slice(1).flatMap((before, at) =>
+        AXES.flatMap((axis) => {
+          const then = before[axis];
+          const now = grades[at][axis];
+          if (!before.comparable || !grades[at].comparable || !then || !now || then.total === now.total) return [];
+          return [t("{axis} had {before} checks for {older} and {now} for {version}, so no change in points is shown.", { axis: axis === "parity" ? t("Parity") : t("Beyond"), before: then.total, older: before.version, now: now.total, version: grades[at].version })];
+        }),
+      );
+      write(field(box, "grown"), grown.join(" "));
       write(
         field(box, "rules"),
-        history.length === 0 ? t("No earlier version has been graded.") : past.length === 0 ? "" : past.length === 1 ? t("{version} was graded under older rules, so its numbers are not comparable with today's.", { version: past[0] }) : t("{versions} were graded under older rules, so their numbers are not comparable with today's.", { versions: new Intl.ListFormat(language()).format(past) }),
+        history.length === 0 ? t("No earlier version has been graded.") : past.length === 0 ? "" : past.length === 1 ?t("{version} was graded under older rules, so its numbers are not comparable with today's.", { version: past[0] }) : t("{versions} were graded under older rules, so their numbers are not comparable with today's.", { versions: new Intl.ListFormat(language()).format(past) }),
       );
     };
 

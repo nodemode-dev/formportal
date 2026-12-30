@@ -20,7 +20,7 @@ Press a column's title to sort by it, and again to turn the order round; apps wi
 
 - Parity and Beyond with their bars, their ranks, and how many checks are full, partial, missing or not tested.
 - **Rivals**: the app beside the open apps it was compared with.
-- **Earlier versions**: the current graded version and the last two before it, with the change in points between versions graded under the same rules.
+- **Earlier versions**: the current graded version and the last two before it, with the change in points between versions graded under the same rules and with the same number of checks. Where checks were added, a line says how many there were and are.
 - **Every check on formai.tools** opens the app's page there. **Test it in FormBench** shows when FormBench is installed and opens it; choose the app on its Test page.
 
 "Older rules" marks a version graded before the rules changed. Its numbers are not comparable with today's, so no change in points is shown for it. "Graded ahead of its release" means the graded version is newer than the one FormPortal offers.

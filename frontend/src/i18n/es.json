@@ -941,6 +941,7 @@
     "Of the features expected here, the share {app} has": "De las funciones que se esperan aquí, la parte que tiene {app}",
     "Of the features {against} lacks, the share {app} has": "De las funciones que le faltan a {against}, la parte que tiene {app}",
     "Of the features past those, the share {app} has": "De las funciones que van más allá, la parte que tiene {app}",
+    "{axis} had {before} checks for {older} and {now} for {version}, so no change in points is shown.": "{axis} tenía {before} pruebas en la {older} y {now} en la {version}, así que no se muestra ningún cambio en puntos.",
     "No earlier version has been graded.": "No se ha evaluado ninguna versión anterior.",
     "{version} was graded under older rules, so its numbers are not comparable with today's.": "La {version} se evaluó con reglas anteriores, así que sus números no son comparables con los de hoy.",
     "{versions} were graded under older rules, so their numbers are not comparable with today's.": "Las versiones {versions} se evaluaron con reglas anteriores, así que sus números no son comparables con los de hoy."
