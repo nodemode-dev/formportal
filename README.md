@@ -161,6 +161,21 @@ FormPortal's assistant answers in Ask your agent with a language model you choos
 - [`demos/updates/index.html`](demos/updates/index.html): updates and trust. Update, go back, FormCut's beta beside stable, release notes, and a Trust page that runs every check step by step and refuses a tampered catalogue, download or package.
 - [`demos/library/index.html`](demos/library/index.html): fonts, stock and templates. Install open fonts, save stock with its credit line, apply a .cube look to a photograph, and read the Learn tutorials.
 
+<!-- formbench:start -->
+## FormBench
+
+<p>
+  <a href="https://formai.tools/benchmarks/formportal/">
+    <picture>
+      <source media="(prefers-color-scheme: dark)" srcset="https://formai.tools/benchmarks/formportal/score-dark.svg">
+      <img src="https://formai.tools/benchmarks/formportal/score.svg" alt="FormPortal's current FormBench scores: Parity and Beyond" width="720">
+    </picture>
+  </a>
+</p>
+
+How FormPortal compares with what it replaces and with its open rivals, check by check: [formai.tools/benchmarks/formportal](https://formai.tools/benchmarks/formportal/). The picture always shows the newest scores.
+<!-- formbench:end -->
+
 ## Download
 
 | Platform | Download | Release |
