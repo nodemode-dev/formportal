@@ -1,75 +1,79 @@
 {
   "id": "formbench",
   "name": "FormBench",
-  "version": "0.10.2",
+  "version": "0.17.0",
   "repo": "https://github.com/nodemode-dev/formbench",
-  "kind": "Parity, testing and rankings tracker",
-  "title": "parity, testing, feedback and rankings for the FormAI app family",
-  "summary": "FormBench keeps parity grades, testing and feedback for the FormAI app family in a single-user desktop app, with everything on your own computer.",
-  "lede": "FormBench measures how close each FormAI desktop app is to the software it replaces and lets the people who test the apps say so. Every app has a comparison of capability rows graded Full, Partial or None, and testers run sessions, propose grade changes with evidence and file bugs, features and ideas. It is a local, single-user desktop app that signs its owner in by itself, with no account to make.",
+  "kind": "Benchmark and testing app",
+  "title": "benchmark the Form apps against the software they replace",
+  "summary": "FormBench holds the graded comparisons of every Form app and lets you test an app yourself, in a single-user desktop app with everything on your own computer.",
+  "lede": "FormBench grades every Form app against the software it replaces and lets you check the grades on your own computer. Open an app inside FormBench, follow the guide from feature to feature, say what you saw and what should be better, and submit the result to formai.tools for review. Sessions, reports and proposals stay on your computer, and there is no account to make.",
   "replaces": "",
   "project": "",
   "runs_on": "macOS, Windows and Linux",
   "checks": [
-    "Keeps parity grades for the FormAI apps in data/, imported from Parity Tracker v5.16.",
-    "Lets testers run sessions, propose grade changes and file reports.",
-    "Ranks the apps by parity, community checks, ratings, momentum or bugs.",
-    "Serves its 76 engine commands to agents as MCP tools over stdio."
+    "Keeps the grades of 47 comparisons, with their evidence and sources, on your computer.",
+    "Runs test sessions, with a guide that points at the control for each check in the app itself.",
+    "Tests everything, only what is Full, Partial or Missing today, or the categories you pick.",
+    "Has an agent dock with Claude Code, a chat with Claude and a terminal, where an agent on your computer can run a benchmark for you.",
+    "Sends a benchmark to formai.tools only when you press Submit on a screen that shows what goes.",
+    "Listens on 127.0.0.1 only and signs its owner in by itself."
   ],
   "facts": [
+    {"dt": "Comparisons", "dd": "47, one for each Form app compared"},
     {"dt": "Engine", "dd": "Python with FastAPI, SQLAlchemy and Alembic, and an MCP server"},
-    {"dt": "Window", "dd": "Vanilla TypeScript and Vite, with markdown-it"},
+    {"dt": "Window", "dd": "Vanilla TypeScript and Vite"},
     {"dt": "Shell", "dd": "Tauri 2, with the engine frozen by PyInstaller"},
     {"dt": "Access", "dd": "Local and single-user, no account to make"}
   ],
   "chapters": [
-    {"id": "parity", "kicker": "Parity", "title": "Parity grades for the FormAI apps", "text": "The grades live in data/parity, imported from Parity Tracker v5.16: 23 comparisons, 26 products. Each comparison grades its capability rows Full, Partial or None for the FormAI app and for each rival beside it, and ./formbench tracker writes the tracker back out from FormBench's grades.", "shot": "parity"},
-    {"id": "reports", "kicker": "Reports", "title": "Reports with comments and attachments", "text": "The frontend has a report list, a new report form and report pages with comments and attachments. Reports can name a product, release, environment, steps and expected result.", "shot": "reports"},
-    {"id": "rankings", "kicker": "Rankings", "title": "Test sessions and a leaderboard", "text": "Testers run sessions and record what they see on the current release; verified tester results show beside the official grades and never change them. The leaderboard switches between official parity, community-verified, satisfaction, momentum and open bugs.", "shot": "rankings"}
+    {"id": "parity", "kicker": "Parity", "title": "Every Form app, graded row by row", "text": "Every app has a comparison of capability rows graded Full, Partial or Missing, for the Form app and each rival beside it. The product it is used instead of stands in the same charts and tables. A grade moves only through an accepted proposal and keeps its reason in the row history.", "shot": "parity"},
+    {"id": "session", "kicker": "Guided benchmark", "title": "Test an app with a guide beside you", "text": "FormBench opens the app in its own window and points at the control for each check. The guide opens the menus and panels, you do the work, and you mark what you saw: Works, Partial, Broken, Missing or Skip, with a note, a suggestion and a picture.", "shot": "stage"},
+    {"id": "rankings", "kicker": "Rankings", "title": "Six ways to rank the apps", "text": "Switch the table between official parity, Beyond, what testers saw, satisfaction, momentum and open bugs. Tester results show beside the grades and never change them.", "shot": "rankings"}
   ],
   "features": [
-    {"id": "parity", "icon": "check", "title": "Parity", "text": "Parity grades kept as data and rendered by the engine.", "bullets": ["Grades in data/parity, imported from Parity Tracker v5.16 (23 comparisons, 26 products)", "A grade moves only through an accepted proposal and keeps its reason in the row history", "./formbench import reads a tracker and ./formbench tracker writes it back", "Trackers v5.16 and the archived v3.1 in data/legacy", "Registry of apps in data/registry.json"], "shot": "parity"},
-    {"id": "reports", "icon": "captions", "title": "Reports", "text": "Bugs, features, ideas and site feedback in one list, with a new report form and report pages.", "bullets": ["Comments, votes and attachments", "Fields for product, release, environment, steps and expected result", "GitHub issues in an app's repository through a GitHub App, when one is configured"], "shot": "reports"},
-    {"id": "testing", "icon": "play", "title": "Testing and rankings", "text": "Testers run sessions and record what they see on the current release, and a leaderboard ranks the apps.", "bullets": ["Verified tester results show beside the grades and never change them", "Grade changes proposed with evidence, accepted or rejected by maintainers", "Leaderboard by official parity, community-verified, satisfaction, momentum or open bugs"], "shot": "rankings"},
-    {"id": "agents", "icon": "formai", "title": "MCP server", "text": "./formbench mcp, or formbench mcp on the installed app, serves the engine's commands as MCP tools over stdio, acting as the local owner.", "bullets": ["One command registry for the window, the command line and agents", "For Claude Code, Codex, Cursor and formMCP", "Built with the MCP Python SDK", "Tools carry read-only hints for commands that do not mutate"], "shot": ""},
-    {"id": "desktop", "icon": "laptop", "title": "Desktop app", "text": "A Tauri 2 shell starts the engine, frozen with PyInstaller, on a free loopback port and opens its window from the files inside the app. The engine stops when the app quits.", "bullets": ["deb and AppImage on Linux, app and dmg on macOS", "MSI and NSIS installers on Windows from build_app.bat", "Data in the app's own folder, such as ~/.local/share/ai.nodemode.formbench"], "shot": ""},
-    {"id": "access", "icon": "shield", "title": "Local owner", "text": "With FR_LOCAL on, everywhere but FR_ENV=production, the engine keeps one owner account and signs the window in as it. A production web deployment keeps sign-in.", "bullets": ["Nothing listens beyond 127.0.0.1", "Only this computer's own window and agents reach the engine (0.9.4)", "Cross-site requests that carry no Origin are refused (0.9.5)", "A dependency ledger and trademark notice ship in NOTICE.md"], "shot": ""}
+    {"id": "parity", "icon": "check", "title": "Graded parity", "text": "Capability rows graded Full, Partial or Missing for the Form app and each rival beside it.", "bullets": ["47 comparisons over more than 280 products: Form apps, the paid products they replace and their open-source and freeware rivals", "The replaced product in every chart and table; where it was not graded itself, its 100% is marked as by definition", "What the replaced product lacks has a grade of its own, Beyond, which is never added to parity", "A grade with fewer than three separate sources has an asterisk and counts half", "Newer parity releases checked by SHA-256 before they are loaded", "Grade changes proposed with evidence, accepted or rejected by maintainers", "Opens and saves formai-parity data, and still reads and writes the retired Parity Tracker HTML"], "shot": "parity"},
+    {"id": "guided", "icon": "play", "title": "Guided benchmark", "text": "The app you test runs inside FormBench, with a step card beside the control each check needs.", "bullets": ["Test everything, any mix of Full, Partial and Missing, or the categories you pick; the dialog says how many checks that is and how many have a guide", "For a missing feature without a guide it asks whether it is still missing in this version", "The guide opens menus, panels and dialogs by itself; you do every step that creates, changes or saves something", "It says so when a control is not there instead of guessing", "Apps that cannot be framed, such as FormPortal and FormMCP, open in their own window with the same steps in the checks dock", "Works, Partial, Broken, Missing or Skip for each check, with keys for speed, a note and a picture", "Suggest on any check how it should work, a setting that should exist, or that the grade or the check itself is wrong"], "shot": "stage"},
+    {"id": "submit", "icon": "export", "title": "Submit a benchmark", "text": "Send a session to formai.tools, or save it as a file and drop it on the Benchmarks page.", "bullets": ["Nothing is sent until you press Submit on a screen that shows exactly what goes", "It appears at formai.tools/benchmarks straight away, marked as awaiting review", "You can leave out any suggestion before you send", "Your name, notes, suggestions, pictures and GitHub name stay hidden until nodemode-ai or gbarnai has reviewed it", "Link your GitHub account if you like, and your name on a benchmark is marked as checked: it asks for no permissions and keeps only your GitHub name and account number","A verified result never changes an official grade; where the two disagree, FormBench offers to open a proposal"], "shot": ""},
+    {"id": "testing", "icon": "target", "title": "Community testing", "text": "Testers run a session against a release and record what they see.", "bullets": ["A result is verified only when nodemode-ai or gbarnai has reviewed it", "Two sessions of the same app can be open side by side, such as one of the missing features and one of everything", "Rankings by official parity, Beyond, what testers saw, satisfaction, momentum or open bugs"], "shot": "session"},
+    {"id": "reports", "icon": "captions", "title": "Reports, proposals and polls", "text": "File bugs, features and ideas, vote, comment and confirm what you can reproduce.", "bullets": ["Comments, votes, polls, follows and notifications", "GitHub issues through a GitHub App, when one is configured"], "shot": ""},
+    {"id": "agents", "icon": "formai", "title": "Built for agents", "text": "The window, the command line and an MCP server call the same engine commands, so an agent can test and report too.", "bullets": ["Three buttons in the top bar open the agent dock: Claude Code, a chat with Claude, and a terminal", "Codex, OpenCode, Grok Build, Cursor, Antigravity and Ollama are under More agents, which also installs a missing one", "Nothing in the dock starts by itself, and an agent there runs as you, with your files", "The skill formbench-test teaches an agent the whole run: open the app on the Stage, try each check, record an outcome, a note and a suggestion, and finish", "./formbench mcp from the source, or formbench mcp on the installed app, over stdio for Claude Code, Codex and Cursor", "An outside agent works as a tester, not as the owner", "Each change an agent asks for is approved or declined in the FormBench window", "Sending a benchmark and reviewing one are never open to an outside agent; from the command line both ask you first"], "shot": ""},
+    {"id": "desktop", "icon": "laptop", "title": "Desktop app", "text": "A Tauri 2 shell starts the engine, frozen with PyInstaller, on a free loopback port and stops it on quit.", "bullets": ["Nothing listens beyond 127.0.0.1", "Your data lives in the app's own folder, ai.nodemode.formbench", "One local owner, signed in by the app itself"], "shot": ""},
+    {"id": "android", "icon": "phone", "title": "FormBench for Android", "text": "The same window, engine and grades on tablets, Samsung DeX, Chromebooks and phones with Android 14 or newer.", "bullets": ["The app you test opens beside FormBench, in split screen where the device allows it, and the checks stay in FormBench", "Submit a benchmark from the device, or save it as a file", "The agent dock, the MCP server and reviewing stay on the desktop"], "shot": ""}
   ],
   "parity": {"against": "", "summary": ""},
   "docs": {
-    "requirements": ["Node 20.19 or newer", "Python 3", "Rust, for the desktop build"],
+    "requirements": ["Node 20.19 or newer", "Python 3", "Rust, for the desktop window"],
     "install": "./formbench_oc_install",
     "run": "./formbench",
     "desktop": "./formbench install-desktop\n./formbench desktop",
-    "agents": "./formbench mcp serves the engine's commands as MCP tools over stdio, and .mcp.json runs it; see CLAUDE.md for agent rules and .docs/wiki/Contracts.md for the seams.",
+    "agents": "Press the robot button in the top bar, or Ctrl+J (Cmd+J on a Mac), for the agent dock, and ask for a test, such as the missing features of FormLit. ./formbench mcp serves the engine's commands as MCP tools over stdio, and .mcp.json is already wired to run it. An outside agent works as a tester: each change it asks for is approved or declined in the FormBench window.",
     "topics": [
-      {"title": "Contracts", "text": "CLAUDE.md points to .docs/wiki/Contracts.md for the seams and laws."},
-      {"title": "Desktop", "text": ".docs/wiki/Desktop.md covers the desktop app: build, data folder, no sign-in and MCP."},
-      {"title": "Parity data", "text": ".docs/wiki/Parity-Data.md covers importing a parity tracker and writing it back out."},
-      {"title": "Tests", "text": "CLAUDE.md keeps tests in backend/tests and frontend/tests/window, and they run in CI."},
-      {"title": "Commits", "text": "CLAUDE.md sets one author for every commit and no attribution trailers."},
-      {"title": "Notices", "text": "NOTICE.md lists FormBench's dependencies with their licences."}
+      {"title": "From the command line", "text": "./formbench cli list shows every engine command, and ./formbench cli rankings.get prints the official parity board."},
+      {"title": "Addresses", "text": "The window runs at http://127.0.0.1:5280/bench/ and the engine at http://127.0.0.1:8280. The old /ranker path redirects to /bench."},
+      {"title": "Parity data", "text": "The parity release ships in data/release/. ./formbench cli parity.release.refresh loads the newest one."},
+      {"title": "Settings", "text": "FB_PORT and FB_HOST say where the engine listens, FB_DATA_DIR where the data lives and FB_SITE_URL which site benchmarks are sent to, https://formai.tools unless you change it."},
+      {"title": "Health", "text": "./formbench doctor checks the installation, and ./formbench migrate adds missing tables and columns to an older database, which the engine also does on every start."},
+      {"title": "Licence", "text": "FormBench is Apache-2.0. The test stage's code adapted from FormDirector stays under FormDirector's own licence, the NodeAgentc Revenue-Limited License 1.0, which is source-available and not open source. NOTICE.md lists those files."}
     ]
   },
   "releases": [
-    {"version": "0.10.1", "date": "2026-11-03", "items": ["Renamed from FormRanker to FormBench", "Repositories moved under nodemode-dev"]},
-    {"version": "0.9.8", "date": "2026-10-31", "items": ["The window's scripts keep their types on Windows"]},
-    {"version": "0.9.7", "date": "2026-10-30", "items": ["Entitlements for the frozen engine under the macOS hardened runtime", "The Tauri CLI is pinned to 2.12.3", "Line endings fixed in the tree: LF, and CRLF for .bat, .cmd and .ps1"]}
+    {"version": "0.17.0", "date": "2026-12-31", "items": ["Link your GitHub account, if you want to, so your name on a benchmark is a checked one; it asks for no permissions and keeps only your GitHub name and account number", "A start screen, as in the other Form apps", "The search field stands on the left of the top bar"]},
+    {"version": "0.16.0", "date": "2026-12-30", "items": ["The agent dock has Claude Code, a chat with Claude and a terminal, and installs a missing agent", "FormBench for Android 14 or newer", "The theme, the folded sidebar and the dock are remembered between starts"]},
+    {"version": "0.15.0", "date": "2026-12-30", "items": ["Choose what to test: everything, any mix of Full, Partial and Missing, or the categories you pick", "Suggest something on any check, and leave any suggestion out before you send", "An agent dock for the agents on your computer, and the skill formbench-test that teaches them a whole benchmark", "Two sessions of the same app side by side", "The grades of 30 December 2026, with FormCAD 1.4.0 against twelve open apps", "Guided benchmarks: the app opens inside FormBench and a guide points at the control for each check", "Submit a benchmark to formai.tools, or save it as a .formbench.json file", "Review for nodemode-ai and gbarnai, signed with their own SSH keys", "The replaced product stands in every chart and table beside the Form app and its rivals"]},
+    {"version": "0.10.1", "date": "2026-11-03", "items": ["Renamed from FormRanker to FormBench", "Repositories moved under nodemode-dev"]}
   ],
   "shots_wanted": [
-    {"key": "parity", "what": "A parity page", "how": "Run ./formbench, open http://127.0.0.1:5280/ranker/ in a browser (the local owner is signed in) and open any app from Apps."},
-    {"key": "reports", "what": "The report list", "how": "From the top bar open Reports and capture the list with at least one report."},
-    {"key": "rankings", "what": "The rankings leaderboard", "how": "Open Rankings from the top bar."}
+    {"key": "dock", "what": "The agent dock with an agent at work on a check", "how": "Open FormBench, press the robot button and ask an agent for the missing features of an app."},
+    {"key": "submit", "what": "The screen that shows what will be sent", "how": "Finish a session, choose Submit and capture it before pressing Submit."}
   ],
-  "sources": ["README.md", "CLAUDE.md", "NOTICE.md", "frontend/package.json", "src-tauri/tauri.conf.json", "git log"],
+  "sources": ["README.md, CHANGELOG.md and the wiki's Agents, Android and Benchmarks pages at 0.17.0"],
   "captures": {
-    "home": {"file": "/media/formbench/ui-home-2.webp", "light": "/media/formbench/ui-home-light-2.webp", "width": 2400, "height": 1500, "alt": "FormBench's overview: how close each Form product is to the software it aims to replace, 23 of 26 comparisons built, with the parity completeness chart showing each app's share of its baseline, full and partial, and its strongest rival", "size": ""},
-    "rankings": {"file": "/media/formbench/ui-rankings-3.webp", "width": 2400, "height": 1500, "alt": "The Rankings board with three apps on the podium by official parity", "size": ""},
-    "parity": {"file": "/media/formbench/ui-hero-2.webp", "light": "/media/formbench/ui-hero-light-2.webp","width": 2400, "height": 1500, "alt": "A comparison at 99.1 percent official parity against darktable and LightCraft, with Full, Partial and None grades per capability", "size": ""},
-    "session": {"file": "/media/formbench/ui-session-2.webp", "width": 2400, "height": 1500, "alt": "A test session at 34 of 58 capabilities checked, each row marked Works, Partial, Broken, Missing or Skip with a note", "size": ""},
-    "testing": {"file": "/media/formbench/ui-testing-2.webp", "width": 2400, "height": 1500, "alt": "The Test an app page listing each FormAI app with its release, official score and Start testing button", "size": ""},
-    "reports": {"file": "/media/formbench/ui-reports-2.webp", "light": "/media/formbench/ui-reports-light-2.webp", "width": 2400, "height": 1500, "alt": "FormBench's reports list with three sample feature requests and ideas for FormBench, and filters for bugs, features, ideas and site feedback", "size": ""},
-    "editor": {"file": "/media/formbench/ui-hero-2.webp", "light": "/media/formbench/ui-hero-light-2.webp","width": 2400, "height": 1500, "alt": "A comparison at 99.1 percent official parity against darktable and LightCraft, with Full, Partial and None grades per capability", "size": ""}
+    "stage": {"file": "/media/formbench/ui-stage-5.webp", "light": "/media/formbench/ui-stage-light-5.webp", "width": 2400, "height": 1500, "alt": "FormLit open inside FormBench: a ring around the star rating, a card that says Select a photo and click the third star, and the five steps of the check beside the app", "size": ""},
+    "testing": {"file": "/media/formbench/ui-testing-5.webp", "light": "/media/formbench/ui-testing-light-5.webp", "width": 2400, "height": 1500, "alt": "The Test an app page: a table of every Form app with its parity, its release, its number of checks, your last test, and buttons for the stage and the checklist", "size": ""},
+    "session": {"file": "/media/formbench/ui-session-5.webp", "light": "/media/formbench/ui-session-light-5.webp", "width": 2400, "height": 1500, "alt": "A test session of FormLit 0.64.2 at 33 of 101 capabilities checked, each row with Works, Partial, Broken, Missing and Skip; one row has a note and a suggestion", "size": ""},
+    "rankings": {"file": "/media/formbench/ui-rankings-5.webp", "light": "/media/formbench/ui-rankings-light-5.webp", "width": 2400, "height": 1500, "alt": "The Rankings table: each Form app with the product it is used instead of, its parity, its Beyond grade, its gaps, its rank among open rivals and the version graded", "size": ""},
+    "parity": {"file": "/media/formbench/ui-parity-5.webp", "light": "/media/formbench/ui-parity-light-5.webp", "width": 2400, "height": 1500, "alt": "FormLit against Lightroom Classic: parity at 84.0% and Beyond at 50.0% side by side, with a bar of grades each for FormLit, Lightroom Classic, LightCraft, darktable and RawTherapee", "size": ""},
+    "editor": {"file": "/media/formbench/ui-parity-5.webp", "light": "/media/formbench/ui-parity-light-5.webp", "width": 2400, "height": 1500, "alt": "FormLit against Lightroom Classic: parity at 84.0% and Beyond at 50.0% side by side, with a bar of grades each for FormLit, Lightroom Classic, LightCraft, darktable and RawTherapee", "size": ""}
   },
-  "credit": "The captures show FormBench running locally as its own local owner, with its shipped parity data and three sample reports, in its dark or light look to match this page."
+  "credit": "The captures show FormBench 0.17.0 running locally with the parity data of 30 December 2026. The photographs inside FormLit are from Pexels; FormLit's repository names each photographer."
 }
