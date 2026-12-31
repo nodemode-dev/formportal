@@ -2,6 +2,14 @@
 
 FormPortal's own release notes. Each Form app publishes its own; FormPortal shows them under Details.
 
+## v0.91.1 · 2026-12-31
+
+### Fixed
+
+- Every app's page has a picture of the app. FormAnything, FormAvatar, FormDeck, FormDepth, FormLingo, FormMark and FormSocial had only their icon there.
+- FormBench's page shows FormBench as it is today, in dark and light, and its text says what it does now. Its picture was from the time it was called FormRanker.
+- New pictures for form.ext, FormNET, FormSlot, FormSubstrate and FormWAV, whose windows have changed since.
+
 ## v0.91.0 · 2026-12-30
 
 ### Added
