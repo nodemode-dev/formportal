@@ -1,7 +1,7 @@
 import type { AgentAccess, RepairReport, WebPlan, AssistantAgent, LearnView, AgentClient, AgentsView, FontsView, MediaView, FilesScan, FileVersion, StorageView, Catalog, Channel, ExtensionsView, InstalledExtension, InstallRecord, Platform, PolicyView, Preferences, SelfUpdate, UpdateOutcome, GithubStatus, DeviceCode, GithubPoll, GithubFork, SharesView, SyncReport, PublishedFile, UpcomingView, SupporterView } from "../engine/types.ts";
 import type { KeyState } from "../engine/types.ts";
 import type { SavedMedia, StockPage, StockSource } from "../engine/types.ts";
-import type { StepReport } from "../engine/types.ts";
+import type { SelfStage, StepReport } from "../engine/types.ts";
 import type { AppsFolder, AppFolderView, GraphicsView, PlaceView } from "../engine/types.ts";
 import type { Downloaded, FileHash, TextFacts } from "../engine/types.ts";
 import type { Bridge } from "./index.ts";
@@ -85,8 +85,13 @@ export const tauriBridge: Bridge = {
     await tauri().core.invoke<InstalledExtension>("extension_enable", { product, id, enabled });
   },
   selfUpdateCheck: () => tauri().core.invoke<SelfUpdate>("self_update_check", { url: catalogUrl(), allowUnsigned: allowUnsigned() }),
-  selfUpdateInstall: async () => {
-    await tauri().core.invoke<null>("self_update_install");
+  selfUpdateInstall: async (stage) => {
+    const stop = await tauri().event.listen<SelfStage>("self-update", ({ payload }) => stage(payload));
+    try {
+      await tauri().core.invoke<null>("self_update_install");
+    } finally {
+      stop();
+    }
   },
   onVersionsKept: (handler) => {
     void tauri().event.listen<string[]>("versions-kept", ({ payload }) => handler(payload));

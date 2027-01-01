@@ -2,7 +2,7 @@ import { hideBrowserMenu } from "./browser-menu.ts";
 import { bootScale, scaleChord } from "./ui-scale.ts";
 import { pickBridge } from "./bridge/index.ts";
 import { Engine, versionNewer } from "./engine/index.ts";
-import type { Channel, InstallRecord, NoticeCategory, Preferences, SelfUpdate, SyncReport } from "./engine/types.ts";
+import type { Channel, InstallRecord, NoticeCategory, Preferences, SelfStage, SelfUpdate, SyncReport } from "./engine/types.ts";
 import { HOSTS, MAKER, MAKER_PAGE, catalogueId } from "./engine/hosts.ts";
 import registry from "../../catalog/products.json";
 import { apps } from "./extensions/apps/index.ts";
@@ -136,7 +136,7 @@ engine.command("catalog.load", () =>
     const parts = [
       ok.length ? [t("Updated:"), ...ok].join("\n") : "",
       waiting.length ? [waiting.length === 1 ? t("1 update is waiting in Updates:") : t("{n} updates are waiting in Updates:", { n: waiting.length }), ...waiting].join("\n") : "",
-      self?.available ? t("FormPortal {version} is available.", { version: self.available }) : "",
+      self?.available ? selfNews(self) : "",
     ].filter(Boolean);
     const act = self?.available ? { label: selfLabel(self), command: "self.install" } : undefined;
     if (engine.state.prefs.notices && parts.length) engine.setNotice(parts.join("\n"), "info", "updates", act);
@@ -518,10 +518,15 @@ function selfLabel(s: SelfUpdate): string {
   return s.action === "install" ? t("Install FormPortal {version} and restart", { version }) : t("Get FormPortal {version}", { version });
 }
 
+function selfNews(s: SelfUpdate): string {
+  const version = s.available ?? "";
+  return s.asks_password ? t("FormPortal {version} is available. Your computer asks for your password to install it.", { version }) : t("FormPortal {version} is available.", { version });
+}
+
 async function selfOffer(): Promise<SelfUpdate> {
   const s = await bridge.selfUpdateCheck();
   if (!s.available) engine.setSelf(t("FormPortal is up to date."), false);
-  else if (s.action === "install") engine.setSelf(t("FormPortal {version} is available.", { version: s.available }), true, selfLabel(s));
+  else if (s.action === "install") engine.setSelf(selfNews(s), true, selfLabel(s));
   else engine.setSelf(t("FormPortal {version} is available. The button opens formai.tools/download in your browser.", { version: s.available }), true, selfLabel(s));
   return s;
 }
@@ -535,13 +540,26 @@ engine.command("self.check", async () => {
   }
 });
 
+function selfStage(s: SelfUpdate, { version, step, have, total }: SelfStage): void {
+  if (step === "download") {
+    if (total) engine.setSelf(t("Downloading FormPortal {version}: {percent}%", { version, percent: Math.floor((have * 100) / total) }), false);
+  } else if (s.asks_password) engine.setSelf(t("Installing FormPortal {version}. Enter your password in the window your computer opens; FormPortal restarts when it is done.", { version }), false);
+  else engine.setSelf(t("Installing FormPortal {version}...", { version }), false);
+}
+
+let selfInstalling = false;
+
 engine.command("self.install", async () => {
+  if (selfInstalling) return;
+  selfInstalling = true;
+  let retry = "";
   try {
     const s = await selfOffer();
     if (!s.available) return;
+    retry = selfLabel(s);
     if (s.action === "install") {
       engine.setSelf(t("Downloading and checking the signature..."), false);
-      await bridge.selfUpdateInstall();
+      await bridge.selfUpdateInstall((stage) => selfStage(s, stage));
       return;
     }
     await bridge.openWeb(s.page);
@@ -550,8 +568,10 @@ engine.command("self.install", async () => {
     engine.setNotice(opened, "info", "updates");
   } catch (e) {
     const why = t("FormPortal could not be updated: {why}", { why: e instanceof Error ? e.message : String(e) });
-    engine.setSelf(why, false);
+    engine.setSelf(why, retry !== "", retry);
     engine.setNotice(why, "fault", "updates");
+  } finally {
+    selfInstalling = false;
   }
 });
 

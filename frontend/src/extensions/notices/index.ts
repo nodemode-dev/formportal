@@ -9,6 +9,7 @@ const SHOW_MS = 5000;
 const STACK = 3;
 const MONO = 24;
 const SHORTEN = 40;
+const COMMAND = /: sudo \S/;
 const ROW = /^(.+) (\S+) → (\S+)$/;
 const SVG = "http://www.w3.org/2000/svg";
 
@@ -78,7 +79,8 @@ const fill = (into: HTMLElement, text: string, fault: boolean, short: boolean) =
     rows = null;
     const span = document.createElement("span");
     span.className = "notice-line";
-    words(span, fault && !/[.!?:]$/.test(line) ? `${line}.` : line, short);
+    const command = COMMAND.test(line);
+    words(span, fault && !command && !/[.!?:]$/.test(line) ? `${line}.` : line, short && !command);
     into.append(span);
   }
   return lines.filter((l) => ROW.test(l)).length;

@@ -2909,6 +2909,11 @@ html[data-launch="included"] .nav-item[data-route-to="included"] {
   min-block-size: 32px;
 }
 
+.self-update [data-self-status] {
+  flex: 1 0 100%;
+  min-block-size: 2lh;
+}
+
 .account {
   display: grid;
   gap: var(--sp-2);
