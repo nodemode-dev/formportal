@@ -825,6 +825,30 @@ struct SelfUpdate {
     notes: Option<String>,
     action: formportal_core::selfupdate::Action,
     page: String,
+    asks_password: bool,
+}
+
+#[derive(Clone, Serialize)]
+struct SelfStage {
+    version: String,
+    step: &'static str,
+    have: u64,
+    total: u64,
+}
+
+fn installed_as() -> formportal_core::selfpackage::Installed {
+    use formportal_core::selfpackage::{Installed, Package};
+    use tauri::utils::{config::BundleType, platform::bundle_type};
+    match bundle_type() {
+        Some(BundleType::Deb) => Installed::Package(Package::Deb),
+        Some(BundleType::Rpm) => Installed::Package(Package::Rpm),
+        Some(BundleType::AppImage) if std::env::var_os("APPIMAGE").is_some() => Installed::AppImage,
+        _ => Installed::Unknown,
+    }
+}
+
+fn fits(update: &tauri_plugin_updater::Update) -> bool {
+    !cfg!(target_os = "linux") || installed_as().takes(update.download_url.as_str())
 }
 
 fn updater_configured(app: &AppHandle) -> bool {
@@ -836,6 +860,9 @@ async fn in_place(app: &AppHandle) -> Option<(String, Option<String>)> {
         return None;
     }
     let update = app.updater().ok()?.check().await.ok()??;
+    if !fits(&update) {
+        return None;
+    }
     Some((update.version.clone(), update.body.clone()))
 }
 
@@ -850,7 +877,8 @@ async fn self_update_check(app: AppHandle, url: String, allow_unsigned: bool) ->
     let feed = if newer.is_some() { in_place(&app).await } else { None };
     let action = formportal_core::selfupdate::action(newer.as_ref(), feed.as_ref().map(|(version, _)| version.as_str()));
     let page = newer.as_ref().map(|n| n.page.clone()).unwrap_or_else(|| formportal_core::selfupdate::DOWNLOAD_PAGE.to_string());
-    Ok(SelfUpdate { configured, current, available: newer.map(|n| n.version), notes: feed.and_then(|(_, notes)| notes), action, page })
+    let asks_password = action == formportal_core::selfupdate::Action::Install && matches!(installed_as(), formportal_core::selfpackage::Installed::Package(_));
+    Ok(SelfUpdate { configured, current, available: newer.map(|n| n.version), notes: feed.and_then(|(_, notes)| notes), action, page, asks_password })
 }
 
 #[tauri::command]
@@ -861,7 +889,34 @@ async fn self_update_install(app: AppHandle) -> Result<(), String> {
     let Some(update) = app.updater().map_err(text)?.check().await.map_err(text)? else {
         return Err("FormPortal's update feed offers no newer version to install in place; get it from formai.tools/download".to_string());
     };
-    update.download_and_install(|_, _| {}, || {}).await.map_err(|e| format!("FormPortal {} could not be downloaded and installed in place: {e}", update.version))?;
+    if !fits(&update) {
+        return Err("FormPortal's update feed has no file for the way this copy was installed; get it from formai.tools/download".to_string());
+    }
+    let version = update.version.clone();
+    let (mut have, mut shown) = (0u64, u64::MAX);
+    let bytes = update
+        .download(
+            |chunk, total| {
+                have += chunk as u64;
+                let total = total.unwrap_or(0);
+                let percent = (have * 100).checked_div(total).unwrap_or(0);
+                if percent != shown {
+                    shown = percent;
+                    let _ = app.emit("self-update", SelfStage { version: version.clone(), step: "download", have, total });
+                }
+            },
+            || {},
+        )
+        .await
+        .map_err(|e| format!("FormPortal {version} could not be downloaded: {e}"))?;
+    let _ = app.emit("self-update", SelfStage { version: version.clone(), step: "install", have, total: have });
+    match installed_as() {
+        formportal_core::selfpackage::Installed::Package(package) => {
+            let folder = hub().root().join("downloads");
+            tauri::async_runtime::spawn_blocking(move || formportal_core::selfpackage::install(package, &bytes, &version, &folder)).await.map_err(text)?.map_err(text)?;
+        }
+        _ => update.install(bytes).map_err(|e| format!("FormPortal {version} could not be installed in place: {e}"))?,
+    }
     app.restart()
 }
 

@@ -15,5 +15,7 @@ description: Changes to FormPortal's Tauri 2 shell and its releases. Use for Tau
 
 - Commands are thin calls into `core`; no logic in the shell.
 - A Linux window needs WebKitGTK 4.1; a single-instance run needs a session bus (`dbus-run-session`).
+- FormPortal updates itself with the kind of file it was installed from. `installed_as` in `main.rs` reads that kind, `core/src/selfpackage.rs` installs a `.deb` or `.rpm` with `pkexec`, and `setup/package_release.py` gives each kind its own entry in `latest.json` (`linux-x86_64`, `-deb`, `-rpm`). A new Linux package kind needs all three, or its copies can never update.
+- Test a change to the updater on an installed package, not on `./formportal`: a development run has no package kind and is always sent to the download page.
 - macOS and Windows bundles cannot be made on Linux; say so rather than claim them.
 - Log in `src-tauri/HASHOUT_LOG.md`.

@@ -116,6 +116,14 @@ export interface SelfUpdate {
   notes: string | null;
   action: "none" | "install" | "download";
   page: string;
+  asks_password: boolean;
+}
+
+export interface SelfStage {
+  version: string;
+  step: "download" | "install";
+  have: number;
+  total: number;
 }
 
 export interface MediaItem {

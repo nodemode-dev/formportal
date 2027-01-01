@@ -2,6 +2,20 @@
 
 FormPortal's own release notes. Each Form app publishes its own; FormPortal shows them under Details.
 
+## v0.92.0 · 2027-01-01
+
+### Fixed
+
+- Linux: a FormPortal installed from the `.deb` or the `.rpm` updates itself. **Install and restart** downloads the same kind of package, asks for your password and starts the new version. Before, every update stopped with "invalid updater binary format", because the release offered Linux only the AppImage (#80). A FormPortal installed from an earlier `.deb` or `.rpm` gets this update with the same button; there is nothing to uninstall.
+- After an update that did not work, the button stays, so you can try again without checking first.
+
+### Changed
+
+- FormPortal says beforehand that your computer will ask for your password, shows how far the download is, and says when to look for the password window. A second click while it works starts nothing twice.
+- When the package cannot be installed, the message gives the reason and the one command that installs the downloaded, checked file. Closing the password window changes nothing.
+- On Debian, Ubuntu, Linux Mint and their relatives the update goes through `apt-get`, which fetches anything new the package needs, waits up to two minutes for another install to finish, and never removes a package to make room.
+- FormPortal offers **Install and restart** only when the release has a file for the way your copy was installed, and the download page otherwise.
+
 ## v0.91.2 · 2026-12-31
 
 ### Fixed

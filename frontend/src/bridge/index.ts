@@ -1,7 +1,7 @@
 import type { AgentAccess, AgentChoice, RepairReport, WebPlan, AssistantAgent, LearnView, AgentClient, AgentsView, FontsView, MediaView, FilesScan, FileVersion, StorageView, Catalog, Channel, ExtensionsView, InstalledExtension, InstallRecord, Platform, PolicyView, Preferences, SelfUpdate, Source, UpdateOutcome, GithubStatus, DeviceCode, GithubPoll, GithubFork, SharesView, SyncReport, PublishedFile, UpcomingView, SupporterView } from "../engine/types.ts";
 import type { KeyState } from "../engine/types.ts";
 import type { SavedMedia, StockKind, StockPage, StockSource } from "../engine/types.ts";
-import type { StepReport } from "../engine/types.ts";
+import type { SelfStage, StepReport } from "../engine/types.ts";
 import type { AppsFolder, AppFolderView, GraphicsView, PlaceName, PlaceView } from "../engine/types.ts";
 import type { Downloaded, FileHash, TextFacts } from "../engine/types.ts";
 import { fixtureBridge } from "./fixture.ts";
@@ -21,7 +21,7 @@ export interface Bridge {
   onFileDrop(handler: (paths: string[], phase: "over" | "leave" | "drop") => void): void;
   onVersionsKept(handler: (paths: string[]) => void): void;
   selfUpdateCheck(): Promise<SelfUpdate>;
-  selfUpdateInstall(): Promise<void>;
+  selfUpdateInstall(stage: (report: SelfStage) => void): Promise<void>;
   installs(): Promise<InstallRecord[]>;
   install(product: string, channel: Channel, progress: (fraction: number) => void, version?: string, step?: (report: StepReport) => void): Promise<InstallRecord>;
   open(product: string, channel: Channel): Promise<void>;

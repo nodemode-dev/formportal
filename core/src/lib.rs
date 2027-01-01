@@ -41,6 +41,7 @@ pub mod releases;
 pub mod renamed;
 pub mod repair;
 pub mod sealed;
+pub mod selfpackage;
 pub mod selfupdate;
 pub mod shortcuts;
 pub mod share;
