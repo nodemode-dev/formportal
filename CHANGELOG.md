@@ -2,6 +2,14 @@
 
 FormPortal's own release notes. Each Form app publishes its own; FormPortal shows them under Details.
 
+## v0.91.2 · 2026-12-31
+
+### Fixed
+
+- macOS: an install or update no longer stops with "attach failed - Resource busy". When the Mac still has the app's disk image open from an earlier try, FormPortal lets go of it and carries on by itself. Before, every further try failed until the image was ejected by hand or the Mac was restarted.
+- macOS: an install that stops halfway no longer leaves its disk image open behind it, and a disk image that cannot be opened at once is tried again before FormPortal gives up.
+- macOS: the install script that `org-package` makes does the same.
+
 ## v0.91.1 · 2026-12-31
 
 ### Fixed

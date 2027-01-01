@@ -18,6 +18,7 @@ Real failure modes from the CHANGELOG, the HASHOUT logs and the feature pages, e
 | Symptom | Cause | Fix |
 | --- | --- | --- |
 | macOS says FormPortal cannot be opened | The disk image is ad hoc signed until formcompiler's Apple identity is set | System Settings, Privacy and Security, Open Anyway, once |
+| On a Mac an install or update stops at "Unpack into a staging folder" with "attach failed - Resource busy" | macOS still has that app's disk image attached from an earlier try | Since v0.91.2 FormPortal ejects it and tries again by itself. On an older version, restart the Mac, then install again |
 | Windows SmartScreen warns | Windows builds are not code signed yet | More info, Run anyway |
 | Preferences says updates are not set up | formcompiler has no updater key for FormPortal | Expected until the keys are set in formcompiler (see [[Releasing]]) |
 | On KDE and other Linux desktops the desktop's titlebar showed above FormPortal's own bar (before v0.85.0) | Both titlebars drawn | Fixed in v0.85.0; or turn on Preferences, Interface, Titlebar, Use the desktop's titlebar |
