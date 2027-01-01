@@ -42,6 +42,17 @@ When a download is cut off, or a file does not arrive as the catalogue describes
 
 **File > Check for a newer FormPortal**, or Preferences > General > Version: **Check for a newer FormPortal**, then **Install and restart** ("FormPortal is up to date." when there is nothing newer).
 
+On Linux the update is the same kind of file you installed:
+
+| You installed | The update |
+| --- | --- |
+| The AppImage | Replaces the AppImage file where it is, with no password |
+| The `.deb` (Debian, Ubuntu, Linux Mint) | Installs the new `.deb`. Your computer asks for your password, because the package is installed for everyone on it |
+| The `.rpm` (Fedora, openSUSE) | Installs the new `.rpm`, with your password |
+| The Flatpak, or a copy from somewhere else | FormPortal opens the download page; update it the way you installed it |
+
+Your apps, settings and files stay as they are, and there is no need to uninstall anything first. If you close the password window, nothing changes and the button is still there. If the package cannot be installed, the message says why and gives the command that installs the file FormPortal already downloaded and checked.
+
 ## Check & repair
 
 Preferences > General > Check & repair: **Check now** looks for installs whose folder is missing or broken, a lost earlier version, leftover version folders, unfinished installs and stray downloads; **Repair** fixes them ("Repaired {fixed} of {total}"). Nothing outside FormPortal's folder is touched, nothing younger than ten minutes, and nothing a running app uses.

@@ -19,3 +19,15 @@ macOS Apple silicon (`macos-latest`) and Intel (`macos-15-intel`), Linux x86-64 
 1. Make an updater key pair once: `npx @tauri-apps/cli signer generate -w ~/.tauri/formportal.key`.
 2. In formcompiler's repository settings, never FormPortal's: secret `TAURI_SIGNING_PRIVATE_KEY` (the private key's text) and `TAURI_SIGNING_PRIVATE_KEY_PASSWORD`, and variable `FORMPORTAL_UPDATER_PUBKEY` (the public key's text).
 3. With both set, formcompiler builds updater bundles and signatures, and `package_release.py --finish` writes `latest.json` with download addresses in formcompiler's public download store, `https://dl.formai.studio/formportal/[version]/[file]`, where formcompiler's feed copies every release's files. Installed copies read it from `https://dl.formai.studio/formportal/updates/latest.json` (`plugins.updater.endpoints` in `src-tauri/tauri.conf.json`), which the feed refreshes on each stable release. Without them, releases build as before and FormPortal's Settings says updates are not set up.
+
+`latest.json` needs one entry for each way FormPortal can be installed, because an installed copy takes only its own kind of file:
+
+| Entry | File | Read by |
+| --- | --- | --- |
+| `darwin-aarch64`, `darwin-x86_64` | `-update.app.tar.gz` | macOS |
+| `windows-aarch64`, `windows-x86_64` | `-setup.exe` | Windows |
+| `linux-aarch64`, `linux-x86_64` | `.AppImage` | the AppImage |
+| `linux-aarch64-deb`, `linux-x86_64-deb` | `.deb` | the `.deb` |
+| `linux-aarch64-rpm`, `linux-x86_64-rpm` | `.rpm` | the `.rpm` |
+
+A copy from the `.deb` or `.rpm` looks for its own entry first and falls back to the plain Linux one, which it then refuses with "invalid updater binary format". `package_release.py` stops the build when one Linux package has an update signature and another has none. After publishing, `curl -s https://dl.formai.tools/formportal/updates/latest.json` must list ten entries.
