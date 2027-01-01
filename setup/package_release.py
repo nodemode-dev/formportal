@@ -67,25 +67,34 @@ def pack(system: str, arch: str, bundle: Path, out: Path) -> list[dict]:
     return entries
 
 
-UPDATER = {"macos": ("macos", "*.app.tar.gz"), "linux": ("appimage", "*.AppImage"), "windows": ("nsis", "*.exe")}
+UPDATER = {
+    "macos": [("", "macos", "*.app.tar.gz")],
+    "linux": [("", "appimage", "*.AppImage"), ("-deb", "deb", "*.deb"), ("-rpm", "rpm", "*.rpm")],
+    "windows": [("", "nsis", "*.exe")],
+}
 TARGET = {"macos": "darwin", "linux": "linux", "windows": "windows"}
 ARCH = {"arm64": "aarch64", "x86_64": "x86_64"}
 
 
 def updater(system: str, arch: str, bundle: Path, out: Path, shipped: dict[Path, str]) -> None:
-    folder, pattern = UPDATER[system]
-    for found in sorted((bundle / folder).glob(pattern)):
-        signature = found.with_name(found.name + ".sig")
-        if not signature.is_file():
+    signed, unsigned = [], []
+    for kind, folder, pattern in UPDATER[system]:
+        built = sorted((bundle / folder).glob(pattern))
+        found = next((f for f in built if f.with_name(f.name + ".sig").is_file()), None)
+        if not found:
+            unsigned += [f.name for f in built[:1]]
             continue
         name = shipped.get(found.resolve())
         if not name:
             suffix = ".app.tar.gz" if found.name.endswith(".app.tar.gz") else found.suffix
             name = f"formportal-{version()}-{system}-{arch}-update{suffix}"
             shutil.copyfile(found, out / name)
-        part = {"key": f"{TARGET[system]}-{ARCH[arch]}", "file": name, "signature": signature.read_text(encoding="utf-8").strip()}
-        (out / f"updater-{system}-{arch}.json").write_text(json.dumps(part, indent=2) + "\n", encoding="utf-8")
-        return
+        signature = found.with_name(found.name + ".sig").read_text(encoding="utf-8").strip()
+        part = {"key": f"{TARGET[system]}-{ARCH[arch]}{kind}", "file": name, "signature": signature}
+        (out / f"updater-{system}-{arch}{kind}.json").write_text(json.dumps(part, indent=2) + "\n", encoding="utf-8")
+        signed.append(name)
+    if signed and unsigned:
+        sys.exit(f"no update signature beside {', '.join(unsigned)}: a FormPortal installed from it could not update itself")
 
 
 def finish(out: Path) -> dict:
