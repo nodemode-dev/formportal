@@ -36,6 +36,7 @@ pub fn deb(file: &Path, into: &Path) -> Result<()> {
     tried
 }
 
+const ATTACH_ATTEMPTS: u32 = 4;
 const DETACH_ATTEMPTS: u32 = 4;
 pub const FLATPAK_ID: &str = "flatpak.id";
 
@@ -99,7 +100,7 @@ pub fn rpm(file: &Path, into: &Path) -> Result<()> {
     run(Command::new("sh").arg("-c").arg(script).arg("sh").arg(&file).current_dir(into), "rpm package", "rpm2cpio and cpio")
 }
 
-fn attach(file: &Path, mount: &Path) -> Result<()> {
+fn attach(file: &Path, mount: &Path) -> Result<Option<String>> {
     use std::io::Write;
     let mut child = Command::new("hdiutil")
         .args(["attach", "-nobrowse", "-readonly", "-noautoopen", "-noverify", "-mountpoint"])
@@ -122,33 +123,99 @@ fn attach(file: &Path, mount: &Path) -> Result<()> {
     }
     let output = child.wait_with_output()?;
     if output.status.success() {
-        return Ok(());
+        return Ok(None);
     }
-    let said = String::from_utf8_lossy(&output.stderr).trim().lines().last().unwrap_or("").to_string();
-    Err(CoreError::Archive(format!("hdiutil could not open the disk image{}", if said.is_empty() { String::new() } else { format!(": {said}") })))
+    Ok(Some(String::from_utf8_lossy(&output.stderr).trim().lines().last().unwrap_or("").to_string()))
+}
+
+fn open_image(file: &Path, spare: &Path, mount: &Path) -> Result<PathBuf> {
+    let mut said = String::new();
+    for attempt in 1..=ATTACH_ATTEMPTS {
+        let image = if attempt == ATTACH_ATTEMPTS && fs::copy(file, spare).is_ok() { spare } else { file };
+        match attach(image, mount)? {
+            None => return Ok(image.to_path_buf()),
+            Some(refusal) => said = refusal,
+        }
+        release(image, Some(mount));
+        if attempt < ATTACH_ATTEMPTS {
+            std::thread::sleep(std::time::Duration::from_secs(u64::from(attempt)));
+        }
+    }
+    let name = file.file_name().unwrap_or_default().to_string_lossy();
+    Err(CoreError::Archive(if said.to_ascii_lowercase().contains("busy") {
+        format!("macOS is still using {name} and did not let go of it. Restart the Mac, then install it again ({said})")
+    } else {
+        format!("hdiutil could not open the disk image{}", if said.is_empty() { String::new() } else { format!(": {said}") })
+    }))
+}
+
+fn same_file(listed: &Path, file: &Path) -> bool {
+    #[cfg(unix)]
+    {
+        use std::os::unix::fs::MetadataExt;
+        if let (Ok(a), Ok(b)) = (fs::metadata(listed), fs::metadata(file)) {
+            return (a.dev(), a.ino()) == (b.dev(), b.ino());
+        }
+    }
+    listed == file
+}
+
+fn whole_disk(line: &str) -> Option<String> {
+    let device = line.split_whitespace().next()?;
+    let number = device.strip_prefix("/dev/disk")?;
+    (!number.is_empty() && number.bytes().all(|b| b.is_ascii_digit())).then(|| device.to_string())
+}
+
+fn attached_disks(info: &str, file: &Path, mount: Option<&Path>) -> Vec<String> {
+    let mut disks = Vec::new();
+    for image in info.split("\n====") {
+        let listed = image.lines().filter_map(|l| l.strip_prefix("image-path")?.trim_start().strip_prefix(':')).any(|p| same_file(Path::new(p.trim()), file));
+        let mounted = mount.is_some_and(|m| image.lines().any(|l| l.starts_with("/dev/") && l.split('\t').next_back().is_some_and(|at| Path::new(at.trim()) == m)));
+        if listed || mounted {
+            disks.extend(image.lines().filter_map(whole_disk));
+        }
+    }
+    disks
+}
+
+fn held_as(file: &Path, mount: Option<&Path>) -> Option<Vec<String>> {
+    let output = Command::new("hdiutil").arg("info").stdin(Stdio::null()).output().ok()?;
+    output.status.success().then(|| attached_disks(&String::from_utf8_lossy(&output.stdout), file, mount))
+}
+
+fn eject(target: &Path, force: bool) -> bool {
+    let quiet = |tool: &str, args: &[&str]| Command::new(tool).args(args).arg(target).stdin(Stdio::null()).stdout(Stdio::null()).stderr(Stdio::null()).status().is_ok_and(|s| s.success());
+    if force {
+        quiet("diskutil", &["unmountDisk", "force"]);
+    }
+    quiet("diskutil", &["eject"]) || if force { quiet("hdiutil", &["detach", "-force"]) } else { quiet("hdiutil", &["detach"]) }
+}
+
+fn release(file: &Path, mount: Option<&Path>) {
+    for attempt in 1..=DETACH_ATTEMPTS {
+        let known = held_as(file, mount);
+        let target = match (&known, mount) {
+            (Some(disks), _) => match disks.first() {
+                Some(disk) => PathBuf::from(disk),
+                None => return,
+            },
+            (None, Some(mount)) => mount.to_path_buf(),
+            (None, None) => return,
+        };
+        let gone = eject(&target, attempt == DETACH_ATTEMPTS);
+        if gone && known.is_none() {
+            return;
+        }
+        if !gone && attempt < DETACH_ATTEMPTS {
+            std::thread::sleep(std::time::Duration::from_secs(1));
+        }
+    }
 }
 
 fn visible(path: &Path) -> bool {
     let hidden = path.file_name().map(|n| n.to_string_lossy().starts_with('.')).unwrap_or(true);
     let link = fs::symlink_metadata(path).map(|m| m.file_type().is_symlink()).unwrap_or(true);
     !hidden && !link
-}
-
-fn detach(mount: &Path) {
-    for attempt in 1..=DETACH_ATTEMPTS {
-        let mut command = Command::new("hdiutil");
-        command.args(["detach", "-quiet"]).arg(mount);
-        if attempt == DETACH_ATTEMPTS {
-            command.arg("-force");
-        }
-        if command.status().is_ok_and(|s| s.success()) {
-            break;
-        }
-        if attempt < DETACH_ATTEMPTS {
-            std::thread::sleep(std::time::Duration::from_secs(1));
-        }
-    }
-    let _ = fs::remove_dir(mount);
 }
 
 fn mount_point() -> Result<PathBuf> {
@@ -159,15 +226,16 @@ fn mount_point() -> Result<PathBuf> {
 }
 
 pub fn dmg(file: &Path, into: &Path) -> Result<()> {
+    let file = &file.canonicalize()?;
     let older = into.with_extension("mount");
-    if older.exists() && fs::remove_dir(&older).is_err() {
-        detach(&older);
-    }
+    let stuck = if older.exists() && fs::remove_dir(&older).is_err() { older.canonicalize().ok() } else { None };
+    release(file, stuck.as_deref());
+    let _ = fs::remove_dir(&older);
     let mount = mount_point()?;
-    if let Err(e) = attach(file, &mount) {
+    let spare = into.join(file.file_name().unwrap_or_default());
+    let image = open_image(file, &spare, &mount).inspect_err(|_| {
         let _ = fs::remove_dir(&mount);
-        return Err(e);
-    }
+    })?;
     let copied = (|| -> Result<()> {
         let shown: Vec<PathBuf> = fs::read_dir(&mount)?.flatten().map(|e| e.path()).filter(|p| visible(p)).collect();
         let apps: Vec<PathBuf> = shown.iter().filter(|p| p.extension().map(|x| x == "app").unwrap_or(false)).cloned().collect();
@@ -181,7 +249,11 @@ pub fn dmg(file: &Path, into: &Path) -> Result<()> {
         }
         Ok(())
     })();
-    detach(&mount);
+    release(&image, Some(&mount));
+    let _ = fs::remove_dir(&mount);
+    if image == spare {
+        let _ = fs::remove_file(&spare);
+    }
     copied
 }
 

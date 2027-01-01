@@ -51,6 +51,30 @@ fn plain(name: &str) -> bool {
 
 const REFUSE: &str = "A file in this package has changed since it was made; nothing was installed.";
 
+const MAC_STEP: &str = r#"MNT=$(mktemp -d)
+IMAGE="$(pwd -P)/$INSTALLER"
+export IMAGE
+held() {
+  hdiutil info | awk '/^image-path/ { path = $0; sub(/^image-path[ \t]*:[ \t]*/, "", path); ours = path == ENVIRON["IMAGE"] } ours && /^\/dev\/disk[0-9]+[ \t]/ { print $1 }' | head -n 1
+}
+release() {
+  for try in 1 2 3 4; do
+    disk=$(held)
+    [ -n "$disk" ] || return 0
+    [ "$try" -lt 4 ] || diskutil unmountDisk force "$disk" >/dev/null 2>&1 || true
+    diskutil eject "$disk" >/dev/null 2>&1 || hdiutil detach "$disk" >/dev/null 2>&1 || sleep 1
+  done
+}
+open_image() {
+  yes | PAGER=cat hdiutil attach -nobrowse -readonly -quiet -noverify -mountpoint "$MNT" "$IMAGE"
+}
+trap 'release; rmdir "$MNT" 2>/dev/null || hdiutil detach -quiet "$MNT" -force || true' EXIT
+release
+open_image || { release; sleep 2; open_image; } || { echo "macOS could not open $INSTALLER, so FormPortal was not installed. Restart the Mac, then run this again." >&2; exit 1; }
+[ -d "$MNT/FormPortal.app" ] || { echo "FormPortal.app is not in $INSTALLER; nothing was installed." >&2; exit 1; }
+rm -rf /Applications/FormPortal.app
+ditto "$MNT/FormPortal.app" /Applications/FormPortal.app"#;
+
 fn unix_script(kind: Kind, installer: &str, by: &str) -> String {
     let (check, dest, step) = match kind {
         Kind::Deb => ("sha256sum -c SHA256SUMS", "/etc/formportal", "dpkg -i \"$INSTALLER\" || apt-get install -f -y".to_string()),
@@ -63,7 +87,7 @@ fn unix_script(kind: Kind, installer: &str, by: &str) -> String {
         _ => (
             "shasum -a 256 -c SHA256SUMS",
             "/Library/Application Support/FormPortal",
-            "MNT=$(mktemp -d)\nyes | PAGER=cat hdiutil attach -nobrowse -readonly -quiet -noverify -mountpoint \"$MNT\" \"$INSTALLER\"\ntrap 'hdiutil detach -quiet \"$MNT\" || { sleep 2; hdiutil detach -quiet \"$MNT\" -force; } || true' EXIT\n[ -d \"$MNT/FormPortal.app\" ] || { echo \"FormPortal.app is not in $INSTALLER; nothing was installed.\" >&2; exit 1; }\nrm -rf /Applications/FormPortal.app\nditto \"$MNT/FormPortal.app\" /Applications/FormPortal.app".to_string(),
+            MAC_STEP.to_string(),
         ),
     };
     format!(
