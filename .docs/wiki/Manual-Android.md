@@ -22,6 +22,10 @@ Download `formportal-<version>-android-arm64.apk` from the release and open it o
 
 **Updates** lists the apps with a newer stable release that has an Android file. Each update is offered there and confirmed one by one; nothing updates on its own and nothing is held for later.
 
+### FormPortal itself
+
+Since v0.93.0 FormPortal offers its own updates: in the notification when it starts, in Updates, and under Preferences > General > Version (or **File > Check for a newer FormPortal**). Press **Install FormPortal**, then **Update** on Android's screen. FormPortal closes to finish; open it again from your apps. If you cancel, nothing changes and the button is still there. Versions before v0.93.0 cannot do this, so install v0.93.0 or later once from the release.
+
 ## What is offered on Android
 
 | Offered | Not offered, and why |
@@ -30,8 +34,7 @@ Download `formportal-<version>-android-arm64.apk` from the release and open it o
 | Install, update, open, remove | Going back to the version before: Android keeps one version of an app |
 | The menu row (File, Edit, View, Go, Window, Help) | Automatic updates and betas beside stable: Android keeps one copy of each package |
 | Ask your agent through Termux | FormPortal's MCP server, `app-mcp` and connecting agents: the agent programs run on a computer |
-| | The Language model in Preferences, Keys: not in this Android build yet |
-| | Updating FormPortal itself: its own APK comes from formai.tools |
+| Updating FormPortal itself (since v0.93.0) | The Language model in Preferences, Keys: not in this Android build yet |
 
 Known gap: the Go menu still lists Files, Fonts, Stock & templates, Extensions and Learn in v0.85.1. Do not use them on Android.
 

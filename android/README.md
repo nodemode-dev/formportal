@@ -13,7 +13,9 @@ FormPortal on Android tablets, Samsung DeX, Chromebooks and other large-screen A
 
 Which file is installed: the catalogue lists each release's files; FormPortal picks the one built for Android on 64-bit Arm, which formcompiler publishes as `<app>-<version>-android-arm64.apk`. An app that has no Android file yet shows as not available for this system, as on a computer.
 
-What is installed: Android itself knows. FormPortal asks it for each app's package (the catalogue's `identifier`, the same as the APK's application id) and its version, so an app installed or removed outside FormPortal shows correctly.
+What is installed: Android itself knows. FormPortal asks it for each app's package and its version, so an app installed or removed outside FormPortal shows correctly. The package is the one in the APK FormPortal last installed, or else the catalogue's `identifier`, or else `ai.nodemode.<id>` when that app is signed with FormPortal's own key. The catalogue's `identifier` is the desktop one and can differ: FormCut's is `app.formcut.desktop` and its APK is `ai.nodemode.formcut`.
+
+Updating FormPortal itself: when the catalogue has a newer FormPortal with an Android file, FormPortal offers it at the start, in Updates and in Preferences. The APK is checked and installed like any other app's. Android closes FormPortal to finish; open it again.
 
 ## Install unknown apps, once
 
@@ -32,7 +34,6 @@ The window gets `window.__FORM_PLATFORM__ = {os: "android", form}` before it loa
 | Automatic updates in the background, the beta channel beside stable | Android keeps one copy of each package; updates are offered in Updates and confirmed one by one |
 | FormPortal's MCP server, `app-mcp`, connecting agents, answers in Ask your agent | The agent programs run on a computer. With Termux, Ask your agent lists the agents Termux reports (Claude Code, Codex, OpenCode, Grok Build) and opens the chosen one in Termux; FormPortal's own tools are not reachable from there. Without Termux, its permission or `allow-external-apps`, it shows the two setup steps |
 | Your own language model in Preferences, Keys | Its settings and keys go through the desktop shell; not in this Android build yet |
-| Updating FormPortal itself | FormPortal's own APK comes from formai.tools; Android does not let an app replace itself through its own installer session here |
 
 ## Build
 

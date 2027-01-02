@@ -4,7 +4,7 @@ FormPortal is the Form family's app portal: one window that installs, opens, upd
 
 FormPortal reads the catalogue formcompiler (`nodemode-dev/formcompiler`) publishes beside every Form app's releases. The apps themselves live in their own repositories and stay downloadable on their own; FormPortal is never required to run one. On a computer it also keeps your Form files and their versions, installs fonts, fetches open-licensed stock and templates, installs extensions and teaches the apps; on Android it installs, updates, opens and removes the Form apps' Android builds.
 
-**Current version:** v0.92.0 (`src-tauri/tauri.conf.json`) · **Stack:** Rust engine (`core/`, `cli/`), Tauri 2 desktop shell, vanilla TypeScript and Vite window, Kotlin Android shell · **Platforms:** macOS, Windows, Linux, Android (in testing), and three browser demos
+**Current version:** v0.93.0 (`src-tauri/tauri.conf.json`) · **Stack:** Rust engine (`core/`, `cli/`), Tauri 2 desktop shell, vanilla TypeScript and Vite window, Kotlin Android shell · **Platforms:** macOS, Windows, Linux, Android (in testing), and three browser demos
 
 ## Status at a glance
 
@@ -15,7 +15,7 @@ FormPortal reads the catalogue formcompiler (`nodemode-dev/formcompiler`) publis
 | Sharing through GitHub | Working; needs the person's own GitHub account |
 | Own titlebar on Windows and Linux (v0.85.0) | **In testing** |
 | Language model for the assistant (v0.85.0) | **In testing**: off by default, read only; live provider calls not run |
-| Android app | **In testing**: v0.85.0 showed no apps; v0.85.1 fixes the start and hides the desktop pages from the side bar. Not run on a device or emulator by its developers; the Go menu still lists the hidden pages (known gap) · see [[Android]] |
+| Android app | **In testing**: v0.85.0 showed no apps; v0.85.1 fixes the start and hides the desktop pages from the side bar; v0.93.0 installs FormCut and updates FormPortal itself. Installing, updating and removing were run on an Android 14 emulator for v0.93.0; the Go menu still lists the hidden pages (known gap) · see [[Android]] |
 | Code signing | macOS ad hoc until formcompiler's Apple identity is set; Windows not code signed yet |
 
 ## Where to go

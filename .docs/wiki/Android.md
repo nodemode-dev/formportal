@@ -21,8 +21,9 @@ FormPortal for Android (v0.85.0, first working start in v0.85.1) packs the same 
 
 1. The window asks the bridge for the platform, preferences, the catalogue, installs, notices and the held list (`later_list`) at start.
 2. `Bridge.invoke` answers `catalog`, `installs`, `install`, `updates`, `open`, `remove`, `assistant_agents`, `assistant_ask` and the rest; `still_open`, `closes_first`, `later_list` and `auto_update` answer an empty list. A command Android cannot do, `update_later` among them, answers "Not available on Android". `set_preferences` runs the engine's `preferences --json` with what the window sent, so the choices are in `preferences.json` at the next start, and keeps the name of the page for the chosen language, which `open` loads.
-3. `installs` asks the package manager for each catalogue product's identifier and `versionName`; `updates` compares them with the stable release that has an Android file.
-4. `install` checks `canRequestPackageInstalls`; the first time it is off it explains the one-time permission and opens `ACTION_MANAGE_UNKNOWN_APP_SOURCES`, then carries on in `onResume`. The engine's `fetch` checks the APK's SHA-256 against the catalogue before `Files` opens a session. A session that fails is abandoned.
+3. `installs` asks the package manager for each catalogue product's package and `versionName`. The package is the name FormPortal kept from the APK it installed, else the catalogue's `identifier`, else `ai.nodemode.<id>` when signed with FormPortal's own key (`installedPackage`); `open` and `remove` use the same answer. `updates` compares them with the stable release that has an Android file.
+4. `install` checks `canRequestPackageInstalls`; the first time it is off it explains the one-time permission and opens `ACTION_MANAGE_UNKNOWN_APP_SOURCES`, then carries on in `onResume`. The engine's `fetch` checks the APK's SHA-256 against the catalogue before `Files` opens a session, and the session is named after the package inside that APK (`hand`). A session that fails is abandoned.
+5. `self_update_check` compares the catalogue's `formai` release with the running version, and `self_update_install` fetches its APK and hands it over the same way. Android stops FormPortal to replace it, and the next start deletes the APK left in the cache.
 
 ## The contract
 
@@ -31,6 +32,7 @@ FormPortal for Android (v0.85.0, first working start in v0.85.1) packs the same 
 3. Every Android save in the family goes through ACTION_CREATE_DOCUMENT. FormPortal saves no user files on Android today; app files go to `PackageInstaller`.
 4. Keep `Termux.kt` and `EngineProvider.kt` identical to the family's copies apart from the package line.
 5. The only program the app runs is the engine, from `nativeLibraryDir`.
+6. The catalogue's `identifier` is the desktop one. Never use it alone as an Android package name: FormCut's differ (#82).
 
 ## Gotchas
 

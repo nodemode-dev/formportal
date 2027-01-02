@@ -2,8 +2,36 @@
 
 Living log for FormPortal's Android shell. Source files stay comment-free; what they would have said lives here.
 
-Current build version: v0.92.0
-Last updated: 2027-01-01 · v0.92.0 no Android source changed (the version only); 2026-12-31 · v0.91.2 no Android source changed (the version only); 2026-12-31 · v0.91.1 no Android source changed (the version only); 2026-12-30 · v0.91.0 releases the entry headed "after v0.90.0": Benchmarks on Android (#benchmarks); 2026-12-25 · v0.90.0 preferences and the language are kept (#android-preferences); 2026-12-25 · v0.89.3 no Android shell source changed (the version only); 2026-12-24 · v0.89.2 no Android shell source changed (the version only); 2026-12-23 · v0.89.1 no Android shell source changed (the version only); 2026-12-21 · v0.89.0 no Android shell source changed (the version only); 2026-12-19 · v0.88.0 no Android shell source changed (the version only); 2026-12-19 · v0.87.0 no Android shell source changed (the version only); 2026-12-18 · v0.86.1 no Android shell source changed (the version only); 2026-12-18 · v0.86.0 no Android shell source changed (the version only); 2026-12-17 · v0.85.1 releases the entry headed "after v0.85.0" (heading left as written): the held list and update sweep have answers, so the app list shows (#android-start); 2026-12-15 · v0.85.0 the first Android build (#android-shell)
+Current build version: v0.93.0
+Last updated: 2027-01-02 · v0.93.0 the package name comes from the APK, so FormCut installs and is found (#package-name), FormPortal updates itself (#self-update); 2027-01-01 · v0.92.0 no Android source changed (the version only); 2026-12-31 · v0.91.2 no Android source changed (the version only); 2026-12-31 · v0.91.1 no Android source changed (the version only); 2026-12-30 · v0.91.0 releases the entry headed "after v0.90.0": Benchmarks on Android (#benchmarks); 2026-12-25 · v0.90.0 preferences and the language are kept (#android-preferences); 2026-12-25 · v0.89.3 no Android shell source changed (the version only); 2026-12-24 · v0.89.2 no Android shell source changed (the version only); 2026-12-23 · v0.89.1 no Android shell source changed (the version only); 2026-12-21 · v0.89.0 no Android shell source changed (the version only); 2026-12-19 · v0.88.0 no Android shell source changed (the version only); 2026-12-19 · v0.87.0 no Android shell source changed (the version only); 2026-12-18 · v0.86.1 no Android shell source changed (the version only); 2026-12-18 · v0.86.0 no Android shell source changed (the version only); 2026-12-17 · v0.85.1 releases the entry headed "after v0.85.0" (heading left as written): the held list and update sweep have answers, so the app list shows (#android-start); 2026-12-15 · v0.85.0 the first Android build (#android-shell)
+
+## v0.93.0 · the package name comes from the APK {#package-name}
+- refers-to: app/src/main/java/ai/nodemode/formportal/Files.kt :: `packageOf` · MainActivity.kt :: `hand`, `installedPackage`, `install`, `installs`, `Bridge.invoke` (`open`, `remove`), `PACKAGE`, `FAMILY`
+- kind: fix (issue #82)
+- logged: v0.93.0 · 2027-01-02 EST
+
+The catalogue has one `identifier` per app and it is the desktop one. FormCut's is `app.formcut.desktop`; its APK's application id is `ai.nodemode.formcut`. The shell used the identifier for everything, so the package manager answered that FormCut was not installed, and the install session named a package the APK does not hold: "INSTALL_FAILED_INVALID_APK: ... specified package app.formcut.desktop inconsistent with ai.nodemode.formcut". The manifests of all 47 APKs in the catalogue of 2027-01-02 were read: FormCut is the only one whose two names differ. Neither name can change, because an installed copy, on a desktop or on Android, would no longer be the same app.
+
+- `hand` reads the name from the APK the engine has checked against the signed catalogue, and the session uses that one. An APK that holds FormPortal's own package is taken only as FormPortal's update, and nothing else is taken as one.
+- After an install the name is kept in the app's `SharedPreferences` (`package.[id]`).
+- `installedPackage` looks for the kept name, then the catalogue's, then `ai.nodemode.[id]`. The last is a guess for a copy that came from somewhere else, so it counts only when it is signed with FormPortal's own key (`EngineProvider.sameSigner`). All 47 APKs carry the same certificate.
+- An app whose Android name follows none of the three is found only after FormPortal has installed it once.
+
+Run on an Android 14 emulator (x86-64, the same sources with the engine built for it, stand-in APKs with the real names, a catalogue on loopback, commands sent to `Bridge.invoke` without the WebView). 0.92.0 gave both faults word for word. This build lists FormCut 2.39.0, updates it to 2.39.1, removes it, installs it new, says so when the confirm screen is cancelled, and does not take an app with FormCut's name and another key. FormVis, whose names agree, installs as before.
+
+## v0.93.0 · FormPortal updates itself on Android {#self-update}
+- refers-to: app/src/main/java/ai/nodemode/formportal/MainActivity.kt :: `selfUpdateCheck`, `selfUpdateInstall`, `catalog`, `fetched`, `FRESH` · Engine.kt :: `sweep` · FormportalApp.kt :: `onCreate` · ../frontend/HASHOUT_LOG.md#android-self-update
+- kind: feature (issue #82)
+- logged: v0.93.0 · 2027-01-02 EST
+
+The window asks `self_update_check` after every catalogue load and hides the refusal, so on Android nobody was ever told of a newer FormPortal. The log and the README said Android does not let an app replace itself through its own session; it does, when the package and the key are the same.
+
+- The offer is the catalogue's stable `formai` release, only when it has an Android APK. Without one the answer is that FormPortal is up to date, since the download page would have nothing for this device either.
+- A catalogue fetched from the same source in the last 90 seconds is used again, as on the desktop (`FETCHED_FRESH`).
+- Android asks the person, as for every other app. `USER_ACTION_NOT_REQUIRED` would let FormPortal replace itself without asking; the README promises a confirm screen for every install, so it is not used.
+- Android stops FormPortal while it replaces it, so nothing after the commit runs: the APK stays in the download cache. `sweep` deletes finished APKs when the process starts, when no job can be using one. A `.part` file stays, so a cut-off download goes on.
+
+Same emulator: 0.93.0 offers 0.94.0, a cancelled confirm screen leaves 0.93.0 running, a confirmed one gives 0.94.0, which says it is up to date and has emptied the cache.
 
 ## after v0.90.0 · Benchmarks on Android {#benchmarks}
 - refers-to: app/src/main/java/ai/nodemode/formportal/MainActivity.kt :: `Bridge.invoke` (`benchmarks`) · ../cli/src/ops.rs :: `benchmarks_view` · ../core/HASHOUT_LOG.md#benchmarks

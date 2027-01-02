@@ -513,8 +513,11 @@ engine.command("ext.make", () => {
   else void engine.dispatch("web.open", MAKER_PAGE);
 });
 
+const onAndroid = (): boolean => engine.state.platform.os === "android";
+
 function selfLabel(s: SelfUpdate): string {
   const version = s.available ?? "";
+  if (s.action === "install" && onAndroid()) return t("Install FormPortal {version}", { version });
   return s.action === "install" ? t("Install FormPortal {version} and restart", { version }) : t("Get FormPortal {version}", { version });
 }
 
@@ -544,6 +547,7 @@ function selfStage(s: SelfUpdate, { version, step, have, total }: SelfStage): vo
   if (step === "download") {
     if (total) engine.setSelf(t("Downloading FormPortal {version}: {percent}%", { version, percent: Math.floor((have * 100) / total) }), false);
   } else if (s.asks_password) engine.setSelf(t("Installing FormPortal {version}. Enter your password in the window your computer opens; FormPortal restarts when it is done.", { version }), false);
+  else if (onAndroid()) engine.setSelf(t("Installing FormPortal {version}. Confirm it on Android's screen. FormPortal closes to finish; then open it again.", { version }), false);
   else engine.setSelf(t("Installing FormPortal {version}...", { version }), false);
 }
 
