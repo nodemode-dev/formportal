@@ -19,6 +19,9 @@ object Files {
         context.packageManager.getPackageInfo(identifier, PackageManager.PackageInfoFlags.of(0)).versionName ?: ""
     }.getOrNull()
 
+    fun packageOf(context: Context, apk: File): String? =
+        context.packageManager.getPackageArchiveInfo(apk.absolutePath, PackageManager.PackageInfoFlags.of(0))?.packageName
+
     fun launch(context: Context, identifier: String): Boolean {
         val start = context.packageManager.getLaunchIntentForPackage(identifier) ?: return false
         context.startActivity(start.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK))

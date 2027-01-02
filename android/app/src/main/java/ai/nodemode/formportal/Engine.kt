@@ -58,6 +58,10 @@ class Engine(private val context: Context) {
         return out
     }
 
+    fun sweep() {
+        downloads.listFiles { file -> file.extension == "apk" }?.forEach { it.delete() }
+    }
+
     fun run(args: List<String>): String = collect(args, null)
 
     fun fetch(args: List<String>, progress: (Long, Long) -> Unit): String =

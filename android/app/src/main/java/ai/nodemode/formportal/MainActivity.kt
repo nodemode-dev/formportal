@@ -11,6 +11,7 @@ import android.graphics.Color
 import android.net.Uri
 import android.os.Build
 import android.os.Bundle
+import android.os.SystemClock
 import android.provider.Settings
 import android.view.InputDevice
 import android.view.View
@@ -47,6 +48,7 @@ class MainActivity : AppCompatActivity() {
     private var allowWait: ((Boolean) -> Unit)? = null
     private val identifiers = LinkedHashMap<String, String>()
     private val stable = HashMap<String, Pair<String, JSONObject?>>()
+    @Volatile private var fetched: Pair<List<String>, Long>? = null
     private val engine get() = (application as FormportalApp).engine
     private val prefs by lazy { getSharedPreferences("formportal", MODE_PRIVATE) }
 
@@ -262,6 +264,13 @@ class MainActivity : AppCompatActivity() {
         return text
     }
 
+    private fun catalog(args: JSONObject): String {
+        val from = source(args)
+        val text = remember(engine.run(listOf("catalog") + from))
+        fetched = from to SystemClock.elapsedRealtime()
+        return text
+    }
+
     private fun known() {
         if (synchronized(identifiers) { identifiers.isNotEmpty() }) return
         runCatching { remember(engine.run(listOf("catalog", "--kept"))) }
@@ -272,6 +281,15 @@ class MainActivity : AppCompatActivity() {
         return synchronized(identifiers) { identifiers[product] } ?: throw Engine.Failed("$product is not in the catalogue FormPortal has")
     }
 
+    private fun installedPackage(product: String, listed: String): String? {
+        val learned = prefs.getString(PACKAGE + product, null)
+        listOfNotNull(learned, listed).firstOrNull { EngineProvider.installed(this, it) }?.let { return it }
+        return "$FAMILY.$product".takeIf { EngineProvider.installed(this, it) && EngineProvider.sameSigner(this, it) }
+    }
+
+    private fun installedPackage(product: String): String =
+        installedPackage(product, identifier(product)) ?: throw Engine.Failed("$product is not installed")
+
     private fun record(product: String, version: String): JSONObject =
         JSONObject().put("product", product).put("channel", "stable").put("current", JSONObject().put("version", version)).put("previous", JSONObject.NULL)
 
@@ -281,7 +299,7 @@ class MainActivity : AppCompatActivity() {
         val list = synchronized(identifiers) { identifiers.toList() }
         for ((product, identifier) in list) {
             if (identifier == packageName) continue
-            Files.installedVersion(this, identifier)?.let { out.put(record(product, it)) }
+            installedPackage(product, identifier)?.let { Files.installedVersion(this, it) }?.let { out.put(record(product, it)) }
         }
         return out
     }
@@ -369,25 +387,59 @@ class MainActivity : AppCompatActivity() {
         outcome!!.getOrThrow()
     }
 
+    private fun hand(got: JSONObject, product: String): String {
+        if (got.optString("kind") != "apk") throw Engine.Failed("the catalogue's Android file for $product is not an APK")
+        val apk = File(got.getString("file"))
+        try {
+            val inside = Files.packageOf(this, apk) ?: throw Engine.Failed("Android could not read ${apk.name}")
+            if ((inside == packageName) != (product == SELF)) throw Engine.Failed("${apk.name} holds $inside, which is not $product")
+            await { token -> Files.install(this, apk, inside, token) }
+            return inside
+        } finally {
+            apk.delete()
+        }
+    }
+
+    private fun selfUpdateCheck(args: JSONObject): JSONObject {
+        val last = fetched
+        if (last == null || last.first != source(args) || SystemClock.elapsedRealtime() - last.second > FRESH) catalog(args)
+        val (version, apk) = synchronized(identifiers) { stable[SELF] } ?: ("" to null)
+        val offered = apk != null && newer(version, BuildConfig.VERSION_NAME)
+        return JSONObject()
+            .put("configured", true)
+            .put("current", BuildConfig.VERSION_NAME)
+            .put("available", if (offered) version else JSONObject.NULL)
+            .put("notes", if (offered) apk?.optString("notes") else JSONObject.NULL)
+            .put("action", if (offered) "install" else "none")
+            .put("page", DOWNLOAD_PAGE)
+            .put("asks_password", false)
+    }
+
+    private fun selfUpdateInstall() {
+        if (!allowed()) throw Engine.Failed(getString(R.string.unknown_again))
+        val version = synchronized(identifiers) { stable[SELF] }?.first.orEmpty()
+        val stage = { step: String, have: Long, total: Long ->
+            emit("self-update", JSONObject().put("version", version).put("step", step).put("have", have).put("total", total))
+        }
+        val from = fetched?.first ?: source(JSONObject())
+        val got = JSONObject(engine.fetch(listOf(SELF, "--channel", "stable") + from) { have, total -> stage("download", have, total) })
+        stage("install", got.optLong("bytes"), got.optLong("bytes"))
+        hand(got, SELF)
+    }
+
     private fun install(args: JSONObject): JSONObject {
         val product = args.getString("product")
-        val identifier = identifier(product)
-        if (identifier == packageName) throw Engine.Failed("FormPortal updates itself through its own APK; open the formai.tools download page")
+        if (identifier(product) == packageName) throw Engine.Failed("FormPortal updates itself: use Check for a newer FormPortal in the File menu")
         if (!allowed()) throw Engine.Failed(getString(R.string.unknown_again))
         val words = mutableListOf(product, "--channel", args.optString("channel").ifBlank { "stable" })
         if (!args.isNull("version") && args.optString("version").isNotBlank()) words += listOf("--version", args.getString("version"))
         val got = JSONObject(engine.fetch(words + source(args)) { have, total ->
             emit("install-progress", JSONObject().put("product", product).put("channel", "stable").put("have", have).put("total", total))
         })
-        if (got.optString("kind") != "apk") throw Engine.Failed("the catalogue's Android file for $product is not an APK")
-        val apk = File(got.getString("file"))
-        emit("install-step", JSONObject().put("product", product).put("channel", "stable").put("step", "unpack").put("detail", apk.name))
-        try {
-            await { token -> Files.install(this, apk, identifier, token) }
-        } finally {
-            apk.delete()
-        }
-        return record(product, Files.installedVersion(this, identifier) ?: got.optString("version"))
+        emit("install-step", JSONObject().put("product", product).put("channel", "stable").put("step", "unpack").put("detail", File(got.getString("file")).name))
+        val inside = hand(got, product)
+        prefs.edit().putString(PACKAGE + product, inside).apply()
+        return record(product, Files.installedVersion(this, inside) ?: got.optString("version"))
     }
 
     inner class Bridge {
@@ -399,15 +451,21 @@ class MainActivity : AppCompatActivity() {
                     when (cmd) {
                         "platform" -> JSONObject().put("os", "android").put("arch", "arm64")
                         "notices" -> assets.open("THIRD-PARTY-NOTICES.txt").bufferedReader().readText()
-                        "catalog" -> remember(engine.run(listOf("catalog") + source(args)))
+                        "catalog" -> catalog(args)
                         "catalog_kept" -> remember(engine.run(listOf("catalog", "--kept") + source(args)))
                         "benchmarks" -> JSONObject(engine.run(listOf("benchmarks", "--view") + (if (args.optBoolean("ask")) listOf("--ask-site") else emptyList()) + (if (args.optBoolean("again")) listOf("--again") else emptyList())))
                         "installs" -> installs()
                         "updates" -> updates()
                         "install" -> install(args)
-                        "open" -> if (Files.launch(this@MainActivity, identifier(args.getString("product")))) 0 else throw Engine.Failed("Android has no way to open it")
+                        "open" -> if (Files.launch(this@MainActivity, installedPackage(args.getString("product")))) 0 else throw Engine.Failed("Android has no way to open it")
                         "remove" -> {
-                            await { token -> Files.uninstall(this@MainActivity, identifier(args.getString("product")), token) }
+                            val name = installedPackage(args.getString("product"))
+                            await { token -> Files.uninstall(this@MainActivity, name, token) }
+                            null
+                        }
+                        "self_update_check" -> selfUpdateCheck(args)
+                        "self_update_install" -> {
+                            selfUpdateInstall()
                             null
                         }
                         "assistant_agents" -> termuxAgents()
@@ -444,5 +502,10 @@ class MainActivity : AppCompatActivity() {
     companion object {
         const val ORIGIN = "https://appassets.androidplatform.net"
         const val DEFAULT_CATALOG = "https://dl.formai.tools/catalog/apps.json"
+        const val DOWNLOAD_PAGE = "https://formai.tools/download/"
+        const val SELF = "formai"
+        const val FAMILY = "ai.nodemode"
+        const val PACKAGE = "package."
+        const val FRESH = 90_000L
     }
 }
