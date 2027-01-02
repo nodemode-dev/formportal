@@ -2,6 +2,19 @@
 
 FormPortal's own release notes. Each Form app publishes its own; FormPortal shows them under Details.
 
+## v0.93.0 · 2027-01-02
+
+### Added
+
+- Android: FormPortal updates itself. When a newer FormPortal is out it says so at the start, and **Install FormPortal** in the notification, in Updates or in Preferences downloads it, checks it and hands it to Android, which asks you to confirm. FormPortal closes to finish; open it again from your apps. **Update all apps** offers it first, as on a computer (#82).
+
+### Fixed
+
+- Android: FormCut installs and updates from FormPortal. Before, every try stopped with `INSTALL_FAILED_INVALID_APK` (#82).
+- Android: FormPortal sees the FormCut that is on your device, also when you installed it from GitHub, and can open and remove it. Before, it was listed as an app to install (#82).
+
+To get this version, install FormPortal's APK by hand once more. From then on FormPortal offers its own updates.
+
 ## v0.92.0 · 2027-01-01
 
 ### Fixed

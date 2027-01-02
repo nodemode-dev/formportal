@@ -8,6 +8,8 @@ Real failure modes from the CHANGELOG, the HASHOUT logs and the feature pages, e
 | --- | --- | --- |
 | FormPortal for Android v0.85.0 shows no apps | The window asks for the updates held until an app closes (`later_list`) at start; the Android shell had no answer, and that failure stopped the catalogue from loading | Install v0.85.1: the shell answers `later_list`, `update_later` and `auto_update` with an empty list, and the window reads the held list with a fallback |
 | Opening Extensions, Files, Fonts, Learn or Stock & templates on Android shows "not on Android" notices | They work on a computer's folders and fonts | v0.85.1 hides them from the side bar and skips their loaders; the Go menu still lists them (known gap), so use Home, Apps and Updates |
+| FormCut stops with `INSTALL_FAILED_INVALID_APK`, or is installed and still listed as an app to install (up to v0.92.0) | FormPortal used the catalogue's desktop name for FormCut, and the Android app has another | Install FormPortal v0.93.0 or later from its release. FormCut itself can stay |
+| FormPortal never offers its own update (up to v0.92.0) | The Android app had no answer when the window asked | Install v0.93.0 or later from the release once; after that FormPortal offers its updates |
 | An install stops before it starts | Android's "Install unknown apps" is off for FormPortal | FormPortal opens the setting: turn on "Allow from this source" and come back; the install carries on |
 | An app shows as not available for this system | Its release has no `android-arm64` APK yet | Wait for a release whose android extra built |
 | An install over an older copy fails | The installed APK was signed with a different key (debug against release) | Remove the old app first |
