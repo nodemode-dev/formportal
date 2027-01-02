@@ -4,7 +4,7 @@ FormPortal is the Form family's app portal: one window that installs, opens, upd
 
 FormPortal reads the catalogue formcompiler (`nodemode-dev/formcompiler`) publishes beside every Form app's releases. The apps themselves live in their own repositories and stay downloadable on their own; FormPortal is never required to run one. On a computer it also keeps your Form files and their versions, installs fonts, fetches open-licensed stock and templates, installs extensions and teaches the apps; on Android it installs, updates, opens and removes the Form apps' Android builds.
 
-**Current version:** v0.92.0 (`src-tauri/tauri.conf.json`) · **Stack:** Rust engine (`core/`, `cli/`), Tauri 2 desktop shell, vanilla TypeScript and Vite window, Kotlin Android shell · **Platforms:** macOS, Windows, Linux, Android (in testing), and three browser demos
+**Current version:** v0.93.0 (`src-tauri/tauri.conf.json`) · **Stack:** Rust engine (`core/`, `cli/`), Tauri 2 desktop shell, vanilla TypeScript and Vite window, Kotlin Android shell · **Platforms:** macOS, Windows, Linux, Android (in testing), and three browser demos
 
 ## Status at a glance
 
